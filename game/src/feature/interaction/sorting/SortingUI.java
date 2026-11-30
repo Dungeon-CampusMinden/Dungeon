@@ -19,6 +19,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import engine.Game;
 import engine.language.Translation;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.BaseContainerUI;
 import engine.utils.Cursors;
@@ -28,8 +29,10 @@ import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
+import feature.hud.dialogs.DialogFeedbackReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
@@ -38,10 +41,11 @@ import java.util.stream.IntStream;
  * The engine's dialog of a sorting board: title and help, the terms in rows, the bins below them,
  * and the buttons with the result of the last check.
  *
- * <p>"Check" counts the wrong terms right away and sends the placement to the server, which checks
- * it again, see {@link SortingFactory}. A solved board shows the solution and takes no input.
+ * <p>"Check" sends the placement to the server, which answers with the number of wrong terms, see
+ * {@link SortingFactory}; the dialog shows it unless the player has moved a term since. A solved
+ * board shows the solution and takes no input.
  */
-public final class SortingUI extends Table {
+public final class SortingUI extends Table implements DialogFeedbackReceiver {
 
   private static final Translation TRANSLATION = new Translation("dialog.sorting_dialog");
   private static final float MAX_WIDTH = 960;
@@ -50,7 +54,7 @@ public final class SortingUI extends Table {
   private static final int MAX_COLUMNS = 4;
   private static final float BIN_HEIGHT = 130;
 
-  private final Sorting sorting;
+  private final Sorting.View sorting;
   private final Label feedback = Scene2dElementFactory.createBoldLabel("", 20, Color.WHITE);
   private final CanvasArea area;
   private final SortBoard board;
@@ -60,7 +64,7 @@ public final class SortingUI extends Table {
   private float arrangedWidth = -1;
 
   private SortingUI(DialogContext context) {
-    sorting = Sorting.from(context);
+    sorting = Sorting.View.from(context);
     area =
         new CanvasArea(
             "sorting",
@@ -106,7 +110,7 @@ public final class SortingUI extends Table {
         .padLeft(10);
     footer.add(buttons);
     add(footer).growX().padTop(20);
-    if (context.find(Sorting.SOLVED_KEY, Boolean.class).orElse(false)) showSolution();
+    sorting.solution().ifPresent(this::showSolution);
   }
 
   /**
@@ -160,16 +164,20 @@ public final class SortingUI extends Table {
   }
 
   private void check() {
-    int[] placement = placement();
-    int wrong = sorting.wrongCount(placement);
     area.fireServerEvent(
-        DialogContextKeys.ON_CONFIRM, new DialogResponseMessage.IntList(placement));
-    if (wrong > 0) {
-      feedback(TRANSLATION.text("wrong", wrong), false);
+        DialogContextKeys.ON_CONFIRM, new DialogResponseMessage.IntList(placement()));
+  }
+
+  @Override
+  public void applyFeedback(Attributes feedback) {
+    // The player has moved a term since the check.
+    if (!feedback.require(Sorting.CHECKED).equals(Arrays.stream(placement()).boxed().toList())) {
       return;
     }
+    int wrong = feedback.require(Sorting.WRONG);
+    if (wrong > 0) feedback(TRANSLATION.text("wrong", wrong), false);
     // The server closes the dialog in a moment.
-    lock();
+    else lock();
   }
 
   private int[] placement() {
@@ -181,9 +189,9 @@ public final class SortingUI extends Table {
         .toArray();
   }
 
-  private void showSolution() {
-    for (int term = 0; term < sorting.terms().size(); term++) {
-      int bin = sorting.targets().get(term);
+  private void showSolution(List<Integer> solution) {
+    for (int term = 0; term < solution.size(); term++) {
+      int bin = solution.get(term);
       if (bin != Sorting.NONE) board.place(termId(term), binId(bin));
     }
     lock();
