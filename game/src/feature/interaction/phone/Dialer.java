@@ -7,8 +7,8 @@ import engine.Game;
 import engine.input.ActionId;
 import engine.input.ContextSpec;
 import engine.input.UiActions;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import feature.hud.dialogs.DialogCallbackResolver;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFeedbackReceiver;
@@ -25,8 +25,8 @@ import java.util.stream.Stream;
  * <p>A dialog of a phone takes up to {@link #maxDigits()} digits and hands the confirmed number to
  * {@link #dial(String)}, which sends it to the server and tells right away whether a line answers.
  * The dialog receives the line's answer as {@link DialogFeedbackReceiver} and reads it with {@link
- * #answer(DialogFeedbackMessage)}; a yes to a question goes back with {@link #yes()}. {@link
- * PhoneUI} is the engine's look; a room replaces it by registering a builder of its own for {@link
+ * #answer(Attributes)}; a yes to a question goes back with {@link #yes()}. {@link PhoneUI} is the
+ * engine's look; a room replaces it by registering a builder of its own for {@link
  * feature.hud.dialogs.DialogType.DefaultTypes#PHONE} with {@link
  * feature.hud.dialogs.DialogFactory#register}.
  *
@@ -100,9 +100,15 @@ public final class Dialer {
    * @param feedback the feedback the server sent to the dialog
    * @return the answer of the line
    */
-  public static Answer answer(DialogFeedbackMessage feedback) {
-    String text = Game.localization().getCurrentTranslator().translate(feedback.messageKey());
-    return new Answer(text, feedback.targetTabKey().equals(PhoneFactory.ASK));
+  public static Answer answer(Attributes feedback) {
+    String text =
+        Game.localization()
+            .getCurrentTranslator()
+            .translate(feedback.require(PhoneFactory.ANSWER_TEXT));
+    return new Answer(
+        feedback.require(PhoneFactory.ANSWER_NUMBER),
+        text,
+        feedback.require(PhoneFactory.ANSWER_ASKS));
   }
 
   /**
@@ -152,8 +158,9 @@ public final class Dialer {
   /**
    * What a line answered.
    *
+   * @param number the dialed number the line answers under
    * @param text the announcement or the question
    * @param question whether the line waits for a yes
    */
-  public record Answer(String text, boolean question) {}
+  public record Answer(String number, String text, boolean question) {}
 }

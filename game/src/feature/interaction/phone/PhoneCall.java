@@ -1,11 +1,10 @@
 package feature.interaction.phone;
 
 import engine.Entity;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
-import feature.hud.dialogs.DialogFeedbackFingerprint;
 import feature.hud.dialogs.DialogFeedbackRouter;
 import java.util.function.Consumer;
 
@@ -48,7 +47,7 @@ public final class PhoneCall {
    */
   public void say(String text) {
     phone.registerCallback(PhoneFactory.YES, NO_QUESTION);
-    send(PhoneFactory.SAY, text);
+    send(text, false);
   }
 
   /**
@@ -64,7 +63,7 @@ public final class PhoneCall {
           phone.registerCallback(PhoneFactory.YES, NO_QUESTION);
           onYes.run();
         });
-    send(PhoneFactory.ASK, question);
+    send(question, true);
   }
 
   /** Closes the phone, e.g. so the line can answer in a dialog of its own. */
@@ -74,14 +73,14 @@ public final class PhoneCall {
 
   // Only the client of the caller hears the line, like the phone is only open there. The number
   // tells the phone which call the text belongs to.
-  private void send(String kind, String text) {
+  private void send(String text, boolean asks) {
     DialogFeedbackRouter.send(
         caller,
-        new DialogFeedbackMessage(
-            phone.dialogContext().dialogId(),
-            kind,
-            DialogFeedbackFingerprint.of(number),
-            text,
-            true));
+        phone.dialogContext().dialogId(),
+        Attributes.builder()
+            .put(PhoneFactory.ANSWER_NUMBER, number)
+            .put(PhoneFactory.ANSWER_TEXT, text)
+            .put(PhoneFactory.ANSWER_ASKS, asks)
+            .build());
   }
 }

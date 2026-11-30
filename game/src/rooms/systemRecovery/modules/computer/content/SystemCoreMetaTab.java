@@ -10,13 +10,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.utils.FontHelper;
 import engine.utils.Scene2dElementFactory;
 import feature.hud.dialogs.DialogCallbackResolver;
 import feature.hud.dialogs.DialogFeedbackFingerprint;
 import java.util.Arrays;
 import java.util.stream.Collectors;
+import rooms.systemRecovery.modules.computer.ComputerFeedback;
 import rooms.systemRecovery.modules.computer.SystemRecoveryComputerCallbacks;
 import rooms.systemRecovery.modules.computer.SystemRecoveryComputerTab;
 import rooms.systemRecovery.util.SystemRecoveryText;
@@ -230,7 +230,7 @@ public final class SystemCoreMetaTab extends SystemRecoveryComputerTab {
    *
    * @param serverFeedback authoritative validation result
    */
-  public void applyServerFeedback(DialogFeedbackMessage serverFeedback) {
+  public void applyServerFeedback(ComputerFeedback serverFeedback) {
     if (!requestPending
         || lastSubmittedFingerprint == null
         || !lastSubmittedFingerprint.equals(serverFeedback.sourceFingerprint())) return;

@@ -9,7 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.TimeUtils;
 import engine.Game;
 import engine.language.Translation;
-import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.codec.Attributes;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
@@ -121,8 +121,8 @@ final class PhoneUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
   }
 
   @Override
-  public void applyFeedback(DialogFeedbackMessage message) {
-    showAnswer(Dialer.answer(message));
+  public void applyFeedback(Attributes feedback) {
+    showAnswer(Dialer.answer(feedback));
   }
 
   @Override

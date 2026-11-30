@@ -3,6 +3,7 @@ package rooms.morphco.ui;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.input.CoreActions;
 import engine.input.UiActions;
+import engine.network.codec.Attributes;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogInput;
@@ -148,6 +149,21 @@ public enum MorphCoDialogs implements DialogType {
 
   /** Context key: names of the circumfix parts in the pile of A-12. */
   public static final String PILE_PARTS = "morphCoPileParts";
+
+  /** Feedback key: the text a close-up shows as the server's answer, as a text key. */
+  public static final Attributes.Key<String> FEEDBACK_TEXT =
+      Attributes.Key.of("morphCoFeedbackText", String.class);
+
+  /**
+   * Feedback key: whether the answer is good news. For the console the alarm is off, for the pile
+   * the part went into the inventory.
+   */
+  public static final Attributes.Key<Boolean> FEEDBACK_GOOD =
+      Attributes.Key.of("morphCoFeedbackGood", Boolean.class);
+
+  /** Feedback key of the pile: name of the part that leaves it; empty if the part stays. */
+  public static final Attributes.Key<String> FEEDBACK_PART =
+      Attributes.Key.of("morphCoFeedbackPart", String.class);
 
   /** Context key: cuts and bins the maintenance hatch was closed with, as the player sent them. */
   public static final String AFFIX_DRAFT = "morphCoAffixDraft";

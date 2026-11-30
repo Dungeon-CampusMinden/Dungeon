@@ -2,8 +2,8 @@ package rooms.morphco.level;
 
 import engine.Entity;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.sound.Sounds;
 import feature.components.InventoryComponent;
 import feature.components.UIComponent;
@@ -112,7 +112,12 @@ final class CircumfixStation {
       Entity player, UIComponent pile, String target, String text, boolean taken) {
     DialogFeedbackRouter.send(
         player,
-        new DialogFeedbackMessage(pile.dialogContext().dialogId(), target, "", text, taken));
+        pile.dialogContext().dialogId(),
+        Attributes.builder()
+            .put(MorphCoDialogs.FEEDBACK_PART, target)
+            .put(MorphCoDialogs.FEEDBACK_TEXT, text)
+            .put(MorphCoDialogs.FEEDBACK_GOOD, taken)
+            .build());
   }
 
   /**

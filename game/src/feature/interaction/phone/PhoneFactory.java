@@ -2,6 +2,7 @@ package feature.interaction.phone;
 
 import engine.Entity;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.sound.SoundSpec;
 import engine.utils.Point;
@@ -33,10 +34,15 @@ public final class PhoneFactory {
   /** Callback key of a dialed number; the payload is a string value with the digits. */
   public static final String DIAL = "phoneDial";
 
-  // Callback key of a yes to the question of a line, and the kinds of feedback a line sends.
+  // Callback key of a yes to the question of a line.
   static final String YES = "phoneYes";
-  static final String SAY = "phoneSay";
-  static final String ASK = "phoneAsk";
+
+  // What a line answers in the dialog: the number it answers under, its text, and whether the text
+  // is a question that waits for a yes.
+  static final Attributes.Key<String> ANSWER_NUMBER =
+      Attributes.Key.of("phoneNumber", String.class);
+  static final Attributes.Key<String> ANSWER_TEXT = Attributes.Key.of("phoneText", String.class);
+  static final Attributes.Key<Boolean> ANSWER_ASKS = Attributes.Key.of("phoneAsks", Boolean.class);
 
   // Dialog attributes read by Dialer and PhoneUI.
   static final String DIGITS = "phoneMaxDigits";

@@ -10,7 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.utils.FontHelper;
 import engine.utils.FontSpec;
 import engine.utils.Scene2dElementFactory;
@@ -19,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import rooms.systemRecovery.SystemRecovery;
+import rooms.systemRecovery.modules.computer.ComputerFeedback;
 import rooms.systemRecovery.modules.computer.SystemRecoveryComputerCallbacks;
 import rooms.systemRecovery.modules.computer.SystemRecoveryComputerTab;
 import rooms.systemRecovery.modules.interpreter.TerminalInterpreter;
@@ -270,7 +270,7 @@ public class TerminalTab extends SystemRecoveryComputerTab {
    *
    * @param feedback authoritative terminal result
    */
-  public void applyServerFeedback(DialogFeedbackMessage feedback) {
+  public void applyServerFeedback(ComputerFeedback feedback) {
     Optional<String> submittedSource = pendingRequest.resolve(feedback.sourceFingerprint());
     if (submittedSource.isEmpty()) return;
     setRequestPending(false);
@@ -292,7 +292,7 @@ public class TerminalTab extends SystemRecoveryComputerTab {
    * @param feedback server response to correlate
    * @return the submitted source, or empty for a stale response
    */
-  public Optional<String> sourceForFeedback(DialogFeedbackMessage feedback) {
+  public Optional<String> sourceForFeedback(ComputerFeedback feedback) {
     if (feedback == null || !feedback.successful()) return Optional.empty();
     return pendingRequest.sourceFor(feedback.sourceFingerprint());
   }

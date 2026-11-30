@@ -86,7 +86,7 @@ class NetworkCodecTest {
         new ConnectAck((short) 5, 42, new byte[] {4, 5, 6}, ""),
         new ConnectReject(ConnectReject.Reason.INVALID_NAME),
         new DialogCloseMessage("dialog-2"),
-        new DialogFeedbackMessage("dialog-terminal", "computer.feedback-incorrect", false),
+        new DialogFeedbackMessage("dialog-terminal", Attributes.builder().build()),
         new EntityDespawnEvent(77, "left"),
         new DeltaSnapshotMessage(
             10,

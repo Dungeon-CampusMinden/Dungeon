@@ -2,6 +2,7 @@ package engine.network.codec.converters.s2c;
 
 import com.google.protobuf.Parser;
 import engine.network.codec.MessageConverter;
+import engine.network.codec.ValueCodec;
 import engine.network.messages.s2c.DialogFeedbackMessage;
 
 /** Converter for server-to-client live dialog feedback messages. */
@@ -14,21 +15,14 @@ public final class DialogFeedbackConverter
   public engine.network.proto.s2c.DialogFeedbackMessage toProto(DialogFeedbackMessage message) {
     return engine.network.proto.s2c.DialogFeedbackMessage.newBuilder()
         .setDialogId(message.dialogId())
-        .setMessageKey(message.messageKey())
-        .setSuccessful(message.successful())
-        .setTargetTabKey(message.targetTabKey())
-        .setSourceFingerprint(message.sourceFingerprint())
+        .addAllAttributes(ValueCodec.attributesToProto(message.attributes()))
         .build();
   }
 
   @Override
   public DialogFeedbackMessage fromProto(engine.network.proto.s2c.DialogFeedbackMessage proto) {
     return new DialogFeedbackMessage(
-        proto.getDialogId(),
-        proto.getTargetTabKey(),
-        proto.getSourceFingerprint(),
-        proto.getMessageKey(),
-        proto.getSuccessful());
+        proto.getDialogId(), ValueCodec.attributesFromProto(proto.getAttributesList()));
   }
 
   @Override

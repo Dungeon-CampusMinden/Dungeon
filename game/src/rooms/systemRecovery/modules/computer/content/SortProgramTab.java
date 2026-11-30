@@ -6,11 +6,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.utils.Scene2dElementFactory;
 import feature.hud.dialogs.DialogCallbackResolver;
 import java.util.List;
 import rooms.systemRecovery.SystemRecovery;
+import rooms.systemRecovery.modules.computer.ComputerFeedback;
 import rooms.systemRecovery.modules.computer.SystemRecoveryComputerCallbacks;
 import rooms.systemRecovery.modules.computer.SystemRecoveryComputerTab;
 import rooms.systemRecovery.modules.computer.UsbProgramDraft;
@@ -156,7 +156,7 @@ public final class SortProgramTab extends SystemRecoveryComputerTab {
    * @param serverFeedback authoritative write or eject result
    * @param onSuccess action to run after a successful result
    */
-  public void applyServerFeedback(DialogFeedbackMessage serverFeedback, Runnable onSuccess) {
+  public void applyServerFeedback(ComputerFeedback serverFeedback, Runnable onSuccess) {
     writeStatus.apply(serverFeedback, onSuccess);
   }
 }

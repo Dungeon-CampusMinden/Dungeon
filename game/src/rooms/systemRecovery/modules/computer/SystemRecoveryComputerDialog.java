@@ -16,7 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Widget;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import engine.Game;
-import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.codec.Attributes;
 import engine.sound.CoreSounds;
 import engine.sound.Sounds;
 import engine.utils.Cursors;
@@ -295,19 +295,20 @@ public class SystemRecoveryComputerDialog extends Group implements DialogFeedbac
 
   /** Applies server-authoritative feedback to the input tab without reopening the dialog. */
   @Override
-  public void applyFeedback(DialogFeedbackMessage feedback) {
-    if (SystemCoreMetaTab.KEY.equals(feedback.targetTabKey())
+  public void applyFeedback(Attributes attributes) {
+    ComputerFeedback feedback = ComputerFeedback.from(attributes);
+    if (SystemCoreMetaTab.KEY.equals(feedback.tabKey())
         && tabs.get(SystemCoreMetaTab.KEY) instanceof SystemCoreMetaTab meta) {
       meta.applyServerFeedback(feedback);
       return;
     }
-    if (SortProgramTab.KEY.equals(feedback.targetTabKey())
+    if (SortProgramTab.KEY.equals(feedback.tabKey())
         && tabs.get(SortProgramTab.KEY) instanceof SortProgramTab sort) {
       sort.applyServerFeedback(
           feedback, feedback.successful() ? this::closeAfterProgramWrite : null);
       return;
     }
-    if (SearchProgramTab.KEY.equals(feedback.targetTabKey())
+    if (SearchProgramTab.KEY.equals(feedback.tabKey())
         && tabs.get(SearchProgramTab.KEY) instanceof SearchProgramTab search) {
       search.applyServerFeedback(
           feedback, feedback.successful() ? this::closeAfterProgramWrite : null);

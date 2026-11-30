@@ -19,13 +19,12 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
 import engine.language.Translation;
-import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.codec.Attributes;
 import engine.utils.BaseContainerUI;
 import engine.utils.Cursors;
 import engine.utils.Scene2dElementFactory;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogFeedbackFingerprint;
 import feature.hud.dialogs.DialogFeedbackReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 
@@ -107,16 +106,13 @@ public final class PhoneUI extends Table implements DialogFeedbackReceiver {
   }
 
   @Override
-  public void applyFeedback(DialogFeedbackMessage message) {
+  public void applyFeedback(Attributes feedback) {
+    Dialer.Answer answer = Dialer.answer(feedback);
     // A late answer to an earlier number must not cover the current one.
-    if (!entry.answered()
-        || !message.sourceFingerprint().equals(DialogFeedbackFingerprint.of(entry.digits()))) {
-      return;
-    }
-    Dialer.Answer answer = Dialer.answer(message);
+    if (!entry.answered() || !answer.number().equals(entry.digits())) return;
     show(entry.digits(), GO);
-    feedback.setText(answer.text());
-    feedback.setColor(INK);
+    this.feedback.setText(answer.text());
+    this.feedback.setColor(INK);
     question.setVisible(answer.question());
   }
 

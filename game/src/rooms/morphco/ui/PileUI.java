@@ -10,7 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import engine.Game;
-import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.codec.Attributes;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
@@ -29,10 +29,10 @@ import rooms.morphco.util.MorphCoText;
  *
  * <p>Junk lies on top of the circumfix parts that were still in the pile when it was opened. A
  * click tosses a piece of junk aside, a drag pulls it away. A click on a part asks the server for
- * it; the server answers in {@link #applyFeedback(DialogFeedbackMessage)}, and the part leaves the
- * pile unless the inventory is full. Keys and pad work like in the waste paper basket of F-04: tab
- * and the left and right arrow keys pick a piece of junk or an uncovered part, space or enter uses
- * it, and the pad's A tosses the junk under the cursor at once.
+ * it; the server answers in {@link #applyFeedback(Attributes)}, and the part leaves the pile unless
+ * the inventory is full. Keys and pad work like in the waste paper basket of F-04: tab and the left
+ * and right arrow keys pick a piece of junk or an uncovered part, space or enter uses it, and the
+ * pad's A tosses the junk under the cursor at once.
  */
 final class PileUI extends HeapUI implements DialogFeedbackReceiver {
 
@@ -129,16 +129,18 @@ final class PileUI extends HeapUI implements DialogFeedbackReceiver {
    * @param feedback the server's answer
    */
   @Override
-  public void applyFeedback(DialogFeedbackMessage feedback) {
-    String target = feedback.targetTabKey();
+  public void applyFeedback(Attributes feedback) {
+    String target = feedback.require(MorphCoDialogs.FEEDBACK_PART);
     pieces.stream()
         .filter(piece -> !piece.gone() && piece.part != null && piece.part.name().equals(target))
         .min(Comparator.comparing(piece -> !piece.asked))
         .ifPresent(Piece::leave);
     pieces.forEach(piece -> piece.asked = false);
     feedback(
-        Game.localization().getCurrentTranslator().translate(feedback.messageKey()),
-        feedback.successful());
+        Game.localization()
+            .getCurrentTranslator()
+            .translate(feedback.require(MorphCoDialogs.FEEDBACK_TEXT)),
+        feedback.require(MorphCoDialogs.FEEDBACK_GOOD));
   }
 
   // The junk from the top, then the parts no junk lies on.

@@ -18,7 +18,7 @@ import engine.Game;
 import engine.input.ActionId;
 import engine.input.ContextSpec;
 import engine.input.UiActions;
-import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.codec.Attributes;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
@@ -143,10 +143,11 @@ final class AlarmConsoleUI extends MorphCoConsoleUI implements DialogFeedbackRec
   }
 
   @Override
-  public void applyFeedback(DialogFeedbackMessage message) {
+  public void applyFeedback(Attributes feedback) {
     pressed = null;
-    if (message.successful()) silenced = true;
-    feedback(MorphCoText.text(message.messageKey()), message.successful());
+    boolean off = feedback.require(MorphCoDialogs.FEEDBACK_GOOD);
+    if (off) silenced = true;
+    feedback(MorphCoText.text(feedback.require(MorphCoDialogs.FEEDBACK_TEXT)), off);
   }
 
   private record Spec(String name, Color cap) {}

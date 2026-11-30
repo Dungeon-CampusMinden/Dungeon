@@ -3,8 +3,8 @@ package rooms.morphco.level;
 import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.sound.CoreSounds;
 import engine.sound.Sounds;
 import feature.components.UIComponent;
@@ -276,7 +276,12 @@ final class ControlRoom {
   // off.
   private static void answer(UIComponent ui, Entity player, String textKey, boolean silenced) {
     DialogFeedbackRouter.send(
-        player, new DialogFeedbackMessage(ui.dialogContext().dialogId(), textKey, silenced));
+        player,
+        ui.dialogContext().dialogId(),
+        Attributes.builder()
+            .put(MorphCoDialogs.FEEDBACK_TEXT, textKey)
+            .put(MorphCoDialogs.FEEDBACK_GOOD, silenced)
+            .build());
   }
 
   private void fuseBox(Entity box, Entity player) {

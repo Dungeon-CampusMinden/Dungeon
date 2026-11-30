@@ -1,14 +1,15 @@
 package feature.hud.dialogs;
 
-import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.codec.Attributes;
 
-/** Receives server-authoritative updates for an already open dialog. */
+/** A dialog that takes replies of the server while it is open. */
 public interface DialogFeedbackReceiver {
 
   /**
-   * Applies a feedback message to the visible dialog.
+   * Applies a reply of the server to the visible dialog.
    *
-   * @param feedback server response to apply
+   * @param feedback what the server sent with {@link DialogFeedbackRouter#send}, under the keys of
+   *     the feature that owns the dialog
    */
-  void applyFeedback(DialogFeedbackMessage feedback);
+  void applyFeedback(Attributes feedback);
 }
