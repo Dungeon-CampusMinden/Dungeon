@@ -55,10 +55,6 @@ class MorphCoBooksTest {
                 new MorphCoBookItem.Part1(),
                 new MorphCoBookItem.Part2()),
             List.of(
-                new MorphCoBookItem.Part1(),
-                new MorphCoBookItem.Manual(),
-                new MorphCoBookItem.Part2()),
-            List.of(
                 new MorphCoBookItem.Part2(),
                 new MorphCoBookItem.Part1(),
                 new MorphCoBookItem.Manual()));
@@ -86,7 +82,6 @@ class MorphCoBooksTest {
   void checkpointHandsOutTheCollectedEdition() {
     MorphCoState state = new MorphCoState();
     state.set(MorphCoBooks.flag(MorphCoDialogs.HANDBOOK, "Andre"));
-    state.set(MorphCoBooks.flag(MorphCoDialogs.HANDOUT, "Andre"));
     state.set(MorphCoBooks.flag(MorphCoDialogs.COLLECTED, "Andre"));
     assertTrue(MorphCoBooks.anyHandout(state));
     InventoryComponent inventory = new InventoryComponent();

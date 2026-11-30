@@ -238,7 +238,7 @@ final class CircumfixStation {
       MorphCoTracking.solved(MorphCoTracking.Puzzle.CIRCUMFIX);
       MorphCoAchievements.COMBINATORIAL.unlock();
       // With a full inventory the station keeps the magazine until the next visit.
-      handOutMagazine(player);
+      if (!handOutMagazine(player)) MorphCoProps.popup(player, STATION, "world.a12.station-full");
     }
   }
 

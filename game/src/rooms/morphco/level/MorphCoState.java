@@ -224,6 +224,16 @@ public final class MorphCoState {
   }
 
   /**
+   * Checks whether A-12 only waits for the full magazine: all circumfixes are assembled, but nobody
+   * has put the magazine into A-12 yet.
+   *
+   * @return true while the magazine just has to be put in
+   */
+  public boolean waitsForMagazine() {
+    return waitsForCircumfixes() && allAssembled();
+  }
+
+  /**
    * Checks whether the lever of A-12 is stuck: the input shafts are still empty or the circumfix
    * magazine is missing.
    *

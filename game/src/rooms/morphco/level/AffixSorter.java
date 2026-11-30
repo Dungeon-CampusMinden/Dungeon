@@ -122,6 +122,7 @@ final class AffixSorter {
 
   private String displayText() {
     if (state.done(MorphCoMilestone.A12_REPAIRED)) return "pc.status-a12-ok";
+    if (state.waitsForMagazine()) return "pc.status-a12-magazine";
     if (state.waitsForCircumfixes()) return "pc.status-a12-empty";
     return state.has(MorphCoState.SHAFTS_FILLED) ? "pc.status-a12-restart" : "pc.status-a12-error";
   }
@@ -147,6 +148,7 @@ final class AffixSorter {
             .put(MorphCoDialogs.SHAFTS_OK, filled())
             .put(MorphCoDialogs.A12_OK, state.done(MorphCoMilestone.A12_REPAIRED))
             .put(MorphCoDialogs.A12_EMPTY, state.waitsForCircumfixes())
+            .put(MorphCoDialogs.A12_MAGAZINE, state.waitsForMagazine())
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
     ui.registerCallback(
@@ -357,9 +359,11 @@ final class AffixSorter {
           MorphCoProps.popupThen(
               player,
               MACHINE,
-              state.waitsForCircumfixes()
-                  ? "world.a12.shafts-filled-empty"
-                  : "world.a12.shafts-filled",
+              state.waitsForMagazine()
+                  ? "world.a12.shafts-filled-magazine"
+                  : state.waitsForCircumfixes()
+                      ? "world.a12.shafts-filled-empty"
+                      : "world.a12.shafts-filled",
               () -> closeUp(player, MorphCoDialogs.A12_LEVER));
         });
   }

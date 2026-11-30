@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import rooms.morphco.level.HintHotline.Stage;
 import rooms.morphco.petrinet.MorphCoMilestone;
 import rooms.morphco.petrinet.MorphCoProgressNet;
+import rooms.morphco.puzzles.CircumfixPuzzle.Circumfix;
 
 class HintHotlineTest {
 
@@ -51,5 +52,23 @@ class HintHotlineTest {
     assertTrue(MorphCoProgressNet.complete(MorphCoMilestone.ALARM_OFF));
     assertEquals(
         new HintHotline.Offer(ShiftLead.Step.PC, Stage.DIRECTION), HintHotline.offer(loaded));
+  }
+
+  @Test
+  void assembledCircumfixesLeadToInsertingTheMagazine() {
+    MorphCoState state = new MorphCoState();
+    assertTrue(MorphCoProgressNet.complete(MorphCoMilestone.ALARM_OFF));
+    state.set(MorphCoState.FUSE_BOX_WIRED);
+    state.set(MorphCoState.HATCH_OPENED);
+    state.set(MorphCoState.SHAFTS_FILLED);
+    state.assemble(Circumfix.GE_E);
+    state.assemble(Circumfix.BE_IG);
+    assertEquals(ShiftLead.Step.CIRCUMFIX, ShiftLead.hint(state));
+
+    state.assemble(Circumfix.GE_EN);
+    assertEquals(ShiftLead.Step.MAGAZINE, ShiftLead.hint(state));
+
+    state.set(MorphCoState.MAGAZINE_INSERTED);
+    assertEquals(ShiftLead.Step.LEVER, ShiftLead.hint(state));
   }
 }

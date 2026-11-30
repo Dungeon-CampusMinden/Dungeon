@@ -41,6 +41,7 @@ final class ComputerUI extends MorphCoConsoleUI {
   private final boolean f04Ok;
   private final boolean a12Ok;
   private final boolean a12Empty;
+  private final boolean a12Magazine;
   private final boolean shaftsOk;
   private final boolean powerOk;
   private final PanelNode monitor =
@@ -58,6 +59,7 @@ final class ComputerUI extends MorphCoConsoleUI {
     f04Ok = context.find(MorphCoDialogs.F04_OK, Boolean.class).orElse(false);
     a12Ok = context.find(MorphCoDialogs.A12_OK, Boolean.class).orElse(false);
     a12Empty = context.find(MorphCoDialogs.A12_EMPTY, Boolean.class).orElse(false);
+    a12Magazine = context.find(MorphCoDialogs.A12_MAGAZINE, Boolean.class).orElse(false);
     shaftsOk = context.find(MorphCoDialogs.SHAFTS_OK, Boolean.class).orElse(false);
     powerOk = context.find(MorphCoDialogs.POWER_OK, Boolean.class).orElse(false);
     showScreenSaver();
@@ -161,6 +163,7 @@ final class ComputerUI extends MorphCoConsoleUI {
   }
 
   private String a12Problem() {
+    if (a12Magazine) return "pc.status-a12-magazine";
     if (a12Empty) return "pc.status-a12-empty";
     return shaftsOk ? "pc.status-a12-restart" : "pc.status-a12-error";
   }

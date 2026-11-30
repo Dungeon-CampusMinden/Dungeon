@@ -282,7 +282,8 @@ Das Display zeigt immer den nächsten Schritt:
 | FEHLER 204: Sortierfehler. Manuelle Inspektion erforderlich. Wartungsklappe öffnen. | Schloss öffnen |
 | FEHLER 204: Sortierung blockiert. Affixe manuell sortieren. | Wartungsklappe anklicken |
 | FEHLER 204: Affixe sortiert. Eingabeschächte befüllen. | Wartungsklappe anklicken |
-| FEHLER 204: Zirkumfix-Magazin fehlt. Zirkumfixe montieren. | Zirkumfixe montieren und Magazin einsetzen (Schritt 12) |
+| FEHLER 204: Zirkumfix-Magazin fehlt. Zirkumfixe montieren. | Zirkumfixe montieren (Schritt 12) |
+| FEHLER 204: Zirkumfix-Magazin fehlt. Magazin einsetzen. | Magazin von der Station holen und in A-12 einsetzen (Schritt 12) |
 | NEUSTART ERFORDERLICH | Hebel ziehen |
 | STATUS: OK | erledigt |
 
@@ -386,7 +387,8 @@ linke und eins ins rechte Schälchen und klickt „Montieren“:
 Die Station bleibt dabei offen: Das montierte Zirkumfix erscheint im mittleren Schälchen, die
 Meldung steht unten im Fenster, und man kann gleich das nächste Paar montieren. Andere Paare passen
 nicht zusammen. Nach dem dritten Zirkumfix lädt die Station die Zirkumfixe ins Zirkumfix-Magazin und gibt es ins
-Inventar, und es gibt das Achievement „Kombinatorisch 1A!“. Wer das Magazin trägt und A-12 anklickt,
+Inventar, und es gibt das Achievement „Kombinatorisch 1A!“. Ist das Inventar voll, meldet die Station das
+und behält das Magazin bis zum nächsten Besuch. Wer das Magazin trägt und A-12 anklickt,
 setzt es ein. Sind die Eingabeschächte schon befüllt, zeigt das Display jetzt „NEUSTART
 ERFORDERLICH“. Zirkumfixe und Magazin gehen auch vor den Eingabeschächten; dann folgt auf die
 Eingabeschächte direkt der Neustart.
