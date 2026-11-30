@@ -150,12 +150,12 @@ damit die Wörter lesbar bleiben. Alle Schilder mit Schrift verwenden dieselbe S
 Bold, 9 Pixel hohe Großbuchstaben); die Tür- und Hallenschilder sind außerdem gleich hoch, nur ihre
 Breite folgt dem Text.
 
-Schilder (`sign-*`, `cctv`), Wandbilder (`picture-*`), der Kartenleser (`card-slot`) und die
-Warnleuchte (`alarm-light`) rasten an der Wand ein: Beim Erzeugen setzt `MorphCoObjects` ihre
-Unterkante auf den Warnstreifen der Wandkachel an ihrer Position oder direkt darunter. Was dafür zu
-hoch ist, rutscht so weit nach unten, dass es nicht über die Wandkachel hinausragt. Im Editor
-genügt es deshalb, sie ungefähr auf die Wand zu ziehen; frei ist nur die x-Position. Abseits einer
-Wand bleibt die Position, wie sie ist.
+Schilder (`sign-*`, `cctv`), Wandbilder (`picture-*`), der Spiegel (`mirror`), der Kartenleser
+(`card-slot`) und die Warnleuchte (`alarm-light`) rasten an der Wand ein: Beim Erzeugen setzt
+`MorphCoObjects` ihre Unterkante auf den Warnstreifen der Wandkachel an ihrer Position oder direkt
+darunter. Was dafür zu hoch ist, rutscht so weit nach unten, dass es nicht über die Wandkachel
+hinausragt. Im Editor genügt es deshalb, sie ungefähr auf die Wand zu ziehen; frei ist nur die
+x-Position. Abseits einer Wand bleibt die Position, wie sie ist.
 
 Die Fehleranzeige von F-04 blinkt, solange die Anlage kaputt ist, die Lampe der Sicherungsbox,
 solange sie ohne Kabel ist (beides `MorphCoProps.buildBlinking`: zwei Bilder nebeneinander).

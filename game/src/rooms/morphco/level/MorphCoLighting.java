@@ -1,7 +1,6 @@
 package rooms.morphco.level;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.utils.TimeUtils;
 import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
@@ -84,8 +83,12 @@ public final class MorphCoLighting {
   private static void light(Entity entity, boolean emergency, List<Light> out) {
     String name = entity.name();
     if (ALARM_LIGHT.equals(name)) {
-      // One pulse a second, in step with the blinking sprite of the alarm light.
-      float pulse = 0.5f + 0.5f * (float) Math.sin(TimeUtils.millis() * 2 * Math.PI / 1000.0);
+      // The pulse follows the frames of the blinking sprite: the lit lamp shows for the first
+      // BLINK_FRAMES frames of each cycle, and the light is brightest in the middle of them.
+      int cycle = 2 * MorphCoProps.BLINK_FRAMES;
+      int frame = entity.fetch(DrawComponent.class).orElseThrow().currentAnimation().frameCount();
+      float phase = (frame % cycle - MorphCoProps.BLINK_FRAMES / 2f) / cycle;
+      float pulse = 0.5f + 0.5f * (float) Math.cos(phase * 2 * Math.PI);
       Point center = position(entity).translate(0.3f, 0.45f);
       out.add(new Light(center, ALARM, 4.5f, 0.6f + 0.9f * pulse, 0f));
     } else if (FUSE_BOX.equals(name) && emergency) {

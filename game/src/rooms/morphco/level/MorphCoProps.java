@@ -42,7 +42,7 @@ final class MorphCoProps {
 
   private static final int EMOTE_DURATION_MS = 3000;
 
-  // Half a second per texture of a blinking object, in frames.
+  // A quarter of a second per texture of a blinking object, in frames at 60 frames a second.
   static final int BLINK_FRAMES = 15;
 
   // Frames per picture of a machine's loop, see buildMachine.

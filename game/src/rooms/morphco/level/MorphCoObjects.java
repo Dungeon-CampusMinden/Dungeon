@@ -105,9 +105,9 @@ final class MorphCoObjects {
         SERVER_FRAMES,
         new Rectangle(0.9f, 0.6f, 0.02f, 0f));
     texture("lockers", "lockers.png", 25 / 16f, new Rectangle(1.45f, 0.7f, 0.05f, 0f));
-    texture("chair", "chair.png", 10 / 16f, new Rectangle(0.6f, 0.4f, 0.14f, 0f));
+    texture("chair", "chair.png", 10 / 16f, new Rectangle(0.5f, 0.4f, 0.06f, 0f));
     texture("kitchen-table", "kitchen_table.png", 22 / 16f, new Rectangle(1.9f, 0.8f, 0.05f, 0f));
-    texture("cabinet", "cabinet.png", 15 / 16f, new Rectangle(1.2f, 0.6f, 0.03f, 0f));
+    texture("cabinet", "cabinet.png", 15 / 16f, new Rectangle(0.9f, 0.6f, 0.02f, 0f));
     texture("tank", "tank.png", 14 / 16f, new Rectangle(0.8f, 0.5f, 0.03f, 0f));
     texture("cart", "cart.png", 18 / 16f, new Rectangle(1f, 0.5f, 0.06f, 0f));
     texture("drum-green", "drum_green.png", 13 / 16f, new Rectangle(0.8f, 0.5f, 0.04f, 0f));
@@ -286,10 +286,10 @@ final class MorphCoObjects {
   /**
    * Builds the entities of an object and attaches the behaviour the room registered for them.
    *
-   * <p>Signs, pictures, the card reader and the warning light hang on the wall: their bottom edge
-   * rests on the warning stripe of the wall tile at their position or right below it, so they all
-   * hang at the same height however exactly they were placed. Only their x position is free.
-   * Objects too tall for that hang lower, so that they do not reach above the wall tile.
+   * <p>Signs, pictures, the mirror, the card reader and the warning light hang on the wall: their
+   * bottom edge rests on the warning stripe of the wall tile at their position or right below it,
+   * so they all hang at the same height however exactly they were placed. Only their x position is
+   * free. Objects too tall for that hang lower, so that they do not reach above the wall tile.
    *
    * @param level level the object is placed in
    * @param kind object kind
