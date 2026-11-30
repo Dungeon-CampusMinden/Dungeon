@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import com.google.protobuf.InvalidProtocolBufferException;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -35,6 +36,27 @@ public class CanvasCodecTest {
                 NodeState.deletion("b")));
 
     assertEquals(snapshot, codec.decode(codec.encode(snapshot)));
+  }
+
+  /** Verifies that props are written in key order, so equal snapshots encode to equal bytes. */
+  @Test
+  public void snapshotWritesPropsInKeyOrder() throws InvalidProtocolBufferException {
+    List<String> keys = List.of("a2", "b10", "c", "d7", "e33", "f", "g1", "h");
+    NodeState.Props props = NodeState.propsBuilder();
+    keys.forEach(key -> props.put(key, key));
+    NodeState state =
+        NodeState.of("text", "a", NodeOrigin.DEFAULT, 0f, 0f, 1f, 1f).withProps(props.build());
+
+    byte[] encoded = new CanvasSnapshotCodec().encode(new CanvasSnapshot(List.of(state)));
+
+    // A parsed protobuf map iterates in wire order.
+    assertEquals(
+        keys,
+        List.copyOf(
+            engine.network.proto.common.CanvasSnapshot.parseFrom(encoded)
+                .getNodes(0)
+                .getPropsMap()
+                .keySet()));
   }
 
   /** Verifies that a layout and its non-default options survive the wire format. */

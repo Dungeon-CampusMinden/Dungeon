@@ -1,12 +1,15 @@
 package feature.canvas;
 
+import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.InvalidProtocolBufferException;
 import engine.network.codec.DialogValueCodec;
 import engine.network.proto.common.CanvasNodeOrigin;
 import engine.network.proto.common.CanvasNodeState;
+import java.io.IOException;
 
 /**
  * Transports a {@link CanvasSnapshot} through the dialog attribute channel as a protobuf message.
+ * Equal snapshots encode to equal bytes.
  *
  * <p>This is what lets the server hand its current default node set to the client when a canvas
  * dialog is opened. The codec is registered as a built-in in {@link
@@ -56,7 +59,18 @@ public final class CanvasSnapshotCodec implements DialogValueCodec<CanvasSnapsho
               .setDeleted(state.deleted())
               .putAllProps(state.props()));
     }
-    return proto.build().toByteArray();
+    // Deterministic bytes: SocketNode stores an encoded child as a prop, and the canvas compares
+    // props to tell which nodes the player changed. Map order must not depend on the JVM.
+    engine.network.proto.common.CanvasSnapshot message = proto.build();
+    byte[] bytes = new byte[message.getSerializedSize()];
+    CodedOutputStream out = CodedOutputStream.newInstance(bytes);
+    out.useDeterministicSerialization();
+    try {
+      message.writeTo(out);
+    } catch (IOException e) {
+      throw new IllegalStateException("Could not encode CanvasSnapshot", e);
+    }
+    return bytes;
   }
 
   @Override
