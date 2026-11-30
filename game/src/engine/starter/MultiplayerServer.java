@@ -2,9 +2,8 @@ package engine.starter;
 
 import engine.Game;
 import engine.game.ECSManagement;
-import engine.game.PreRunConfiguration;
+import engine.game.ServerStarter;
 import engine.level.DungeonLevel;
-import engine.level.loader.DungeonLoader;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLogLevel;
 import engine.utils.logging.DungeonLogger;
@@ -29,13 +28,11 @@ public class MultiplayerServer {
    */
   public static void main(String[] args) {
     DungeonLoggerConfig.initWithLevel(DungeonLogLevel.DEBUG);
-    PreRunConfiguration.multiplayerEnabled(true);
-    PreRunConfiguration.isNetworkServer(true);
-    DungeonLoader.addLevel(Tuple.of("playground", DungeonLevel.class));
-
-    Game.userOnSetup(MultiplayerServer::onSetup);
-    Game.userOnFrame(MultiplayerServer::onFrame);
-
+    ServerStarter.builder(MultiplayerServer::onSetup)
+        .levels(Tuple.of("playground", DungeonLevel.class))
+        .onFrame(MultiplayerServer::onFrame)
+        .build()
+        .apply();
     Game.run();
   }
 

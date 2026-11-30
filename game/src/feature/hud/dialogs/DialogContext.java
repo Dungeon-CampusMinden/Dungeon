@@ -18,8 +18,9 @@ import java.util.UUID;
  * when adding new parameters.
  *
  * <p>Callbacks are stored separately in {@link feature.components.UIComponent} and are not part of
- * this context. Network transport only supports attributes handled by {@link
- * engine.network.codec.converters.s2c.DialogShowConverter}.
+ * this context. Network transport only supports the attribute types of {@link
+ * engine.network.codec.ValueCodec}, with a list of strings as {@code String[]} and a list of ints
+ * as {@code int[]}.
  *
  * <p>Instances are created using the {@link Builder} class obtained via {@link #builder()}.
  *

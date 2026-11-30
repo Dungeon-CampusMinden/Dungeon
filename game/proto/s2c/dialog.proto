@@ -26,24 +26,7 @@ message DialogShowMessage {
   bool can_be_closed = 4;
 
   // All dialog-specific data as typed attributes.
-  repeated DialogAttribute attributes = 5;
-}
-
-// A typed attribute for dialog data.
-message DialogAttribute {
-  string key = 1;
-  oneof value {
-    string string_value = 2;
-    int32 int_value = 3;
-    int64 long_value = 4;
-    float float_value = 5;
-    double double_value = 6;
-    bool bool_value = 7;
-    dungeon.common.StringList string_list = 8;
-    dungeon.common.IntList int_list = 9;
-    dungeon.common.CustomValue custom_value = 10;
-    dungeon.common.DialogChoiceOptionList choice_option_list = 11;
-  }
+  repeated dungeon.common.Attribute attributes = 5;
 }
 
 // Server-to-client: Close an open dialog.

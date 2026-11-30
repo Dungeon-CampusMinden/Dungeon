@@ -4,7 +4,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
-import engine.network.codec.DialogValueCodecRegistry;
+import engine.network.codec.CustomValueCodecRegistry;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.logging.DungeonLogger;
 import feature.components.InventoryComponent;
@@ -41,10 +41,7 @@ public class ComputerFactory {
   /** Ensures dialog type and codec registration for computer dialog networking. */
   public static void ensureRegistration() {
     DialogFactory.register(LastHourDialogTypes.COMPUTER, ComputerFactory::build);
-    DialogValueCodecRegistry registry = DialogValueCodecRegistry.global();
-    if (registry.byType(ComputerStateComponent.class).isEmpty()) {
-      registry.register(new ComputerStateComponentCodec());
-    }
+    CustomValueCodecRegistry.global().register(new ComputerStateComponentCodec());
   }
 
   /**

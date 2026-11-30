@@ -1,11 +1,11 @@
 package engine.network.codec.codecs;
 
-import engine.network.codec.DialogValueCodec;
+import engine.network.codec.CustomValueCodec;
 import feature.presentation.TransitionSpeed;
 import java.nio.charset.StandardCharsets;
 
-/** Built-in codec for {@link TransitionSpeed}. */
-public final class TransitionSpeedCodec implements DialogValueCodec<TransitionSpeed> {
+/** Codec for {@link TransitionSpeed}; the starter registers it. */
+public final class TransitionSpeedCodec implements CustomValueCodec<TransitionSpeed> {
 
   @Override
   public String typeId() {

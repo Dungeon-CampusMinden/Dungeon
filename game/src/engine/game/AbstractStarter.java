@@ -4,10 +4,14 @@ import engine.Game;
 import engine.level.DungeonLevel;
 import engine.level.loader.DungeonLoader;
 import engine.network.SnapshotTranslator;
+import engine.network.codec.CustomValueCodecRegistry;
+import engine.network.codec.codecs.TransitionSpeedCodec;
 import engine.network.config.EntitySpawnStrategy;
 import engine.network.config.NetworkConfig;
 import engine.utils.IVoidFunction;
 import engine.utils.Tuple;
+import feature.canvas.CanvasLayoutCodec;
+import feature.canvas.CanvasSnapshotCodec;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -18,8 +22,9 @@ import java.util.Objects;
  *
  * <p>It captures the pre-run configuration that is identical for client and server (levels, config
  * file, audio, frame rate, network translators, registration and setup callbacks) and applies it in
- * {@link #applyShared()}. Concrete subclasses add their role-specific configuration in {@link
- * #apply()} (which the {@link MainMenu} invokes before {@link Game#run()}).
+ * {@link #applyShared()}, which also registers the custom value codecs of the engine's features.
+ * Concrete subclasses add their role-specific configuration in {@link #apply()} (which the {@link
+ * MainMenu} invokes before {@link Game#run()}).
  *
  * <p>Instances are immutable and created through the role-specific builders, which extend the
  * self-referential {@link Builder} so all shared options are defined exactly once.
@@ -68,6 +73,7 @@ public abstract class AbstractStarter {
 
   /** Applies the configuration shared by client and server roles. */
   protected final void applyShared() {
+    registerValueCodecs();
     onConfigure.execute();
     levels.forEach(DungeonLoader::addLevel);
     Game.disableAudio(disableAudio);
@@ -78,6 +84,14 @@ public abstract class AbstractStarter {
       NetworkConfig.ENTITY_SPAWN_STRATEGY = entitySpawnStrategy;
     }
     Game.userOnSetup(onSetup);
+  }
+
+  // The custom value types of the engine's features; a room registers its own in onConfigure.
+  private static void registerValueCodecs() {
+    CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
+    registry.register(new TransitionSpeedCodec());
+    registry.register(new CanvasLayoutCodec());
+    registry.register(new CanvasSnapshotCodec());
   }
 
   /**

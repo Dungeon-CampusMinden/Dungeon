@@ -15,7 +15,7 @@ import java.util.List;
  * (e.g. {@code MyEnum.valueOf(value)}).
  *
  * <p>Keeping the value as a String avoids forcing every project to register a {@code
- * DialogValueCodec} for every custom type that could be carried by an MCD response — strings have
+ * CustomValueCodec} for every custom type that could be carried by an MCD response — strings have
  * built-in wire support via {@link DialogResponseMessage.StringValue}.
  *
  * @param label The text (with optional rich markup) displayed for this option.

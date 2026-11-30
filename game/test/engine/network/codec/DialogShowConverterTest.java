@@ -3,8 +3,10 @@ package engine.network.codec;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import engine.network.codec.codecs.TransitionSpeedCodec;
 import engine.network.codec.converters.s2c.DialogShowConverter;
 import engine.network.messages.s2c.DialogShowMessage;
 import feature.hud.dialogs.ChoiceOption;
@@ -25,6 +27,7 @@ public class DialogShowConverterTest {
   /** Verifies dialog context conversion roundtrip. */
   @Test
   public void testDialogContextRoundTrip() {
+    CustomValueCodecRegistry.global().register(new TransitionSpeedCodec());
     DialogContext context =
         DialogContext.builder()
             .type(DialogType.DefaultTypes.TEXT)
@@ -53,23 +56,23 @@ public class DialogShowConverterTest {
     assertTrue(
         proto.getAttributesList().stream()
             .anyMatch(attr ->
-                DialogContextKeys.OWNER_ENTITY.equals(attr.getKey()) && attr.getIntValue() == 10));
+                DialogContextKeys.OWNER_ENTITY.equals(attr.getKey())
+                    && attr.getValue().getIntValue() == 10));
     assertTrue(
         proto.getAttributesList().stream()
             .anyMatch(attr ->
-                DialogContextKeys.ENTITY.equals(attr.getKey()) && attr.getIntValue() == 20));
+                DialogContextKeys.ENTITY.equals(attr.getKey())
+                    && attr.getValue().getIntValue() == 20));
     assertTrue(
         proto.getAttributesList().stream()
             .anyMatch(attr ->
                 DialogContextKeys.IMAGE_TRANSITION_SPEED.equals(attr.getKey())
-                    && attr.getValueCase()
-                        == engine.network.proto.s2c.DialogAttribute.ValueCase.CUSTOM_VALUE));
+                    && attr.getValue().hasCustomValue()));
     assertTrue(
         proto.getAttributesList().stream()
             .anyMatch(attr ->
                 DialogContextKeys.OPTIONS.equals(attr.getKey())
-                    && attr.getValueCase()
-                        == engine.network.proto.s2c.DialogAttribute.ValueCase.CHOICE_OPTION_LIST));
+                    && attr.getValue().hasChoiceOptionList()));
 
     DialogShowMessage roundTripMessage = CONVERTER.fromProto(proto);
     DialogContext roundTrip = roundTripMessage.context();
@@ -94,13 +97,29 @@ public class DialogShowConverterTest {
         roundTrip.require(DialogContextKeys.IMAGE_TRANSITION_SPEED, TransitionSpeed.class));
   }
 
+  /** A dialog context holds lists as arrays; a List would arrive as another type. */
+  @Test
+  public void testListAttributeIsRejected() {
+    DialogContext context =
+        DialogContext.builder()
+            .type(DialogType.DefaultTypes.TEXT)
+            .put("names", List.of("a"))
+            .build();
+
+    IllegalArgumentException error =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> CONVERTER.toProto(new DialogShowMessage(context, true)));
+    assertTrue(error.getMessage().contains("names"));
+  }
+
   /** Verifies custom codec roundtrip via CUSTOM_VALUE. */
   @Test
   public void testCustomCodecRoundTrip() {
-    DialogValueCodecRegistry registry = DialogValueCodecRegistry.global();
+    CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
     if (registry.byTypeId("DialogShowConverterTestData").isEmpty()) {
       registry.register(
-          new DialogValueCodec<TestData>() {
+          new CustomValueCodec<TestData>() {
             @Override
             public String typeId() {
               return "DialogShowConverterTestData";
@@ -136,10 +155,8 @@ public class DialogShowConverterTest {
     engine.network.proto.s2c.DialogShowMessage proto = CONVERTER.toProto(message);
     assertTrue(
         proto.getAttributesList().stream()
-            .anyMatch(attr ->
-                "custom_data".equals(attr.getKey())
-                    && attr.getValueCase()
-                        == engine.network.proto.s2c.DialogAttribute.ValueCase.CUSTOM_VALUE));
+            .anyMatch(
+                attr -> "custom_data".equals(attr.getKey()) && attr.getValue().hasCustomValue()));
 
     DialogShowMessage roundTripMessage = CONVERTER.fromProto(proto);
     DialogContext roundTrip = roundTripMessage.context();
