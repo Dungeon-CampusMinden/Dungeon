@@ -101,10 +101,16 @@ public enum MorphCoDialogs implements DialogType {
   /** Context key: whether A-12 has been repaired. */
   public static final String A12_OK = "morphCoA12Ok";
 
-  /** Context key: whether the affixes lie in the shafts of A-12 but its circumfixes are missing. */
+  /**
+   * Context key: whether the affixes lie in the shafts of A-12 but its circumfixes are missing;
+   * also true while the magazine waits, so {@link #A12_MAGAZINE} is checked first.
+   */
   public static final String A12_EMPTY = "morphCoA12Empty";
 
-  /** Context key: whether the circumfixes are assembled, but the magazine is not in A-12 yet. */
+  /**
+   * Context key: whether the shafts of A-12 are filled and the circumfixes assembled, but the
+   * magazine is not in A-12 yet.
+   */
   public static final String A12_MAGAZINE = "morphCoA12Magazine";
 
   /** Context key: whether the fuse box powers the door to the corridor. */

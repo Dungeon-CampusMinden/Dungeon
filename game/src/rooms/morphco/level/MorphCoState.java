@@ -215,7 +215,8 @@ public final class MorphCoState {
   /**
    * Checks whether A-12 waits for its circumfixes: the affixes lie in the shafts, but the full
    * magazine is not in A-12 yet. The lever restarts A-12 only with the magazine, so a repaired A-12
-   * never waits.
+   * never waits. This also holds while the full magazine just has to be put in, so {@link
+   * #waitsForMagazine()} is checked first.
    *
    * @return true while the lever is stuck only because the magazine is missing
    */
@@ -224,8 +225,8 @@ public final class MorphCoState {
   }
 
   /**
-   * Checks whether A-12 only waits for the full magazine: all circumfixes are assembled, but nobody
-   * has put the magazine into A-12 yet.
+   * Checks whether A-12 only waits for the full magazine: the shafts are filled and all circumfixes
+   * are assembled, but nobody has put the magazine into A-12 yet.
    *
    * @return true while the magazine just has to be put in
    */

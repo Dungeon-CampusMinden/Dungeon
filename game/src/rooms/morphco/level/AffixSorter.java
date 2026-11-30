@@ -356,15 +356,11 @@ final class AffixSorter {
           Game.audio().playGlobal(SoundSpec.builder("retro_event_correct"));
           MorphCoTracking.solved(MorphCoTracking.Puzzle.SHAFTS);
           if (!state.leverStuck()) MorphCoTracking.started(MorphCoTracking.Puzzle.LEVER);
+          String text = "world.a12.shafts-filled";
+          if (state.waitsForMagazine()) text = "world.a12.shafts-filled-magazine";
+          else if (state.waitsForCircumfixes()) text = "world.a12.shafts-filled-empty";
           MorphCoProps.popupThen(
-              player,
-              MACHINE,
-              state.waitsForMagazine()
-                  ? "world.a12.shafts-filled-magazine"
-                  : state.waitsForCircumfixes()
-                      ? "world.a12.shafts-filled-empty"
-                      : "world.a12.shafts-filled",
-              () -> closeUp(player, MorphCoDialogs.A12_LEVER));
+              player, MACHINE, text, () -> closeUp(player, MorphCoDialogs.A12_LEVER));
         });
   }
 
