@@ -113,7 +113,7 @@ final class MorphCoObjects {
     texture("drum-green", "drum_green.png", 13 / 16f, new Rectangle(0.8f, 0.5f, 0.04f, 0f));
     texture("drum-red", "drum_red.png", 13 / 16f, new Rectangle(0.8f, 0.5f, 0.04f, 0f));
     LOOKS.put("meeting-table", MorphCoObjects::meetingTable);
-    texture("couch", "couch.png", 18 / 16f, new Rectangle(1.35f, 0.6f, 0.04f, 0f));
+    texture("couch", "couch.png", 16 / 16f, new Rectangle(1.35f, 0.6f, 0.04f, 0f));
     texture("water-cooler", "water_cooler.png", 11 / 16f, new Rectangle(0.6f, 0.4f, 0.05f, 0f));
     texture("bookshelf", "shelf.png", 28 / 16f, new Rectangle(1.6f, 0.8f, 0.05f, 0f));
     texture("boxes", "boxes.png", 16 / 16f, new Rectangle(0.9f, 0.5f, 0.05f, 0f));
