@@ -113,7 +113,7 @@ final class DocumentUI extends BookUI {
       {"free-adjective", "free-conjunction"},
       {"free-adverb", "free-article"}
     };
-    Table head = head();
+    Table head = table();
     head.add(cell(t("morph-free"), true)).colspan(2);
     head.row();
     head.add(cell(t("morph-lexical"), true));
@@ -130,7 +130,7 @@ final class DocumentUI extends BookUI {
   }
 
   private static List<Table> boundMorphemes() {
-    Table head = head();
+    Table head = table();
     head.add(cell(t("morph-bound"), true)).colspan(3);
     head.row();
     head.add(cell(t("morph-lexical"), true));
@@ -154,29 +154,27 @@ final class DocumentUI extends BookUI {
     return blocks;
   }
 
-  // The headings of a table and its first row, one block so no heading ends a page. Its columns
-  // have the same width as the cells of a row below.
-  private static Table head() {
-    Table head = new Table();
-    head.defaults().uniformX().grow().pad(2);
-    return head;
+  private static Table row(Actor... cells) {
+    Table row = table();
+    for (Actor cell : cells) row.add(cell);
+    return row;
   }
 
-  // A row of the handout: cells of the same width.
-  private static Table row(Actor... cells) {
-    Table row = new Table();
-    for (Actor cell : cells) row.add(cell).uniformX().grow().pad(2);
-    return row;
+  // Every block of a table has the same column setup, so the columns line up across blocks.
+  private static Table table() {
+    Table table = new Table();
+    table.defaults().uniformX().grow().pad(2);
+    return table;
   }
 
   private static Container<RichLabel> cell(String content, boolean heading) {
     BaseDrawable background =
         MorphCoUI.fill(heading ? MorphCoUI.PAPER_HEADING : MorphCoUI.PAPER_CELL);
-    background.setLeftWidth(8);
-    background.setRightWidth(8);
+    background.setLeftWidth(5);
+    background.setRightWidth(5);
     background.setTopHeight(6);
     background.setBottomHeight(6);
-    return new Container<>(MorphCoUI.rich(content, heading ? 19 : 17, MorphCoUI.INK))
+    return new Container<>(MorphCoUI.rich(content, heading ? 17 : 14, MorphCoUI.INK))
         .background(background)
         .fillX()
         .top();
