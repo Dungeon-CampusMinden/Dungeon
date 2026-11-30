@@ -1,6 +1,6 @@
 ext {
     // -- PLUGINS
-    spotlessVersion = '8.11.0'
+    spotlessVersion = '8.12.0'
     protobufGradlePluginVersion = '0.10.1'
 
     // -- DEPENDENCIES
