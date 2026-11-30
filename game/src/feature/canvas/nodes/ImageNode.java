@@ -3,7 +3,6 @@ package feature.canvas.nodes;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.utils.GdxRuntimeException;
@@ -16,7 +15,14 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Iterator;
 import java.util.Objects;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
+import javax.imageio.stream.MemoryCacheImageInputStream;
 
 /**
  * A canvas node that renders an image at its native dimensions, optionally scaled and outlined.
@@ -365,16 +371,24 @@ public class ImageNode extends CanvasNode {
       return;
     }
 
-    try {
-      Pixmap pixmap = new Pixmap(file);
+    // Reads only the image header, because a headless server has no native image decoder.
+    try (InputStream stream = file.read();
+        ImageInputStream input = new MemoryCacheImageInputStream(stream)) {
+      Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
+      if (!readers.hasNext()) {
+        LOGGER.warn("Could not inspect image '{}' for canvas node '{}'", imagePath, id());
+        return;
+      }
+      ImageReader reader = readers.next();
       try {
-        intrinsicWidth = pixmap.getWidth();
-        intrinsicHeight = pixmap.getHeight();
+        reader.setInput(input, true, true);
+        intrinsicWidth = reader.getWidth(0);
+        intrinsicHeight = reader.getHeight(0);
       } finally {
-        pixmap.dispose();
+        reader.dispose();
       }
       updateNodeSize();
-    } catch (GdxRuntimeException e) {
+    } catch (IOException | GdxRuntimeException e) {
       LOGGER.warn("Could not inspect image '{}' for canvas node '{}'", imagePath, id());
     }
   }
