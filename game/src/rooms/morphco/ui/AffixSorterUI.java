@@ -59,6 +59,7 @@ final class AffixSorterUI extends MorphCoConsoleUI {
     UNLOCKED("world.a12.display-error", MorphCoUI.STOP, "world.a12.display-unlocked"),
     SORTED("world.a12.display-error", MorphCoUI.STOP, "world.a12.display-sorted"),
     EMPTY("world.a12.display-error", MorphCoUI.STOP, "world.a12.display-empty"),
+    MAGAZINE("world.a12.display-error", MorphCoUI.STOP, "world.a12.display-magazine"),
     FILLED("world.a12.display-restart", MorphCoUI.SIGNAL, "world.a12.display-filled"),
     REPAIRED("world.a12.display-ok", MorphCoUI.GO, "world.a12.machine-repaired");
 
@@ -194,6 +195,7 @@ final class AffixSorterUI extends MorphCoConsoleUI {
 
   private static Progress progressOf(DialogContext context) {
     if (flag(context, MorphCoDialogs.A12_OK)) return Progress.REPAIRED;
+    if (flag(context, MorphCoDialogs.A12_MAGAZINE)) return Progress.MAGAZINE;
     if (flag(context, MorphCoDialogs.A12_EMPTY)) return Progress.EMPTY;
     if (flag(context, MorphCoDialogs.SHAFTS_OK)) return Progress.FILLED;
     if (flag(context, MorphCoDialogs.AFFIXES_OK)) return Progress.SORTED;
@@ -283,7 +285,8 @@ final class AffixSorterUI extends MorphCoConsoleUI {
     submit(MorphCoDialogs.A12Answer.encode(MorphCoDialogs.A12_HATCH, ""));
     switch (progress) {
       case LOCKED -> feedback(MorphCoText.text("world.a12.hatch-locked"), false);
-      case EMPTY, FILLED, REPAIRED -> feedback(MorphCoText.text("world.a12.hatch-done"), true);
+      case EMPTY, MAGAZINE, FILLED, REPAIRED ->
+          feedback(MorphCoText.text("world.a12.hatch-done"), true);
       default -> {
         // The server closes the close-up and opens the affixes or the input shafts.
       }

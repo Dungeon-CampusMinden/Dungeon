@@ -395,6 +395,7 @@ final class ControlRoom {
             .put(MorphCoDialogs.F04_OK, f04)
             .put(MorphCoDialogs.A12_OK, a12)
             .put(MorphCoDialogs.A12_EMPTY, state.waitsForCircumfixes())
+            .put(MorphCoDialogs.A12_MAGAZINE, state.waitsForMagazine())
             .put(MorphCoDialogs.SHAFTS_OK, state.has(MorphCoState.SHAFTS_FILLED))
             .put(MorphCoDialogs.POWER_OK, state.has(MorphCoState.FUSE_BOX_WIRED))
             .build();

@@ -123,7 +123,7 @@ final class ShiftLead {
     }
     // A started branch is finished first; the order of the two machines is free.
     if (state.waitsForCircumfixes()) {
-      return Step.CIRCUMFIX;
+      return state.allAssembled() ? Step.MAGAZINE : Step.CIRCUMFIX;
     }
     if (state.has(MorphCoState.SHAFTS_FILLED) && !a12) {
       return Step.LEVER;
@@ -180,6 +180,8 @@ final class ShiftLead {
     SHAFTS(MorphCoTracking.Puzzle.SHAFTS),
     /** Assemble the circumfixes for the magazine of A-12. */
     CIRCUMFIX(MorphCoTracking.Puzzle.CIRCUMFIX),
+    /** Fetch the full magazine from the station and put it into A-12. */
+    MAGAZINE(MorphCoTracking.Puzzle.CIRCUMFIX),
     /** Restart A-12 with the lever. */
     LEVER(MorphCoTracking.Puzzle.LEVER),
     /** Repair the inflection machine. */
