@@ -46,6 +46,9 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { fieldIssues } from "./ValidationFeedback";
 
+// Keeps React Flow 12's fit framing: its default padding 0.1 equals 1/22 of the viewport per side.
+const FIT_VIEW_OPTIONS = { padding: "4.54545454545455%" } as const;
+
 export function RiddleGraphTab(props: {
   draft: WizardDraft;
   updateDraft: UpdateDraft;
@@ -391,10 +394,12 @@ function RiddleGraphEditor({
           nodesConnectable
           nodesDraggable
           elementsSelectable
+          elevateEdgesOnSelect={false}
           fitView
+          fitViewOptions={FIT_VIEW_OPTIONS}
         >
           <Background />
-          <Controls showInteractive={false} />
+          <Controls showInteractive={false} fitViewOptions={FIT_VIEW_OPTIONS} />
         </ReactFlow>
       </div>
 
