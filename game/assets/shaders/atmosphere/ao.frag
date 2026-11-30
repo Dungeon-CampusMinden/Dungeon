@@ -22,10 +22,9 @@ const float SIDE_DARK = 0.42;
 const float BELOW_DARK = 0.62;
 // Bands of darkness, evenly spaced to the eye (by square root).
 const float BANDS = 9.0;
-
-// Share of light the creases beside and below walls leave, and the darkness around outer corners.
-float creases = 1.0;
-float corner = 0.0;
+// Steepness of the falloff from the wall art; with it the creases match the hand-tuned steps of
+// 0.62, 0.46, 0.32, 0.20, 0.11 below and 0.42, 0.26, 0.13, 0.05 beside walls.
+const float FALLOFF = 1.6;
 
 vec4 occlusion(vec2 tile) {
     vec2 uv = (tile - u_occRect.xy + 0.5) / u_occRect.zw;
@@ -41,7 +40,8 @@ bool receives(vec4 occ) {
     return occ.r < 0.5 && occ.b > 0.5;
 }
 
-float inset(float channel) {
+// Inset of the wall art from the tile edge in art pixels (light.frag works in tiles).
+float insetPixels(float channel) {
     return floor(channel * 255.0 / 16.0 + 0.5);
 }
 
@@ -53,17 +53,18 @@ float dark(vec2 gap) {
     if (t >= 1.0) return 0.0;
     float below = g.y * g.y / (t * t);
     float rise = mix((u_reach.x + 1.0) / u_reach.x, (u_reach.y + 1.0) / u_reach.y, below) * (1.0 - t);
-    return mix(SIDE_DARK, BELOW_DARK, below) * pow(min(rise, 1.0), 1.6);
+    return mix(SIDE_DARK, BELOW_DARK, below) * pow(min(rise, 1.0), FALLOFF);
 }
 
 // Adds the occlusion at art pixel q of a tile by the wall art of the tile at an offset to it. Beside
-// the art it counts as that many extra art pixels further away.
-void add(vec2 q, vec2 offset, vec4 occ, float extra) {
+// the art it counts as that many extra art pixels further away. creases is the share of light the
+// creases beside and below walls leave, corner the darkness around outer corners.
+void add(vec2 q, vec2 offset, vec4 occ, float extra, inout float creases, inout float corner) {
     if (!casts(occ)) return;
     vec2 origin = offset * 16.0;
-    float left = origin.x + inset(occ.g);
-    float right = origin.x + 16.0 - inset(occ.b);
-    vec2 gap = max(vec2(max(left - q.x, q.x - right + 1.0), origin.y + inset(occ.a) - q.y), 0.0);
+    float left = origin.x + insetPixels(occ.g);
+    float right = origin.x + 16.0 - insetPixels(occ.b);
+    vec2 gap = max(vec2(max(left - q.x, q.x - right + 1.0), origin.y + insetPixels(occ.a) - q.y), 0.0);
     if (gap.y < 0.5) gap.x += extra;
     if (gap.x > 0.5 && gap.y > 0.5) corner = max(corner, dark(gap));
     else creases *= 1.0 - dark(gap);
@@ -81,9 +82,9 @@ float occluded() {
     vec4 e = occlusion(tile + vec2(1.0, 0.0));
     // Of a wall's tile only the floor seen beside or below its art receives occlusion.
     bool strip = self.r > 0.5
-        && ((q.x < inset(self.g) && receives(w))
-            || (q.x >= 16.0 - inset(self.b) && receives(e))
-            || (q.y < inset(self.a) && receives(occlusion(tile + vec2(0.0, -1.0)))));
+        && ((q.x < insetPixels(self.g) && receives(w))
+            || (q.x >= 16.0 - insetPixels(self.b) && receives(e))
+            || (q.y < insetPixels(self.a) && receives(occlusion(tile + vec2(0.0, -1.0)))));
     if (!receives(self) && !strip) return 0.0;
 
     vec4 n = occlusion(tile + vec2(0.0, 1.0));
@@ -91,13 +92,15 @@ float occluded() {
     vec4 ne = occlusion(tile + vec2(1.0, 1.0));
     // Where a wall ends to the north, the crease beside it narrows over the last two art pixels.
     float end = max(q.y - 13.0, 0.0);
-    if (strip) add(q, vec2(0.0), self, casts(n) ? 0.0 : end);
-    add(q, vec2(-1.0, 0.0), w, casts(nw) ? 0.0 : end);
-    add(q, vec2(1.0, 0.0), e, casts(ne) ? 0.0 : end);
-    add(q, vec2(0.0, 1.0), n, 0.0);
+    float creases = 1.0;
+    float corner = 0.0;
+    if (strip) add(q, vec2(0.0), self, casts(n) ? 0.0 : end, creases, corner);
+    add(q, vec2(-1.0, 0.0), w, casts(nw) ? 0.0 : end, creases, corner);
+    add(q, vec2(1.0, 0.0), e, casts(ne) ? 0.0 : end, creases, corner);
+    add(q, vec2(0.0, 1.0), n, 0.0, creases, corner);
     // The corner of a diagonal wall shows only where it is darker than the creases.
-    add(q, vec2(-1.0, 1.0), nw, 0.0);
-    add(q, vec2(1.0, 1.0), ne, 0.0);
+    add(q, vec2(-1.0, 1.0), nw, 0.0, creases, corner);
+    add(q, vec2(1.0, 1.0), ne, 0.0, creases, corner);
 
     float band = floor(sqrt(max(1.0 - creases, corner)) * BANDS + 0.5) / BANDS;
     return band * band;
