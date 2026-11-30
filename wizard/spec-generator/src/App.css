@@ -652,3 +652,11 @@ code {
   border-color: oklch(0.72 0.19 150);
   box-shadow: 0 0 0 3px oklch(0.72 0.19 150 / 0.18);
 }
+
+/* Keeps React Flow 12's inherited light-mode text colour (v13 defaults to CanvasText). */
+.light .react-flow {
+  --xy-controls-button-color: currentColor;
+  --xy-controls-button-color-hover: currentColor;
+  --xy-edge-label-color: currentColor;
+  --xy-node-color: currentColor;
+}
