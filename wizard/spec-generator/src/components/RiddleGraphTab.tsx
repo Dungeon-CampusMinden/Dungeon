@@ -395,6 +395,7 @@ function RiddleGraphEditor({
           nodesDraggable
           elementsSelectable
           elevateEdgesOnSelect={false}
+          paneDragThreshold={0}
           fitView
           fitViewOptions={FIT_VIEW_OPTIONS}
         >
