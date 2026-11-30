@@ -14,7 +14,6 @@ import {
   type OnNodeDrag,
 } from "@xyflow/react";
 import { CircleAlertIcon, LayoutGridIcon, LinkIcon } from "lucide-react";
-import { useTheme } from "next-themes";
 import React from "react";
 
 import "@xyflow/react/dist/style.css";
@@ -47,6 +46,9 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { fieldIssues } from "./ValidationFeedback";
 
+// Keeps React Flow 12's fit framing: its default padding 0.1 equals 1/22 of the viewport per side.
+const FIT_VIEW_OPTIONS = { padding: "4.54545454545455%" } as const;
+
 export function RiddleGraphTab(props: {
   draft: WizardDraft;
   updateDraft: UpdateDraft;
@@ -76,7 +78,6 @@ function RiddleGraphEditor({
   issues: TabIssues;
   riddleIssues: TabIssues;
 }) {
-  const { resolvedTheme } = useTheme();
   const { fitView } = useReactFlow<GraphFlowNode>();
   const [editingRiddleId, setEditingRiddleId] = React.useState<string | null>(null);
   const [confirmAutoConnect, setConfirmAutoConnect] = React.useState(false);
@@ -229,7 +230,7 @@ function RiddleGraphEditor({
   const focusNode = React.useCallback(
     (nodeId: string) => {
       setNodes((current) => current.map((node) => ({ ...node, selected: node.id === nodeId })));
-      void fitView({ nodes: [{ id: nodeId }], duration: 300, padding: 1.5, maxZoom: 1.2 });
+      void fitView({ nodes: [{ id: nodeId }], duration: 300, padding: "30%", maxZoom: 1.2 });
     },
     [fitView, setNodes],
   );
@@ -390,14 +391,16 @@ function RiddleGraphEditor({
           onEdgesDelete={onEdgesDelete}
           connectionMode={ConnectionMode.Strict}
           connectionRadius={28}
-          colorMode={resolvedTheme === "light" ? "light" : "dark"}
           nodesConnectable
           nodesDraggable
           elementsSelectable
+          elevateEdgesOnSelect={false}
+          paneDragThreshold={0}
           fitView
+          fitViewOptions={FIT_VIEW_OPTIONS}
         >
           <Background />
-          <Controls showInteractive={false} />
+          <Controls showInteractive={false} fitViewOptions={FIT_VIEW_OPTIONS} />
         </ReactFlow>
       </div>
 
