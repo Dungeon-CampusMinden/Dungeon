@@ -25,8 +25,7 @@ export interface WizardHostPort {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-function errorMessage(status: number, value: unknown, action: string): string {
-  void value;
+function errorMessage(status: number, action: string): string {
   return `${action} ist fehlgeschlagen (${status}).`;
 }
 
@@ -37,7 +36,7 @@ async function responseJson(response: Response, action: string): Promise<unknown
   } catch {
     value = null;
   }
-  if (!response.ok) throw new Error(errorMessage(response.status, value, action));
+  if (!response.ok) throw new Error(errorMessage(response.status, action));
   if (!response.headers.get("content-type")?.toLowerCase().includes("application/json")) {
     throw new Error(`${action} hat eine ungültige Antwort geliefert.`);
   }
