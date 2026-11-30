@@ -107,48 +107,74 @@ final class DocumentUI extends BookUI {
   }
 
   private static List<Table> freeMorphemes() {
+    String[][] pairs = {
+      {"free-verbal", "free-pronoun"},
+      {"free-noun", "free-preposition"},
+      {"free-adjective", "free-conjunction"},
+      {"free-adverb", "free-article"}
+    };
+    Table head = table();
+    head.add(cell(t("morph-free"), true)).colspan(2);
+    head.row();
+    head.add(cell(t("morph-lexical"), true));
+    head.add(cell(t("morph-grammatical"), true));
+    head.row();
+    head.add(cell(t(pairs[0][0]), false));
+    head.add(cell(t(pairs[0][1]), false));
     List<Table> blocks = new ArrayList<>();
-    blocks.add(row(cell(t("morph-free"), true)));
-    blocks.add(row(cell(t("morph-lexical"), true), cell(t("morph-grammatical"), true)));
-    for (String[] pair :
-        new String[][] {
-          {"free-verbal", "free-pronoun"},
-          {"free-noun", "free-preposition"},
-          {"free-adjective", "free-conjunction"},
-          {"free-adverb", "free-article"}
-        }) {
-      blocks.add(row(cell(t(pair[0]), false), cell(t(pair[1]), false)));
+    blocks.add(head);
+    for (int i = 1; i < pairs.length; i++) {
+      blocks.add(row(cell(t(pairs[i][0]), false), cell(t(pairs[i][1]), false)));
     }
     return blocks;
   }
 
   private static List<Table> boundMorphemes() {
+    Table head = table();
+    head.add(cell(t("morph-bound"), true)).colspan(3);
+    head.row();
+    head.add(cell(t("morph-lexical"), true));
+    head.add(cell(t("morph-grammatical"), true)).colspan(2);
+    head.row();
+    head.add(cell(t("bound-unique"), false));
+    head.add(cell(t("bound-inflection-suffix"), false));
+    head.add(cell(t("bound-derivation-suffix"), false));
     List<Table> blocks = new ArrayList<>();
-    blocks.add(row(cell(t("morph-bound"), true)));
-    blocks.add(row(cell(t("morph-lexical"), true), cell(t("morph-grammatical"), true)));
+    blocks.add(head);
     blocks.add(
         row(
-            cell(t("bound-unique") + "[n][n]" + t("bound-verbal"), false),
-            cell(t("bound-inflection"), false)));
-    blocks.add(row(cell(t("bound-derivation"), false)));
+            cell(t("bound-verbal"), false),
+            cell("", false),
+            cell(t("bound-derivation-prefix"), false)));
+    blocks.add(
+        row(
+            cell("", false),
+            cell(t("bound-inflection-circumfix"), false),
+            cell(t("bound-derivation-circumfix"), false)));
     return blocks;
   }
 
-  // A row of the handout: one cell across both columns or two cells of the same width.
   private static Table row(Actor... cells) {
-    Table row = new Table();
-    for (Actor cell : cells) row.add(cell).uniformX().grow().pad(2);
+    Table row = table();
+    for (Actor cell : cells) row.add(cell);
     return row;
+  }
+
+  // Every block of a table has the same column setup, so the columns line up across blocks.
+  private static Table table() {
+    Table table = new Table();
+    table.defaults().uniformX().grow().pad(2);
+    return table;
   }
 
   private static Container<RichLabel> cell(String content, boolean heading) {
     BaseDrawable background =
         MorphCoUI.fill(heading ? MorphCoUI.PAPER_HEADING : MorphCoUI.PAPER_CELL);
-    background.setLeftWidth(10);
-    background.setRightWidth(10);
-    background.setTopHeight(8);
-    background.setBottomHeight(8);
-    return new Container<>(MorphCoUI.rich(content, heading ? 19 : 17, MorphCoUI.INK))
+    background.setLeftWidth(5);
+    background.setRightWidth(5);
+    background.setTopHeight(6);
+    background.setBottomHeight(6);
+    return new Container<>(MorphCoUI.rich(content, heading ? 17 : 14, MorphCoUI.INK))
         .background(background)
         .fillX()
         .top();
