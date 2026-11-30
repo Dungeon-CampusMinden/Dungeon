@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Objects;
 
 /**
- * Serializable visual configuration needed to render a canvas without its local definition.
+ * Visual configuration needed to render a canvas without its local definition.
  *
  * @param title the window title
  * @param areaWidth the preferred viewport width
@@ -19,8 +19,6 @@ public record CanvasLayout(
     CanvasOptions options,
     boolean showResetViewButton)
     implements Serializable {
-
-  private static final long serialVersionUID = 1L;
 
   /** Validates and normalizes the layout. */
   public CanvasLayout {
