@@ -1,5 +1,6 @@
 package rooms.morphco.ui;
 
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.ui.Container;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -106,46 +107,66 @@ final class DocumentUI extends BookUI {
   }
 
   private static List<Table> freeMorphemes() {
-    Table table = new Table();
-    table.defaults().uniformX().grow().pad(2);
-    table.add(cell(t("morph-free"), true)).colspan(2);
-    table.row();
-    table.add(cell(t("morph-lexical"), true));
-    table.add(cell(t("morph-grammatical"), true));
-    for (String[] pair :
-        new String[][] {
-          {"free-verbal", "free-pronoun"},
-          {"free-noun", "free-preposition"},
-          {"free-adjective", "free-conjunction"},
-          {"free-adverb", "free-article"}
-        }) {
-      table.row();
-      table.add(cell(t(pair[0]), false));
-      table.add(cell(t(pair[1]), false));
+    String[][] pairs = {
+      {"free-verbal", "free-pronoun"},
+      {"free-noun", "free-preposition"},
+      {"free-adjective", "free-conjunction"},
+      {"free-adverb", "free-article"}
+    };
+    Table head = head();
+    head.add(cell(t("morph-free"), true)).colspan(2);
+    head.row();
+    head.add(cell(t("morph-lexical"), true));
+    head.add(cell(t("morph-grammatical"), true));
+    head.row();
+    head.add(cell(t(pairs[0][0]), false));
+    head.add(cell(t(pairs[0][1]), false));
+    List<Table> blocks = new ArrayList<>();
+    blocks.add(head);
+    for (int i = 1; i < pairs.length; i++) {
+      blocks.add(row(cell(t(pairs[i][0]), false), cell(t(pairs[i][1]), false)));
     }
-    return List.of(block(table, 14));
+    return blocks;
   }
 
   private static List<Table> boundMorphemes() {
-    Table table = new Table();
-    table.defaults().uniformX().grow().pad(2);
-    table.add(cell(t("morph-bound"), true)).colspan(3);
-    table.row();
-    table.add(cell(t("morph-lexical"), true));
-    table.add(cell(t("morph-grammatical"), true)).colspan(2);
-    table.row();
-    table.add(cell(t("bound-unique"), false));
-    table.add(cell(t("bound-inflection-suffix"), false));
-    table.add(cell(t("bound-derivation-suffix"), false));
-    table.row();
-    table.add(cell(t("bound-verbal"), false));
-    table.add(cell("", false));
-    table.add(cell(t("bound-derivation-prefix"), false));
-    table.row();
-    table.add(cell("", false));
-    table.add(cell(t("bound-inflection-circumfix"), false));
-    table.add(cell(t("bound-derivation-circumfix"), false));
-    return List.of(block(table, 14));
+    Table head = head();
+    head.add(cell(t("morph-bound"), true)).colspan(3);
+    head.row();
+    head.add(cell(t("morph-lexical"), true));
+    head.add(cell(t("morph-grammatical"), true)).colspan(2);
+    head.row();
+    head.add(cell(t("bound-unique"), false));
+    head.add(cell(t("bound-inflection-suffix"), false));
+    head.add(cell(t("bound-derivation-suffix"), false));
+    List<Table> blocks = new ArrayList<>();
+    blocks.add(head);
+    blocks.add(
+        row(
+            cell(t("bound-verbal"), false),
+            cell("", false),
+            cell(t("bound-derivation-prefix"), false)));
+    blocks.add(
+        row(
+            cell("", false),
+            cell(t("bound-inflection-circumfix"), false),
+            cell(t("bound-derivation-circumfix"), false)));
+    return blocks;
+  }
+
+  // The headings of a table and its first row, one block so no heading ends a page. Its columns
+  // have the same width as the cells of a row below.
+  private static Table head() {
+    Table head = new Table();
+    head.defaults().uniformX().grow().pad(2);
+    return head;
+  }
+
+  // A row of the handout: cells of the same width.
+  private static Table row(Actor... cells) {
+    Table row = new Table();
+    for (Actor cell : cells) row.add(cell).uniformX().grow().pad(2);
+    return row;
   }
 
   private static Container<RichLabel> cell(String content, boolean heading) {
