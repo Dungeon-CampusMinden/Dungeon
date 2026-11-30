@@ -22,9 +22,9 @@ import java.util.Map;
  *
  * <p>A phone entity has a {@link PhoneComponent} with the lines it reaches. Using the phone shows
  * its dialog {@link DialogType.DefaultTypes#PHONE}, see {@link #use(Entity, Entity)}. The dialog
- * tells right away whether a line answers under the dialed number and sends the number to the
- * server, which dials it with {@link PhoneComponent#dial}: a line answers the {@link PhoneCall} in
- * the open dialog; otherwise the player hears an error sound.
+ * knows only the lines on the note. It sends every dialed number to the server, which dials it with
+ * {@link PhoneComponent#dial}: a line answers the {@link PhoneCall} in the open dialog; otherwise
+ * the dialog gets "no connection" and the player hears an error sound.
  */
 public final class PhoneFactory {
 
@@ -37,16 +37,17 @@ public final class PhoneFactory {
   // Callback key of a yes to the question of a line.
   static final String YES = "phoneYes";
 
-  // What a line answers in the dialog: the number it answers under, its text, and whether the text
-  // is a question that waits for a yes.
+  // What the server answers to a dialed number: the number, whether a line answered under it and,
+  // if one did, its text and whether the text is a question that waits for a yes.
   static final Attributes.Key<String> ANSWER_NUMBER =
       Attributes.Key.of("phoneNumber", String.class);
+  static final Attributes.Key<Boolean> ANSWER_CONNECTED =
+      Attributes.Key.of("phoneConnected", Boolean.class);
   static final Attributes.Key<String> ANSWER_TEXT = Attributes.Key.of("phoneText", String.class);
   static final Attributes.Key<Boolean> ANSWER_ASKS = Attributes.Key.of("phoneAsks", Boolean.class);
 
   // Dialog attributes read by Dialer and PhoneUI.
   static final String DIGITS = "phoneMaxDigits";
-  static final String NUMBERS = "phoneNumbers";
   static final String NOTE_NAMES = "phoneNoteNames";
   static final String NOTE_NUMBERS = "phoneNoteNumbers";
   static final String NO_CONNECTION = "phoneNoConnection";
@@ -108,7 +109,6 @@ public final class PhoneFactory {
         DialogContext.builder()
             .type(DialogType.DefaultTypes.PHONE)
             .put(DIGITS, component.maxDigits())
-            .put(NUMBERS, component.lines().stream().map(PhoneLine::number).toArray(String[]::new))
             .put(NOTE_NAMES, note.stream().map(PhoneLine::name).toArray(String[]::new))
             .put(NOTE_NUMBERS, note.stream().map(PhoneLine::number).toArray(String[]::new));
     component.noConnection().ifPresent(text -> context.put(NO_CONNECTION, text));
@@ -124,7 +124,9 @@ public final class PhoneFactory {
   }
 
   private static void dial(PhoneComponent phone, Entity user, String number, UIComponent ui) {
-    if (!phone.dial(number, new PhoneCall(user, ui, number))) {
+    PhoneCall call = new PhoneCall(user, ui, number);
+    if (!phone.dial(number, call)) {
+      call.noConnection();
       Game.audio().playGlobal(SoundSpec.builder("kenney_ui_error_001").targets(user.id()));
     }
   }

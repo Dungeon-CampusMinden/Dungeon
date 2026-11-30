@@ -71,16 +71,25 @@ public final class PhoneCall {
     UIUtils.closeDialog(phone);
   }
 
-  // Only the client of the caller hears the line, like the phone is only open there. The number
-  // tells the phone which call the text belongs to.
+  // Tells the phone of the caller that no line answers under the number.
+  void noConnection() {
+    send(Attributes.builder().put(PhoneFactory.ANSWER_CONNECTED, false));
+  }
+
   private void send(String text, boolean asks) {
+    send(
+        Attributes.builder()
+            .put(PhoneFactory.ANSWER_CONNECTED, true)
+            .put(PhoneFactory.ANSWER_TEXT, text)
+            .put(PhoneFactory.ANSWER_ASKS, asks));
+  }
+
+  // Only the client of the caller hears the line, like the phone is only open there. The number
+  // tells the phone which call the answer belongs to.
+  private void send(Attributes.Builder answer) {
     DialogFeedbackRouter.send(
         caller,
         phone.dialogContext().dialogId(),
-        Attributes.builder()
-            .put(PhoneFactory.ANSWER_NUMBER, number)
-            .put(PhoneFactory.ANSWER_TEXT, text)
-            .put(PhoneFactory.ANSWER_ASKS, asks)
-            .build());
+        answer.put(PhoneFactory.ANSWER_NUMBER, number).build());
   }
 }

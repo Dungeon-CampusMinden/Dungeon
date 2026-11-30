@@ -25,12 +25,13 @@ import rooms.morphco.util.MorphCoText;
  *
  * <p>The green handset key of the dial pad dials through the engine's {@link Dialer}, the red one
  * hangs up. After a line has answered, the green key and Enter say yes to its question, or dial the
- * same number again if it asked none. An unknown number gets "no connection" right away. A known
- * number takes a second to dial, with one dot more on the display for every third of it; the keys
- * are disabled and the number goes to the server only then. The red key stays enabled and hangs up;
- * before the second is over, the line never hears of the call. The server answers in the phone: the
- * screen below it shows what the line says, a question with a yes and a no button. The names of the
- * listed lines are text keys of the room.
+ * same number again if it asked none. A number takes a second to dial, with one dot more on the
+ * display for every third of it; the keys are disabled and the number goes to the server only then.
+ * The red key stays enabled and hangs up; before the second is over, the server never hears of the
+ * call. The server answers in the phone: "no connection" for a number without a line, otherwise the
+ * screen below the phone shows what the line says, a question with a yes and a no button. An answer
+ * to a number the player has hung up on is ignored. The names of the listed lines are text keys of
+ * the room.
  */
 final class PhoneUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
 
@@ -58,8 +59,9 @@ final class PhoneUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
   private final Table question = new Table();
   // The number of the mailbox while it holds the unheard message, otherwise empty.
   private String waitingMailbox;
+  // The number the phone is dialing or has dialed, empty after hanging up.
   private String dialed = "";
-  // While a known number is being dialed: when it started.
+  // While a number is being dialed: when it started.
   private long dialingSince = -1;
   private int dots;
 
@@ -122,7 +124,11 @@ final class PhoneUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
 
   @Override
   public void applyFeedback(Attributes feedback) {
-    showAnswer(Dialer.answer(feedback));
+    Dialer.Answer answer = Dialer.answer(feedback);
+    // The player has hung up on that number or is dialing the next one.
+    if (dialingSince >= 0 || !answer.number().equals(dialed)) return;
+    if (answer.connected()) showAnswer(answer);
+    else showNoLine();
   }
 
   @Override
@@ -167,20 +173,20 @@ final class PhoneUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
     return MARGIN - bottom;
   }
 
-  private void dial(String digits) {
-    dialed = digits;
-    if (dialer.connects(digits)) {
-      // The display keeps the call until the next key, so the green key cannot dial twice.
-      dialingSince = TimeUtils.millis();
-      dots = 0;
-      keypad.typing(false);
-      clearSpeech();
-      return;
-    }
-    dialer.dial(digits);
+  private void showNoLine() {
+    keypad.typing(true);
     keypad.show(MorphCoText.text("ui.phone.no-line-short"), MorphCoUI.STOP);
     showSpeech(MorphCoText.text("ui.phone.no-line"), false);
     speechText.setColor(MorphCoUI.STOP);
+  }
+
+  // The display keeps the call until the next key, so the green key cannot dial twice.
+  private void dial(String digits) {
+    dialed = digits;
+    dialingSince = TimeUtils.millis();
+    dots = 0;
+    keypad.typing(false);
+    clearSpeech();
   }
 
   // The green key after an answer: yes to the line's question as in the engine's phone, otherwise
@@ -201,6 +207,7 @@ final class PhoneUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
 
   private void hangUp() {
     dialingSince = -1;
+    dialed = "";
     keypad.typing(true);
     clearSpeech();
   }
