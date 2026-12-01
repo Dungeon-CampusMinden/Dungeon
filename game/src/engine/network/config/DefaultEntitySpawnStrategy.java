@@ -3,6 +3,7 @@ package engine.network.config;
 import engine.Entity;
 import engine.components.DrawComponent;
 import engine.components.PositionComponent;
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import feature.interaction.InteractionComponent;
 import feature.interaction.combinationlock.CombinationLockSync;
@@ -53,7 +54,7 @@ public final class DefaultEntitySpawnStrategy implements EntitySpawnStrategy {
             .playerComponent(base.playerComponent())
             .characterClassId(base.characterClassId())
             .shaderComponent(base.shaderComponent())
-            .metadata(metadata)
+            .attributes(LegacyMetadata.attributes(metadata))
             .build());
   }
 }

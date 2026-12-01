@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Immutable named values of the types {@link ValueCodec} transports, read and written through typed
@@ -18,6 +19,9 @@ import java.util.Optional;
  * are {@link List}s, and a custom type has to be immutable and needs value equality.
  */
 public final class Attributes {
+
+  /** Attributes without values. */
+  public static final Attributes EMPTY = new Attributes(Map.of());
 
   private final Map<String, Object> values;
 
@@ -58,6 +62,38 @@ public final class Attributes {
   public <T> T require(Key<T> key) {
     return find(key)
         .orElseThrow(() -> new IllegalArgumentException("Missing attribute '" + key.name + "'"));
+  }
+
+  /**
+   * Returns whether there are no values.
+   *
+   * @return true if there are no values
+   */
+  public boolean isEmpty() {
+    return values.isEmpty();
+  }
+
+  /**
+   * Returns the names of all values.
+   *
+   * @return the unmodifiable names
+   */
+  public Set<String> names() {
+    return values.keySet();
+  }
+
+  /**
+   * Returns the values that the given attributes lack or hold differently.
+   *
+   * @param before the attributes to compare with
+   * @return the new and changed values of this
+   */
+  public Attributes changedFrom(Attributes before) {
+    Map<String, Object> changed = new LinkedHashMap<>();
+    values.forEach((name, value) -> {
+      if (!value.equals(before.values.get(name))) changed.put(name, value);
+    });
+    return new Attributes(changed);
   }
 
   // The values by name, for the codec.
@@ -175,6 +211,17 @@ public final class Attributes {
     public <T> Builder put(Key<T> key, T value) {
       Objects.requireNonNull(value, "value");
       values.put(key.name, value instanceof List<?> list ? List.copyOf(list) : value);
+      return this;
+    }
+
+    /**
+     * Sets all values of other attributes, replacing values of the same name.
+     *
+     * @param attributes the values to set
+     * @return this builder
+     */
+    public Builder putAll(Attributes attributes) {
+      values.putAll(attributes.values);
       return this;
     }
 

@@ -6,6 +6,7 @@ import engine.components.PositionComponent;
 import engine.network.DefaultSnapshotTranslator;
 import engine.network.MessageDispatcher;
 import engine.network.SnapshotTranslator;
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
 import engine.utils.logging.DungeonLogger;
@@ -82,23 +83,21 @@ public final class LastHourSnapshotTranslator implements SnapshotTranslator {
       }
 
       Entity entity = targetEntity.orElseThrow();
-      entityState
-          .metadata()
+      LegacyMetadata.metadata(entityState)
           .flatMap(LastHourSnapshotTranslator::worldTimerStateFromMetadata)
           .ifPresent(worldTimerState -> {
             entity.remove(WorldTimerComponent.class);
             entity.add(worldTimerState);
           });
-      entityState
-          .metadata()
+      LegacyMetadata.metadata(entityState)
           .flatMap(LastHourSnapshotTranslator::computerStateFromMetadata)
           .ifPresent(computerState -> {
             entity.remove(ComputerStateComponent.class);
             entity.add(computerState);
           });
-      entityState.metadata().ifPresent(metadata -> applyCollideMetadata(entity, metadata));
-      entityState
-          .metadata()
+      LegacyMetadata.metadata(entityState)
+          .ifPresent(metadata -> applyCollideMetadata(entity, metadata));
+      LegacyMetadata.metadata(entityState)
           .ifPresent(metadata ->
               AutoSaveIndicator.acceptRevision(
                   metadata.get(LastHourEntitySpawnStrategy.METADATA_SAVE_REVISION)));
@@ -121,15 +120,13 @@ public final class LastHourSnapshotTranslator implements SnapshotTranslator {
     baseState.inventory().ifPresent(builder::inventorySlots);
     baseState.shaderComponent().ifPresent(builder::shaderComponent);
 
-    Map<String, String> mergedMetadata = new HashMap<>();
-    baseState.metadata().ifPresent(mergedMetadata::putAll);
-    mergedMetadata.putAll(metadata);
-    builder.metadata(mergedMetadata);
+    builder.attributes(LegacyMetadata.merge(baseState.attributes(), metadata));
     return builder.build();
   }
 
   private EntityState metadataOnlyState(Entity entity, Map<String, String> metadata) {
-    EntityState.Builder builder = EntityState.builder().entityId(entity.id()).metadata(metadata);
+    EntityState.Builder builder =
+        EntityState.builder().entityId(entity.id()).attributes(LegacyMetadata.attributes(metadata));
     if (entity.name() != null && !entity.name().isBlank()) {
       builder.entityName(entity.name());
     }

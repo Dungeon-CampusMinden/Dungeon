@@ -1,5 +1,6 @@
 package engine.network.messages.s2c;
 
+import engine.network.codec.Attributes;
 import engine.network.messages.NetworkMessage;
 import engine.utils.Direction;
 import engine.utils.Point;
@@ -8,7 +9,7 @@ import feature.inventory.Item;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -34,7 +35,7 @@ public class EntityState implements NetworkMessage {
   private final String stateName;
   private final Integer tintColor;
   private final List<InventorySlotState> inventory;
-  private final Map<String, String> metadata;
+  private final Attributes attributes;
   private final ShaderComponentState shaderComponent;
 
   /**
@@ -56,10 +57,7 @@ public class EntityState implements NetworkMessage {
     this.stateName = builder.stateName;
     this.tintColor = builder.tintColor;
     this.inventory = builder.inventory == null ? null : List.copyOf(builder.inventory);
-    this.metadata =
-        builder.metadata == null || builder.metadata.isEmpty()
-            ? null
-            : Map.copyOf(builder.metadata);
+    this.attributes = builder.attributes;
     this.shaderComponent = builder.shaderComponent;
   }
 
@@ -190,12 +188,12 @@ public class EntityState implements NetworkMessage {
   }
 
   /**
-   * Gets optional metadata for subproject-specific state.
+   * Gets the values the entity state syncs wrote; in a delta only the changed ones.
    *
-   * @return an Optional containing metadata if present, otherwise an empty Optional
+   * @return the attributes, empty if there are none
    */
-  public Optional<Map<String, String>> metadata() {
-    return Optional.ofNullable(metadata);
+  public Attributes attributes() {
+    return attributes;
   }
 
   /**
@@ -222,7 +220,7 @@ public class EntityState implements NetworkMessage {
     private String stateName;
     private Integer tintColor;
     private List<InventorySlotState> inventory;
-    private Map<String, String> metadata;
+    private Attributes attributes = Attributes.EMPTY;
     private ShaderComponentState shaderComponent;
 
     /**
@@ -400,13 +398,13 @@ public class EntityState implements NetworkMessage {
     }
 
     /**
-     * Sets metadata for subproject-specific state.
+     * Sets the values the entity state syncs wrote.
      *
-     * @param metadata metadata key-value pairs
+     * @param attributes the attributes
      * @return the Builder instance
      */
-    public Builder metadata(Map<String, String> metadata) {
-      this.metadata = metadata == null || metadata.isEmpty() ? null : Map.copyOf(metadata);
+    public Builder attributes(Attributes attributes) {
+      this.attributes = Objects.requireNonNull(attributes, "attributes");
       return this;
     }
 

@@ -32,6 +32,7 @@ import engine.network.ConnectionListener;
 import engine.network.MessageDispatcher;
 import engine.network.NetworkTelemetry;
 import engine.network.client.ClientNetwork;
+import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.delta.SnapshotDeltaCompressor;
@@ -707,14 +708,16 @@ public final class GameLoop extends ScreenAdapter {
           if (event.positionComponent() != null) {
             newEntity.add(event.positionComponent());
           }
-          PuzzleNetworkSync.ensureTextures(event.metadata());
+          PuzzleNetworkSync.ensureTextures(LegacyMetadata.metadata(event));
           if ("true"
-              .equals(event.metadata().get(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE))) {
+              .equals(
+                  LegacyMetadata.metadata(event)
+                      .get(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE))) {
             newEntity.add(new InteractionComponent());
           }
-          KeypadSync.apply(newEntity, event.metadata());
-          CombinationLockSync.apply(newEntity, event.metadata());
-          WorldTimerSync.apply(newEntity, event.metadata());
+          KeypadSync.apply(newEntity, LegacyMetadata.metadata(event));
+          CombinationLockSync.apply(newEntity, LegacyMetadata.metadata(event));
+          WorldTimerSync.apply(newEntity, LegacyMetadata.metadata(event));
           if (event.drawInfo() != null) {
             newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
           }

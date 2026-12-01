@@ -6,6 +6,7 @@ import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
 import engine.game.PreRunConfiguration;
 import engine.network.ConnectionListener;
+import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.utils.components.draw.DrawComponentFactory;
@@ -72,17 +73,19 @@ public final class GameOfGamesClient {
               if (event.positionComponent() != null) {
                 newEntity.add(event.positionComponent());
               }
-              PuzzleNetworkSync.ensureTextures(event.metadata());
-              KeypadSync.apply(newEntity, event.metadata());
-              WorldTimerSync.apply(newEntity, event.metadata());
+              PuzzleNetworkSync.ensureTextures(LegacyMetadata.metadata(event));
+              KeypadSync.apply(newEntity, LegacyMetadata.metadata(event));
+              WorldTimerSync.apply(newEntity, LegacyMetadata.metadata(event));
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
               }
               if (event.shaderComponent() != null) {
                 newEntity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
               }
-              GameOfGamesSnapshotTranslator.applyInteractableMetadata(newEntity, event.metadata());
-              GameOfGamesSnapshotTranslator.applyCollideMetadata(newEntity, event.metadata());
+              GameOfGamesSnapshotTranslator.applyInteractableMetadata(
+                  newEntity, LegacyMetadata.metadata(event));
+              GameOfGamesSnapshotTranslator.applyCollideMetadata(
+                  newEntity, LegacyMetadata.metadata(event));
               Game.add(newEntity);
               if (ctx != null) {
                 ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));
@@ -113,7 +116,7 @@ public final class GameOfGamesClient {
     if (event.shaderComponent() != null) {
       hero.add(ShaderComponentCodec.fromState(event.shaderComponent()));
     }
-    GameOfGamesSnapshotTranslator.applyCollideMetadata(hero, event.metadata());
+    GameOfGamesSnapshotTranslator.applyCollideMetadata(hero, LegacyMetadata.metadata(event));
     Game.add(hero);
     return true;
   }

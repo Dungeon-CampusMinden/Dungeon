@@ -8,6 +8,7 @@ import engine.level.elements.ILevel;
 import engine.network.DefaultSnapshotTranslator;
 import engine.network.MessageDispatcher;
 import engine.network.SnapshotTranslator;
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
 import feature.collision.CollideSync;
@@ -124,35 +125,28 @@ public final class SoulweaverSnapshotTranslator implements SnapshotTranslator {
   public void applySnapshot(SnapshotMessage snapshot, MessageDispatcher dispatcher) {
     delegate.applySnapshot(snapshot, dispatcher);
     for (EntityState state : snapshot.entities())
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get(SoulweaverDecisions.ID))
           .ifPresent(SoulweaverDecisions::receive);
     for (EntityState state : snapshot.entities()) {
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get(SoulweaverHelp.ID))
           .ifPresent(SoulweaverHelp::receive);
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get("soulweaver.methods"))
           .ifPresent(SoulweaverMethods::receive);
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .flatMap(COLLIDE_SYNC::fromMetadata)
           .ifPresent(collider ->
               Game.findEntityById(state.entityId())
                   .ifPresent(entity -> COLLIDE_SYNC.apply(entity, collider)));
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get("soulweaver.binding"))
           .ifPresent(SoulweaverBinding::receive);
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get("soulweaver.terminal"))
           .ifPresent(SoulweaverTerminal::receive);
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get(RANGE_KEY))
           .ifPresent(value ->
               Game.findEntityById(state.entityId())
@@ -189,10 +183,7 @@ public final class SoulweaverSnapshotTranslator implements SnapshotTranslator {
     baseState.inventory().ifPresent(builder::inventorySlots);
     baseState.shaderComponent().ifPresent(builder::shaderComponent);
 
-    Map<String, String> mergedMetadata = new HashMap<>();
-    baseState.metadata().ifPresent(mergedMetadata::putAll);
-    mergedMetadata.putAll(metadata);
-    builder.metadata(mergedMetadata);
+    builder.attributes(LegacyMetadata.merge(baseState.attributes(), metadata));
     return builder.build();
   }
 }

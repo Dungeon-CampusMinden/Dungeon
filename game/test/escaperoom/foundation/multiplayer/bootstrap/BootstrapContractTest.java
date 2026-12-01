@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import engine.components.PositionComponent;
 import engine.network.MessageDispatcher;
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntitySpawnBatch;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.utils.Point;
@@ -24,7 +25,8 @@ final class BootstrapContractTest {
   void roomIdentityIsRawCanonicalMarkerMetadata() {
     EntitySpawnEvent marker = BootstrapMarker.event(50, ROOM_INPUT_SHA_256);
 
-    assertEquals(Map.of("foundation.bootstrap", ROOM_INPUT_SHA_256), marker.metadata());
+    assertEquals(
+        Map.of("foundation.bootstrap", ROOM_INPUT_SHA_256), LegacyMetadata.metadata(marker));
     assertEquals(ROOM_INPUT_SHA_256, BootstrapMarker.decode(marker));
     assertThrows(
         IllegalArgumentException.class,
@@ -35,7 +37,9 @@ final class BootstrapContractTest {
             BootstrapMarker.decode(
                 EntitySpawnEvent.builder()
                     .entityId(50)
-                    .metadata(Map.of(BootstrapMarker.METADATA_KEY, "a".repeat(63)))
+                    .attributes(
+                        LegacyMetadata.attributes(
+                            Map.of(BootstrapMarker.METADATA_KEY, "a".repeat(63))))
                     .build()));
   }
 
@@ -57,7 +61,10 @@ final class BootstrapContractTest {
             .positionComponent(new PositionComponent(new Point(4, 5)))
             .build();
     EntitySpawnEvent third =
-        EntitySpawnEvent.builder().entityId(3).metadata(Map.of("ordinary", "state")).build();
+        EntitySpawnEvent.builder()
+            .entityId(3)
+            .attributes(LegacyMetadata.attributes(Map.of("ordinary", "state")))
+            .build();
     EntitySpawnEvent fourth = EntitySpawnEvent.builder().entityId(4).build();
 
     dispatcher.dispatch(null, new EntitySpawnBatch(List.of(first, second)));

@@ -378,14 +378,6 @@ public class S2CConverterTest {
     assertTrue(inventory.get(1).item() == null);
   }
 
-  /** Verifies empty metadata maps are normalized to absent metadata. */
-  @Test
-  public void testEntityStateEmptyMetadataIsAbsent() {
-    EntityState message = EntityState.builder().entityId(7).metadata(Map.of()).build();
-
-    assertTrue(message.metadata().isEmpty());
-  }
-
   /** Verifies item data without a registered factory fails instead of being ignored. */
   @Test
   public void testItemStateDataWithoutFactoryFails() {
@@ -459,7 +451,8 @@ public class S2CConverterTest {
         EntityState.builder()
             .entityId(5)
             .rotation(90.0f)
-            .metadata(Map.of("sync:type", "keypad"))
+            .attributes(
+                Attributes.builder().put(Attributes.Key.of("count", Integer.class), 3).build())
             .build();
     EntityDelta entityDelta =
         new EntityDelta(
@@ -482,6 +475,8 @@ public class S2CConverterTest {
     assertEquals(5, roundTrip.entityDeltas().getFirst().entityId());
     assertEquals(
         90.0f, roundTrip.entityDeltas().getFirst().changedState().rotation().orElseThrow());
+    assertEquals(
+        changedState.attributes(), roundTrip.entityDeltas().getFirst().changedState().attributes());
     assertTrue(
         roundTrip.entityDeltas().getFirst().clearedFields().contains(EntityStateField.POSITION));
     assertEquals(List.of(9), roundTrip.removedEntityIds());

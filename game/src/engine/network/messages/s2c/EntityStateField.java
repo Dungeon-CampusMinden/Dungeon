@@ -38,8 +38,8 @@ public enum EntityStateField {
   /** Inventory contents. */
   INVENTORY,
 
-  /** Metadata map. */
-  METADATA,
+  /** Attributes of the entity state syncs. */
+  ATTRIBUTES,
 
   /** Synchronized shader component. */
   SHADER_COMPONENT

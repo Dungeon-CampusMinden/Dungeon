@@ -6,6 +6,7 @@ import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
 import engine.game.PreRunConfiguration;
 import engine.network.ConnectionListener;
+import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.utils.components.draw.DrawComponentFactory;
@@ -86,19 +87,22 @@ public final class SystemRecoveryClient {
               if (event.positionComponent() != null) {
                 newEntity.add(event.positionComponent());
               }
-              PuzzleNetworkSync.ensureTextures(event.metadata());
-              KeypadSync.apply(newEntity, event.metadata());
+              PuzzleNetworkSync.ensureTextures(LegacyMetadata.metadata(event));
+              KeypadSync.apply(newEntity, LegacyMetadata.metadata(event));
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
               }
               if (event.shaderComponent() != null) {
                 newEntity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
               }
-              SystemRecoveryComponentSync.applyEntityMetadata(newEntity, event.metadata());
+              SystemRecoveryComponentSync.applyEntityMetadata(
+                  newEntity, LegacyMetadata.metadata(event));
               AutoSaveIndicator.acceptRevision(
-                  event.metadata().get(SystemRecoveryEntitySpawnStrategy.METADATA_SAVE_REVISION));
-              SystemCoreVisualSync.applyAlarm(event.metadata());
-              SystemCoreVisualSync.applyCompletionMetadata(newEntity, event.metadata());
+                  LegacyMetadata.metadata(event)
+                      .get(SystemRecoveryEntitySpawnStrategy.METADATA_SAVE_REVISION));
+              SystemCoreVisualSync.applyAlarm(LegacyMetadata.metadata(event));
+              SystemCoreVisualSync.applyCompletionMetadata(
+                  newEntity, LegacyMetadata.metadata(event));
               Game.add(newEntity);
               if (ctx != null) {
                 ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));
@@ -129,7 +133,7 @@ public final class SystemRecoveryClient {
     if (event.shaderComponent() != null) {
       hero.add(ShaderComponentCodec.fromState(event.shaderComponent()));
     }
-    applyCollideMetadata(hero, event.metadata());
+    applyCollideMetadata(hero, LegacyMetadata.metadata(event));
     Game.add(hero);
     return true;
   }

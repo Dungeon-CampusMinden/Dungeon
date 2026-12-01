@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import engine.Entity;
 import engine.Game;
 import engine.components.PositionComponent;
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.LevelState;
@@ -56,7 +57,7 @@ public class LastHourSnapshotTranslatorTest {
     assertTrue(spawnEvent.drawInfo() == null);
 
     CollideComponent mappedCollider =
-        LastHourSnapshotTranslator.collideComponentFromMetadata(spawnEvent.metadata())
+        LastHourSnapshotTranslator.collideComponentFromMetadata(LegacyMetadata.metadata(spawnEvent))
             .orElseThrow();
     assertFalse(mappedCollider.isSolid());
     assertEquals(2f, mappedCollider.collider().width(), DELTA);
@@ -93,7 +94,7 @@ public class LastHourSnapshotTranslatorTest {
 
     CollideComponent mappedCollider =
         LastHourSnapshotTranslator.collideComponentFromMetadata(
-                entityState.metadata().orElseThrow())
+                LegacyMetadata.metadata(entityState).orElseThrow())
             .orElseThrow();
     assertEquals(3f, mappedCollider.collider().width(), DELTA);
     assertEquals(2f, mappedCollider.collider().height(), DELTA);
@@ -132,7 +133,7 @@ public class LastHourSnapshotTranslatorTest {
                     .entityId(entity.id())
                     .position(new Point(10f, 11f))
                     .scale(Vector2.of(1.1f, 0.9f))
-                    .metadata(metadata)
+                    .attributes(LegacyMetadata.attributes(metadata))
                     .build()),
             new LevelState(Set.of()));
 

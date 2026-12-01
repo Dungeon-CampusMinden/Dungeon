@@ -2,6 +2,7 @@ package rooms.lasthour.network;
 
 import engine.Entity;
 import engine.components.PositionComponent;
+import engine.network.codec.LegacyMetadata;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.config.EntitySpawnStrategy;
 import engine.network.messages.s2c.EntitySpawnEvent;
@@ -112,7 +113,6 @@ public final class LastHourEntitySpawnStrategy implements EntitySpawnStrategy {
   public Optional<EntitySpawnEvent> buildSpawnEvent(Entity entity) {
     Optional<EntitySpawnEvent> defaultSpawn = delegate.buildSpawnEvent(entity);
     Map<String, String> metadata = new HashMap<>();
-    defaultSpawn.ifPresent(spawnEvent -> metadata.putAll(spawnEvent.metadata()));
 
     entity
         .fetch(ComputerStateComponent.class)
@@ -141,7 +141,7 @@ public final class LastHourEntitySpawnStrategy implements EntitySpawnStrategy {
               .playerComponent(base.playerComponent())
               .characterClassId(base.characterClassId())
               .shaderComponent(base.shaderComponent())
-              .metadata(metadata)
+              .attributes(LegacyMetadata.merge(base.attributes(), metadata))
               .build());
     }
 
@@ -157,7 +157,7 @@ public final class LastHourEntitySpawnStrategy implements EntitySpawnStrategy {
         EntitySpawnEvent.builder()
             .entityId(entity.id())
             .positionComponent(entity.fetch(PositionComponent.class).orElse(null))
-            .metadata(metadata)
+            .attributes(LegacyMetadata.attributes(metadata))
             .build());
   }
 

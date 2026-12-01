@@ -6,6 +6,7 @@ import engine.components.DrawComponent;
 import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
 import engine.level.elements.tile.DoorTile;
+import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.messages.c2s.RequestEntitySpawn;
@@ -151,7 +152,7 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
           if (e.isPresent(InteractionComponent.class)) {
             metadata.put(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE, "true");
           }
-          if (!metadata.isEmpty()) builder.metadata(metadata);
+          builder.attributes(LegacyMetadata.attributes(metadata));
           e.fetch(ShaderComponent.class)
               .map(ShaderComponentCodec::toState)
               .ifPresent(builder::shaderComponent);
@@ -202,7 +203,7 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
 
             Entity entity = targetEntity.get();
             snap.entityName().ifPresent(entity::name);
-            Map<String, String> metadata = snap.metadata().orElse(Map.of());
+            Map<String, String> metadata = LegacyMetadata.metadata(snap).orElse(Map.of());
             PuzzleNetworkSync.ensureTextures(metadata);
             if ("true".equals(metadata.get(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE))
                 && !entity.isPresent(InteractionComponent.class)) {

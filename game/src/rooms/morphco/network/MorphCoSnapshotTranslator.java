@@ -8,6 +8,7 @@ import engine.components.PositionComponent;
 import engine.network.DefaultSnapshotTranslator;
 import engine.network.MessageDispatcher;
 import engine.network.SnapshotTranslator;
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
 import feature.collision.CollideSync;
@@ -80,20 +81,17 @@ public final class MorphCoSnapshotTranslator implements SnapshotTranslator {
   public void applySnapshot(SnapshotMessage snapshot, MessageDispatcher dispatcher) {
     delegate.applySnapshot(snapshot, dispatcher);
     for (EntityState state : snapshot.entities()) {
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .flatMap(COLLIDE_SYNC::fromMetadata)
           .ifPresent(collider ->
               Game.findEntityById(state.entityId())
                   .ifPresent(entity -> COLLIDE_SYNC.apply(entity, collider)));
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get(RANGE_KEY))
           .ifPresent(value ->
               Game.findEntityById(state.entityId())
                   .ifPresent(entity -> applyInteractionRange(entity, Float.parseFloat(value))));
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get(STOPWATCH_KEY))
           .ifPresent(value -> {
             WorldTimerComponent received = WorldTimerComponent.stopwatch(Long.parseLong(value));
@@ -102,8 +100,7 @@ public final class MorphCoSnapshotTranslator implements SnapshotTranslator {
                     entity.fetch(WorldTimerComponent.class).filter(received::equals).isEmpty())
                 .ifPresent(entity -> entity.add(received));
           });
-      state
-          .metadata()
+      LegacyMetadata.metadata(state)
           .map(metadata -> metadata.get(INTRO_SEEN_KEY))
           .filter(Boolean::parseBoolean)
           .ifPresent(value ->
@@ -142,10 +139,7 @@ public final class MorphCoSnapshotTranslator implements SnapshotTranslator {
     baseState.tintColor().ifPresent(builder::tintColor);
     baseState.inventory().ifPresent(builder::inventorySlots);
     baseState.shaderComponent().ifPresent(builder::shaderComponent);
-    Map<String, String> merged = new HashMap<>();
-    baseState.metadata().ifPresent(merged::putAll);
-    merged.putAll(metadata);
-    builder.metadata(merged);
+    builder.attributes(LegacyMetadata.merge(baseState.attributes(), metadata));
     return builder.build();
   }
 }

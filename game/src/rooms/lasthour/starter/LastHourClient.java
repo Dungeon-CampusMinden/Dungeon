@@ -9,6 +9,7 @@ import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
 import engine.game.PreRunConfiguration;
 import engine.network.ConnectionListener;
+import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.utils.Tuple;
@@ -120,25 +121,28 @@ public final class LastHourClient {
               if (event.positionComponent() != null) {
                 newEntity.add(event.positionComponent());
               }
-              PuzzleNetworkSync.ensureTextures(event.metadata());
-              KeypadSync.apply(newEntity, event.metadata());
-              ensurePuzzlePieceTextures(event.metadata());
+              PuzzleNetworkSync.ensureTextures(LegacyMetadata.metadata(event));
+              KeypadSync.apply(newEntity, LegacyMetadata.metadata(event));
+              ensurePuzzlePieceTextures(LegacyMetadata.metadata(event));
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
               }
               AutoSaveIndicator.acceptRevision(
-                  event.metadata().get(LastHourEntitySpawnStrategy.METADATA_SAVE_REVISION));
+                  LegacyMetadata.metadata(event)
+                      .get(LastHourEntitySpawnStrategy.METADATA_SAVE_REVISION));
               if (event.shaderComponent() != null) {
                 newEntity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
               }
-              if (event.metadata().containsKey(LastHourEntitySpawnStrategy.METADATA_INTERACTABLE)) {
+              if (LegacyMetadata.metadata(event)
+                  .containsKey(LastHourEntitySpawnStrategy.METADATA_INTERACTABLE)) {
                 newEntity.add(new InteractionComponent());
               }
-              LastHourSnapshotTranslator.computerStateFromMetadata(event.metadata())
+              LastHourSnapshotTranslator.computerStateFromMetadata(LegacyMetadata.metadata(event))
                   .ifPresent(newEntity::add);
-              LastHourSnapshotTranslator.worldTimerStateFromMetadata(event.metadata())
+              LastHourSnapshotTranslator.worldTimerStateFromMetadata(LegacyMetadata.metadata(event))
                   .ifPresent(newEntity::add);
-              LastHourSnapshotTranslator.applyCollideMetadata(newEntity, event.metadata());
+              LastHourSnapshotTranslator.applyCollideMetadata(
+                  newEntity, LegacyMetadata.metadata(event));
               Game.add(newEntity);
               if (ctx != null) {
                 ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));
@@ -169,7 +173,7 @@ public final class LastHourClient {
     if (event.shaderComponent() != null) {
       hero.add(ShaderComponentCodec.fromState(event.shaderComponent()));
     }
-    LastHourSnapshotTranslator.applyCollideMetadata(hero, event.metadata());
+    LastHourSnapshotTranslator.applyCollideMetadata(hero, LegacyMetadata.metadata(event));
     Game.add(hero);
     return true;
   }

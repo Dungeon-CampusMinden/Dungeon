@@ -2,6 +2,7 @@ package rooms.systemRecovery.network;
 
 import engine.Entity;
 import engine.components.PositionComponent;
+import engine.network.codec.LegacyMetadata;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.config.EntitySpawnStrategy;
 import engine.network.messages.s2c.EntitySpawnEvent;
@@ -63,7 +64,6 @@ public final class SystemRecoveryEntitySpawnStrategy implements EntitySpawnStrat
   public Optional<EntitySpawnEvent> buildSpawnEvent(Entity entity) {
     Optional<EntitySpawnEvent> defaultSpawn = delegate.buildSpawnEvent(entity);
     Map<String, String> metadata = new HashMap<>();
-    defaultSpawn.ifPresent(spawnEvent -> metadata.putAll(spawnEvent.metadata()));
 
     entity
         .fetch(InteractionComponent.class)
@@ -106,7 +106,7 @@ public final class SystemRecoveryEntitySpawnStrategy implements EntitySpawnStrat
               .playerComponent(base.playerComponent())
               .characterClassId(base.characterClassId())
               .shaderComponent(base.shaderComponent())
-              .metadata(metadata)
+              .attributes(LegacyMetadata.merge(base.attributes(), metadata))
               .build());
     }
 
@@ -122,7 +122,7 @@ public final class SystemRecoveryEntitySpawnStrategy implements EntitySpawnStrat
         EntitySpawnEvent.builder()
             .entityId(entity.id())
             .positionComponent(entity.fetch(PositionComponent.class).orElse(null))
-            .metadata(metadata)
+            .attributes(LegacyMetadata.attributes(metadata))
             .build());
   }
 

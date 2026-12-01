@@ -1,5 +1,6 @@
 package escaperoom.foundation.multiplayer.bootstrap;
 
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import java.util.Map;
 
@@ -21,7 +22,7 @@ public final class BootstrapMarker {
     requireRoomInputSha256(roomInputSha256);
     return EntitySpawnEvent.builder()
         .entityId(entityId)
-        .metadata(Map.of(METADATA_KEY, roomInputSha256))
+        .attributes(LegacyMetadata.attributes(Map.of(METADATA_KEY, roomInputSha256)))
         .build();
   }
 
@@ -32,7 +33,7 @@ public final class BootstrapMarker {
    * @return true when the reserved key is present
    */
   public static boolean isMarker(final EntitySpawnEvent event) {
-    return event != null && event.metadata().containsKey(METADATA_KEY);
+    return event != null && LegacyMetadata.metadata(event).containsKey(METADATA_KEY);
   }
 
   /**
@@ -48,11 +49,11 @@ public final class BootstrapMarker {
         || event.playerComponent() != null
         || event.shaderComponent() != null
         || event.characterClassId() != 0
-        || event.metadata().size() != 1
-        || !event.metadata().containsKey(METADATA_KEY)) {
+        || LegacyMetadata.metadata(event).size() != 1
+        || !LegacyMetadata.metadata(event).containsKey(METADATA_KEY)) {
       throw new IllegalArgumentException("invalid Foundation bootstrap marker shape");
     }
-    return requireRoomInputSha256(event.metadata().get(METADATA_KEY));
+    return requireRoomInputSha256(LegacyMetadata.metadata(event).get(METADATA_KEY));
   }
 
   private static String requireRoomInputSha256(final String roomInputSha256) {

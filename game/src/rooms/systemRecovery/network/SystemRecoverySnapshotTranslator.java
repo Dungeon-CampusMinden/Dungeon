@@ -7,6 +7,7 @@ import engine.components.PositionComponent;
 import engine.network.DefaultSnapshotTranslator;
 import engine.network.MessageDispatcher;
 import engine.network.SnapshotTranslator;
+import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
 import feature.collision.CollideSync;
@@ -81,7 +82,7 @@ public final class SystemRecoverySnapshotTranslator implements SnapshotTranslato
     delegate.applySnapshot(snapshot, dispatcher);
 
     for (EntityState entityState : snapshot.entities()) {
-      Optional<Map<String, String>> metadata = entityState.metadata();
+      Optional<Map<String, String>> metadata = LegacyMetadata.metadata(entityState);
       if (metadata.isEmpty()) {
         continue;
       }
@@ -258,15 +259,13 @@ public final class SystemRecoverySnapshotTranslator implements SnapshotTranslato
     baseState.inventory().ifPresent(builder::inventorySlots);
     baseState.shaderComponent().ifPresent(builder::shaderComponent);
 
-    Map<String, String> mergedMetadata = new HashMap<>();
-    baseState.metadata().ifPresent(mergedMetadata::putAll);
-    mergedMetadata.putAll(metadata);
-    builder.metadata(mergedMetadata);
+    builder.attributes(LegacyMetadata.merge(baseState.attributes(), metadata));
     return builder.build();
   }
 
   private EntityState metadataOnlyState(Entity entity, Map<String, String> metadata) {
-    EntityState.Builder builder = EntityState.builder().entityId(entity.id()).metadata(metadata);
+    EntityState.Builder builder =
+        EntityState.builder().entityId(entity.id()).attributes(LegacyMetadata.attributes(metadata));
     if (entity.name() != null && !entity.name().isBlank()) {
       builder.entityName(entity.name());
     }
