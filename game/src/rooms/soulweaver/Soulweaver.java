@@ -13,6 +13,7 @@ import engine.network.server.CharacterSelection;
 import engine.tracking.TrackingConsentFeature;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
+import feature.collision.CollideSync;
 import feature.entities.CharacterClass;
 import feature.entities.HeroController;
 import feature.questlog.QuestLogUI;
@@ -29,7 +30,7 @@ import rooms.soulweaver.level.SoulweaverLevel;
 import rooms.soulweaver.level.SoulweaverMethods;
 import rooms.soulweaver.level.SoulweaverTablePrefab;
 import rooms.soulweaver.level.SoulweaverTerminal;
-import rooms.soulweaver.network.SoulweaverSnapshotTranslator;
+import rooms.soulweaver.network.SoulweaverStateSync;
 import rooms.soulweaver.save.SoulweaverSave;
 import rooms.soulweaver.state.SoulweaverPhase;
 import rooms.soulweaver.util.SoulweaverTranslator;
@@ -91,7 +92,7 @@ public final class Soulweaver {
             .characterClasses(CHARACTER_CLASSES)
             .maximumPlayers(2)
             .levels(Tuple.of(LEVEL_KEY, SoulweaverLevel.class))
-            .snapshotTranslator(new SoulweaverSnapshotTranslator())
+            .stateSyncs(new SoulweaverStateSync(), new CollideSync())
             .onFrame(HeroController::drainAndApplyInputs)
             .build();
 
