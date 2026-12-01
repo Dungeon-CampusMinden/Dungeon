@@ -16,6 +16,7 @@ import engine.tracking.TrackingConsentFeature;
 import engine.utils.NetworkUtils;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
+import feature.collision.CollideSync;
 import feature.components.Debugger;
 import feature.credits.CreditsFeature;
 import feature.emote.EmoteSystem;
@@ -46,10 +47,10 @@ import javax.swing.WindowConstants;
 import rooms.lasthour.level.LastHourLevel;
 import rooms.lasthour.level.LastHourLevelClient;
 import rooms.lasthour.level.LastHourPlayerStateSystem;
+import rooms.lasthour.modules.computer.ComputerFactory;
 import rooms.lasthour.modules.computer.ComputerStateSyncSystem;
 import rooms.lasthour.modules.usbstick.UsbStickItem;
-import rooms.lasthour.network.LastHourEntitySpawnStrategy;
-import rooms.lasthour.network.LastHourSnapshotTranslator;
+import rooms.lasthour.network.ComputerStateSync;
 import rooms.lasthour.save.LastHourLoad;
 import rooms.lasthour.save.LastHourSave;
 import rooms.lasthour.util.LastHourAchievements;
@@ -144,10 +145,10 @@ public class TheLastHour {
               CreditsFeature.register();
               SurveyFeature.register();
               UsbStickItem.ensureRegistration();
+              ComputerFactory.ensureRegistration();
               initLocalization();
             })
-            .snapshotTranslator(new LastHourSnapshotTranslator())
-            .entitySpawnStrategy(new LastHourEntitySpawnStrategy())
+            .stateSyncs(new ComputerStateSync(), new CollideSync())
             .onFrame(TheLastHour::onFrame)
             .build();
 

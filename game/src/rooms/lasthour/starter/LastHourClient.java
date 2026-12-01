@@ -3,46 +3,28 @@ package rooms.lasthour.starter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.Color;
-import engine.Entity;
 import engine.Game;
-import engine.components.PlayerComponent;
-import engine.components.PositionComponent;
 import engine.game.PreRunConfiguration;
 import engine.network.ConnectionListener;
-import engine.network.EntityStateSyncs;
-import engine.network.codec.LegacyMetadata;
-import engine.network.codec.ShaderComponentCodec;
-import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.utils.Tuple;
-import engine.utils.components.draw.DrawComponentFactory;
 import engine.utils.components.draw.TextureGenerator;
 import engine.utils.components.draw.TextureMap;
 import engine.utils.components.draw.shader.HueRemapShader;
 import engine.utils.components.draw.shader.ShaderList;
-import engine.utils.components.path.SimpleIPath;
 import engine.utils.settings.ClientSettings;
 import feature.components.Debugger;
 import feature.credits.CreditsFeature;
 import feature.entities.CharacterClass;
-import feature.entities.HeroBuilder;
 import feature.hud.AutoSaveIndicator;
 import feature.input.systems.ControlsDialogSystem;
-import feature.interaction.InteractionComponent;
-import feature.puzzle.PuzzleMaker;
 import feature.puzzle.PuzzlePieceItem;
-import feature.puzzle.PuzzleTextureGenerator;
 import feature.survey.SurveyFeature;
 import feature.systems.AttributeBarSystem;
-import feature.systems.PositionSync;
 import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 import rooms.lasthour.level.LastHourLevel;
 import rooms.lasthour.modules.computer.ComputerFactory;
 import rooms.lasthour.modules.computer.ComputerStateSyncSystem;
 import rooms.lasthour.modules.usbstick.UsbStickItem;
-import rooms.lasthour.network.LastHourEntitySpawnStrategy;
-import rooms.lasthour.network.LastHourSnapshotTranslator;
 import rooms.lasthour.util.LastHourAchievements;
 import rooms.lasthour.util.translation.TranslationKey;
 
@@ -63,7 +45,6 @@ public final class LastHourClient {
   /** In-loop client setup (entity spawn handler, systems, connection listener). */
   public static void clientSetup() {
     AutoSaveIndicator.reset();
-    registerEntitySpawnHandler();
     LastHourLevel.ensureClientPuzzles();
     Game.add(new ControlsDialogSystem(() -> TranslationKey.PostIntroDialogText2));
     if (TheLastHour.DEBUG_MODE) {
@@ -93,134 +74,6 @@ public final class LastHourClient {
     ComputerFactory.ensureRegistration();
     CreditsFeature.register();
     SurveyFeature.register();
-  }
-
-  /**
-   * Registers a custom spawn handler that supports metadata-only Last Hour entities and collider
-   * synchronization.
-   */
-  private static void registerEntitySpawnHandler() {
-    Game.network()
-        .messageDispatcher()
-        .registerHandler(
-            EntitySpawnEvent.class,
-            (ctx, event) -> {
-              if (Game.levelEntities().anyMatch(e -> e.id() == event.entityId())) {
-                return;
-              }
-
-              if (event.playerComponent() != null) {
-                if (spawnPlayer(event) && ctx != null) {
-                  ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));
-                }
-                return;
-              }
-
-              Entity newEntity = new Entity(event.entityId());
-              if (event.positionComponent() != null) {
-                newEntity.add(event.positionComponent());
-              }
-              EntityStateSyncs.prepare(event.attributes());
-              ensurePuzzlePieceTextures(LegacyMetadata.metadata(event));
-              if (event.drawInfo() != null) {
-                newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
-              }
-              AutoSaveIndicator.acceptRevision(
-                  LegacyMetadata.metadata(event)
-                      .get(LastHourEntitySpawnStrategy.METADATA_SAVE_REVISION));
-              if (event.shaderComponent() != null) {
-                newEntity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
-              }
-              if (LegacyMetadata.metadata(event)
-                  .containsKey(LastHourEntitySpawnStrategy.METADATA_INTERACTABLE)) {
-                newEntity.add(new InteractionComponent());
-              }
-              LastHourSnapshotTranslator.computerStateFromMetadata(LegacyMetadata.metadata(event))
-                  .ifPresent(newEntity::add);
-              LastHourSnapshotTranslator.worldTimerStateFromMetadata(LegacyMetadata.metadata(event))
-                  .ifPresent(newEntity::add);
-              LastHourSnapshotTranslator.applyCollideMetadata(
-                  newEntity, LegacyMetadata.metadata(event));
-              EntityStateSyncs.apply(newEntity, event.attributes());
-              Game.add(newEntity);
-              if (ctx != null) {
-                ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));
-              }
-            });
-  }
-
-  private static boolean spawnPlayer(EntitySpawnEvent event) {
-    PlayerComponent playerComponent = event.playerComponent();
-    if (playerComponent == null) {
-      return false;
-    }
-
-    boolean alreadyGotAHero = Game.player().isPresent();
-    boolean isLocal = Objects.equals(playerComponent.playerName(), PreRunConfiguration.username());
-    if (alreadyGotAHero && isLocal) {
-      return false;
-    }
-
-    Entity hero =
-        HeroBuilder.builder()
-            .id(event.entityId())
-            .characterClass(CharacterClass.fromByteId(event.characterClassId()))
-            .isLocalPlayer(isLocal)
-            .username(playerComponent.playerName())
-            .build();
-    applySpawnPosition(hero, event.positionComponent());
-    if (event.shaderComponent() != null) {
-      hero.add(ShaderComponentCodec.fromState(event.shaderComponent()));
-    }
-    LastHourSnapshotTranslator.applyCollideMetadata(hero, LegacyMetadata.metadata(event));
-    Game.add(hero);
-    return true;
-  }
-
-  private static void applySpawnPosition(Entity entity, PositionComponent positionComponent) {
-    if (positionComponent == null) {
-      return;
-    }
-
-    entity
-        .fetch(PositionComponent.class)
-        .ifPresent(existingPosition -> {
-          existingPosition.position(positionComponent.position());
-          existingPosition.viewDirection(positionComponent.viewDirection());
-          existingPosition.rotation(positionComponent.rotation());
-          existingPosition.scale(positionComponent.scale());
-          PositionSync.syncPosition(entity);
-        });
-  }
-
-  /**
-   * If the spawn event represents a puzzle piece world item, materializes the parent puzzle locally
-   * (so {@link feature.puzzle.PuzzleDialog} can look it up later) and generates the
-   * {@code @gen/puzzle/<id>/<idx>.png} textures so the draw component built right after this call
-   * resolves to the correct image fragment.
-   *
-   * @param metadata the spawn event metadata
-   */
-  private static void ensurePuzzlePieceTextures(Map<String, String> metadata) {
-    if (metadata == null) return;
-    String puzzleId = metadata.get(LastHourEntitySpawnStrategy.METADATA_PUZZLE_PIECE_ID);
-    if (puzzleId == null) return;
-    String imagePath = metadata.get(LastHourEntitySpawnStrategy.METADATA_PUZZLE_PIECE_IMAGE);
-    String pieceCount = metadata.get(LastHourEntitySpawnStrategy.METADATA_PUZZLE_PIECE_COUNT);
-    String seed = metadata.get(LastHourEntitySpawnStrategy.METADATA_PUZZLE_PIECE_SEED);
-    if (imagePath == null || pieceCount == null || seed == null) return;
-    try {
-      var puzzle =
-          PuzzleMaker.ensurePuzzle(
-              puzzleId,
-              new SimpleIPath(imagePath),
-              Integer.parseInt(pieceCount),
-              Long.parseLong(seed));
-      PuzzleTextureGenerator.ensureRegistered(puzzle);
-    } catch (RuntimeException ignored) {
-      // Best-effort: if anything goes wrong, fall through to the default texture loading
-      // and let it fail loudly (the resulting visible error is clearer than a partial spawn).
-    }
   }
 
   private static final List<Tuple<String, Color>> USB_TEXTURES =
