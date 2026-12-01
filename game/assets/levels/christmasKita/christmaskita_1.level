@@ -295,12 +295,12 @@
       "properties": {
         "region": {
           "bottomLeft": {
-            "x": 1.0,
+            "x": 0.0,
             "y": 23.0
           },
           "topRight": {
-            "x": 56.0,
-            "y": 30.0
+            "x": 57.0,
+            "y": 31.0
           }
         },
         "designLabel": "ICE"
@@ -1988,7 +1988,7 @@
       "type": "image-puzzle",
       "group": "garten",
       "properties": {
-        "image": "images/lasthour.png",
+        "image": "rooms/morphCo/art/picture_marmot_large.png",
         "pieceItemName": "Bildstück",
         "pieceItemDescription": "Ein Stück eines Fotos. Benutze es, um es mit anderen Stücken zusammenzusetzen.",
         "hintItemName": "Foto: Hüttenbau",
