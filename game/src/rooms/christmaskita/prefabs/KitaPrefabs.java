@@ -8,8 +8,12 @@ import feature.hud.UIUtils;
 import feature.inventory.Item;
 import feature.inventory.items.HintItem;
 import feature.prefabs.ItemArtifact;
+import feature.prefabs.PrefabCreationContext;
+import feature.prefabs.PrefabInstance;
+import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabRegistry;
+import feature.prefabs.PrefabWiring;
 import feature.puzzle.PuzzlePieceItem;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +41,7 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new BookshelfPrefab(), BookshelfPrefab::new);
     PrefabRegistry.register(new PlayScenePrefab(), PlayScenePrefab::new);
     PrefabRegistry.register(new RhymeRiddlePrefab(), RhymeRiddlePrefab::new);
+    PrefabRegistry.register(new WichtelPrankPrefab(), WichtelPrankPrefab::new);
   }
 
   /**
@@ -65,6 +70,20 @@ public final class KitaPrefabs {
               .visibleWhen(values -> count.get(values) >= number));
     }
     return List.copyOf(entries);
+  }
+
+  /**
+   * Checks whether an event of an instance is linked to anything, e.g. to wait for a prank after a
+   * wrong answer instead of asking again right away.
+   *
+   * @param context creation context of the instance
+   * @param instance the instance
+   * @param event the event
+   * @return true if at least one link starts at the event
+   */
+  static boolean linked(PrefabCreationContext context, PrefabInstance instance, PrefabPort event) {
+    return !PrefabWiring.outgoing(context.level().activePrefabs(), instance.name(), event.key())
+        .isEmpty();
   }
 
   /**

@@ -193,17 +193,19 @@ public final class MemoryPrefab extends Prefab {
     }
     Collections.shuffle(deck, new Random());
     int columns = deck.size() <= 12 ? 4 : 6;
-    float left = (KitaCanvases.WIDTH - columns * 100f) / 2f;
+    float left = (KitaCanvasNodes.BOARD_WIDTH - columns * 104f + 16f) / 2f;
 
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
-        KitaCanvasNodes.info(
-            solved ? value(instance, SOLVED_TEXT) : "Finde alle Paare!", 40f, 24f, 820f));
+        KitaCanvasNodes.BoardNode.of(
+            KitaCanvasNodes.Style.MEMORY,
+            "Finde alle Paare!",
+            solved ? value(instance, SOLVED_TEXT) : "Zwei Karten aufdecken, Paare merken."));
     for (int index = 0; index < deck.size(); index++) {
       int pair = deck.get(index);
       nodes.add(
           KitaCanvasNodes.CardNode.of(index, pair, value(instance, IMAGES.get(pair)), solved)
-              .position(left + (index % columns) * 100f, 430f - (index / columns) * 100f));
+              .position(left + (index % columns) * 104f, 350f - (index / columns) * 104f));
     }
     return nodes;
   }
