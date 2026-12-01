@@ -9,6 +9,7 @@ import engine.network.codec.Attributes;
 import engine.utils.components.draw.shader.EnergyFillShader;
 import engine.utils.components.draw.shader.OutlineShader;
 import java.util.List;
+import java.util.stream.Stream;
 import rooms.systemRecovery.entities.EnergyEntityFactory;
 import rooms.systemRecovery.level.SystemRecoveryLevel;
 
@@ -57,8 +58,13 @@ public final class ManualSortVisualSync implements EntityStateSync {
     lastLeftEntity = leftEntityId;
     lastRightEntity = rightEntityId;
     lastDisplayEntity = display.id();
-    // A display spawned before its crystals applies again once they are there.
-    initialized = !crystals.isEmpty();
+    // A state that names entities the client does not have yet is not remembered, so the display's
+    // next state applies again: on its next change or the next full snapshot.
+    initialized =
+        !crystals.isEmpty()
+            && Stream.of(leftEntityId, rightEntityId)
+                .filter(id -> id >= 0)
+                .allMatch(id -> Game.findEntityById(id).isPresent());
   }
 
   private void clear() {

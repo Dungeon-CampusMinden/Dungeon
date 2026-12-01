@@ -85,7 +85,8 @@ public final class ConveyorSortVisualSync implements EntityStateSync {
     lastLeftPackage = leftPackageId;
     lastRightPackage = rightPackageId;
     lastScanner = scannerId;
-    // A machine spawned before its packages applies again once they are there.
+    // A state that names entities the client does not have yet is not remembered, so the machine's
+    // next state applies again: on its next change or the next full snapshot.
     boolean resolved =
         Stream.concat(
                 packages.keySet().stream(), Stream.of(leftPackageId, rightPackageId, scannerId))

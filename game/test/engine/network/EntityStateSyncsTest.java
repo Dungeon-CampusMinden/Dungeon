@@ -53,6 +53,24 @@ class EntityStateSyncsTest {
     assertEquals("set", event.attributes().require(MARK));
   }
 
+  /** A sync that throws does not keep the syncs after it from writing. */
+  @Test
+  void failingSyncLeavesTheOthersUnaffected() {
+    EntityStateSync failing =
+        new EntityStateSync() {
+          @Override
+          public void write(Entity entity, Attributes.Builder state) {
+            throw new IllegalStateException("broken");
+          }
+
+          @Override
+          public void apply(Entity entity, Attributes state) {}
+        };
+    EntityStateSyncs.use(List.of(failing, CLAIMING));
+
+    assertEquals("set", EntityStateSyncs.write(new Entity("claimed")).require(MARK));
+  }
+
   /** Written state alone, such as an interaction, does not replicate an entity. */
   @Test
   void unclaimedEntityWithoutDrawComponentStaysOnTheServer() {

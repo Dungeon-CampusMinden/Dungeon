@@ -14,7 +14,8 @@ import engine.network.codec.Attributes;
  * set. On spawn that is before the entity joins the game; other entities of the same spawn batch
  * may still be missing. A snapshot applies its states once every entity in it has its name and
  * position; a delta applies only the entities it changes. A sync writes nothing for entities it
- * does not handle and leaves an entity unchanged when its keys are missing.
+ * does not handle. What missing keys mean on the client is the sync's choice: most leave the entity
+ * unchanged, the interaction sync removes the interaction the server no longer has.
  */
 public interface EntityStateSync {
 

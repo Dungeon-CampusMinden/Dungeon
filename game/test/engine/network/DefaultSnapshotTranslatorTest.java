@@ -6,12 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import engine.Entity;
 import engine.Game;
 import engine.game.PreRunConfiguration;
+import engine.network.codec.Attributes;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.LevelState;
 import engine.network.messages.s2c.SnapshotMessage;
 import feature.components.InventoryComponent;
 import feature.inventory.Item;
 import feature.inventory.items.ItemKey;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
@@ -28,6 +30,7 @@ public class DefaultSnapshotTranslatorTest {
     Game.currentLevel(null);
     PreRunConfiguration.multiplayerEnabled(false);
     PreRunConfiguration.isNetworkServer(true);
+    EntityStateSyncs.use(List.of());
   }
 
   /** Verifies snapshot inventory apply grows too-small existing inventory components. */
@@ -54,6 +57,45 @@ public class DefaultSnapshotTranslatorTest {
     assertEquals(3, inventory.items().length);
     assertInstanceOf(ItemKey.class, inventory.get(2).orElseThrow());
     assertEquals(1, inventory.count(ItemKey.class));
+  }
+
+  /** A sync may read another entity of the snapshot: syncs apply once every entity has its name. */
+  @Test
+  public void applySnapshotRunsSyncsAfterEveryEntityHasItsName() {
+    Attributes.Key<Integer> partner = Attributes.Key.of("partner", Integer.class);
+    List<String> seenNames = new ArrayList<>();
+    EntityStateSyncs.use(
+        List.of(
+            new EntityStateSync() {
+              @Override
+              public void write(Entity entity, Attributes.Builder state) {}
+
+              @Override
+              public void apply(Entity entity, Attributes state) {
+                state
+                    .find(partner)
+                    .flatMap(Game::findEntityById)
+                    .ifPresent(other -> seenNames.add(other.name()));
+              }
+            }));
+    Entity first = new Entity(1);
+    Entity second = new Entity(2);
+    Game.add(first);
+    Game.add(second);
+    SnapshotMessage snapshot =
+        new SnapshotMessage(
+            1,
+            List.of(
+                EntityState.builder()
+                    .entityId(1)
+                    .attributes(Attributes.builder().put(partner, 2).build())
+                    .build(),
+                EntityState.builder().entityId(2).entityName("named-later").build()),
+            new LevelState(Set.of()));
+
+    new DefaultSnapshotTranslator().applySnapshot(snapshot, new MessageDispatcher());
+
+    assertEquals(List.of("named-later"), seenNames);
   }
 
   /** Verifies the authoritative snapshot also shrinks a client inventory when required. */
