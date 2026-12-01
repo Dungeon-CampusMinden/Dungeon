@@ -2,7 +2,7 @@ package feature.canvas;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.InvalidProtocolBufferException;
-import engine.network.codec.DialogValueCodec;
+import engine.network.codec.CustomValueCodec;
 import engine.network.proto.common.CanvasNodeOrigin;
 import engine.network.proto.common.CanvasNodeState;
 import java.io.IOException;
@@ -12,13 +12,12 @@ import java.io.IOException;
  * Equal snapshots encode to equal bytes.
  *
  * <p>This is what lets the server hand its current default node set to the client when a canvas
- * dialog is opened. The codec is registered as a built-in in {@link
- * engine.network.codec.DialogValueCodecRegistry}, so it is available on both sides before any
- * dialog message is decoded.
+ * dialog is opened. The starter registers the codec, see {@link engine.game.AbstractStarter}, so it
+ * is available on both sides before any dialog message is decoded.
  */
-public final class CanvasSnapshotCodec implements DialogValueCodec<CanvasSnapshot> {
+public final class CanvasSnapshotCodec implements CustomValueCodec<CanvasSnapshot> {
 
-  /** Creates the codec; instantiated once by the codec registry. */
+  /** Creates the codec; instantiated once by the starter. */
   public CanvasSnapshotCodec() {}
 
   /** Stable wire discriminator; changing it breaks compatibility with older clients. */

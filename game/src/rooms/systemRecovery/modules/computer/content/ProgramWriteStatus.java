@@ -7,12 +7,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import engine.Game;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.sound.SoundSpec;
 import engine.utils.Scene2dElementFactory;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogFeedbackFingerprint;
 import java.util.Objects;
+import rooms.systemRecovery.modules.computer.ComputerFeedback;
 import rooms.systemRecovery.util.SystemRecoveryText;
 
 /** Shared client-side status display for the two programmable System Recovery chips. */
@@ -30,7 +30,7 @@ final class ProgramWriteStatus extends Table {
   private final com.badlogic.gdx.scenes.scene2d.utils.Drawable successFill;
   private final com.badlogic.gdx.scenes.scene2d.utils.Drawable failureFill;
   private String submittedFingerprint;
-  private DialogFeedbackMessage pendingFeedback;
+  private ComputerFeedback pendingFeedback;
   private Runnable successAction = () -> {};
   private boolean minimumDisplayElapsed;
   private boolean playSoundForRequest = true;
@@ -91,12 +91,9 @@ final class ProgramWriteStatus extends Table {
    * @param serverFeedback authoritative write result
    * @param onSuccess action to run after a successful write animation
    */
-  void apply(DialogFeedbackMessage serverFeedback, Runnable onSuccess) {
+  void apply(ComputerFeedback serverFeedback, Runnable onSuccess) {
     Objects.requireNonNull(serverFeedback, "serverFeedback");
-    if (!serverFeedback.sourceFingerprint().isEmpty()
-        && !serverFeedback.sourceFingerprint().equals(submittedFingerprint)) {
-      return;
-    }
+    if (!serverFeedback.sourceFingerprint().equals(submittedFingerprint)) return;
     pendingFeedback = serverFeedback;
     successAction = onSuccess == null ? () -> {} : onSuccess;
     applyPendingFeedback();
@@ -105,7 +102,7 @@ final class ProgramWriteStatus extends Table {
   private void applyPendingFeedback() {
     if (!minimumDisplayElapsed || pendingFeedback == null) return;
 
-    DialogFeedbackMessage result = pendingFeedback;
+    ComputerFeedback result = pendingFeedback;
     pendingFeedback = null;
     progress.clearActions();
     progress.setValue(1f);

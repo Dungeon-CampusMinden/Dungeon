@@ -7,28 +7,27 @@ import engine.Game;
 import engine.input.ActionId;
 import engine.input.ContextSpec;
 import engine.input.UiActions;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import feature.hud.dialogs.DialogCallbackResolver;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFeedbackReceiver;
 import java.util.List;
-import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 /**
  * The client side of a phone dialog: how many digits fit, the lines on the note of important
- * extensions, the dialing itself and what the lines answer.
+ * extensions, the dialing itself and what the server answers.
  *
  * <p>A dialog of a phone takes up to {@link #maxDigits()} digits and hands the confirmed number to
- * {@link #dial(String)}, which sends it to the server and tells right away whether a line answers.
- * The dialog receives the line's answer as {@link DialogFeedbackReceiver} and reads it with {@link
- * #answer(DialogFeedbackMessage)}; a yes to a question goes back with {@link #yes()}. {@link
- * PhoneUI} is the engine's look; a room replaces it by registering a builder of its own for {@link
- * feature.hud.dialogs.DialogType.DefaultTypes#PHONE} with {@link
- * feature.hud.dialogs.DialogFactory#register}.
+ * {@link #dial(String)}, which sends it to the server. Only the server knows which numbers reach a
+ * line. The dialog receives its answer as {@link DialogFeedbackReceiver} and reads it with {@link
+ * #answer(Attributes)}: what the line says, or that there is no connection. A yes to a question
+ * goes back with {@link #yes()}. {@link PhoneUI} is the engine's look; a room replaces it by
+ * registering a builder of its own for {@link feature.hud.dialogs.DialogType.DefaultTypes#PHONE}
+ * with {@link feature.hud.dialogs.DialogFactory#register}.
  *
  * <p>Every phone dialog takes its keys through the input context {@link #INPUT}; a look reacts to
  * them with {@link feature.hud.UIUtils#onUiAction}.
@@ -70,7 +69,6 @@ public final class Dialer {
               .toArray(ActionId[]::new));
 
   private final int maxDigits;
-  private final Set<String> numbers;
   private final List<PhoneLine> note;
   private final Consumer<DialogResponseMessage.Payload> server;
   private final Consumer<DialogResponseMessage.Payload> yes;
@@ -79,11 +77,10 @@ public final class Dialer {
    * Creates the dialer of a phone dialog that {@link PhoneFactory#use(engine.Entity,
    * engine.Entity)} opened.
    *
-   * @param context the dialog context with the numbers and the note of the phone
+   * @param context the dialog context with the note of the phone
    */
   public Dialer(DialogContext context) {
     maxDigits = context.require(PhoneFactory.DIGITS, Integer.class);
-    numbers = Set.of(context.require(PhoneFactory.NUMBERS, String[].class));
     String[] names = context.require(PhoneFactory.NOTE_NAMES, String[].class);
     String[] noteNumbers = context.require(PhoneFactory.NOTE_NUMBERS, String[].class);
     note =
@@ -95,14 +92,22 @@ public final class Dialer {
   }
 
   /**
-   * Reads what a line answered, in the language of this client.
+   * Reads what the server answered to a dialed number, in the language of this client.
    *
    * @param feedback the feedback the server sent to the dialog
-   * @return the answer of the line
+   * @return the answer
    */
-  public static Answer answer(DialogFeedbackMessage feedback) {
-    String text = Game.localization().getCurrentTranslator().translate(feedback.messageKey());
-    return new Answer(text, feedback.targetTabKey().equals(PhoneFactory.ASK));
+  public static Answer answer(Attributes feedback) {
+    String text =
+        feedback
+            .find(PhoneFactory.ANSWER_TEXT)
+            .map(Game.localization().getCurrentTranslator()::translate)
+            .orElse("");
+    return new Answer(
+        feedback.require(PhoneFactory.ANSWER_NUMBER),
+        feedback.require(PhoneFactory.ANSWER_CONNECTED),
+        text,
+        feedback.find(PhoneFactory.ANSWER_ASKS).orElse(false));
   }
 
   /**
@@ -124,24 +129,13 @@ public final class Dialer {
   }
 
   /**
-   * Dials a number: sends it to the server, which lets the line answer in the dialog.
+   * Dials a number: sends it to the server, which answers in the dialog with what the line says or
+   * with "no connection".
    *
    * @param number the confirmed digits
-   * @return whether a line answers under the number; otherwise there is no connection
    */
-  public boolean dial(String number) {
+  public void dial(String number) {
     server.accept(new DialogResponseMessage.StringValue(number));
-    return connects(number);
-  }
-
-  /**
-   * Returns whether a line answers under a number, without dialing it.
-   *
-   * @param number the confirmed digits
-   * @return whether {@link #dial(String)} would reach a line
-   */
-  public boolean connects(String number) {
-    return numbers.contains(number);
   }
 
   /** Answers yes to the question a line asked; a no needs no answer. */
@@ -150,10 +144,12 @@ public final class Dialer {
   }
 
   /**
-   * What a line answered.
+   * What the server answered to a dialed number.
    *
-   * @param text the announcement or the question
+   * @param number the dialed number; a dialog ignores the answer to an earlier number
+   * @param connected whether a line answered under the number; otherwise there is no connection
+   * @param text the announcement or the question of the line, empty without a connection
    * @param question whether the line waits for a yes
    */
-  public record Answer(String text, boolean question) {}
+  public record Answer(String number, boolean connected, String text, boolean question) {}
 }

@@ -26,24 +26,7 @@ message DialogShowMessage {
   bool can_be_closed = 4;
 
   // All dialog-specific data as typed attributes.
-  repeated DialogAttribute attributes = 5;
-}
-
-// A typed attribute for dialog data.
-message DialogAttribute {
-  string key = 1;
-  oneof value {
-    string string_value = 2;
-    int32 int_value = 3;
-    int64 long_value = 4;
-    float float_value = 5;
-    double double_value = 6;
-    bool bool_value = 7;
-    dungeon.common.StringList string_list = 8;
-    dungeon.common.IntList int_list = 9;
-    dungeon.common.CustomValue custom_value = 10;
-    dungeon.common.DialogChoiceOptionList choice_option_list = 11;
-  }
+  repeated dungeon.common.Attribute attributes = 5;
 }
 
 // Server-to-client: Close an open dialog.
@@ -53,21 +36,12 @@ message DialogCloseMessage {
   string dialog_id = 1;
 }
 
-// Server-to-client: Update a live dialog without reopening it.
+// Server-to-client: Reply to one player in a dialog that player has open.
 // Maps to: engine.network.messages.s2c.DialogFeedbackMessage
 message DialogFeedbackMessage {
-  // Unique identifier of the open dialog receiving the update.
+  // Unique identifier of the open dialog receiving the reply.
   string dialog_id = 1;
 
-  // Localization key resolved by the receiving client.
-  string message_key = 2;
-
-  // Whether the server accepted the submitted action.
-  bool successful = 3;
-
-  // Local tab key that should render the update, for example "terminal".
-  string target_tab_key = 4;
-
-  // Fingerprint of the submitted source used to ignore stale responses.
-  string source_fingerprint = 5;
+  // What the feature that owns the dialog tells it, under the feature's own keys.
+  repeated dungeon.common.Attribute attributes = 2;
 }

@@ -19,21 +19,21 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
 import engine.language.Translation;
-import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.codec.Attributes;
 import engine.utils.BaseContainerUI;
 import engine.utils.Cursors;
 import engine.utils.Scene2dElementFactory;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogFeedbackFingerprint;
 import feature.hud.dialogs.DialogFeedbackReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 
 /**
  * The engine's dialog of a phone: a display above the dial pad and, if the phone lists lines, the
  * note of important extensions beside it. The keys type into a {@link DigitEntry}; the digits can
- * also be typed, Enter dials, see {@link Dialer#INPUT}. The display shows whether a line answers;
- * what the line says appears below the dial pad, a question with a yes and a no button.
+ * also be typed, Enter dials, see {@link Dialer#INPUT}. The display shows the call until the server
+ * answers: no connection, or what the line says below the dial pad, a question with a yes and a no
+ * button.
  */
 public final class PhoneUI extends Table implements DialogFeedbackReceiver {
 
@@ -107,13 +107,16 @@ public final class PhoneUI extends Table implements DialogFeedbackReceiver {
   }
 
   @Override
-  public void applyFeedback(DialogFeedbackMessage message) {
+  public void applyFeedback(Attributes message) {
+    Dialer.Answer answer = Dialer.answer(message);
     // A late answer to an earlier number must not cover the current one.
-    if (!entry.answered()
-        || !message.sourceFingerprint().equals(DialogFeedbackFingerprint.of(entry.digits()))) {
+    if (!entry.answered() || !answer.number().equals(entry.digits())) return;
+    if (!answer.connected()) {
+      show(TRANSLATION.text("no_connection_short"), STOP);
+      feedback.setText(noConnection);
+      feedback.setColor(STOP);
       return;
     }
-    Dialer.Answer answer = Dialer.answer(message);
     show(entry.digits(), GO);
     feedback.setText(answer.text());
     feedback.setColor(INK);
@@ -202,12 +205,11 @@ public final class PhoneUI extends Table implements DialogFeedbackReceiver {
   }
 
   private void dial(String number) {
-    boolean connected = dialer.dial(number);
+    dialer.dial(number);
     // The display keeps the call until the next key, so OK cannot dial twice.
     entry.answer();
-    show(TRANSLATION.text(connected ? "calling" : "no_connection_short"), connected ? GO : STOP);
-    feedback.setText(connected ? "" : noConnection);
-    feedback.setColor(STOP);
+    show(TRANSLATION.text("calling"), GO);
+    feedback.setText("");
   }
 
   // A long number shrinks until it fits the screen.

@@ -85,8 +85,8 @@ public final class CablesPrefab extends Prefab {
       PrefabProperty.bool("shuffle", "Shuffle Sockets", true);
 
   /**
-   * Whether the puzzle stays solved; otherwise every opening starts with loose cables and raises
-   * {@link #ALL_CONNECTED} again when solved.
+   * Whether the puzzle stays solved; otherwise all cables hang loose again once it is solved, and
+   * it raises {@link #ALL_CONNECTED} again when solved again.
    */
   public static final PrefabProperty<Boolean> STAYS_SOLVED =
       PrefabProperty.bool("stays-solved", "Stays Solved", true);

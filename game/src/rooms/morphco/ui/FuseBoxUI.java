@@ -7,23 +7,28 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
+import engine.network.codec.Attributes;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogFeedbackReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.cables.CablePlugging;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
  * The opened fuse box in the control room, the Morph & Co. look of the cable dialog.
  *
  * <p>Loose cable ends hang out of the duct on the left, the sockets sit on the right in another
- * order. A cable end and its socket share label and color. Title and help come from the dialog
- * context. The plugging comes from the engine's {@link CablePlugging}, which also plays its sounds;
- * once every cable is in, the lamps of the box come on.
+ * order. A cable end and its socket share label and color: the room hands the colors of the jacks
+ * to the dialog as {@link MorphCoDialogs#FUSE_BOX_JACKS}, a hint the engine's puzzle does not give.
+ * Title and help come from the dialog context. The plugging comes from the engine's {@link
+ * CablePlugging}, which also plays its sounds and gets the server's answer to every plug; once
+ * every cable is in, the lamps of the box come on.
  */
-final class FuseBoxUI extends MorphCoConsoleUI {
+final class FuseBoxUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
 
   private static final float BOX_WIDTH = 880;
   private static final float MARGIN = 16;
@@ -41,6 +46,7 @@ final class FuseBoxUI extends MorphCoConsoleUI {
 
   private final Housing housing = area().addNode(new Housing());
   private final CablePlugging plugging;
+  private final List<Color> jacks;
   private final List<Plug> plugs = new ArrayList<>();
   private final List<Socket> sockets = new ArrayList<>();
 
@@ -48,7 +54,13 @@ final class FuseBoxUI extends MorphCoConsoleUI {
     super(context, CablePlugging.title(context), "", CablePlugging.help(context));
     // Sockets, lamps and sounds say whether a plug fits; the box shows no text for it.
     plugging = new CablePlugging(context, result -> {});
-    for (int index = 0; index < plugging.puzzle().sockets().size(); index++) {
+    // A cable puzzle without the hint has plain jacks.
+    jacks =
+        Arrays.stream(
+                context.find(MorphCoDialogs.FUSE_BOX_JACKS, String[].class).orElse(new String[0]))
+            .map(Color::valueOf)
+            .toList();
+    for (int index = 0; index < plugging.count(); index++) {
       sockets.add(area().addNode(new Socket(index)));
       plugs.add(area().addNode(new Plug(index)));
     }
@@ -63,6 +75,11 @@ final class FuseBoxUI extends MorphCoConsoleUI {
   static Group build(DialogContext context) {
     if (Game.isHeadless()) return new HeadlessDialogGroup();
     return new FuseBoxUI(context);
+  }
+
+  @Override
+  public void applyFeedback(Attributes feedback) {
+    plugging.applyFeedback(feedback);
   }
 
   private static float rowCenter(int row) {
@@ -151,10 +168,12 @@ final class FuseBoxUI extends MorphCoConsoleUI {
 
   /** A socket in the box, labelled with the part of the factory it supplies. */
   private final class Socket extends CablePlugging.Socket {
+    private final Color jack;
     private Label heading;
 
     private Socket(int index) {
       super(plugging, index, SOCKET_WIDTH, SOCKET_HEIGHT);
+      jack = index < jacks.size() ? jacks.get(index) : MorphCoUI.STEEL_DARK;
     }
 
     @Override
@@ -187,7 +206,7 @@ final class FuseBoxUI extends MorphCoConsoleUI {
       boolean lit = lit();
       MorphCoUI.plate(batch, MorphCoUI.STEEL, alpha, x, y, width(), height());
       // The jack: a ring in the color of its cable around the hole.
-      CanvasGraphics.fill(batch, cableColor(), alpha, x + 10, y + 8, 32, 32);
+      CanvasGraphics.fill(batch, jack, alpha, x + 10, y + 8, 32, 32);
       CanvasGraphics.fill(batch, MorphCoUI.INSET, alpha, x + 18, y + 16, 16, 16);
       CanvasGraphics.fill(batch, MorphCoUI.TAG, alpha, x + 50, y + 8, width() - 88, 32);
       CanvasGraphics.fill(batch, MorphCoUI.STEEL_DARK, alpha, x + width() - 32, y + 14, 20, 20);

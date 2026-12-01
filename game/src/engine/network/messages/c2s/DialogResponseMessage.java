@@ -69,7 +69,9 @@ public record DialogResponseMessage(String dialogId, String callbackKey, Payload
   /**
    * Marks all supported dialog response payload types.
    *
-   * <p>Implementations represent concrete values transferred with a dialog response callback.
+   * <p>Implementations represent concrete values transferred with a dialog response callback. A
+   * response carries one value: a response with several fields sends a record that implements this
+   * interface and has a {@link engine.network.codec.CustomValueCodec}.
    *
    * @see DialogResponseMessage
    */
@@ -184,7 +186,7 @@ public record DialogResponseMessage(String dialogId, String callbackKey, Payload
   }
 
   /**
-   * Wraps a custom value decoded by a {@link engine.network.codec.DialogValueCodec} that does not
+   * Wraps a custom value decoded by a {@link engine.network.codec.CustomValueCodec} that does not
    * directly implement {@link Payload}.
    *
    * <p>Use {@link #value()} and cast to the expected type.

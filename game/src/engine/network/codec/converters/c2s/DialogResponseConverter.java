@@ -1,16 +1,10 @@
 package engine.network.codec.converters.c2s;
 
-import com.google.protobuf.ByteString;
 import com.google.protobuf.Parser;
-import engine.network.codec.DialogValueCodec;
-import engine.network.codec.DialogValueCodecRegistry;
 import engine.network.codec.MessageConverter;
+import engine.network.codec.ValueCodec;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.proto.common.CustomValue;
-import engine.network.proto.common.IntList;
-import engine.network.proto.common.StringList;
 import java.io.Serializable;
-import java.util.Arrays;
 
 /** Converter for client-to-server dialog response messages. */
 public final class DialogResponseConverter
@@ -31,7 +25,7 @@ public final class DialogResponseConverter
             .setCallbackKey(callbackKey);
     DialogResponseMessage.Payload payload = message.payload();
     if (payload != null) {
-      setDialogPayload(builder, payload);
+      builder.setPayload(ValueCodec.toProto(value(payload)));
     }
     return builder.build();
   }
@@ -42,7 +36,10 @@ public final class DialogResponseConverter
     if (DIALOG_CLOSED_KEY.equals(callbackKey)) {
       callbackKey = null;
     }
-    DialogResponseMessage.Payload payload = parseDialogPayload(proto);
+    DialogResponseMessage.Payload payload =
+        ValueCodec.fromProtoWithArrays(proto.getPayload())
+            .map(DialogResponseConverter::payload)
+            .orElse(null);
     return new DialogResponseMessage(proto.getDialogId(), callbackKey, payload);
   }
 
@@ -66,81 +63,37 @@ public final class DialogResponseConverter
     return WIRE_TYPE_ID;
   }
 
-  private static void setDialogPayload(
-      engine.network.proto.c2s.DialogResponseMessage.Builder builder,
-      DialogResponseMessage.Payload payload) {
-    switch (payload) {
-      case DialogResponseMessage.StringValue(String value5) -> builder.setStringValue(value5);
-      case DialogResponseMessage.IntValue(int value4) -> builder.setIntValue(value4);
-      case DialogResponseMessage.LongValue(long value3) -> builder.setLongValue(value3);
-      case DialogResponseMessage.FloatValue(float value2) -> builder.setFloatValue(value2);
-      case DialogResponseMessage.DoubleValue(double value1) -> builder.setDoubleValue(value1);
-      case DialogResponseMessage.BoolValue(boolean value1) -> builder.setBoolValue(value1);
-      case DialogResponseMessage.StringList(String[] stringArray) ->
-          builder.setStringList(StringList.newBuilder().addAllValues(Arrays.asList(stringArray)));
-      case DialogResponseMessage.IntList(int[] intArray) -> {
-        IntList.Builder listBuilder = IntList.newBuilder();
-        for (int value : intArray) {
-          listBuilder.addValues(value);
-        }
-        builder.setIntList(listBuilder);
-      }
-      default -> {
-        if (payload instanceof Serializable serializablePayload) {
-          @SuppressWarnings("unchecked")
-          DialogValueCodec<Serializable> codec =
-              (DialogValueCodec<Serializable>)
-                  DialogValueCodecRegistry.global()
-                      .byType(payload.getClass())
-                      .orElseThrow(() ->
-                          new IllegalArgumentException(
-                              "Unsupported dialog response payload type: "
-                                  + payload.getClass().getName()
-                                  + ". Register a DialogValueCodec for this type."));
-          builder.setCustomValue(
-              CustomValue.newBuilder()
-                  .setTypeId(codec.typeId())
-                  .setData(ByteString.copyFrom(codec.encode(serializablePayload))));
-        } else {
-          throw new IllegalArgumentException(
-              "Unsupported dialog response payload type: "
-                  + payload.getClass().getName()
-                  + ". Register a DialogValueCodec for this type.");
-        }
-      }
-    }
+  // The value a built-in payload wraps; any other payload is itself a value with a codec.
+  private static Object value(DialogResponseMessage.Payload payload) {
+    return switch (payload) {
+      case DialogResponseMessage.StringValue(String value) -> value;
+      case DialogResponseMessage.IntValue(int value) -> value;
+      case DialogResponseMessage.LongValue(long value) -> value;
+      case DialogResponseMessage.FloatValue(float value) -> value;
+      case DialogResponseMessage.DoubleValue(double value) -> value;
+      case DialogResponseMessage.BoolValue(boolean value) -> value;
+      case DialogResponseMessage.StringList(String[] values) -> values;
+      case DialogResponseMessage.IntList(int[] values) -> values;
+      case DialogResponseMessage.CustomPayload(Serializable value) -> value;
+      default -> payload;
+    };
   }
 
-  private static DialogResponseMessage.Payload parseDialogPayload(
-      engine.network.proto.c2s.DialogResponseMessage proto) {
-    return switch (proto.getPayloadCase()) {
-      case STRING_VALUE -> new DialogResponseMessage.StringValue(proto.getStringValue());
-      case INT_VALUE -> new DialogResponseMessage.IntValue(proto.getIntValue());
-      case LONG_VALUE -> new DialogResponseMessage.LongValue(proto.getLongValue());
-      case FLOAT_VALUE -> new DialogResponseMessage.FloatValue(proto.getFloatValue());
-      case DOUBLE_VALUE -> new DialogResponseMessage.DoubleValue(proto.getDoubleValue());
-      case BOOL_VALUE -> new DialogResponseMessage.BoolValue(proto.getBoolValue());
-      case STRING_LIST ->
-          new DialogResponseMessage.StringList(
-              proto.getStringList().getValuesList().toArray(new String[0]));
-      case INT_LIST ->
-          new DialogResponseMessage.IntList(
-              proto.getIntList().getValuesList().stream().mapToInt(i -> i).toArray());
-      case CUSTOM_VALUE -> {
-        CustomValue custom = proto.getCustomValue();
-        DialogValueCodec<?> codec =
-            DialogValueCodecRegistry.global()
-                .byTypeId(custom.getTypeId())
-                .orElseThrow(() ->
-                    new IllegalArgumentException(
-                        "No DialogValueCodec registered for typeId '" + custom.getTypeId() + "'"));
-        Serializable decoded = codec.decode(custom.getData().toByteArray());
-        if (decoded instanceof DialogResponseMessage.Payload payload) {
-          yield payload;
-        }
-        yield new DialogResponseMessage.CustomPayload(decoded);
-      }
-      case PAYLOAD_NOT_SET -> null;
+  private static DialogResponseMessage.Payload payload(Object value) {
+    return switch (value) {
+      case String string -> new DialogResponseMessage.StringValue(string);
+      case Integer number -> new DialogResponseMessage.IntValue(number);
+      case Long number -> new DialogResponseMessage.LongValue(number);
+      case Float number -> new DialogResponseMessage.FloatValue(number);
+      case Double number -> new DialogResponseMessage.DoubleValue(number);
+      case Boolean flag -> new DialogResponseMessage.BoolValue(flag);
+      case String[] strings -> new DialogResponseMessage.StringList(strings);
+      case int[] ints -> new DialogResponseMessage.IntList(ints);
+      case DialogResponseMessage.Payload payload -> payload;
+      case Serializable custom -> new DialogResponseMessage.CustomPayload(custom);
+      default ->
+          throw new IllegalArgumentException(
+              "Unsupported dialog response payload type: " + value.getClass().getName());
     };
   }
 }

@@ -3,8 +3,8 @@ package rooms.morphco.level;
 import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
-import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.sound.CoreSounds;
 import engine.sound.Sounds;
 import feature.components.UIComponent;
@@ -25,6 +25,7 @@ import feature.interaction.phone.PhoneFactory;
 import feature.interaction.phone.PhoneLine;
 import feature.systems.EventScheduler;
 import feature.utils.EntityUtils;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
@@ -73,6 +74,13 @@ final class ControlRoom {
           Stream.of("control", "emergency", "f04", "corridor", "a12")
               .map(ControlRoom::fuseBoxLabel)
               .toList());
+
+  // The jack of every socket in the color of the cable that belongs in it: the hint of the box.
+  private static final String[] FUSE_BOX_JACKS =
+      FUSE_BOX.cables().stream()
+          .sorted(Comparator.comparingInt(CablePuzzle.Cable::socket))
+          .map(cable -> cable.color().toString())
+          .toArray(String[]::new);
 
   private final MorphCoLevel level;
   private final MorphCoState state;
@@ -276,7 +284,12 @@ final class ControlRoom {
   // off.
   private static void answer(UIComponent ui, Entity player, String textKey, boolean silenced) {
     DialogFeedbackRouter.send(
-        player, new DialogFeedbackMessage(ui.dialogContext().dialogId(), textKey, silenced));
+        player,
+        ui.dialogContext().dialogId(),
+        Attributes.builder()
+            .put(MorphCoDialogs.FEEDBACK_TEXT, textKey)
+            .put(MorphCoDialogs.FEEDBACK_GOOD, silenced)
+            .build());
   }
 
   private void fuseBox(Entity box, Entity player) {
@@ -289,7 +302,8 @@ final class ControlRoom {
         box,
         player,
         MorphCoText.key("world.control.fuse-box-title"),
-        MorphCoText.key("world.control.fuse-box-help"));
+        MorphCoText.key("world.control.fuse-box-help"),
+        context -> context.put(MorphCoDialogs.FUSE_BOX_JACKS, FUSE_BOX_JACKS));
   }
 
   private static String fuseBoxLabel(String part) {

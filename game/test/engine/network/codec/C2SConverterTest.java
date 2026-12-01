@@ -32,6 +32,7 @@ import engine.utils.Vector2;
 import feature.entities.CharacterClass;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
@@ -403,7 +404,7 @@ public class C2SConverterTest {
         DIALOG_RESPONSE_CONVERTER.toProto(message);
     assertEquals("dialog-1", proto.getDialogId());
     assertEquals("CLOSED", proto.getCallbackKey());
-    assertEquals("payload", proto.getStringValue());
+    assertEquals("payload", proto.getPayload().getStringValue());
 
     DialogResponseMessage roundTrip = DIALOG_RESPONSE_CONVERTER.fromProto(proto);
     assertEquals("dialog-1", roundTrip.dialogId());
@@ -411,6 +412,22 @@ public class C2SConverterTest {
     DialogResponseMessage.StringValue payload =
         roundTrip.payloadAs(DialogResponseMessage.StringValue.class);
     assertEquals("payload", payload.value());
+  }
+
+  /** Verifies dialog response conversion with a list of ints, the payload of a placement. */
+  @Test
+  public void testDialogResponseIntListRoundTrip() {
+    DialogResponseMessage message =
+        new DialogResponseMessage(
+            "dialog-1", "onConfirm", new DialogResponseMessage.IntList(new int[] {2, -1}));
+
+    engine.network.proto.c2s.DialogResponseMessage proto =
+        DIALOG_RESPONSE_CONVERTER.toProto(message);
+    assertEquals(List.of(2, -1), proto.getPayload().getIntList().getValuesList());
+
+    DialogResponseMessage roundTrip = DIALOG_RESPONSE_CONVERTER.fromProto(proto);
+    assertArrayEquals(
+        new int[] {2, -1}, roundTrip.payloadAs(DialogResponseMessage.IntList.class).values());
   }
 
   /** Verifies dialog response conversion without custom data. */
@@ -422,9 +439,7 @@ public class C2SConverterTest {
         DIALOG_RESPONSE_CONVERTER.toProto(message);
     assertEquals("dialog-2", proto.getDialogId());
     assertEquals("onConfirm", proto.getCallbackKey());
-    assertEquals(
-        engine.network.proto.c2s.DialogResponseMessage.PayloadCase.PAYLOAD_NOT_SET,
-        proto.getPayloadCase());
+    assertFalse(proto.hasPayload());
 
     DialogResponseMessage roundTrip = DIALOG_RESPONSE_CONVERTER.fromProto(proto);
     assertEquals("dialog-2", roundTrip.dialogId());
@@ -435,10 +450,10 @@ public class C2SConverterTest {
   /** Verifies custom payload codec roundtrip via CUSTOM_VALUE. */
   @Test
   public void testDialogResponseCustomPayloadRoundTrip() {
-    DialogValueCodecRegistry registry = DialogValueCodecRegistry.global();
+    CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
     if (registry.byTypeId("C2SConverterTestPayload").isEmpty()) {
       registry.register(
-          new DialogValueCodec<TestPayload>() {
+          new CustomValueCodec<TestPayload>() {
             @Override
             public String typeId() {
               return "C2SConverterTestPayload";
@@ -467,10 +482,7 @@ public class C2SConverterTest {
 
     engine.network.proto.c2s.DialogResponseMessage proto =
         DIALOG_RESPONSE_CONVERTER.toProto(message);
-    assertEquals(
-        engine.network.proto.c2s.DialogResponseMessage.PayloadCase.CUSTOM_VALUE,
-        proto.getPayloadCase());
-    assertEquals("C2SConverterTestPayload", proto.getCustomValue().getTypeId());
+    assertEquals("C2SConverterTestPayload", proto.getPayload().getCustomValue().getTypeId());
 
     DialogResponseMessage roundTrip = DIALOG_RESPONSE_CONVERTER.fromProto(proto);
     TestPayload payload = roundTrip.payloadAs(TestPayload.class);
@@ -481,10 +493,10 @@ public class C2SConverterTest {
   /** Verifies custom codec decode fallback to {@link DialogResponseMessage.CustomPayload}. */
   @Test
   public void testDialogResponseCustomPayloadWrapperRoundTrip() {
-    DialogValueCodecRegistry registry = DialogValueCodecRegistry.global();
+    CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
     if (registry.byTypeId("C2SConverterTestData").isEmpty()) {
       registry.register(
-          new DialogValueCodec<TestData>() {
+          new CustomValueCodec<TestData>() {
             @Override
             public String typeId() {
               return "C2SConverterTestData";
@@ -512,12 +524,14 @@ public class C2SConverterTest {
         engine.network.proto.c2s.DialogResponseMessage.newBuilder()
             .setDialogId("dialog-wrapper")
             .setCallbackKey("onWrapper")
-            .setCustomValue(
-                engine.network.proto.common.CustomValue.newBuilder()
-                    .setTypeId("C2SConverterTestData")
-                    .setData(
-                        com.google.protobuf.ByteString.copyFrom(
-                            "wrapped|99".getBytes(StandardCharsets.UTF_8))))
+            .setPayload(
+                engine.network.proto.common.Value.newBuilder()
+                    .setCustomValue(
+                        engine.network.proto.common.CustomValue.newBuilder()
+                            .setTypeId("C2SConverterTestData")
+                            .setData(
+                                com.google.protobuf.ByteString.copyFrom(
+                                    "wrapped|99".getBytes(StandardCharsets.UTF_8)))))
             .build();
 
     DialogResponseMessage roundTrip = DIALOG_RESPONSE_CONVERTER.fromProto(proto);

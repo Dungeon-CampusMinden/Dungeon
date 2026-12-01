@@ -424,7 +424,7 @@ public final class SystemRecoveryComputerFactory {
         || mountedKind != expectedKind
         || !ComputerProgramRules.canSave(
             mountedKind, SystemRecoveryProgressNet.activeStep().orElse(null))) {
-      SystemRecoveryComputerFeedback.send(
+      ComputerFeedback.send(
           dialogId, tabKey, source, targetEntityId, "computer.write-unavailable", false);
       return;
     }
@@ -432,8 +432,7 @@ public final class SystemRecoveryComputerFactory {
       SystemRecoveryAchievements.chipUploadAttempt(achievementKind, false);
       SystemRecoveryPuzzleEvents.attempt(
           puzzle, trackingStep, "source", source, false, targetEntityId);
-      SystemRecoveryComputerFeedback.send(
-          dialogId, tabKey, source, targetEntityId, invalidSourceKey, false);
+      ComputerFeedback.send(dialogId, tabKey, source, targetEntityId, invalidSourceKey, false);
       return;
     }
     chipSession.resolve(() -> {
@@ -453,7 +452,7 @@ public final class SystemRecoveryComputerFactory {
       SystemRecoveryAchievements.chipUploadAttempt(achievementKind, true);
       SystemRecoveryLevel.recordAcceptedSolution(completedStep, source);
       SystemRecoveryLevel.saveCheckpointNow();
-      SystemRecoveryComputerFeedback.send(
+      ComputerFeedback.send(
           dialogId, tabKey, source, targetEntityId, "computer.write-success", true);
       return true;
     });
@@ -475,7 +474,7 @@ public final class SystemRecoveryComputerFactory {
         || !ComputerProgramRules.canSave(
             mountedKind, SystemRecoveryProgressNet.activeStep().orElse(null))
         || !UsbProgramDraft.isValid(draft, fieldCount)) {
-      SystemRecoveryComputerFeedback.send(
+      ComputerFeedback.send(
           dialogId, tabKey, draft, targetEntityId, "computer.write-unavailable", false);
       return;
     }
@@ -488,12 +487,12 @@ public final class SystemRecoveryComputerFactory {
             removeFromInventory(targetEntityId, draftItem);
             return false;
           }
-          SystemRecoveryComputerFeedback.send(
+          ComputerFeedback.send(
               dialogId, tabKey, draft, targetEntityId, "computer.eject-success", true);
           return true;
         });
     if (!ejected && !chipSession.resolved()) {
-      SystemRecoveryComputerFeedback.send(
+      ComputerFeedback.send(
           dialogId, tabKey, draft, targetEntityId, "computer.write-unavailable", false);
     }
   }
@@ -512,7 +511,7 @@ public final class SystemRecoveryComputerFactory {
         TrackingInteractionStatus.BLOCKED,
         reason,
         targetEntityId);
-    SystemRecoveryComputerFeedback.send(
+    ComputerFeedback.send(
         dialogId, tabKey, source, targetEntityId, "computer.write-unavailable", false);
   }
 

@@ -3,18 +3,16 @@ package engine.network.codec;
 import java.io.Serializable;
 
 /**
- * Codec for encoding and decoding custom dialog attribute and payload types to bytes.
+ * Codec for a custom type that {@link ValueCodec} carries as bytes, e.g. in dialog attributes,
+ * dialog responses and {@link Attributes}.
  *
- * <p>Subprojects implement this interface for each custom {@link Serializable} type they need to
- * send through dialog context attributes ({@link
- * engine.network.codec.converters.s2c.DialogShowConverter}) or dialog response payloads ({@link
- * engine.network.codec.converters.c2s.DialogResponseConverter}).
- *
- * <p>Register implementations via {@link DialogValueCodecRegistry#register(DialogValueCodec)}.
+ * <p>Register implementations via {@link CustomValueCodecRegistry#register(CustomValueCodec)} in
+ * every runtime that sends or receives the type. Values compared for changes, like those in {@link
+ * Attributes}, have to be immutable and need value equality.
  *
  * @param <T> the custom type, must be {@link Serializable}
  */
-public interface DialogValueCodec<T extends Serializable> {
+public interface CustomValueCodec<T extends Serializable> {
 
   /**
    * Unique string discriminator written to the protobuf {@code CustomValue.type_id} field.

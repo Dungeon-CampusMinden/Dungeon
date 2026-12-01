@@ -1,24 +1,15 @@
 package engine.network.codec.converters.s2c;
 
-import com.google.protobuf.ByteString;
 import com.google.protobuf.Parser;
-import engine.network.codec.DialogValueCodec;
-import engine.network.codec.DialogValueCodecRegistry;
 import engine.network.codec.MessageConverter;
+import engine.network.codec.ValueCodec;
 import engine.network.messages.s2c.DialogShowMessage;
-import engine.network.proto.common.CustomValue;
-import engine.network.proto.common.DialogChoiceOption;
-import engine.network.proto.common.DialogChoiceOptionList;
-import engine.network.proto.common.IntList;
-import engine.network.proto.common.StringList;
-import engine.network.proto.s2c.DialogAttribute;
-import feature.hud.dialogs.ChoiceOption;
-import feature.hud.dialogs.ChoiceOptions;
+import engine.network.proto.common.Attribute;
+import engine.network.proto.common.Value;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogType;
-import java.io.Serializable;
-import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -68,10 +59,11 @@ public final class DialogShowConverter
             .setCanBeClosed(canBeClosed);
 
     for (Map.Entry<String, Object> entry : context.attributes().entrySet()) {
-      DialogAttribute attribute = toAttribute(entry.getKey(), entry.getValue());
-      if (attribute != null) {
-        builder.addAttributes(attribute);
-      }
+      if (entry.getValue() == null) continue;
+      builder.addAttributes(
+          Attribute.newBuilder()
+              .setKey(entry.getKey())
+              .setValue(toValue(entry.getKey(), entry.getValue())));
     }
 
     return builder.build();
@@ -88,117 +80,25 @@ public final class DialogShowConverter
       builder.dialogId(proto.getDialogId());
     }
 
-    for (DialogAttribute attribute : proto.getAttributesList()) {
-      Object value = fromAttribute(attribute.getKey(), attribute);
-      if (value != null) {
-        builder.put(attribute.getKey(), value);
-      }
+    for (Attribute attribute : proto.getAttributesList()) {
+      ValueCodec.fromProtoWithArrays(attribute.getValue())
+          .ifPresent(value -> builder.put(attribute.getKey(), value));
     }
 
     return builder.build();
   }
 
-  private static DialogAttribute toAttribute(String key, Object value) {
-    if (value == null) {
-      return null;
+  private static Value toValue(String key, Object value) {
+    // The context holds lists as arrays; a List would come back as an array on the client.
+    if (value instanceof List) {
+      throw new IllegalArgumentException(
+          "Dialog attribute '" + key + "': a list is a String[] or an int[]");
     }
-    DialogAttribute.Builder builder = DialogAttribute.newBuilder().setKey(key);
-
-    switch (value) {
-      case String stringValue -> builder.setStringValue(stringValue);
-      case Integer intValue -> builder.setIntValue(intValue);
-      case Long longValue -> builder.setLongValue(longValue);
-      case Float floatValue -> builder.setFloatValue(floatValue);
-      case Double doubleValue -> builder.setDoubleValue(doubleValue);
-      case Boolean boolValue -> builder.setBoolValue(boolValue);
-      case String[] stringArray ->
-          builder.setStringList(StringList.newBuilder().addAllValues(Arrays.asList(stringArray)));
-      case ChoiceOptions choiceOptions -> builder.setChoiceOptionList(toProto(choiceOptions));
-      case int[] intArray -> {
-        IntList.Builder intList = IntList.newBuilder();
-        for (int item : intArray) {
-          intList.addValues(item);
-        }
-        builder.setIntList(intList);
-      }
-      case Serializable serializableValue -> {
-        @SuppressWarnings("unchecked")
-        DialogValueCodec<Serializable> codec =
-            (DialogValueCodec<Serializable>)
-                DialogValueCodecRegistry.global()
-                    .byType(serializableValue.getClass())
-                    .orElseThrow(() ->
-                        new IllegalArgumentException(
-                            "Unsupported dialog attribute type for key '"
-                                + key
-                                + "': "
-                                + serializableValue.getClass().getName()
-                                + ". Register a DialogValueCodec for this type."));
-        builder.setCustomValue(
-            CustomValue.newBuilder()
-                .setTypeId(codec.typeId())
-                .setData(ByteString.copyFrom(codec.encode(serializableValue))));
-      }
-      default -> {
-        throw new IllegalArgumentException(
-            "Unsupported non-serializable dialog attribute type for key '"
-                + key
-                + "': "
-                + value.getClass().getName()
-                + ". DialogShowConverter only transports built-in protobuf fields or Serializable "
-                + "values with a registered DialogValueCodec.");
-      }
+    try {
+      return ValueCodec.toProto(value);
+    } catch (IllegalArgumentException e) {
+      throw new IllegalArgumentException("Dialog attribute '" + key + "': " + e.getMessage(), e);
     }
-
-    return builder.build();
-  }
-
-  private static Object fromAttribute(String key, DialogAttribute attribute) {
-    return switch (attribute.getValueCase()) {
-      case STRING_VALUE -> attribute.getStringValue();
-      case INT_VALUE -> attribute.getIntValue();
-      case LONG_VALUE -> attribute.getLongValue();
-      case FLOAT_VALUE -> attribute.getFloatValue();
-      case DOUBLE_VALUE -> attribute.getDoubleValue();
-      case BOOL_VALUE -> attribute.getBoolValue();
-      case STRING_LIST -> attribute.getStringList().getValuesList().toArray(new String[0]);
-      case INT_LIST -> attribute.getIntList().getValuesList().stream().mapToInt(i -> i).toArray();
-      case CHOICE_OPTION_LIST -> choiceOptionsFromProto(attribute.getChoiceOptionList());
-      case CUSTOM_VALUE -> {
-        CustomValue custom = attribute.getCustomValue();
-        DialogValueCodec<?> codec =
-            DialogValueCodecRegistry.global()
-                .byTypeId(custom.getTypeId())
-                .orElseThrow(() ->
-                    new IllegalArgumentException(
-                        "No DialogValueCodec registered for typeId '"
-                            + custom.getTypeId()
-                            + "' (attribute key: '"
-                            + key
-                            + "')"));
-        yield codec.decode(custom.getData().toByteArray());
-      }
-      case VALUE_NOT_SET -> null;
-    };
-  }
-
-  private static DialogChoiceOptionList toProto(ChoiceOptions options) {
-    DialogChoiceOptionList.Builder builder = DialogChoiceOptionList.newBuilder();
-    for (ChoiceOption option : options.values()) {
-      Objects.requireNonNull(option, "choice option");
-      builder.addOptions(
-          DialogChoiceOption.newBuilder()
-              .setLabel(Objects.requireNonNull(option.label(), "choice option label"))
-              .setValue(Objects.requireNonNull(option.value(), "choice option value")));
-    }
-    return builder.build();
-  }
-
-  private static ChoiceOptions choiceOptionsFromProto(DialogChoiceOptionList proto) {
-    return new ChoiceOptions(
-        proto.getOptionsList().stream()
-            .map(option -> ChoiceOption.of(option.getLabel(), option.getValue()))
-            .toList());
   }
 
   private static DialogType resolveDialogType(String typeString) {

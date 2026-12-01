@@ -1,6 +1,7 @@
 package engine.starter;
 
 import engine.Game;
+import engine.game.ClientStarter;
 import engine.game.PreRunConfiguration;
 import engine.network.ConnectionListener;
 import feature.components.Debugger;
@@ -16,30 +17,23 @@ public final class MultiplayerClient {
    * @throws IOException if an I/O error occurs
    */
   public static void main(String[] args) throws IOException {
-    // PreRun configuration for multiplayer client
-    PreRunConfiguration.multiplayerEnabled(true);
-    PreRunConfiguration.isNetworkServer(false);
-    PreRunConfiguration.networkPort(7777);
-
-    // Game Settings
-    Game.disableAudio(false);
-    Game.userOnSetup(() -> {
-      Game.add(new Debugger());
-      System.out.println("DevClient started");
-      Game.network()
-          .addConnectionListener(
-              new ConnectionListener() {
-                @Override
-                public void onConnected() {
-                  Game.windowTitle("Client - " + PreRunConfiguration.username());
-                }
-
-                @Override
-                public void onDisconnected(String reason) {}
-              });
-    });
-
-    // Start the game
+    ClientStarter.builder(MultiplayerClient::onSetup).build().apply();
     Game.run();
+  }
+
+  private static void onSetup() {
+    Game.add(new Debugger());
+    System.out.println("DevClient started");
+    Game.network()
+        .addConnectionListener(
+            new ConnectionListener() {
+              @Override
+              public void onConnected() {
+                Game.windowTitle("Client - " + PreRunConfiguration.username());
+              }
+
+              @Override
+              public void onDisconnected(String reason) {}
+            });
   }
 }

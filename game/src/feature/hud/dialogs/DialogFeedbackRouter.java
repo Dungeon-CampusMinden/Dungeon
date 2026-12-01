@@ -5,6 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Entity;
 import engine.Game;
 import engine.network.NetworkUtils;
+import engine.network.codec.Attributes;
 import engine.network.messages.s2c.DialogFeedbackMessage;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
@@ -27,7 +28,7 @@ public final class DialogFeedbackRouter {
         .flatMap(entity -> entity.fetch(UIComponent.class))
         .map(UIComponent::dialog)
         .flatMap(DialogFeedbackRouter::receiver)
-        .ifPresent(receiver -> receiver.applyFeedback(feedback));
+        .ifPresent(receiver -> receiver.applyFeedback(feedback.attributes()));
   }
 
   /**
@@ -35,15 +36,17 @@ public final class DialogFeedbackRouter {
    * delivered a frame later, like over the network after the request that caused it.
    *
    * @param player player whose client gets the feedback
-   * @param feedback server response for a dialog that player has open
+   * @param dialogId dialog that player has open
+   * @param feedback what the dialog gets in {@link DialogFeedbackReceiver#applyFeedback}
    */
-  public static void send(Entity player, DialogFeedbackMessage feedback) {
+  public static void send(Entity player, String dialogId, Attributes feedback) {
+    DialogFeedbackMessage message = new DialogFeedbackMessage(dialogId, feedback);
     if (Game.isSingleplayer()) {
-      Gdx.app.postRunnable(() -> deliver(feedback));
+      Gdx.app.postRunnable(() -> deliver(message));
       return;
     }
     NetworkUtils.entityIdsToClientIds(new int[] {player.id()})
-        .forEach(clientId -> Game.network().send(clientId, feedback, true));
+        .forEach(clientId -> Game.network().send(clientId, message, true));
   }
 
   // A dialog may sit in a container that places it on the stage.

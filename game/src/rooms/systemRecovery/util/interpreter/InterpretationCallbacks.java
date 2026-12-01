@@ -3,6 +3,9 @@ package rooms.systemRecovery.util.interpreter;
 import engine.Game;
 import engine.sound.SoundSpec;
 import rooms.systemRecovery.level.SystemRecoveryLevel;
+import rooms.systemRecovery.modules.computer.ComputerFeedback;
+import rooms.systemRecovery.modules.computer.content.SystemCoreMetaTab;
+import rooms.systemRecovery.modules.computer.content.TerminalTab;
 import rooms.systemRecovery.modules.interpreter.TerminalAttempt;
 import rooms.systemRecovery.util.SystemRecoveryAchievements;
 import rooms.systemRecovery.util.tracking.SystemRecoveryPuzzleEvents;
@@ -71,7 +74,7 @@ public final class InterpretationCallbacks {
     SystemRecoveryLevel.recordAcceptedTerminalSubmission(attempt.source());
     SystemRecoveryPuzzleEvents.partialTerminalAttempt(
         attempt.state(), attempt.source(), attempt.playerId());
-    SystemRecoveryTerminalFeedback.send(attempt, true);
+    sendFeedback(attempt, true);
   }
 
   /**
@@ -217,7 +220,7 @@ public final class InterpretationCallbacks {
   public static void showCorrectTerminalFeedback(TerminalAttempt attempt) {
     SystemRecoveryLevel.recordAcceptedSolution(attempt);
     track(attempt, true);
-    SystemRecoveryTerminalFeedback.send(attempt, true);
+    sendFeedback(attempt, true);
     Game.audio().playGlobal(SoundSpec.builder(SUCCESS_SOUND));
   }
 
@@ -228,8 +231,21 @@ public final class InterpretationCallbacks {
    */
   public static void showIncorrectTerminalFeedback(TerminalAttempt attempt) {
     track(attempt, false);
-    SystemRecoveryTerminalFeedback.send(attempt, false);
+    sendFeedback(attempt, false);
     Game.audio().playGlobal(SoundSpec.builder(FAILURE_SOUND));
+  }
+
+  // The final input mask shows its own results; every other state answers in the terminal.
+  private static void sendFeedback(TerminalAttempt attempt, boolean successful) {
+    ComputerFeedback.send(
+        attempt.dialogId(),
+        attempt.state() == TerminalStep.SYSTEM_CORE_META.stateId()
+            ? SystemCoreMetaTab.KEY
+            : TerminalTab.KEY,
+        attempt.source(),
+        attempt.playerId(),
+        successful ? "computer.feedback-correct" : "computer.feedback-incorrect",
+        successful);
   }
 
   /**

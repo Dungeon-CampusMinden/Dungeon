@@ -1,5 +1,6 @@
 package feature.interaction.sorting;
 
+import engine.network.codec.Attributes;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.tasks.AssignmentTask;
@@ -7,6 +8,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -30,13 +32,16 @@ public record Sorting(
   /** Bin of a term outside of all bins. */
   public static final int NONE = -1;
 
-  /** Dialog attribute (Boolean): whether the task is solved; the board then shows the solution. */
-  static final String SOLVED_KEY = "sortingSolved";
+  /** Feedback key: the placement the server checked, the bin of every term or {@link #NONE}. */
+  static final Attributes.Key<List<Integer>> CHECKED = Attributes.Key.ints("sortingChecked");
 
-  // Dialog attributes of the board.
+  /** Feedback key: how many terms of the checked placement do not lie where they belong. */
+  static final Attributes.Key<Integer> WRONG = Attributes.Key.of("sortingWrong", Integer.class);
+
+  // Dialog attributes of the board; the targets only travel once the task is solved.
   private static final String TERMS = "sortingTerms";
   private static final String BINS = "sortingBins";
-  private static final String TARGETS = "sortingTargets";
+  private static final String SOLUTION = "sortingSolution";
 
   /**
    * Creates a sorting task.
@@ -55,32 +60,52 @@ public record Sorting(
   }
 
   /**
-   * Reads the task from the attributes of a board dialog, see {@link #put}.
+   * What the dialog of a board shows: the task without the bins the terms belong in.
    *
-   * @param context dialog context of the board
-   * @return the task
+   * @param title title of the board, empty for the default title
+   * @param help help text below the title, empty for the default help
+   * @param terms the terms, in the order they lie on the tray
+   * @param bins the titles of the bins
+   * @param solution the bin of every term or {@link #NONE}, only once the task is solved
    */
-  static Sorting from(DialogContext context) {
-    return new Sorting(
-        context.find(DialogContextKeys.TITLE, String.class).orElse(""),
-        context.find(DialogContextKeys.MESSAGE, String.class).orElse(""),
-        List.of(context.require(TERMS, String[].class)),
-        List.of(context.require(BINS, String[].class)),
-        Arrays.stream(context.require(TARGETS, int[].class)).boxed().toList());
+  record View(
+      String title,
+      String help,
+      List<String> terms,
+      List<String> bins,
+      Optional<List<Integer>> solution) {
+
+    /**
+     * Reads the view from the attributes of a board dialog, see {@link Sorting#put}.
+     *
+     * @param context dialog context of the board
+     * @return the view
+     */
+    static View from(DialogContext context) {
+      return new View(
+          context.find(DialogContextKeys.TITLE, String.class).orElse(""),
+          context.find(DialogContextKeys.MESSAGE, String.class).orElse(""),
+          List.of(context.require(TERMS, String[].class)),
+          List.of(context.require(BINS, String[].class)),
+          context
+              .find(SOLUTION, int[].class)
+              .map(targets -> Arrays.stream(targets).boxed().toList()));
+    }
   }
 
   /**
-   * Writes the task into the attributes of a board dialog.
+   * Writes the task into the attributes of a board dialog, see {@link View}.
    *
    * @param dialog builder of the dialog context
+   * @param solved whether the task is solved; only then the dialog gets the solution to show
    */
-  void put(DialogContext.Builder dialog) {
+  void put(DialogContext.Builder dialog, boolean solved) {
     dialog
         .put(DialogContextKeys.TITLE, title)
         .put(DialogContextKeys.MESSAGE, help)
         .put(TERMS, terms.toArray(String[]::new))
-        .put(BINS, bins.toArray(String[]::new))
-        .put(TARGETS, targets.stream().mapToInt(Integer::intValue).toArray());
+        .put(BINS, bins.toArray(String[]::new));
+    if (solved) dialog.put(SOLUTION, targets.stream().mapToInt(Integer::intValue).toArray());
   }
 
   /**

@@ -2,10 +2,10 @@ package feature.canvas;
 
 import com.badlogic.gdx.graphics.Color;
 import com.google.protobuf.InvalidProtocolBufferException;
-import engine.network.codec.DialogValueCodec;
+import engine.network.codec.CustomValueCodec;
 
 /** Transports a {@link CanvasLayout} through the dialog attribute channel as a protobuf message. */
-public final class CanvasLayoutCodec implements DialogValueCodec<CanvasLayout> {
+public final class CanvasLayoutCodec implements CustomValueCodec<CanvasLayout> {
 
   /** Stable wire discriminator. */
   public static final String TYPE_ID = "canvas.layout";

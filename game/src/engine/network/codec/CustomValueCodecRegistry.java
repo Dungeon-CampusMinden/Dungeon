@@ -6,37 +6,36 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Central registry for {@link DialogValueCodec} instances.
+ * Central registry for {@link CustomValueCodec} instances.
  *
  * <p>Provides encode-side lookup by Java class and decode-side lookup by type ID string. Access the
- * shared instance via {@link #global()}.
+ * shared instance via {@link #global()}. The registry starts empty: the starter registers the
+ * codecs of the engine's features, see {@link engine.game.AbstractStarter}, and a room registers
+ * its own in the starter's configure callback.
  */
-public final class DialogValueCodecRegistry {
-  private static volatile DialogValueCodecRegistry globalInstance;
+public final class CustomValueCodecRegistry {
+  private static volatile CustomValueCodecRegistry globalInstance;
 
-  private final Map<Class<?>, DialogValueCodec<?>> byType = new ConcurrentHashMap<>();
-  private final Map<String, DialogValueCodec<?>> byTypeId = new ConcurrentHashMap<>();
+  private final Map<Class<?>, CustomValueCodec<?>> byType = new ConcurrentHashMap<>();
+  private final Map<String, CustomValueCodec<?>> byTypeId = new ConcurrentHashMap<>();
 
   /** Creates an empty registry. */
-  public DialogValueCodecRegistry() {}
+  public CustomValueCodecRegistry() {}
 
   /**
    * Returns the shared global registry instance.
    *
-   * <p>Built-in codecs are registered automatically during first initialization.
-   *
    * @return the global registry
    */
-  public static DialogValueCodecRegistry global() {
-    DialogValueCodecRegistry instance = globalInstance;
+  public static CustomValueCodecRegistry global() {
+    CustomValueCodecRegistry instance = globalInstance;
     if (instance != null) {
       return instance;
     }
-    synchronized (DialogValueCodecRegistry.class) {
+    synchronized (CustomValueCodecRegistry.class) {
       instance = globalInstance;
       if (instance == null) {
-        instance = new DialogValueCodecRegistry();
-        instance.registerDefaults();
+        instance = new CustomValueCodecRegistry();
         globalInstance = instance;
       }
     }
@@ -44,31 +43,34 @@ public final class DialogValueCodecRegistry {
   }
 
   /**
-   * Registers a codec.
+   * Registers a codec. Registering a codec of the same class again does nothing, so a registration
+   * may run more than once, e.g. for the client and the server role of one process.
    *
    * @param codec the codec to register
-   * @throws IllegalStateException if a codec for the same type or type ID is already registered
+   * @throws IllegalStateException if another codec for the same type or type ID is already
+   *     registered
    */
-  public void register(DialogValueCodec<?> codec) {
+  public void register(CustomValueCodec<?> codec) {
     Objects.requireNonNull(codec, "codec");
     Objects.requireNonNull(codec.typeId(), "codec.typeId()");
     Objects.requireNonNull(codec.type(), "codec.type()");
 
-    DialogValueCodec<?> existingType = byType.putIfAbsent(codec.type(), codec);
+    CustomValueCodec<?> existingType = byType.putIfAbsent(codec.type(), codec);
+    if (existingType != null && existingType.getClass() == codec.getClass()) return;
     if (existingType != null) {
       throw new IllegalStateException(
-          "Duplicate DialogValueCodec for type "
+          "Duplicate CustomValueCodec for type "
               + codec.type().getName()
               + " (existing: "
               + existingType.getClass().getName()
               + ")");
     }
 
-    DialogValueCodec<?> existingTypeId = byTypeId.putIfAbsent(codec.typeId(), codec);
+    CustomValueCodec<?> existingTypeId = byTypeId.putIfAbsent(codec.typeId(), codec);
     if (existingTypeId != null) {
       byType.remove(codec.type(), codec);
       throw new IllegalStateException(
-          "Duplicate DialogValueCodec for typeId '"
+          "Duplicate CustomValueCodec for typeId '"
               + codec.typeId()
               + "' (existing: "
               + existingTypeId.getClass().getName()
@@ -82,7 +84,7 @@ public final class DialogValueCodecRegistry {
    * @param type the class to look up
    * @return the codec if one is registered for the class
    */
-  public Optional<DialogValueCodec<?>> byType(Class<?> type) {
+  public Optional<CustomValueCodec<?>> byType(Class<?> type) {
     return Optional.ofNullable(byType.get(type));
   }
 
@@ -92,13 +94,7 @@ public final class DialogValueCodecRegistry {
    * @param typeId the type discriminator
    * @return the codec if one is registered for the type ID
    */
-  public Optional<DialogValueCodec<?>> byTypeId(String typeId) {
+  public Optional<CustomValueCodec<?>> byTypeId(String typeId) {
     return Optional.ofNullable(byTypeId.get(typeId));
-  }
-
-  private void registerDefaults() {
-    register(new engine.network.codec.codecs.TransitionSpeedCodec());
-    register(new feature.canvas.CanvasLayoutCodec());
-    register(new feature.canvas.CanvasSnapshotCodec());
   }
 }

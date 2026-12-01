@@ -1,6 +1,6 @@
 package rooms.lasthour.modules.computer;
 
-import engine.network.codec.DialogValueCodec;
+import engine.network.codec.CustomValueCodec;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
@@ -20,7 +20,7 @@ import java.io.UncheckedIOException;
  *   <li>virus type (UTF, only when hasVirusType is true)
  * </ul>
  */
-public final class ComputerStateComponentCodec implements DialogValueCodec<ComputerStateComponent> {
+public final class ComputerStateComponentCodec implements CustomValueCodec<ComputerStateComponent> {
 
   @Override
   public String typeId() {

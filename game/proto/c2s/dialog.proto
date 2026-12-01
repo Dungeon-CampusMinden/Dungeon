@@ -20,17 +20,7 @@ message DialogResponseMessage {
   string callback_key = 2;
 
   // Optional typed payload for the callback.
-  oneof payload {
-    string string_value = 10;
-    int32 int_value = 11;
-    int64 long_value = 12;
-    float float_value = 13;
-    double double_value = 14;
-    bool bool_value = 15;
-    dungeon.common.StringList string_list = 16;
-    dungeon.common.IntList int_list = 17;
-    dungeon.common.CustomValue custom_value = 18;
-  }
+  dungeon.common.Value payload = 3;
 }
 
 // Explicit local pause screen state, separate from simulation-pausing task dialogs.

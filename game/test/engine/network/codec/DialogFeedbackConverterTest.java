@@ -12,10 +12,14 @@ class DialogFeedbackConverterTest {
   private static final DialogFeedbackConverter CONVERTER = new DialogFeedbackConverter();
 
   @Test
-  void roundTripPreservesTargetAndLocalizedStatus() {
+  void roundTripPreservesDialogAndAttributes() {
     DialogFeedbackMessage message =
         new DialogFeedbackMessage(
-            "dialog-terminal", "system-core-meta", "abc123", "computer.feedback-correct", true);
+            "dialog-terminal",
+            Attributes.builder()
+                .put(Attributes.Key.of("message", String.class), "computer.feedback-correct")
+                .put(Attributes.Key.of("successful", Boolean.class), true)
+                .build());
 
     var proto = CONVERTER.toProto(message);
     DialogFeedbackMessage roundTrip = CONVERTER.fromProto(proto);
