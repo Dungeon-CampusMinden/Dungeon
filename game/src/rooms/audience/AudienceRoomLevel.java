@@ -44,7 +44,6 @@ public final class AudienceRoomLevel extends DungeonLevel {
   private static final String CODE = "04731";
   private static final int CHEST = 4;
   private static final String CHEST_CODE = "13";
-  private static final String GRAPH_MODEL = "rooms/fomo/graph_model.png";
   private static final Coordinate DOOR = new Coordinate(6, 6);
   private static final Coordinate EXIT = new Coordinate(6, 7);
   private static final SimpleIPath TERMINAL =
@@ -119,7 +118,11 @@ public final class AudienceRoomLevel extends DungeonLevel {
                 hero));
     station(new Point(10, 1), TERMINAL, "terminal-3", this::freeText);
     station(new Point(2, 1), TERMINAL, "terminal-4", this::yesNo);
-    station(new Point(4, 5), TERMINAL, "graph-model", hero -> showImage(GRAPH_MODEL, hero));
+    station(
+        new Point(5, 5),
+        TERMINAL,
+        "graph-model",
+        hero -> DialogUtils.showImagePopUp("rooms/fomo/graph_model.png", hero.id()));
     chest();
     station(new Point(7, 5), PANEL, "code-panel", this::codePanel);
   }
@@ -210,24 +213,13 @@ public final class AudienceRoomLevel extends DungeonLevel {
         hero.id());
   }
 
-  private static void showImage(String image, Entity hero) {
-    DialogFactory.show(
-        DialogContext.builder()
-            .type(DialogType.DefaultTypes.IMAGE)
-            .put(DialogContextKeys.IMAGE, image)
-            .build(),
-        hero.id());
-  }
-
   private void chest() {
     Entity chest = new Entity("chest");
     chest.add(new PositionComponent(new Point(1, 3)));
     chest.add(new DrawComponent(CHEST_TEXTURE, "closed"));
     chest.add(new CollideComponent(Vector2.ZERO, Vector2.ONE));
     chest.add(new CombinationLockComponent(CHEST_CODE.length()));
-    chest.add(
-        new InteractionComponent(
-            new Interaction((self, hero) -> openChest(self, hero), 1.5f, true)));
+    chest.add(new InteractionComponent(new Interaction(this::openChest, 1.5f, true)));
     Game.add(chest);
   }
 
@@ -245,14 +237,12 @@ public final class AudienceRoomLevel extends DungeonLevel {
         "Gebt die Zahl auf eurem Gerät ein. Das Schloss dreht seine Rädchen dann selbst.",
         false,
         code -> {
-          if (code.equals(CHEST_CODE)) {
-            chest
-                .fetch(DrawComponent.class)
-                .orElseThrow()
-                .stateMachine()
-                .setState("open_empty", null);
+          boolean correct = code.equals(CHEST_CODE);
+          if (correct) {
+            DrawComponent draw = chest.fetch(DrawComponent.class).orElseThrow();
+            draw.stateMachine().setState("open_empty", null);
           }
-          answered(CHEST, code.equals(CHEST_CODE), hero);
+          answered(CHEST, correct, hero);
         });
   }
 
