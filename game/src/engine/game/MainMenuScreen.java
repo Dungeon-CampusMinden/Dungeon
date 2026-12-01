@@ -502,7 +502,7 @@ public class MainMenuScreen extends ScreenAdapter {
 
   private Table buildCharacterSelectionView() {
     Label title = label(trans.text(T_CHARACTER_SELECTION_TITLE), 36, PANEL_TEXT_COLOR);
-    characterCarousel = new CharacterCarousel(skin);
+    characterCarousel = new CharacterCarousel(skin, starter.showCharacterNames());
     characterCarousel.onSelectionChanged(this::updateCharacterConfirmButton);
     characterSelectionStatusLabel = label("", 18, ERROR_COLOR);
     characterSelectionStatusLabel.setWrap(true);

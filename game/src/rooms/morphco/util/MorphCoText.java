@@ -175,6 +175,18 @@ public final class MorphCoText {
         Tuple.of(key("ending.thanks"), 64));
   }
 
+  /**
+   * Returns the closing pages after the hour of the shift has run out.
+   *
+   * @return keyed pages and their font sizes
+   */
+  public static List<Tuple<String, Integer>> failurePages() {
+    return List.of(
+        Tuple.of(key("failure.stop"), 30),
+        Tuple.of(key("failure.final"), 30),
+        Tuple.of(key("failure.title"), 64));
+  }
+
   private static String encode(String value) {
     return Base64.getUrlEncoder()
         .withoutPadding()

@@ -135,6 +135,10 @@ public class MorphCoLevel extends DungeonLevel {
   protected void onTick() {
     if (autoplay != null) autoplay.tick();
     if (ending) return;
+    if (shiftOver()) {
+      fail();
+      return;
+    }
     Conveyors.push();
     List<Entity> players = Game.allPlayers().toList();
     // A rejoining player gets back the same hero, so only presence shows that they left.
@@ -352,9 +356,9 @@ public class MorphCoLevel extends DungeonLevel {
     return true;
   }
 
-  /** Writes a checkpoint with the current state. */
+  /** Writes a checkpoint with the current state, unless the hour of the shift is over. */
   void save() {
-    if (Game.isMultiplayerClient()) return;
+    if (Game.isMultiplayerClient() || shiftOver()) return;
     MorphCo.saveCheckpoint(
         MorphCoProgressNet.completedMilestones(),
         state.flags(),
@@ -442,13 +446,36 @@ public class MorphCoLevel extends DungeonLevel {
     MorphCoAchievements.RESTART.unlock();
     Game.playClock().end(PlayClock.Outcome.SUCCESS);
     Game.audio().playGlobal(SoundSpec.builder("system_recovery_complete"));
+    showEnding(MorphCoText.endingPages());
+  }
+
+  /**
+   * Returns whether the hour of the shift is used up and the automatic total stop has come.
+   *
+   * @return whether the active play time has reached {@link MorphCo#TIME_LIMIT_MS}
+   */
+  static boolean shiftOver() {
+    return Game.playClock().activeMs() >= MorphCo.TIME_LIMIT_MS;
+  }
+
+  // The automatic total stop ends the shift as failed. A failed run cannot be continued.
+  private void fail() {
+    ending = true;
+    MorphCoSave.delete();
+    Game.playClock().end(PlayClock.Outcome.FAILURE);
+    stopAlarm();
+    showEnding(MorphCoText.failurePages());
+  }
+
+  // Closes all dialogs and plays the closing pages, the credits and the survey for all players.
+  private void showEnding(List<Tuple<String, Integer>> pages) {
     Game.levelEntities()
         .flatMap(entity -> entity.fetch(UIComponent.class).stream())
         .toList()
         .forEach(ui -> UIUtils.closeDialog(ui, true));
     int[] players = Game.allPlayers().mapToInt(Entity::id).toArray();
     BlackFadeCutscene.show(
-        MorphCoText.endingPages(),
+        pages,
         true,
         false,
         true,

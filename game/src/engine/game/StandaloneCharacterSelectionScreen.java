@@ -74,7 +74,7 @@ final class StandaloneCharacterSelectionScreen extends com.badlogic.gdx.ScreenAd
         Scene2dElementFactory.createLabel(
             trans.text("character_selection_title"), FontSpec.of(TITLE_FONT, 38, Color.BLACK));
     title.setAlignment(Align.center);
-    carousel = new CharacterCarousel(skin);
+    carousel = new CharacterCarousel(skin, true);
     carousel.onSelectionChanged(this::updateConfirm);
     status =
         Scene2dElementFactory.createLabel(

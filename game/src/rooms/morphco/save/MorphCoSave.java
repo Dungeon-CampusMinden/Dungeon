@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import rooms.morphco.MorphCo;
 import rooms.morphco.petrinet.MorphCoMilestone;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 import tools.jackson.databind.DeserializationFeature;
@@ -205,6 +206,9 @@ public final class MorphCoSave {
       if (activeMs < 0) throw new IllegalArgumentException("Negative active play time");
       if (milestones.contains(MorphCoMilestone.PRODUCTION_RESTARTED)) {
         throw new IllegalArgumentException("A finished run cannot be continued.");
+      }
+      if (activeMs >= MorphCo.TIME_LIMIT_MS) {
+        throw new IllegalArgumentException("A run whose hour is over cannot be continued.");
       }
       for (MorphCoMilestone milestone : milestones) {
         if (milestone == null || !milestones.containsAll(milestone.prerequisites())) {

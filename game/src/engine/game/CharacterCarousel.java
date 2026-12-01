@@ -45,7 +45,7 @@ final class CharacterCarousel extends Table {
   private int selectedIndex;
   private Runnable selectionChanged = () -> {};
 
-  CharacterCarousel(Skin skin) {
+  CharacterCarousel(Skin skin, boolean showNames) {
     super(skin);
     characterName = label("", 28, Color.BLACK);
     characterName.setAlignment(Align.center);
@@ -76,7 +76,7 @@ final class CharacterCarousel extends Table {
     previews.add(nextPreview).size(54, 80).padRight(10);
     previews.add(nextButton).size(48, 48);
 
-    add(characterName).width(440).padBottom(6).row();
+    if (showNames) add(characterName).width(440).padBottom(6).row();
     add(previews).padBottom(8).row();
     add(availability).width(440).minHeight(24);
     refresh();

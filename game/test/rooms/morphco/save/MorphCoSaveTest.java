@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import rooms.morphco.MorphCo;
 import rooms.morphco.petrinet.MorphCoMilestone;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 
@@ -61,5 +62,23 @@ class MorphCoSaveTest {
   @Test
   void aFinishedRunCannotBeContinued() {
     assertThrows(IllegalArgumentException.class, () -> data(EnumSet.allOf(MorphCoMilestone.class)));
+  }
+
+  @Test
+  void aRunWhoseHourIsOverCannotBeContinued() {
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            new MorphCoSave.SaveData(
+                Set.of(),
+                Set.of(),
+                EnumSet.noneOf(CircumfixPuzzle.Circumfix.class),
+                0,
+                0,
+                UUID.randomUUID(),
+                MorphCo.TIME_LIMIT_MS,
+                null,
+                "Andre",
+                Map.of()));
   }
 }
