@@ -464,6 +464,8 @@ public class MorphCoLevel extends DungeonLevel {
     MorphCoSave.delete();
     Game.playClock().end(PlayClock.Outcome.FAILURE);
     stopAlarm();
+    // onTick no longer runs, so nothing starts the machines again.
+    present.forEach(ambience::leave);
     showEnding(MorphCoText.failurePages());
   }
 
