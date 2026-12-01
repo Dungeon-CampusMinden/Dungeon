@@ -1,10 +1,12 @@
 package rooms.christmaskita.level;
 
+import engine.Game;
 import engine.level.DungeonLevel;
 import engine.level.utils.DesignLabel;
 import engine.level.utils.LevelElement;
 import engine.utils.Point;
 import engine.utils.Tuple;
+import feature.components.InventoryComponent;
 import feature.entities.deco.Deco;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +18,8 @@ import java.util.Map;
 public class ChristmasKitaLevel extends DungeonLevel {
 
   private static final String LEVEL_NAME = "christmas-kita-1";
+  // Photos, puzzle pieces and four toys are more than the six slots of a character class.
+  private static final int INVENTORY_SIZE = 12;
 
   /**
    * Creates the level.
@@ -43,5 +47,14 @@ public class ChristmasKitaLevel extends DungeonLevel {
   public ChristmasKitaLevel(
       LevelElement[][] layout, DesignLabel designLabel, Map<String, Point> namedPoints) {
     super(layout, designLabel, namedPoints, LEVEL_NAME);
+  }
+
+  @Override
+  protected void onTick() {
+    Game.allPlayers()
+        .flatMap(player -> player.fetch(InventoryComponent.class).stream())
+        .filter(inventory -> inventory.items().length < INVENTORY_SIZE)
+        .forEach(inventory ->
+            inventory.reconfigureForCharacterClass(INVENTORY_SIZE, List.of(), List.of()));
   }
 }

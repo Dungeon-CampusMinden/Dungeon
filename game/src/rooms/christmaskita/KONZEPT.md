@@ -199,7 +199,7 @@ Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Ge
 | --- | --- |
 | Item: Murmeln, Hüte, Würfel, leere Kartons | `items/rpg/item_pearl.png`, `armor_helmet_crusty.png`, `item_gem_quartz.png`, `item_sack.png` |
 | Item: Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | `items/rpg/item_paper.png`, `images/random_nothing.png` |
-| Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, ≥ 512 px) | `images/lasthour.png` |
+| Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `rooms/morphCo/art/picture_marmot_large.png` |
 | Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | Food- und Item-Icons aus `items/rpg/` |
 | Altes Buch (Item-Icon) | `items/rpg/item_book_brown.png` |
 | Floor-Design „Kita“ (Holzboden, Teppich) und Schnee draußen | `DEFAULT`, Außengelände `ICE` |

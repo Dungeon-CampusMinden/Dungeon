@@ -7,6 +7,7 @@ import feature.canvas.CanvasContext;
 import feature.canvas.CanvasDefinition;
 import feature.canvas.CanvasMaker;
 import feature.canvas.CanvasNode;
+import feature.canvas.CanvasStore;
 import feature.canvas.nodes.LabelNode;
 import feature.components.UIComponent;
 import java.util.ArrayList;
@@ -18,7 +19,8 @@ import java.util.function.Supplier;
  *
  * <p>Prefabs pass the nodes of one opening to {@link #open}, so every prefab instance can show its
  * own content on the same definition. On clients the definitions only supply blank prototypes for
- * every node id a minigame can use; the server snapshot fills them.
+ * every node id a minigame can use; the server snapshot fills them. Local changes are not kept
+ * between openings.
  */
 public final class KitaCanvases {
 
@@ -99,7 +101,11 @@ public final class KitaCanvases {
 
   private static List<CanvasNode> nodes(
       CanvasContext context, Supplier<List<CanvasNode>> prototypes) {
-    return context.prototypeRun() ? prototypes.get() : pending;
+    if (!context.prototypeRun()) return pending;
+    // Every prefab instance shares the definition, and the server holds the minigame state, so
+    // local changes of an earlier opening, e.g. moved paper of another gift, must not come back.
+    CanvasStore.clear(context.canvasId());
+    return prototypes.get();
   }
 
   private static List<CanvasNode> adventPrototypes() {
