@@ -709,6 +709,7 @@ public final class GameLoop extends ScreenAdapter {
           }
 
           Entity newEntity = new Entity(event.entityId());
+          event.entityName().ifPresent(newEntity::name);
           if (event.positionComponent() != null) {
             newEntity.add(event.positionComponent());
           }

@@ -209,7 +209,14 @@ public class S2CConverterTest {
     DrawInfoData drawInfo = createDrawInfo();
     PlayerComponent playerComponent = new PlayerComponent(true, "Hero");
     EntitySpawnEvent message =
-        new EntitySpawnEvent(42, position, drawInfo, playerComponent, (byte) 1);
+        EntitySpawnEvent.builder()
+            .entityId(42)
+            .entityName("hero-42")
+            .positionComponent(position)
+            .drawInfo(drawInfo)
+            .playerComponent(playerComponent)
+            .characterClassId((byte) 1)
+            .build();
 
     engine.network.proto.s2c.EntitySpawnEvent proto = ENTITY_SPAWN_EVENT_CONVERTER.toProto(message);
     assertEquals(42, proto.getEntityId());
@@ -227,6 +234,7 @@ public class S2CConverterTest {
 
     EntitySpawnEvent roundTrip = ENTITY_SPAWN_EVENT_CONVERTER.fromProto(proto);
     assertEquals(42, roundTrip.entityId());
+    assertEquals("hero-42", roundTrip.entityName().orElseThrow());
     assertEquals(4.0f, roundTrip.positionComponent().position().x(), DELTA);
     assertEquals(5.0f, roundTrip.positionComponent().position().y(), DELTA);
     assertEquals(Direction.UP, roundTrip.positionComponent().viewDirection());

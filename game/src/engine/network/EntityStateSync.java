@@ -11,10 +11,10 @@ import engine.network.codec.Attributes;
  * <p>On the server, {@link #write} runs for every replicated entity whenever a spawn event or a
  * snapshot is built. On a client, {@link #prepare} runs before a spawned entity is built, and
  * {@link #apply} runs with the entity's complete state after its position and draw component are
- * set. On spawn that is before the entity joins the game and before it has its name; other entities
- * of the same spawn batch may still be missing. A snapshot applies its states once every entity in
- * it has its name and position; a delta applies only the entities it changes. A sync writes nothing
- * for entities it does not handle and leaves an entity unchanged when its keys are missing.
+ * set. On spawn that is before the entity joins the game; other entities of the same spawn batch
+ * may still be missing. A snapshot applies its states once every entity in it has its name and
+ * position; a delta applies only the entities it changes. A sync writes nothing for entities it
+ * does not handle and leaves an entity unchanged when its keys are missing.
  */
 public interface EntityStateSync {
 

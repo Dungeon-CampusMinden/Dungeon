@@ -57,7 +57,7 @@ public final class ManualSortVisualSync implements EntityStateSync {
     lastLeftEntity = leftEntityId;
     lastRightEntity = rightEntityId;
     lastDisplayEntity = display.id();
-    // A spawned display may come before its crystals have their names; it applies again then.
+    // A display spawned before its crystals applies again once they are there.
     initialized = !crystals.isEmpty();
   }
 

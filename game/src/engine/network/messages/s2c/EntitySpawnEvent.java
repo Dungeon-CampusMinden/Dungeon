@@ -13,6 +13,7 @@ import engine.utils.components.draw.DrawInfoData;
 import feature.components.CharacterClassComponent;
 import feature.shader.ShaderComponent;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Server→client: spawn entity.
@@ -31,6 +32,7 @@ import java.util.Objects;
 public final class EntitySpawnEvent implements NetworkMessage {
 
   private final int entityId;
+  private final String entityName;
   private final PositionComponent positionComponent;
   private final DrawInfoData drawInfo;
   private final PlayerComponent playerComponent;
@@ -48,6 +50,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
   public EntitySpawnEvent(Entity entity, Attributes attributes) {
     this(
         entity.id(),
+        entity.name(),
         entity.fetch(PositionComponent.class).orElse(null),
         entity.fetch(DrawComponent.class).map(DrawComponentFactory::toDrawInfo).orElse(null),
         entity.fetch(PlayerComponent.class).orElse(null),
@@ -76,6 +79,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
       byte characterClassId) {
     this(
         entityId,
+        null,
         positionComponent,
         drawInfo,
         playerComponent,
@@ -88,6 +92,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
    * Constructs a spawn event.
    *
    * @param entityId the entity id
+   * @param entityName the entity name, may be null
    * @param positionComponent the entity position component, may be null for data-only entities
    * @param drawInfo the draw info, may be null for data-only entities
    * @param playerComponent the player component, may be null
@@ -97,6 +102,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
    */
   public EntitySpawnEvent(
       int entityId,
+      String entityName,
       PositionComponent positionComponent,
       DrawInfoData drawInfo,
       PlayerComponent playerComponent,
@@ -104,6 +110,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
       ShaderComponentState shaderComponent,
       Attributes attributes) {
     this.entityId = entityId;
+    this.entityName = entityName;
     this.positionComponent = positionComponent;
     this.drawInfo = drawInfo;
     this.playerComponent = playerComponent;
@@ -128,6 +135,15 @@ public final class EntitySpawnEvent implements NetworkMessage {
    */
   public int entityId() {
     return entityId;
+  }
+
+  /**
+   * Gets the entity name.
+   *
+   * @return the name, or empty if the event carries none
+   */
+  public Optional<String> entityName() {
+    return Optional.ofNullable(entityName);
   }
 
   /**
@@ -193,6 +209,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
       return false;
     }
     return entityId == other.entityId
+        && Objects.equals(entityName, other.entityName)
         && characterClassId == other.characterClassId
         && Objects.equals(positionComponent, other.positionComponent)
         && Objects.equals(drawInfo, other.drawInfo)
@@ -205,6 +222,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
   public int hashCode() {
     return Objects.hash(
         entityId,
+        entityName,
         positionComponent,
         drawInfo,
         playerComponent,
@@ -218,6 +236,8 @@ public final class EntitySpawnEvent implements NetworkMessage {
     return "EntitySpawnEvent{"
         + "entityId="
         + entityId
+        + ", entityName="
+        + entityName
         + ", positionComponent="
         + positionComponent
         + ", drawInfo="
@@ -236,6 +256,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
   /** Builder for {@link EntitySpawnEvent}. */
   public static final class Builder {
     private int entityId;
+    private String entityName;
     private PositionComponent positionComponent;
     private DrawInfoData drawInfo;
     private PlayerComponent playerComponent;
@@ -253,6 +274,17 @@ public final class EntitySpawnEvent implements NetworkMessage {
      */
     public Builder entityId(int entityId) {
       this.entityId = entityId;
+      return this;
+    }
+
+    /**
+     * Sets the entity name.
+     *
+     * @param entityName the entity name
+     * @return this builder
+     */
+    public Builder entityName(String entityName) {
+      this.entityName = entityName;
       return this;
     }
 
@@ -330,6 +362,7 @@ public final class EntitySpawnEvent implements NetworkMessage {
     public EntitySpawnEvent build() {
       return new EntitySpawnEvent(
           entityId,
+          entityName,
           positionComponent,
           drawInfo,
           playerComponent,

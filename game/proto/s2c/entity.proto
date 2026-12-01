@@ -79,6 +79,9 @@ message EntitySpawnEvent {
 
   // Optional synchronized shader component.
   optional ShaderComponentInfo shader_component = 8;
+
+  // Optional entity name.
+  optional string entity_name = 9;
 }
 
 // Server-to-client: Batch spawn multiple entities.

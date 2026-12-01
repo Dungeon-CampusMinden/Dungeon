@@ -37,6 +37,7 @@ public final class EntitySpawnEventConverter
       builder.setCharacterClassId(message.characterClassId());
     }
 
+    message.entityName().ifPresent(builder::setEntityName);
     builder.addAllAttributes(ValueCodec.attributesToProto(message.attributes()));
 
     if (message.shaderComponent() != null) {
@@ -65,6 +66,7 @@ public final class EntitySpawnEventConverter
 
     return new EntitySpawnEvent(
         proto.getEntityId(),
+        proto.hasEntityName() ? proto.getEntityName() : null,
         position,
         drawInfo,
         playerComponent,
