@@ -10,7 +10,7 @@ import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
 import engine.utils.logging.DungeonLogger;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.components.CollideComponent;
 import feature.hud.AutoSaveIndicator;
 import feature.timer.WorldTimerComponent;
@@ -28,7 +28,7 @@ public final class LastHourSnapshotTranslator implements SnapshotTranslator {
 
   private static final DungeonLogger LOGGER =
       DungeonLogger.getLogger(LastHourSnapshotTranslator.class);
-  private static final CollideSync COLLIDE_SYNC = CollideSync.withPrefix("collider");
+  private static final LegacyCollideSync COLLIDE_SYNC = LegacyCollideSync.withPrefix("collider");
 
   private final SnapshotTranslator delegate = new DefaultSnapshotTranslator();
 

@@ -4,7 +4,7 @@ import engine.Entity;
 import engine.components.DrawComponent;
 import engine.utils.components.draw.animation.Animation;
 import engine.utils.components.path.SimpleIPath;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.components.CollideComponent;
 import feature.interaction.InteractionComponent;
 import java.util.Map;
@@ -17,8 +17,8 @@ import rooms.systemRecovery.modules.display.DoorLabelComponent;
  */
 public final class SystemRecoveryComponentSync {
 
-  private static final CollideSync COLLIDE_SYNC =
-      CollideSync.withPrefix(SystemRecoveryEntitySpawnStrategy.METADATA_COLLIDER_PREFIX);
+  private static final LegacyCollideSync COLLIDE_SYNC =
+      LegacyCollideSync.withPrefix(SystemRecoveryEntitySpawnStrategy.METADATA_COLLIDER_PREFIX);
 
   private SystemRecoveryComponentSync() {}
 

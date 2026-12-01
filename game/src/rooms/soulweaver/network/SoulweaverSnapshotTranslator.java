@@ -11,7 +11,7 @@ import engine.network.SnapshotTranslator;
 import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
 import java.util.ArrayList;
@@ -28,7 +28,8 @@ import rooms.soulweaver.level.SoulweaverTerminal;
 
 /** Adds collider geometry, interaction reach and room state to ordinary world snapshots. */
 public final class SoulweaverSnapshotTranslator implements SnapshotTranslator {
-  private static final CollideSync COLLIDE_SYNC = CollideSync.withPrefix("soulweaver.collider");
+  private static final LegacyCollideSync COLLIDE_SYNC =
+      LegacyCollideSync.withPrefix("soulweaver.collider");
   private static final String RANGE_KEY = "soulweaver.interactionRange";
   private final SnapshotTranslator delegate = new DefaultSnapshotTranslator();
   private final Map<String, EncodedState> roomStates = new HashMap<>();

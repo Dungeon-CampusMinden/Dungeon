@@ -10,7 +10,7 @@ import engine.network.SnapshotTranslator;
 import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.components.CollideComponent;
 import feature.interaction.InteractionComponent;
 import java.util.ArrayList;
@@ -21,7 +21,8 @@ import java.util.Optional;
 
 /** Snapshot translator for Game of Games metadata such as interaction and collider state. */
 public final class GameOfGamesSnapshotTranslator implements SnapshotTranslator {
-  private static final CollideSync COLLIDE_SYNC = CollideSync.withPrefix("gog.collider");
+  private static final LegacyCollideSync COLLIDE_SYNC =
+      LegacyCollideSync.withPrefix("gog.collider");
 
   private final SnapshotTranslator delegate = new DefaultSnapshotTranslator();
 

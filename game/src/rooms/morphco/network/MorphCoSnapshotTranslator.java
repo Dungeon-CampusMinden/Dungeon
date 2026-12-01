@@ -11,7 +11,7 @@ import engine.network.SnapshotTranslator;
 import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
 import feature.timer.WorldTimerComponent;
@@ -31,7 +31,8 @@ import rooms.morphco.level.IntroSeenComponent;
  * Heroes carry whether they have seen the intro.
  */
 public final class MorphCoSnapshotTranslator implements SnapshotTranslator {
-  private static final CollideSync COLLIDE_SYNC = CollideSync.withPrefix("morphCo.collider");
+  private static final LegacyCollideSync COLLIDE_SYNC =
+      LegacyCollideSync.withPrefix("morphCo.collider");
   private static final String RANGE_KEY = "morphCo.interactionRange";
   private static final String STOPWATCH_KEY = "morphCo.stopwatch";
   private static final String INTRO_SEEN_KEY = "morphCo.introSeen";

@@ -6,7 +6,7 @@ import engine.network.codec.LegacyMetadata;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.config.EntitySpawnStrategy;
 import engine.network.messages.s2c.EntitySpawnEvent;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.interaction.InteractionComponent;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +14,8 @@ import java.util.Optional;
 
 /** Entity spawn strategy for Game of Games-specific spawn metadata. */
 public final class GameOfGamesEntitySpawnStrategy implements EntitySpawnStrategy {
-  private static final CollideSync COLLIDE_SYNC = CollideSync.withPrefix("gog.collider");
+  private static final LegacyCollideSync COLLIDE_SYNC =
+      LegacyCollideSync.withPrefix("gog.collider");
 
   /** Metadata key indicating whether an entity should be treated as interactable on clients. */
   public static final String METADATA_INTERACTABLE = "gog.interactable";

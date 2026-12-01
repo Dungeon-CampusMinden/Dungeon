@@ -10,7 +10,7 @@ import engine.network.SnapshotTranslator;
 import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.SnapshotMessage;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.hud.AutoSaveIndicator;
 import feature.interaction.InteractionComponent;
 import java.util.ArrayList;
@@ -26,8 +26,8 @@ import rooms.systemRecovery.modules.interpreter.TerminalInterpreter;
 /** Snapshot translator for metadata-backed System Recovery components. */
 public final class SystemRecoverySnapshotTranslator implements SnapshotTranslator {
 
-  private static final CollideSync COLLIDE_SYNC =
-      CollideSync.withPrefix(SystemRecoveryEntitySpawnStrategy.METADATA_COLLIDER_PREFIX);
+  private static final LegacyCollideSync COLLIDE_SYNC =
+      LegacyCollideSync.withPrefix(SystemRecoveryEntitySpawnStrategy.METADATA_COLLIDER_PREFIX);
 
   private final SnapshotTranslator delegate = new DefaultSnapshotTranslator();
   private final ManualSortVisualSync manualSortVisualSync = new ManualSortVisualSync();

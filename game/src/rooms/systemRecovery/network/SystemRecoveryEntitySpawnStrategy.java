@@ -6,7 +6,7 @@ import engine.network.codec.LegacyMetadata;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.config.EntitySpawnStrategy;
 import engine.network.messages.s2c.EntitySpawnEvent;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.interaction.InteractionComponent;
 import java.util.HashMap;
 import java.util.Map;
@@ -49,7 +49,8 @@ public final class SystemRecoveryEntitySpawnStrategy implements EntitySpawnStrat
   /** Metadata prefix for synchronized collider state. */
   public static final String METADATA_COLLIDER_PREFIX = "systemRecovery.collider";
 
-  private static final CollideSync COLLIDE_SYNC = CollideSync.withPrefix(METADATA_COLLIDER_PREFIX);
+  private static final LegacyCollideSync COLLIDE_SYNC =
+      LegacyCollideSync.withPrefix(METADATA_COLLIDER_PREFIX);
 
   private final EntitySpawnStrategy delegate = new DefaultEntitySpawnStrategy();
 

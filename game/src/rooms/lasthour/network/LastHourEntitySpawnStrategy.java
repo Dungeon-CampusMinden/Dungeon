@@ -6,7 +6,7 @@ import engine.network.codec.LegacyMetadata;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.config.EntitySpawnStrategy;
 import engine.network.messages.s2c.EntitySpawnEvent;
-import feature.collision.CollideSync;
+import feature.collision.LegacyCollideSync;
 import feature.components.ItemComponent;
 import feature.interaction.InteractionComponent;
 import feature.puzzle.PuzzlePieceItem;
@@ -23,7 +23,7 @@ import rooms.lasthour.modules.computer.ComputerStateComponent;
  * feature.components.CollideComponent} entities.
  */
 public final class LastHourEntitySpawnStrategy implements EntitySpawnStrategy {
-  private static final CollideSync COLLIDE_SYNC = CollideSync.withPrefix("collider");
+  private static final LegacyCollideSync COLLIDE_SYNC = LegacyCollideSync.withPrefix("collider");
 
   /** Metadata key identifying the custom entity type. */
   public static final String METADATA_TYPE = "lh.type";
