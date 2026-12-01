@@ -73,6 +73,14 @@ public class NettyNetworkHandlerTests {
     assertDoesNotThrow(() -> handler.broadcast(msg, true));
   }
 
+  /** A broadcast before the server runs reaches nobody, as for an entity added during setup. */
+  @Test
+  public void test_broadcastBeforeServerStartReachesNobody() throws Exception {
+    handler.initialize(true, null, TEST_PORT, null, Optional.empty());
+
+    assertFalse(handler.broadcast(Mockito.mock(NetworkMessage.class), true).get());
+  }
+
   /**
    * Validates that attempting to broadcast in client mode throws {@link
    * UnsupportedOperationException}.
