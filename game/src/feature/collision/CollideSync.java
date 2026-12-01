@@ -13,8 +13,8 @@ import feature.systems.PositionSync;
  * both sides, so its position and scale do not travel.
  *
  * <p>Claims entities with a collider, so those without a {@link DrawComponent}, such as invisible
- * walls, reach the clients too. A room that needs colliders on its clients registers this sync
- * through its starter.
+ * walls and trigger zones, reach the clients too. It is one of the engine's syncs, so every game
+ * has it.
  */
 public final class CollideSync implements EntityStateSync {
 

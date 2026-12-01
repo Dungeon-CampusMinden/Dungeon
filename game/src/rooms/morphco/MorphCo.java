@@ -15,7 +15,6 @@ import engine.network.server.CharacterSelection;
 import engine.tracking.TrackingConsentFeature;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
-import feature.collision.CollideSync;
 import feature.components.Debugger;
 import feature.credits.CreditsFeature;
 import feature.emote.EmoteSystem;
@@ -131,7 +130,7 @@ public final class MorphCo {
             .characterClasses(CHARACTER_CLASSES)
             .maximumPlayers(MAXIMUM_PLAYERS)
             .levels(Tuple.of(LEVEL_KEY, MorphCoLevel.class))
-            .stateSyncs(new IntroSeenSync(), new CollideSync())
+            .stateSyncs(new IntroSeenSync())
             .onFrame(HeroController::drainAndApplyInputs)
             .build();
 

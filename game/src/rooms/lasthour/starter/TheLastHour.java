@@ -16,7 +16,6 @@ import engine.tracking.TrackingConsentFeature;
 import engine.utils.NetworkUtils;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
-import feature.collision.CollideSync;
 import feature.components.Debugger;
 import feature.credits.CreditsFeature;
 import feature.emote.EmoteSystem;
@@ -148,7 +147,7 @@ public class TheLastHour {
               ComputerFactory.ensureRegistration();
               initLocalization();
             })
-            .stateSyncs(new ComputerStateSync(), new CollideSync())
+            .stateSyncs(new ComputerStateSync())
             .onFrame(TheLastHour::onFrame)
             .build();
 

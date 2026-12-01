@@ -164,8 +164,8 @@ gemeinsame Questlog und verzögert sie, solange der betroffene Spieler einen Com
 ### Multiplayer
 
 Der Server entscheidet über Fortschritt, Items, Türen und zeitgesteuerte Abläufe.
-Die Entity-State-Syncs in `network/` übertragen den aktuellen Zustand, der gemeinsame
-`CollideSync` die Kollider; der Raum registriert sie über `stateSyncs(...)` in seinem Starter.
+Die Entity-State-Syncs in `network/` übertragen den aktuellen Zustand; der Raum registriert sie
+über `stateSyncs(...)` in seinem Starter. Die Kollider überträgt der `CollideSync` der Engine.
 Renderingeffekte werden nur auf grafischen Clients erzeugt; der Headless-Server lädt keine
 Texturen oder Schriftarten.
 

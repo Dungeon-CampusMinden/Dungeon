@@ -15,7 +15,6 @@ import engine.network.server.CharacterSelection;
 import engine.tracking.TrackingConsentFeature;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
-import feature.collision.CollideSync;
 import feature.components.Debugger;
 import feature.credits.CreditsFeature;
 import feature.emote.EmoteSystem;
@@ -134,7 +133,6 @@ public final class SystemRecovery {
             .levels(Tuple.of(LEVEL_KEY, SystemRecoveryLevel.class))
             .onConfigure(SystemRecovery::registerContent)
             .stateSyncs(
-                new CollideSync(),
                 new SystemRecoveryComponentSync(),
                 new ManualSortVisualSync(),
                 new ConveyorSortVisualSync(),

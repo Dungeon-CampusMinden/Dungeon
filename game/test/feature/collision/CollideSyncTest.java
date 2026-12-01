@@ -12,7 +12,6 @@ import engine.network.codec.Attributes;
 import engine.utils.Direction;
 import engine.utils.Point;
 import feature.components.CollideComponent;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.Test;
 
@@ -65,18 +64,14 @@ class CollideSyncTest {
     assertTrue(entered.get());
   }
 
-  /** An invisible wall, a collider without a draw component, is replicated to the clients. */
+  /** An invisible wall, a collider without a draw component, is replicated in every game. */
   @Test
   void colliderWithoutDrawComponentIsReplicated() {
     Entity wall = new Entity("wall");
     wall.add(new PositionComponent(new Point(1f, 1f)));
     wall.add(new CollideComponent());
-    EntityStateSyncs.use(List.of(sync));
-    try {
-      assertTrue(EntityStateSyncs.replicates(wall));
-    } finally {
-      EntityStateSyncs.use(List.of());
-    }
+
+    assertTrue(EntityStateSyncs.replicates(wall));
   }
 
   private Attributes state(Entity entity) {

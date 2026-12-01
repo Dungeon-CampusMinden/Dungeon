@@ -13,7 +13,6 @@ import engine.network.server.CharacterSelection;
 import engine.tracking.TrackingConsentFeature;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
-import feature.collision.CollideSync;
 import feature.entities.CharacterClass;
 import feature.entities.HeroController;
 import feature.questlog.QuestLogUI;
@@ -92,7 +91,7 @@ public final class Soulweaver {
             .characterClasses(CHARACTER_CLASSES)
             .maximumPlayers(2)
             .levels(Tuple.of(LEVEL_KEY, SoulweaverLevel.class))
-            .stateSyncs(new SoulweaverStateSync(), new CollideSync())
+            .stateSyncs(new SoulweaverStateSync())
             .onFrame(HeroController::drainAndApplyInputs)
             .build();
 

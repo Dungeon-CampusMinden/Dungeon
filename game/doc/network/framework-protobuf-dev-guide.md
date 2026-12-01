@@ -109,7 +109,8 @@ Fields of `EntityState` are for state every game needs. State of a feature or a 
 schema change: implement `engine.network.EntityStateSync` (`write` on the server, `apply` on the
 client, typed keys from `Attributes.Key`) and register it. The engine's syncs stand in
 `EntityStateSyncs`, a room passes its own to its starter with `stateSyncs(...)`. A sync that needs
-an entity without `DrawComponent` on the clients claims it with `claims(...)`.
+an entity without `DrawComponent` on the clients claims it with `claims(...)`, as the engine's
+`CollideSync` does for invisible walls.
 
 Example: Add stamina fields to framework snapshots (`EntityState`).
 

@@ -5,6 +5,7 @@ import engine.components.DrawComponent;
 import engine.components.PositionComponent;
 import engine.network.codec.Attributes;
 import engine.utils.logging.DungeonLogger;
+import feature.collision.CollideSync;
 import feature.interaction.InteractionSync;
 import feature.interaction.combinationlock.CombinationLockSync;
 import feature.interaction.keypad.KeypadSync;
@@ -29,6 +30,7 @@ public final class EntityStateSyncs {
   private static final List<EntityStateSync> ENGINE =
       List.of(
           new InteractionSync(),
+          new CollideSync(),
           new ControlsLockSync(),
           new PuzzleNetworkSync(),
           new KeypadSync(),

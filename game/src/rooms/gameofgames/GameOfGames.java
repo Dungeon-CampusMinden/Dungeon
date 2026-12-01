@@ -11,7 +11,6 @@ import engine.language.Language;
 import engine.language.Localization;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
-import feature.collision.CollideSync;
 import feature.components.Debugger;
 import feature.emote.EmoteSystem;
 import feature.entities.CharacterClass;
@@ -54,7 +53,6 @@ public final class GameOfGames {
             .characterClasses(MULTIPLAYER_CHARACTER_CLASSES)
             .levels(Tuple.of(LEVEL_KEY, GameOfGamesLevel.class))
             .onConfigure(GameOfGames::initLocalization)
-            .stateSyncs(new CollideSync())
             .onFrame(GameOfGames::onFrame)
             .build();
 
