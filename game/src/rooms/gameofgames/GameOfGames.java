@@ -11,6 +11,7 @@ import engine.language.Language;
 import engine.language.Localization;
 import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
+import feature.collision.CollideSync;
 import feature.components.Debugger;
 import feature.emote.EmoteSystem;
 import feature.entities.CharacterClass;
@@ -21,8 +22,6 @@ import feature.systems.LevelEditorSystem;
 import java.util.logging.Level;
 import rooms.gameofgames.level.GameOfGamesClientLevel;
 import rooms.gameofgames.level.GameOfGamesLevel;
-import rooms.gameofgames.network.GameOfGamesEntitySpawnStrategy;
-import rooms.gameofgames.network.GameOfGamesSnapshotTranslator;
 
 /** Entry point for the Game of Games escape room. */
 public final class GameOfGames {
@@ -55,8 +54,7 @@ public final class GameOfGames {
             .characterClasses(MULTIPLAYER_CHARACTER_CLASSES)
             .levels(Tuple.of(LEVEL_KEY, GameOfGamesLevel.class))
             .onConfigure(GameOfGames::initLocalization)
-            .snapshotTranslator(new GameOfGamesSnapshotTranslator())
-            .entitySpawnStrategy(new GameOfGamesEntitySpawnStrategy())
+            .stateSyncs(new CollideSync())
             .onFrame(GameOfGames::onFrame)
             .build();
 
