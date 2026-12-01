@@ -31,8 +31,8 @@ import java.util.logging.Level;
  * the hero and answers the puzzles by voting on their devices.
  *
  * <p>The room holds placeholder puzzles of every kind the devices support: single choice, multiple
- * choice, free text, and a code. Start it with the Gradle task {@code runAudienceRoom}, then choose
- * "Publikumsrunde starten" in the menu.
+ * choice, yes/no, free text, a code, a combination lock, and an image. Start it with the Gradle
+ * task {@code runAudienceRoom}, then choose "Publikumsrunde starten" in the menu.
  */
 public final class AudienceRoom {
   /**

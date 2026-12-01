@@ -26,6 +26,8 @@ import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogType;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
+import feature.interaction.combinationlock.CombinationLock;
+import feature.interaction.combinationlock.CombinationLockComponent;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -33,19 +35,23 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Server level of the audience room: three terminals with placeholder questions and a code panel
- * next to the door. Each solved terminal reveals one digit of the door code; the code keeps its
- * leading zero. Walking through the open door ends the game.
+ * Server level of the audience room: four terminals with placeholder questions, a chest with a
+ * combination lock, a computer that shows the image the lock asks about, and a code panel next to
+ * the door. Each solved terminal and the opened chest reveal one digit of the door code; the code
+ * keeps its leading zero. Walking through the open door ends the game.
  */
 public final class AudienceRoomLevel extends DungeonLevel {
-  private static final String CODE = "047";
+  private static final String CODE = "04731";
+  private static final int CHEST = 4;
+  private static final String CHEST_CODE = "13";
   private static final Coordinate DOOR = new Coordinate(6, 6);
   private static final Coordinate EXIT = new Coordinate(6, 7);
   private static final SimpleIPath TERMINAL =
       new SimpleIPath("objects/tech/Computer_station_1.png");
   private static final SimpleIPath PANEL = new SimpleIPath("objects/keypad/off.png");
+  private static final SimpleIPath CHEST_TEXTURE = new SimpleIPath("objects/treasurechest");
 
-  private final boolean[] solved = new boolean[3];
+  private final boolean[] solved = new boolean[CODE.length()];
   private boolean ended;
 
   /**
@@ -63,9 +69,10 @@ public final class AudienceRoomLevel extends DungeonLevel {
   /** Shows the intro once play begins. */
   static void intro() {
     DialogFactory.showTextDialog(
-        "Ihr seid im Rechenzentrum eingeschlossen. Drei Terminals verraten je eine Ziffer des"
-            + " Türcodes. Steuert die Figur mit eurem Gerät: Pfeile bewegen sie ein Feld weit,"
-            + " „Benutzen“ bedient, was direkt vor ihr steht.",
+        "Ihr seid im Rechenzentrum eingeschlossen. Vier Terminals und eine Truhe verraten je eine"
+            + " Ziffer des Türcodes, der Rechner neben der Tür hilft bei der Truhe. Steuert die Figur"
+            + " mit eurem Gerät: Pfeile bewegen sie ein Feld weit, „Benutzen“ bedient, was direkt vor"
+            + " ihr steht.",
         "Raus aus dem Rechenzentrum",
         () -> {},
         "Los",
@@ -111,6 +118,13 @@ public final class AudienceRoomLevel extends DungeonLevel {
                 Set.of("mergesort", "insertionsort"),
                 hero));
     station(new Point(10, 1), TERMINAL, "terminal-3", this::freeText);
+    station(new Point(2, 1), TERMINAL, "terminal-4", this::yesNo);
+    station(
+        new Point(5, 5),
+        TERMINAL,
+        "graph-model",
+        hero -> DialogUtils.showImagePopUp("rooms/fomo/graph_model.png", hero.id()));
+    chest();
     station(new Point(7, 5), PANEL, "code-panel", this::codePanel);
   }
 
@@ -187,6 +201,53 @@ public final class AudienceRoomLevel extends DungeonLevel {
         hero.id());
   }
 
+  private void yesNo(Entity hero) {
+    if (solved[3]) {
+      revealDigit(3, hero);
+      return;
+    }
+    DialogFactory.showYesNoDialog(
+        "Ist jeder Baum ein zusammenhängender Graph?",
+        "Terminal 4",
+        () -> answered(3, true, hero),
+        () -> answered(3, false, hero),
+        hero.id());
+  }
+
+  private void chest() {
+    Entity chest = new Entity("chest");
+    chest.add(new PositionComponent(new Point(1, 3)));
+    chest.add(new DrawComponent(CHEST_TEXTURE, "closed"));
+    chest.add(new CollideComponent(Vector2.ZERO, Vector2.ONE));
+    chest.add(new CombinationLockComponent(CHEST_CODE.length()));
+    chest.add(new InteractionComponent(new Interaction(this::openChest, 1.5f, true)));
+    Game.add(chest);
+  }
+
+  private void openChest(Entity chest, Entity hero) {
+    if (solved[CHEST]) {
+      revealDigit(CHEST, hero);
+      return;
+    }
+    CombinationLock.show(
+        chest,
+        hero,
+        "Zahlenschloss",
+        "Wie viele Minuten dauert der kürzeste Weg vom Vorraum zum Serverraum? Der Rechner neben"
+            + " der Tür zeigt das Graphmodell.",
+        "Gebt die zweistellige Zahl auf eurem Gerät ein. Das Schloss dreht seine Rädchen dann"
+            + " selbst.",
+        false,
+        code -> {
+          boolean correct = code.equals(CHEST_CODE);
+          if (correct) {
+            DrawComponent draw = chest.fetch(DrawComponent.class).orElseThrow();
+            draw.stateMachine().setState("open_empty", null);
+          }
+          answered(CHEST, correct, hero);
+        });
+  }
+
   private void codePanel(Entity hero) {
     if (tileAt(DOOR)
         .filter(DoorTile.class::isInstance)
@@ -200,7 +261,7 @@ public final class AudienceRoomLevel extends DungeonLevel {
             DialogContext.builder()
                 .type(DialogType.DefaultTypes.FREE_INPUT)
                 .put(DialogContextKeys.TITLE, "Tastenfeld")
-                .put(DialogContextKeys.QUESTION, "Gebt den dreistelligen Türcode ein.")
+                .put(DialogContextKeys.QUESTION, "Gebt den fünfstelligen Türcode ein.")
                 .put(DialogContextKeys.INPUT_PLACEHOLDER, "Code")
                 .put(DialogContextKeys.CONFIRM_LABEL, "Öffnen")
                 .put(DialogContextKeys.CANCEL_LABEL, "Abbrechen")
