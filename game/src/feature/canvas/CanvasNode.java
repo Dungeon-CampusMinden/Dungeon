@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.Align;
 import engine.utils.Scene2dElementFactory;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
@@ -487,6 +488,19 @@ public class CanvasNode extends Group {
    */
   public CanvasNode releaseOwnedNodeForDrag(CanvasNode node) {
     return null;
+  }
+
+  /**
+   * Lets go of a node owned and rendered inside this node, without a gesture: the shared state of
+   * the canvas has the node somewhere else. The caller puts it there.
+   *
+   * <p>Default implementation returns empty, indicating that this node does not own such a node.
+   *
+   * @param nodeId the id of the owned node
+   * @return the released node in the size it had outside of this node, if this node owned it
+   */
+  public Optional<CanvasNode> releaseOwnedNode(String nodeId) {
+    return Optional.empty();
   }
 
   /**

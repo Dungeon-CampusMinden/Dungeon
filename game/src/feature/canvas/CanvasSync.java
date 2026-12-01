@@ -174,6 +174,16 @@ public final class CanvasSync {
     }
   }
 
+  /**
+   * Returns whether the canvas changed a node in an edit the server has not confirmed yet.
+   *
+   * @param nodeId the id of the node
+   * @return true if the canvas keeps its own state of the node for now
+   */
+  boolean pending(String nodeId) {
+    return pending.containsKey(nodeId);
+  }
+
   private static boolean sameButSize(NodeState now, NodeState before) {
     return now.withSize(before.width(), before.height()).equals(before);
   }

@@ -231,8 +231,14 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       return;
     }
     if (node == null) {
+      // Another player took the node out of the node that owned it.
+      CanvasNode owned =
+          ownerOf(state.id()).flatMap(owner -> owner.releaseOwnedNode(state.id())).orElse(null);
       CanvasNode prototype = prototypes.get(state.id());
-      if (prototype != null
+      if (owned != null) {
+        owned.applyState(state, prototypes);
+        addNode(owned);
+      } else if (prototype != null
           && prototype.typeId().equals(state.typeId())
           && prototype.canvas() == null
           && prototype.getParent() == null) {
@@ -251,6 +257,56 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       groupOf(node).addActor(node);
     }
     onNodeStateChanged(node);
+  }
+
+  /**
+   * Returns whether the canvas has a node, on its own or owned by another node.
+   *
+   * @param nodeId the id of the node
+   * @return true if the node is on this canvas
+   */
+  public boolean holds(String nodeId) {
+    return nodesById.containsKey(nodeId) || ownerOf(nodeId).isPresent();
+  }
+
+  /**
+   * Hands a node of this canvas to a node that takes it in because the shared state of the canvas
+   * says so, see {@link CanvasSync}. The node comes from the canvas itself or from the node that
+   * owns it.
+   *
+   * <p>The canvas keeps the node where it is in two cases, so that all players end with the same
+   * canvas when they moved the node at the same time: the player's own change of the node is not
+   * yet confirmed by the server and therefore newer, or the node is owned by a node whose id sorts
+   * before the taker's.
+   *
+   * @param nodeId the id of the node
+   * @param taker the node that takes it in
+   * @return the node, detached from where it was; empty if the canvas does not have it or keeps it
+   */
+  public Optional<CanvasNode> give(String nodeId, CanvasNode taker) {
+    CanvasNode node = nodesById.get(nodeId);
+    if (node != null) {
+      if (sync != null && sync.pending(nodeId)) return Optional.empty();
+      removeNode(node);
+      return Optional.of(node);
+    }
+    return ownerOf(nodeId)
+        .filter(owner -> owner != taker && owner.id().compareTo(taker.id()) > 0)
+        .flatMap(owner -> owner.releaseOwnedNode(nodeId));
+  }
+
+  // The node that owns the node with the given id, directly.
+  private Optional<CanvasNode> ownerOf(String nodeId) {
+    List<CanvasNode> owners = new ArrayList<>();
+    nodesById.values().forEach(node -> collectOwner(node, nodeId, owners));
+    return owners.stream().findFirst();
+  }
+
+  private static void collectOwner(CanvasNode owner, String nodeId, List<CanvasNode> owners) {
+    owner.forEachOwnedNode(owned -> {
+      if (owned.id().equals(nodeId)) owners.add(owner);
+      else collectOwner(owned, nodeId, owners);
+    });
   }
 
   /**
@@ -330,8 +386,11 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       node.setSelectedInternal(false);
       fireSelectionChanged();
     }
-    if (cancelDrag && draggedNode == node) {
-      draggedNode = null;
+    if (cancelDrag) {
+      if (draggedNode == node) draggedNode = null;
+      if (draggedGroup.contains(node)) {
+        draggedGroup = draggedGroup.stream().filter(dragged -> dragged != node).toList();
+      }
     }
     dragTargets.remove(node);
     if (detach) {

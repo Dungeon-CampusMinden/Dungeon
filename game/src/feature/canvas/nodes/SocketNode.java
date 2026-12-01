@@ -495,22 +495,21 @@ public class SocketNode extends CanvasNode {
     readProps(state, Map.of());
   }
 
+  // Runs before the node is on a canvas, to build it from a state, and on the canvas, when another
+  // player changed it. There the sockets take their nodes from where they are on the canvas, nodes
+  // that lose their socket go back onto it, and the socket callback runs like after a gesture.
   @Override
   protected void readProps(NodeState state, Map<String, CanvasNode> prototypesById) {
     content = state.prop(PROP_CONTENT, id());
     if (label != null) {
       label.setText(content);
     }
-    SocketEntry[] prototypes = sockets;
-    for (SocketEntry entry : prototypes) {
-      if (entry != null) {
-        removeActor(entry.node());
-      }
-    }
+    CanvasArea area = canvas();
+    SocketEntry[] previous = sockets;
     socketCount = Math.max(0, state.intProp(PROP_SOCKET_COUNT, socketCount));
     placeSelfBefore =
         Math.max(0, Math.min(state.intProp(PROP_PLACE_SELF_BEFORE, placeSelfBefore), socketCount));
-    sockets = new SocketEntry[socketCount];
+    SocketEntry[] next = new SocketEntry[socketCount];
     lockedSockets = new boolean[socketCount];
 
     for (int i = 0; i < socketCount; i++) {
@@ -526,26 +525,96 @@ public class SocketNode extends CanvasNode {
           continue;
         }
         NodeState childState = snapshot.nodes().getFirst();
-        CanvasNode child = matchingPrototype(prototypesById, childState);
+        CanvasNode child = socketed(previous, childState.id());
+        if (child == null && area != null && area.holds(childState.id())) {
+          child = area.give(childState.id(), this).orElse(null);
+          // The canvas keeps the node where it is; the socket stays empty.
+          if (child == null) continue;
+        }
+        if (child == null) child = matchingPrototype(prototypesById, childState);
         if (child == null) {
           child = CanvasNodeType.create(childState, prototypesById);
         } else {
           child.applyState(childState, prototypesById);
         }
-        sockets[i] = new SocketEntry(child, childState.width(), childState.height());
-        addActor(child);
+        next[i] = new SocketEntry(child, childState.width(), childState.height());
       } catch (IllegalArgumentException | IllegalStateException exception) {
         LOGGER.warn(
             "Could not restore socket {} of node '{}': {}", i, id(), exception.getMessage());
       }
     }
+
+    sockets = next;
+    for (SocketEntry entry : previous) {
+      if (entry != null && indexOf(entry.node()) < 0) {
+        removeActor(entry.node());
+      }
+    }
+    for (SocketEntry entry : next) {
+      if (entry != null) {
+        addActor(entry.node());
+        if (area != null) attachOwnedNode(entry.node(), area);
+      }
+    }
     resizeToSockets();
     invalidateLayout();
+    if (area != null) {
+      socketsChanged(previous, area);
+    }
+  }
+
+  private static CanvasNode socketed(SocketEntry[] entries, String nodeId) {
+    for (SocketEntry entry : entries) {
+      if (entry != null && entry.node().id().equals(nodeId)) {
+        return entry.node();
+      }
+    }
+    return null;
+  }
+
+  // What a gesture would have done after the sockets changed on the canvas.
+  private void socketsChanged(SocketEntry[] previous, CanvasArea area) {
+    for (int i = 0; i < Math.max(previous.length, sockets.length); i++) {
+      SocketEntry before = i < previous.length ? previous[i] : null;
+      SocketEntry after = i < sockets.length ? sockets[i] : null;
+      CanvasNode left = before == null ? null : before.node();
+      CanvasNode entered = after == null ? null : after.node();
+      if (left == entered) continue;
+      if (left != null) {
+        if (indexOf(left) < 0 && !area.holds(left.id())) {
+          // No other node took it: it lies below this node until someone moves it.
+          left.size(before.originalWidth(), before.originalHeight());
+          left.sticky(sticky());
+          left.position(x(), y() - left.height() - BOX_SPACING);
+          area.addNode(left);
+        }
+        socketChangedCallback.accept(this, i, left, false);
+      }
+      if (entered != null) socketChangedCallback.accept(this, i, entered, true);
+    }
+  }
+
+  @Override
+  public Optional<CanvasNode> releaseOwnedNode(String nodeId) {
+    for (int i = 0; i < sockets.length; i++) {
+      SocketEntry entry = sockets[i];
+      if (entry == null || !entry.node().id().equals(nodeId)) continue;
+      removeActor(entry.node());
+      sockets[i] = null;
+      entry.node().size(entry.originalWidth(), entry.originalHeight());
+      resizeToSockets();
+      invalidateLayout();
+      socketChangedCallback.accept(this, i, entry.node(), false);
+      return Optional.of(entry.node());
+    }
+    return Optional.empty();
   }
 
   private CanvasNode matchingPrototype(Map<String, CanvasNode> prototypesById, NodeState state) {
     CanvasNode prototype = prototypesById.get(state.id());
-    if (prototype != null && prototype.typeId().equals(state.typeId())) {
+    if (prototype != null
+        && prototype.typeId().equals(state.typeId())
+        && (prototype.getParent() == null || prototype.getParent() == this)) {
       return prototype;
     }
     return null;

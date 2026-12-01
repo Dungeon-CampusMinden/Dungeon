@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import engine.network.codec.Attributes;
+import feature.canvas.nodes.LabelNode;
+import feature.canvas.nodes.SocketNode;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -86,6 +88,33 @@ public class CanvasSyncTest {
     CanvasNode shown = other.nodeById("node").orElseThrow();
     assertEquals(com.badlogic.gdx.graphics.Color.RED, shown.color());
     assertEquals(7, shown.x());
+  }
+
+  /**
+   * A socket another player filled takes the node from the canvas, and a node another player took
+   * out of it lies on the canvas again: the node is never there twice or lost.
+   */
+  @Test
+  public void socketedNodeMovesBetweenCanvasAndSocket() {
+    SocketNode socket = first.addNode(new SocketNode("socket", "socket", 1));
+    SocketNode shown = second.addNode(new SocketNode("socket", "socket", 1));
+    LabelNode label = first.addNode(new LabelNode("label", "label"));
+    second.addNode(new LabelNode("label", "label"));
+    start();
+
+    assertTrue(socket.trySocket(0, label));
+    firstSync.sendChanges();
+    secondSync.receive(changes(fromFirst.getLast()), false);
+    assertEquals("label", shown.socket(0).orElseThrow().id());
+    assertTrue(second.nodeById("label").isEmpty());
+
+    socket.releaseOwnedNodeForDrag(label).position(300, 200);
+    firstSync.sendChanges();
+    secondSync.receive(changes(fromFirst.getLast()), false);
+    assertTrue(shown.socket(0).isEmpty());
+    assertEquals(300, second.nodeById("label").orElseThrow().x());
+    secondSync.sendChanges();
+    assertTrue(fromSecond.isEmpty());
   }
 
   // Both canvases take the nodes they start with as what the server has.
