@@ -124,6 +124,21 @@ public enum CharacterClass {
       0,
       0,
       // Her feet end three pixels above the bottom of the sprite.
+      new Rectangle(0.8f, 0.9f, 0.6f, 0.2f)),
+  /** A hamster in work clothes. */
+  HAMSTER(
+      "character/hamster",
+      Vector2.of(5, 5),
+      1.2f,
+      20,
+      List.of(),
+      List.of(),
+      10,
+      0,
+      0,
+      0,
+      0,
+      // Its feet end three pixels above the bottom of the sprite, like the technician's.
       new Rectangle(0.8f, 0.9f, 0.6f, 0.2f));
 
   private final IPath textures;

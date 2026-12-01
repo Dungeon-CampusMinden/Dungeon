@@ -77,7 +77,8 @@ public final class MorphCo {
   private static final CharacterClass[] CHARACTER_CLASSES = {
     CharacterClass.TECHNICIAN,
     CharacterClass.THE_LAST_HOUR_ROGUE,
-    CharacterClass.THE_LAST_HOUR_CHAR03
+    CharacterClass.THE_LAST_HOUR_CHAR03,
+    CharacterClass.HAMSTER
   };
 
   private static boolean debugMode;

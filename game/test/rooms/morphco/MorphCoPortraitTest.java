@@ -31,6 +31,9 @@ class MorphCoPortraitTest {
         "rooms/morphCo/rogue_portrait.png",
         MorphCoText.playerImage(player(CharacterClass.THE_LAST_HOUR_ROGUE)));
     assertEquals(
+        "rooms/morphCo/hamster_portrait.png",
+        MorphCoText.playerImage(player(CharacterClass.HAMSTER)));
+    assertEquals(
         "rooms/morphCo/player_portrait.png",
         MorphCoText.playerImage(player(CharacterClass.THE_LAST_HOUR_CHAR03)));
     assertEquals("rooms/morphCo/player_portrait.png", MorphCoText.playerImage(new Entity()));
@@ -43,6 +46,7 @@ class MorphCoPortraitTest {
             MorphCoText.SHIFT_LEAD_IMAGE,
             MorphCoText.playerImage(player(CharacterClass.TECHNICIAN)),
             MorphCoText.playerImage(player(CharacterClass.THE_LAST_HOUR_ROGUE)),
+            MorphCoText.playerImage(player(CharacterClass.HAMSTER)),
             MorphCoText.playerImage(player(CharacterClass.THE_LAST_HOUR_CHAR03)),
             MorphCoText.playerImage(new Entity()));
     for (String portrait : portraits) {
