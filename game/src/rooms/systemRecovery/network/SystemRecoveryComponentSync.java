@@ -69,8 +69,6 @@ public final class SystemRecoveryComponentSync implements EntityStateSync {
           new DrawComponent(new Animation(new SimpleIPath("objects/tech/Screen_info_1.png"))));
     }
     state.find(TERMINAL_STATE).ifPresent(TerminalInterpreter.instance()::synchronizeState);
-    state
-        .find(SAVE_REVISION)
-        .ifPresent(revision -> AutoSaveIndicator.acceptRevision(String.valueOf(revision)));
+    state.find(SAVE_REVISION).ifPresent(AutoSaveIndicator::acceptRevision);
   }
 }

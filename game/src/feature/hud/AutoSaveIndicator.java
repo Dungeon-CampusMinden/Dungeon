@@ -34,17 +34,10 @@ public final class AutoSaveIndicator {
   /**
    * Shows one confirmation when a newer server-written revision arrives.
    *
-   * @param encodedRevision server revision encoded as text
+   * @param revision server revision
    */
-  public static void acceptRevision(String encodedRevision) {
-    if (encodedRevision == null || Game.isHeadless()) return;
-    final int revision;
-    try {
-      revision = Integer.parseInt(encodedRevision);
-    } catch (NumberFormatException ignored) {
-      return;
-    }
-    if (revision <= lastRevision) return;
+  public static void acceptRevision(int revision) {
+    if (Game.isHeadless() || revision <= lastRevision) return;
     Game.stage()
         .ifPresent(stage -> {
           if (stage != attachedStage) {

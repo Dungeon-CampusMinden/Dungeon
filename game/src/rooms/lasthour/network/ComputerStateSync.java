@@ -43,8 +43,6 @@ public final class ComputerStateSync implements EntityStateSync {
         .filter(computer ->
             entity.fetch(ComputerStateComponent.class).filter(computer::equals).isEmpty())
         .ifPresent(entity::add);
-    state
-        .find(SAVE_REVISION)
-        .ifPresent(revision -> AutoSaveIndicator.acceptRevision(String.valueOf(revision)));
+    state.find(SAVE_REVISION).ifPresent(AutoSaveIndicator::acceptRevision);
   }
 }

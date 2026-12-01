@@ -44,6 +44,6 @@ public final class SaveSync implements EntityStateSync {
       firstSeen = revision;
       return;
     }
-    AutoSaveIndicator.acceptRevision(String.valueOf(revision));
+    AutoSaveIndicator.acceptRevision(revision);
   }
 }
