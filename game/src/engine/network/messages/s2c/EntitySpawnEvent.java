@@ -39,25 +39,24 @@ public final class EntitySpawnEvent implements NetworkMessage {
   private final Attributes attributes;
 
   /**
-   * Constructor from Entity object.
-   *
-   * <p>This will throw {@link java.util.NoSuchElementException} if the entity does not have {@link
-   * PositionComponent} or {@link DrawComponent}.
+   * Constructs a spawn event from an entity; its {@link PositionComponent} and {@link
+   * DrawComponent} are optional.
    *
    * @param entity the entity to create the event from
+   * @param attributes state written by the entity state syncs
    */
-  public EntitySpawnEvent(Entity entity) {
+  public EntitySpawnEvent(Entity entity, Attributes attributes) {
     this(
         entity.id(),
-        entity.fetch(PositionComponent.class).orElseThrow(),
-        DrawComponentFactory.toDrawInfo(entity.fetch(DrawComponent.class).orElseThrow()),
+        entity.fetch(PositionComponent.class).orElse(null),
+        entity.fetch(DrawComponent.class).map(DrawComponentFactory::toDrawInfo).orElse(null),
         entity.fetch(PlayerComponent.class).orElse(null),
         entity
             .fetch(CharacterClassComponent.class)
             .map(ccc -> (byte) ccc.characterClass().ordinal())
             .orElse((byte) 0),
         ShaderComponentCodec.toState(entity.fetch(ShaderComponent.class).orElse(null)),
-        Attributes.EMPTY);
+        attributes);
   }
 
   /**

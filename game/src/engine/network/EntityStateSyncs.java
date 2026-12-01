@@ -53,15 +53,17 @@ public final class EntityStateSyncs {
 
   /**
    * Returns whether the server replicates an entity to the clients: a non-local entity with a
-   * position and a draw component.
+   * position and a draw component, or one a registered sync {@link EntityStateSync#claims claims}.
    *
    * @param entity server-side entity
    * @return true if clients get spawn events and snapshot state for the entity
    */
   public static boolean replicates(Entity entity) {
-    return !entity.isLocal()
-        && entity.isPresent(PositionComponent.class)
-        && entity.isPresent(DrawComponent.class);
+    if (entity.isLocal()) return false;
+    if (entity.isPresent(PositionComponent.class) && entity.isPresent(DrawComponent.class)) {
+      return true;
+    }
+    return syncs.stream().anyMatch(sync -> sync.claims(entity));
   }
 
   /**

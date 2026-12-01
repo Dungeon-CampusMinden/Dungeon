@@ -22,16 +22,6 @@ public final class DefaultEntitySpawnStrategy implements EntitySpawnStrategy {
   @Override
   public Optional<EntitySpawnEvent> buildSpawnEvent(Entity entity) {
     if (!EntityStateSyncs.replicates(entity)) return Optional.empty();
-    EntitySpawnEvent base = new EntitySpawnEvent(entity);
-    return Optional.of(
-        EntitySpawnEvent.builder()
-            .entityId(base.entityId())
-            .positionComponent(base.positionComponent())
-            .drawInfo(base.drawInfo())
-            .playerComponent(base.playerComponent())
-            .characterClassId(base.characterClassId())
-            .shaderComponent(base.shaderComponent())
-            .attributes(EntityStateSyncs.write(entity))
-            .build());
+    return Optional.of(new EntitySpawnEvent(entity, EntityStateSyncs.write(entity)));
   }
 }
