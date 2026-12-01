@@ -1,5 +1,6 @@
 package rooms.morphco.level;
 
+import com.badlogic.gdx.math.MathUtils;
 import engine.Entity;
 import engine.Game;
 import engine.network.codec.Attributes;
@@ -48,8 +49,13 @@ final class CircumfixStation {
   private static final String STATION = "world.a12.station-title";
   private static final String PILE = "world.a12.pile-title";
 
+  // The places of all parts in the pile, see MorphCoDialogs.PILE_SLOTS.
+  private static final int ALL_SLOTS = (1 << CircumfixPuzzle.PILE.size()) - 1;
+
   private final MorphCoLevel level;
   private final MorphCoState state;
+  // The pile looks the same for every player.
+  private final int pileSeed = MathUtils.random.nextInt();
 
   CircumfixStation(MorphCoLevel level) {
     this.level = level;
@@ -75,46 +81,83 @@ final class CircumfixStation {
     DialogContext context =
         DialogContext.builder()
             .type(MorphCoDialogs.PILE)
-            .put(MorphCoDialogs.PILE_PARTS, parts.stream().map(Enum::name).toArray(String[]::new))
+            .put(MorphCoDialogs.HEAP_SEED, pileSeed)
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
+    // Parts that came back since the last look show in every open pile.
+    pileSlots(ui);
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
-          if (payload instanceof DialogResponseMessage.StringValue(String name)) {
-            CircumfixPuzzle.Fragment.parse(name).ifPresent(part -> take(player, ui, part));
+          if (payload instanceof DialogResponseMessage.StringValue(String slot)
+              && slot.matches("\\d")
+              && Integer.parseInt(slot) < CircumfixPuzzle.PILE.size()) {
+            take(player, ui, Integer.parseInt(slot));
           }
         });
   }
 
-  // Another player may have taken the part since the pile was opened; a full inventory keeps none.
-  private void take(Entity player, UIComponent pile, CircumfixPuzzle.Fragment part) {
-    if (!inPile(state, Game.allPlayers()).contains(part)) {
-      answer(
-          player, pile, part.name(), MorphCoText.key("world.a12.pile-gone", part.label()), false);
+  // The part leaves every open pile; another player may have been faster, a full inventory keeps
+  // none.
+  private void take(Entity player, UIComponent pile, int slot) {
+    CircumfixPuzzle.Fragment part = CircumfixPuzzle.PILE.get(slot);
+    int slots = pileSlots(pile);
+    if ((slots & 1 << slot) == 0) {
+      answer(player, pile, MorphCoText.key("world.a12.pile-gone", part.label()), false);
       return;
     }
     InventoryComponent inventory = player.fetch(InventoryComponent.class).orElseThrow();
     if (!inventory.add(CircumfixFragmentItem.of(part))) {
-      answer(player, pile, "", MorphCoText.key("world.a12.pile-full", part.label()), false);
+      answer(player, pile, MorphCoText.key("world.a12.pile-full", part.label()), false);
       return;
     }
+    DialogState.of(pile).put(MorphCoDialogs.PILE_SLOTS, slots & ~(1 << slot));
     Sounds.playFor(MorphCoSounds.TAKE, player);
     boolean first = level.observe(MorphCoState.PILE_TAKEN);
     if (first) MorphCoTracking.started(MorphCoTracking.Puzzle.CIRCUMFIX);
     String text = first ? "world.a12.pile-taken" : "world.a12.pile-got";
-    answer(player, pile, part.name(), MorphCoText.key(text, part.label()), true);
+    answer(player, pile, MorphCoText.key(text, part.label()), true);
   }
 
-  // The target names the part that leaves the pile, see PileUI. Only the client of the digging
-  // player gets the answer, like only it shows the pile.
-  private static void answer(
-      Entity player, UIComponent pile, String target, String text, boolean taken) {
+  // Shares the places of the parts in the pile now, if they changed, and returns them.
+  private int pileSlots(UIComponent pile) {
+    DialogState shared = DialogState.of(pile);
+    Optional<Integer> shown = shared.find(MorphCoDialogs.PILE_SLOTS);
+    int slots = pileSlots(shown.orElse(ALL_SLOTS), inPile(state, Game.allPlayers()));
+    if (!shown.equals(Optional.of(slots))) shared.put(MorphCoDialogs.PILE_SLOTS, slots);
+    return slots;
+  }
+
+  /**
+   * Returns which places of the pile show a part, see {@link MorphCoDialogs#PILE_SLOTS}. A part
+   * keeps its place while it stays in the pile, so every player sees the part they clicked leave; a
+   * part that comes back takes the first free place of its kind.
+   *
+   * @param shown the places that showed a part so far
+   * @param parts the parts in the pile now, see {@link #inPile}
+   * @return the places that show a part now
+   */
+  static int pileSlots(int shown, List<CircumfixPuzzle.Fragment> parts) {
+    List<CircumfixPuzzle.Fragment> left = new ArrayList<>(parts);
+    int slots = 0;
+    for (int slot = 0; slot < CircumfixPuzzle.PILE.size(); slot++) {
+      if ((shown & 1 << slot) != 0 && left.remove(CircumfixPuzzle.PILE.get(slot)))
+        slots |= 1 << slot;
+    }
+    for (int slot = 0; slot < CircumfixPuzzle.PILE.size(); slot++) {
+      if ((slots & 1 << slot) == 0 && left.remove(CircumfixPuzzle.PILE.get(slot)))
+        slots |= 1 << slot;
+    }
+    return slots;
+  }
+
+  // Only the client of the digging player gets the answer; which parts left the pile all players
+  // at it get with its shared state.
+  private static void answer(Entity player, UIComponent pile, String text, boolean taken) {
     DialogFeedbackRouter.send(
         player,
         pile.dialogContext().dialogId(),
         Attributes.builder()
-            .put(MorphCoDialogs.FEEDBACK_PART, target)
             .put(MorphCoDialogs.FEEDBACK_TEXT, text)
             .put(MorphCoDialogs.FEEDBACK_GOOD, taken)
             .build());

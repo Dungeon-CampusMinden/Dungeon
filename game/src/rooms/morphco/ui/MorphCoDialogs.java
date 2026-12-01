@@ -152,8 +152,11 @@ public enum MorphCoDialogs implements DialogType {
    */
   public static final String FUSE_BOX_JACKS = "morphCoFuseBoxJacks";
 
-  /** Context key: names of the circumfix parts in the pile of A-12. */
-  public static final String PILE_PARTS = "morphCoPileParts";
+  /**
+   * Context key: seed of the random places and turns the pieces of a heap start with, the same for
+   * every player at the heap.
+   */
+  public static final String HEAP_SEED = "morphCoHeapSeed";
 
   /** Feedback key: the text a close-up shows as the server's answer, as a text key. */
   public static final Attributes.Key<String> FEEDBACK_TEXT =
@@ -166,9 +169,18 @@ public enum MorphCoDialogs implements DialogType {
   public static final Attributes.Key<Boolean> FEEDBACK_GOOD =
       Attributes.Key.of("morphCoFeedbackGood", Boolean.class);
 
-  /** Feedback key of the pile: name of the part that leaves it; empty if the part stays. */
-  public static final Attributes.Key<String> FEEDBACK_PART =
-      Attributes.Key.of("morphCoFeedbackPart", String.class);
+  /**
+   * Shared state of the pile in A-12: the places that show a circumfix part, bit {@code i} for the
+   * part {@code i} of {@link rooms.morphco.puzzles.CircumfixPuzzle#PILE}.
+   */
+  public static final Attributes.Key<Integer> PILE_SLOTS =
+      Attributes.Key.of("morphCoPileSlots", Integer.class);
+
+  /**
+   * Shared state of the waste paper basket in F-04: whether a player unfolded the defect report.
+   */
+  public static final Attributes.Key<Boolean> REPORT_UNFOLDED =
+      Attributes.Key.of("morphCoReportUnfolded", Boolean.class);
 
   /**
    * Shared state of a puzzle the players solve together: the answer the server checked last and

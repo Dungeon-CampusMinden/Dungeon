@@ -1,5 +1,6 @@
 package rooms.morphco.level;
 
+import com.badlogic.gdx.math.MathUtils;
 import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
@@ -42,6 +43,8 @@ final class FlexionLine {
 
   private final MorphCoLevel level;
   private final MorphCoState state;
+  // The waste paper basket looks the same for every player.
+  private final int trashSeed = MathUtils.random.nextInt();
   private Entity screen;
   private Entity flexionMachine;
   private Entity belt;
@@ -177,17 +180,23 @@ final class FlexionLine {
     }
   }
 
-  // Optional clue: finding the report only adds it to the quest log, nothing waits for it.
+  // Optional clue: finding the report only adds it to the quest log, nothing waits for it. It
+  // unfolds in every open basket.
   private void trash(Entity player) {
     UIComponent ui =
         DialogFactory.show(
             DialogContext.builder()
                 .type(MorphCoDialogs.TRASH)
                 .put(MorphCoDialogs.COMPLAINT_FOUND, state.has(MorphCoState.COMPLAINT_SEEN))
+                .put(MorphCoDialogs.HEAP_SEED, trashSeed)
                 .build(),
             player.id());
     ui.registerCallback(
-        MorphCoDialogs.SUBMIT, payload -> level.observe(MorphCoState.COMPLAINT_SEEN));
+        MorphCoDialogs.SUBMIT,
+        payload -> {
+          level.observe(MorphCoState.COMPLAINT_SEEN);
+          DialogState.of(ui).put(MorphCoDialogs.REPORT_UNFOLDED, true);
+        });
   }
 
   private void crates(Entity player) {

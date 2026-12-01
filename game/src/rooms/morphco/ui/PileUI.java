@@ -2,7 +2,6 @@ package rooms.morphco.ui;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Interpolation;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -16,25 +15,27 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFeedbackReceiver;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Stream;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 import rooms.morphco.util.MorphCoText;
 
 /**
  * The pile of odds and ends in A-12.
  *
- * <p>Junk lies on top of the circumfix parts that were still in the pile when it was opened. A
- * click tosses a piece of junk aside, a drag pulls it away. A click on a part asks the server for
- * it; the server answers in {@link #applyFeedback(Attributes)}, and the part leaves the pile unless
- * the inventory is full. Keys and pad work like in the waste paper basket of F-04: tab and the left
- * and right arrow keys pick a piece of junk or an uncovered part, space or enter uses it, and the
- * pad's A tosses the junk under the cursor at once.
+ * <p>Junk lies on top of the circumfix parts. A click tosses a piece of junk aside, a drag pulls it
+ * away. A click on a part asks the server for it. Every part of {@link CircumfixPuzzle#PILE} has
+ * its own place in the pile; which places show a part the server shares in {@link
+ * MorphCoDialogs#PILE_SLOTS}, so a part one player takes leaves the pile of every player. The
+ * server's answer, the text that the part is in the inventory, the inventory is full or someone
+ * else was faster, only the asking player gets, in {@link #applyFeedback(Attributes)}. Keys and pad
+ * work like in the waste paper basket of F-04: tab and the left and right arrow keys pick a piece
+ * of junk or an uncovered part, space or enter uses it, and the pad's A tosses the junk under the
+ * cursor at once.
  */
-final class PileUI extends HeapUI implements DialogFeedbackReceiver {
+final class PileUI extends HeapUI implements DialogFeedbackReceiver, DialogStateReceiver {
 
   // Junk from the item art; drawn large, every picture shows up more than once.
   private static final List<String> JUNK =
@@ -82,17 +83,17 @@ final class PileUI extends HeapUI implements DialogFeedbackReceiver {
 
   private final List<Piece> pieces = new ArrayList<>();
 
-  private PileUI(DialogContext context, List<CircumfixPuzzle.Fragment> parts) {
+  private PileUI(DialogContext context) {
     super(
         context,
         MorphCoText.text("world.a12.pile-title"),
         "",
         MorphCoText.text("world.a12.pile-help"),
         new Tray());
-    for (int index = 0; index < parts.size(); index++) {
-      CircumfixPuzzle.Fragment fragment = parts.get(index);
+    for (int index = 0; index < CircumfixPuzzle.PILE.size(); index++) {
+      CircumfixPuzzle.Fragment fragment = CircumfixPuzzle.PILE.get(index);
       String art = "rooms/morphCo/art/fragment_" + fragment.text() + ".png";
-      Piece piece = lay(new Piece("part" + index, 1, PART_SIZE, art, fragment));
+      Piece piece = lay(new Piece("part" + index, 1, PART_SIZE, art, fragment, index));
       place(piece, PARTS.get(index), 4);
       pieces.add(piece);
     }
@@ -101,7 +102,7 @@ final class PileUI extends HeapUI implements DialogFeedbackReceiver {
       Piece piece =
           lay(
               new Piece(
-                  "junk" + index, index + 2, spot.size(), JUNK.get(index % JUNK.size()), null));
+                  "junk" + index, index + 2, spot.size(), JUNK.get(index % JUNK.size()), null, -1));
       place(piece, spot, 8);
       pieces.add(piece);
     }
@@ -110,31 +111,39 @@ final class PileUI extends HeapUI implements DialogFeedbackReceiver {
   /**
    * Builds the dialog or a headless placeholder on the server.
    *
-   * @param context dialog context with {@link MorphCoDialogs#PILE_PARTS}
+   * @param context dialog context with {@link MorphCoDialogs#HEAP_SEED}
    * @return dialog group
    */
   static Group build(DialogContext context) {
     if (Game.isHeadless()) return new HeadlessDialogGroup();
-    String[] names = context.find(MorphCoDialogs.PILE_PARTS, String[].class).orElse(new String[0]);
-    return new PileUI(
-        context,
-        Stream.of(names).flatMap(name -> CircumfixPuzzle.Fragment.parse(name).stream()).toList());
+    return new PileUI(context);
   }
 
   /**
-   * Shows the server's answer to a click on a part. The target names the fragment that leaves the
-   * pile: into this player's inventory if successful, otherwise because someone else took it first.
-   * Without a target the part stays, since the inventory is full.
+   * Takes the places that show a part: the others leave the pile, parts that came back show again.
+   *
+   * @param values the shared state
+   * @param full whether it is the complete state
+   */
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    values
+        .find(MorphCoDialogs.PILE_SLOTS)
+        .ifPresent(slots -> {
+          for (Piece piece : pieces) {
+            if (piece.part != null) piece.inPile((slots & 1 << piece.slot) != 0);
+          }
+        });
+  }
+
+  /**
+   * Shows the server's answer to a click on a part; whether the part left the pile comes with the
+   * shared state.
    *
    * @param feedback the server's answer
    */
   @Override
   public void applyFeedback(Attributes feedback) {
-    String target = feedback.require(MorphCoDialogs.FEEDBACK_PART);
-    pieces.stream()
-        .filter(piece -> !piece.gone() && piece.part != null && piece.part.name().equals(target))
-        .min(Comparator.comparing(piece -> !piece.asked))
-        .ifPresent(Piece::leave);
     pieces.forEach(piece -> piece.asked = false);
     feedback(
         Game.localization()
@@ -191,14 +200,18 @@ final class PileUI extends HeapUI implements DialogFeedbackReceiver {
   /** A piece of junk, or a circumfix part that the player can take. */
   private final class Piece extends TossNode {
     private final CircumfixPuzzle.Fragment part;
+    private final int slot;
     private Table tag;
     private boolean asked;
 
-    private Piece(String id, int z, float size, String art, CircumfixPuzzle.Fragment part) {
+    // A part names its place in CircumfixPuzzle.PILE, junk has none.
+    private Piece(
+        String id, int z, float size, String art, CircumfixPuzzle.Fragment part, int slot) {
       super(id, size, z, art);
       this.part = part;
+      this.slot = slot;
       if (part != null) {
-        spin(MathUtils.random(-15f, 15f));
+        spin(seeded(-15, 15));
         movable(false);
         setUserObject(Cursors.INTERACT);
         // The listener keeps the canvas from raising the part above the junk on a press.
@@ -246,18 +259,26 @@ final class PileUI extends HeapUI implements DialogFeedbackReceiver {
         toss();
       } else if (!asked) {
         asked = true;
-        submit(part.name());
+        submit(Integer.toString(slot));
       }
     }
 
-    // The part rises out of the pile and fades.
-    private void leave() {
-      leaveHeap();
-      setTouchable(Touchable.disabled);
-      addAction(
-          Actions.parallel(
-              Actions.moveBy(0, 40, TOSS_SECONDS, Interpolation.pow2Out),
-              Actions.fadeOut(TOSS_SECONDS)));
+    // A part that leaves rises out of the pile and fades, one that comes back fades in.
+    private void inPile(boolean shown) {
+      if (shown != gone()) return;
+      gone(!shown);
+      setTouchable(shown ? Touchable.enabled : Touchable.disabled);
+      settle();
+      if (!drawn()) {
+        getColor().a = shown ? 1 : 0;
+      } else if (shown) {
+        addAction(Actions.fadeIn(TOSS_SECONDS));
+      } else {
+        addAction(
+            Actions.parallel(
+                Actions.moveBy(0, 40, TOSS_SECONDS, Interpolation.pow2Out),
+                Actions.fadeOut(TOSS_SECONDS)));
+      }
     }
   }
 }
