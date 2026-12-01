@@ -1,0 +1,149 @@
+package rooms.christmaskita.canvas;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import engine.Entity;
+import feature.canvas.CanvasContext;
+import feature.canvas.CanvasDefinition;
+import feature.canvas.CanvasMaker;
+import feature.canvas.CanvasNode;
+import feature.canvas.nodes.LabelNode;
+import feature.components.UIComponent;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+/**
+ * Canvas definitions of the Christmas Kita minigames.
+ *
+ * <p>Prefabs pass the nodes of one opening to {@link #open}, so every prefab instance can show its
+ * own content on the same definition. On clients the definitions only supply blank prototypes for
+ * every node id a minigame can use; the server snapshot fills them.
+ */
+public final class KitaCanvases {
+
+  /** Width of every Kita canvas. */
+  public static final float WIDTH = 900f;
+
+  /** Height of every Kita canvas. */
+  public static final float HEIGHT = 560f;
+
+  /** Highest number of memory cards. */
+  public static final int MAX_CARDS = 16;
+
+  /** Highest number of paper scraps on a gift. */
+  public static final int MAX_PAPERS = 40;
+
+  /** Highest number of books on a shelf. */
+  public static final int MAX_BOOKS = 8;
+
+  // Nodes of the opening in progress; the definitions read them while CanvasDefinition#open runs.
+  private static List<CanvasNode> pending = List.of();
+
+  /** Advent calendar with 24 doors. */
+  public static final CanvasDefinition ADVENT =
+      define("kita-advent", "Fridolins Adventskalender", KitaCanvases::adventPrototypes);
+
+  /** Memory game. */
+  public static final CanvasDefinition MEMORY =
+      define("kita-memory", "Weihnachts-Memory", KitaCanvases::memoryPrototypes);
+
+  /** Gift to unwrap. */
+  public static final CanvasDefinition GIFT =
+      define("kita-gift", "Geschenk auspacken", KitaCanvases::giftPrototypes);
+
+  /** Bookshelf to browse. */
+  public static final CanvasDefinition BOOKSHELF =
+      define("kita-bookshelf", "Bücherregal", KitaCanvases::bookshelfPrototypes);
+
+  private KitaCanvases() {}
+
+  /**
+   * Opens a canvas for one player with the given nodes.
+   *
+   * @param definition canvas to open
+   * @param nodes nodes of this opening
+   * @param who player that sees the canvas
+   * @return the shown dialog; register server events on it
+   */
+  public static UIComponent open(CanvasDefinition definition, List<CanvasNode> nodes, Entity who) {
+    pending = List.copyOf(nodes);
+    try {
+      return definition.open(who.id(), who.id());
+    } finally {
+      pending = List.of();
+    }
+  }
+
+  private static CanvasDefinition define(
+      String id, String title, Supplier<List<CanvasNode>> prototypes) {
+    return CanvasMaker.define(
+        id,
+        KitaCanvases.class,
+        canvas ->
+            canvas
+                .title(title)
+                .areaSize(WIDTH, HEIGHT)
+                .showResetViewButton(false)
+                .options(options ->
+                    options
+                        .zoom(1f, 1f)
+                        .grid(32f, false)
+                        .snapToGrid(false)
+                        .backgroundColor(Color.valueOf("14281dff"))
+                        .multiSelectEnabled(false)
+                        .rubberBandEnabled(false)
+                        .keyboardShortcutsEnabled(false))
+                .nodes(context -> nodes(context, prototypes)));
+  }
+
+  private static List<CanvasNode> nodes(
+      CanvasContext context, Supplier<List<CanvasNode>> prototypes) {
+    return context.prototypeRun() ? prototypes.get() : pending;
+  }
+
+  private static List<CanvasNode> adventPrototypes() {
+    List<CanvasNode> nodes = withInfo();
+    for (int number = 1; number <= 24; number++)
+      nodes.add(new KitaCanvasNodes.DoorNode("door-" + number));
+    return nodes;
+  }
+
+  private static List<CanvasNode> memoryPrototypes() {
+    List<CanvasNode> nodes = withInfo();
+    for (int index = 0; index < MAX_CARDS; index++) {
+      nodes.add(new KitaCanvasNodes.CardNode("card-" + index));
+    }
+    return nodes;
+  }
+
+  private static List<CanvasNode> giftPrototypes() {
+    List<CanvasNode> nodes = withInfo();
+    nodes.add(passive(new LabelNode("tag", "")));
+    nodes.add(new KitaCanvasNodes.BoxNode("box"));
+    for (int index = 0; index < MAX_PAPERS; index++) {
+      nodes.add(new KitaCanvasNodes.PaperNode("paper-" + index));
+    }
+    return nodes;
+  }
+
+  private static List<CanvasNode> bookshelfPrototypes() {
+    List<CanvasNode> nodes = withInfo();
+    for (int index = 0; index < MAX_BOOKS; index++) {
+      nodes.add(new KitaCanvasNodes.BookNode("book-" + index));
+    }
+    return nodes;
+  }
+
+  // Text panels let clicks pass through, so they never come to the front over a minigame.
+  private static LabelNode passive(LabelNode label) {
+    label.setTouchable(Touchable.disabled);
+    return label;
+  }
+
+  private static List<CanvasNode> withInfo() {
+    List<CanvasNode> nodes = new ArrayList<>();
+    nodes.add(passive(new LabelNode(KitaCanvasNodes.INFO_ID, "")));
+    return nodes;
+  }
+}

@@ -1,0 +1,207 @@
+# Spiel der Spiele – Weihnachten in der Kita
+
+Konzept für den Escape Room `christmaskita`. Es setzt die Vorlage „Spiel der Spiele“ (Rätsel 1–4,
+Raumplan, vier Spielszenen) in ein Spiel von etwa 35–45 Minuten um.
+
+## Story
+
+**Kita Sternschnuppe, 23. Dezember, 15 Uhr.** Am Abend ist die Weihnachtsfeier für Eltern und
+Kinder. Die Kita-Leiterin Frau Tannberg hat dich als **Spielexpertin** eingeladen. Du sollst vor
+der Feier schauen, welche Spielgelegenheiten die Kita bietet und wo sie vielfältiger werden kann.
+
+Als du ankommst, ist alles verriegelt. **Wichtel Fridolin** war schneller. Er wohnt seit dem
+1. Dezember hinter der kleinen Wichteltür auf der Piazza, wie das in vielen Kitas Tradition ist.
+Er hat Türen abgesperrt, Geschenke versteckt und das Sofa auf der Piazza mit Geschenkpapier
+zugeschüttet:
+
+> „In letzter Zeit reden die Großen hier nur noch über Förderpläne und Lernziele. Habt ihr
+> vergessen, *warum* Kinder spielen? Die Weihnachtsfeier gibt's erst zurück, wenn mir jemand
+> zeigt, dass er das Spiel wirklich versteht. – Fridolin“
+
+Durch den ganzen Raum ziehen sich **Fridolins Wichtelbriefe**. Sie sind Wegweiser und verteilen
+die Fachinhalte in kleinen, frechen Portionen, statt sie in einer Textwand zu bündeln. Am Ende
+sitzt die Spielexpertin auf Fridolins Sofa und löst seine vier Reime. Fridolin gibt die Feier
+frei, und Frau Tannberg schreibt eine Dankes-Mail (Abschluss aus der Vorlage).
+
+**Dramaturgie**
+
+| Akt | Inhalt | Gefühl |
+| --- | --- | --- |
+| Ankunft | Eingang, Frau Tannberg, erster Wichtelbrief | Neugier, klarer Auftrag |
+| Die Piazza erkunden | Adventskalender, Geschenke, Spieletisch, Fotowand | Viel zu entdecken, freie Reihenfolge |
+| Räume erspielen | Gruppenraum I, Gruppenraum II, Außengelände (Rätsel 1) | Fortschritt, „Aha“ |
+| Die Kinder | Vier Spielszenen (Rätsel 4), Gegenstände verteilen (Rätsel 2) | Fachwissen anwenden |
+| Lichterkette | Baum anschließen, Türchen 24 öffnet sich | Finale kündigt sich an |
+| Fridolins Sofa | Vier Reime (Rätsel 3), Mail der Leitung | Abschluss |
+
+## Raumplan
+
+Der Plan folgt der Skizze. Der Level ist 58 × 32 Kacheln groß, y = 0 ist unten.
+
+```text
+ y=31 ┌──────────────────────────────── Außengelände (Schnee) ───────────────────────────────┐
+      │  Bäume       Sandkasten     Fangenspiel-Kinder       Schneefläche                    │
+ y=22 ├────────────┬──────────[🔒 Puzzle-Tür]──────────────┬───────┬─────────────────────────┤
+      │ Gruppen-   │  Adventskalender         Sofa (Ende)   │Stau-  │ Gruppenraum II          │
+      │ raum I     │                                        │raum   │ Küche, Podeste, Bücher  │
+      │ Bücherregal│  Weihnachtsbaum + Geschenke   Tische   ├───────┤                         │
+      │ Brettspiel-🔒Foto  Fotowand  Spieletisch (Memory)   │ WC    │                         │
+      │ tisch      │                                        ├───────┼─🔒Login                 │
+ y=10 ├───D────────┼──D─────┬──D──┬─────────────────┬──D────┤ Flur  │──────────D──────────────┤
+      │ Theater-   │ WC     │Ein- │ Büro            │Archiv │       │ Bauraum                 │
+      │ raum       │        │gang D Frau Tannberg   │Papier-│       │ Lego-Tisch, Boxen       │
+      │ Bühne,     │        │ ★   │ Schrank         │korb   │       │ mit Stöckchen           │
+      │ Kleiderst. │        │Start│                 │       │       │                         │
+ y=0  └────────────┴────────┴─────┴─────────────────┴───────┴───────┴─────────────────────────┘
+      x=0          13       20    24                31      38      42                     57
+```
+
+Die Wände liegen auf den Linien. Flur, WC und Stauraum teilen sich die Spalte x = 35–42 neben der
+Piazza. Das Archiv erreicht man über den Flur. Im Level-Editor lässt sich das alles direkt
+umbauen.
+
+## Rätsel: von der Vorlage zum Spiel
+
+Die Vorlage ist inhaltlich stark, ihre Rätsel liegen aber offen: Fotos liegen bereit, der Code
+steht im Buch, Gegenstände liegen auf der Piazza. Die Umsetzung **versteckt** deshalb die
+Rätselzutaten in Minigames und Orten und lässt die Spielerin Zusammenhänge selbst herstellen.
+
+### Rätsel 1 – Funktionen des Spiels (Räume erspielen)
+
+| Raum | Funktion | Vorlage | Umsetzung |
+| --- | --- | --- | --- |
+| Gruppenraum I | Freiheit / Selbstentfaltung | Fotos liegen aus, richtiges wählen | Die **Fotowand** neben der Tür hat einen leeren Rahmen. Fridolin hat die drei Fotos im **Adventskalender** versteckt. Die Spielerin legt ein Foto in den **Bilderrahmen an der Tür** (Item-Receptacle). Ein falsches Foto bringt Feedback, warum es zu zielgerichtet ist. |
+| Außengelände | Interaktion / Integration | Puzzle liegt vor der Tür | Das Bild „Kinder bauen zusammen eine Hütte“ ist in **6 Teile** zerrissen, verteilt auf Adventskalender (2), ein Geschenk, Büroschrank, Kostümkiste im Theater und Papierkorb im Archiv. Zusammengesetzt wird im vorhandenen Puzzle-UI, das fertige Bild kommt an die **Pinnwand an der Gartentür**. |
+| Gruppenraum II | Lernen | Altes Buch mit Code | Das Buch steht im **Bücherregal von Gruppenraum I**, zwischen anderen Büchern (Canvas-Minigame „Bücherregal stöbern“). Den Code „Lernen mit Freude“ gibt man in die **Einloggmaske am Türcomputer** im Flur ein. |
+
+### Rätsel 2 – Spielformen (Gegenstände in die richtigen Räume)
+
+Die vier Gegenstände liegen nicht einfach herum, jeder steckt in einem Minigame auf der Piazza:
+
+| Gegenstand | Versteck | Ziel (Receptacle) | Spielform |
+| --- | --- | --- | --- |
+| Murmeln | Geschenk 1 unter dem Baum | Podeste in Gruppenraum II | Funktionsspiel |
+| Hüte | Geschenk 2 unter dem Baum | Kleiderstange im Theaterraum | Fantasie- und Rollenspiel |
+| Würfel | Preis im **Weihnachts-Memory** am Spieletisch | Brettspieltisch in Gruppenraum I | Regelspiel |
+| Leere Kartons | Stauraum | Boxen im Bauraum | Konstruktionsspiel |
+
+Die Geschenkanhänger und die **Wunschzettel** in den Räumen sind kleine Rätsel, z. B.
+Theaterraum: *„Wir wollen in andere Rollen schlüpfen – uns fehlt noch etwas für den Kopf!“*.
+Falsch abgelegt gibt es Feedback zur Spielform. Richtig abgelegt erscheint ein kurzer Satz zur
+Spielform.
+
+### Rätsel 4 – Spielszenen
+
+Die vier Szenen aus `szenen.md` werden zu Begegnungen mit Kindern (NPCs). Ansprechen startet die
+Szene (Prefab *Spielszene*). Eine falsche Antwort bringt ein eigenes, kurzes Feedback und dann
+einen neuen Versuch. Eine richtige Antwort zeigt das Feedback aus der Vorlage, und das Kind
+bedankt sich.
+
+| Szene | Ort | Kinder |
+| --- | --- | --- |
+| Der Lego-Stein | Bauraum, Lego-Tisch | Ole, Finn |
+| Die Zauberschule | Theaterraum, Kleiderstange | Elin, Noah, Pia, Mira |
+| Remmidemmi | Piazza, Tische | Yusuf, Ben, Lotta, Amelie, Theo |
+| Fangenspielen | Außengelände, Sandkasten | Jonas, Ida, Femi, Karla |
+
+### Lichterkette (Brücke zum Finale)
+
+Im Stauraum liegt die kaputte **Lichterkette** (vorhandenes Kabel-Minigame). Angeschlossen
+leuchten die Lichter am Weihnachtsbaum.
+
+### Rätsel 3 – Merkmale des Spiels (Finale)
+
+Wenn Rätsel 1, 2 und 4 gelöst sind und die Lichterkette leuchtet, öffnet sich **Türchen 24** im
+Adventskalender: *„Das Sofa ist frei. Setz dich!“*. Erst dann ist das Sofa „sitzbereit“.
+Davor erklärt Fridolin, was noch fehlt. Auf dem Sofa folgen die vier Reime wie in der Vorlage
+(Prefab *Reimrätsel*):
+
+1. Freitext mit Toleranzliste. Groß-/Kleinschreibung, Umlaute und Satzzeichen sind egal.
+2. Nach dem ersten Fehlversuch kommt der inhaltliche Hinweis.
+3. Nach dem zweiten Fehlversuch gibt es zwei Optionen (richtiger Begriff oder Gegenteil).
+
+Nach dem letzten Reim folgt der Abschluss: die Mail von Frau Tannberg, die die erkannten Lücken
+aufgreift.
+
+## Minigames (Canvas)
+
+Alle Minigames sind eigene Canvas-Node-Typen. Ihr Verhalten steckt im Node selbst, deshalb sind
+sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über Belohnungen.
+
+| Minigame | Prefab | Was man tut | Dauer |
+| --- | --- | --- | --- |
+| Adventskalender | `advent-calendar` | 24 Türchen öffnen: Fotos, Puzzleteile, Wichtelsprüche, Spiel-Fakten. Türchen 24 öffnet erst im Finale. | 3–5 min |
+| Geschenk auspacken | `gift` | Geschenkpapierfetzen vom Paket ziehen, bis der Inhalt sichtbar ist | je 1 min |
+| Weihnachts-Memory | `memory` | 6 Paare aufdecken, Preis: die Würfel | 2–3 min |
+| Bücherregal | `bookshelf` | Buchrücken anklicken, im alten Buch steht der Code | 1–2 min |
+
+Vorhandene Minigames, die wiederverwendet werden: **Bildpuzzle** (Außengelände),
+**Papierkorb** (Archiv), **Kabel** (Lichterkette), **Text-Keypad** (Einloggmaske).
+
+## Neue Prefabs für den Level-Editor
+
+Alle Rätsel sind Prefabs und im Level-Editor (`./gradlew :game:runChristmasKitaLevelEditor`, `F4`)
+verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
+
+| Prefab | Zweck | Wichtige Ports |
+| --- | --- | --- |
+| `kita-item` (Kita-Gegenstand) | Gegenstand mit eigenem Namen, Text, Icon und Bild (beim Benutzen). Liegt in der Welt oder wird von einem anderen Prefab gehalten. | Ausgang *Gegenstand* |
+| `advent-calendar` | Adventskalender mit bis zu 6 Belohnungen an frei wählbaren Türchen | Slots *Belohnung 1–6*, Aktion *Türchen 24 freigeben*, Events *Belohnung gefunden*, *Türchen 24 geöffnet* |
+| `gift` | Geschenk zum Auspacken mit Anhänger-Text | Slot *Inhalt*, Event *Ausgepackt* |
+| `memory` | Memory mit 2–8 Paaren aus frei wählbaren Bildern | Slot *Preis*, Event *Gelöst* |
+| `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
+| `play-scene` (Spielszene) | Szene, 2–4 Antworten, richtige Antwort, Feedback je Antwort | Aktion *Szene zeigen*, Event *Gelöst* |
+| `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, Event *Gelöst* |
+
+Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
+und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.
+
+Fortschritt läuft über die vorhandenen **Flags** (`flag-set`, `flag-and-trigger`,
+`flag-switch`). Die Prefab-Gruppen im Level heißen wie die Räume, so lassen sie sich im Editor
+einzeln ein- und ausblenden.
+
+## Assets, die noch generiert werden müssen
+
+Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Generierung.
+
+**Charaktere und Porträts**
+
+| Asset | Platzhalter | Hinweis |
+| --- | --- | --- |
+| Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | Kindergartenkinder, Winterkleidung für draußen |
+| Frau Tannberg (NPC) | `Wizard` | Kita-Leiterin |
+| Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | Für `[speaker img=…]` in den Briefen |
+| Porträt Frau Tannberg, 1:1 | `rooms/ki/quinlan_portrait.png` | |
+| Neuer NPC-Typ „Kind“ im `npc`-Prefab | – | Erweiterung von `NpcPrefab.Appearance` |
+
+**Dekorationen (Deco)**
+
+| Asset | Platzhalter |
+| --- | --- |
+| Weihnachtsbaum (groß, mit/ohne Lichter) | `TreeMedium` + Fackeln |
+| Geschenke (3 Farben) | `FolderRed`, `FolderGreen`, `FolderBlue` |
+| Adventskalender (Wandobjekt) | `Board` |
+| Wichteltür (klein, an der Wand) | `Stickies` |
+| Sofa Piazza | `CouchOrange` |
+| Fotowand / Ausstellungsfläche | `Painting1` |
+| Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` |
+| Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` |
+| Kleiderstange, Bühne | `LabLocker`, `ThinWallHorizontal` |
+| Podeste in verschiedenen Höhen | `StampingTable` |
+| Boxen mit Stöckchen und Tannenzapfen | `Cabinet` |
+| Sandkasten, Schneemann, Schlitten | `LogBig`, `Bush1` |
+| Küchenzeile Gruppenraum II | `Sink`, `CoffeeMaker` |
+| Kinderbücherregal | `BookShelf` |
+
+**Items und Bilder**
+
+| Asset | Platzhalter |
+| --- | --- |
+| Item: Murmeln, Hüte, Würfel, leere Kartons | `items/rpg/item_pearl.png`, `armor_helmet_crusty.png`, `item_gem_quartz.png`, `item_sack.png` |
+| Item: Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | `items/rpg/item_paper.png`, `images/random_nothing.png` |
+| Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, ≥ 512 px) | `images/lasthour.png` |
+| Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | Food- und Item-Icons aus `items/rpg/` |
+| Altes Buch (Item-Icon) | `items/rpg/item_book_brown.png` |
+| Floor-Design „Kita“ (Holzboden, Teppich) und Schnee draußen | `DEFAULT`, Außengelände `ICE` |
+
+**Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.
