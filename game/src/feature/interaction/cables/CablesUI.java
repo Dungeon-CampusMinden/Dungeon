@@ -16,6 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.utils.Scene2dElementFactory;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasLayout;
@@ -25,6 +26,7 @@ import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
+import feature.hud.dialogs.DialogFeedbackReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,12 +34,13 @@ import java.util.List;
 /**
  * The default dialog of a cable puzzle: the cables hang out of a duct on the left, the sockets sit
  * on the right. Plugs and sockets show their labels in black on light tags; a socket that holds its
- * cable lights up. The plugging comes from {@link CablePlugging}.
+ * cable lights up. The plugging comes from {@link CablePlugging}, which gets the server's answer to
+ * every plug.
  *
  * <p>A room shows the puzzle in its own look by registering another builder for {@link
  * feature.hud.dialogs.DialogType.DefaultTypes#CABLES}.
  */
-public final class CablesUI extends CanvasUI {
+public final class CablesUI extends CanvasUI implements DialogFeedbackReceiver {
 
   private static final Color SOCKET = Color.valueOf("cfc8b8");
   private static final Color TIP_METAL = Color.valueOf("9aa1ab");
@@ -78,7 +81,7 @@ public final class CablesUI extends CanvasUI {
         context.dialogId(),
         List.of());
     plugging = new CablePlugging(context, this::plugged);
-    int count = plugging.puzzle().cables().size();
+    int count = plugging.count();
     float height = TOP + count * ROW + BOTTOM;
     board = area().addNode(new Board(help));
     board.size(WIDTH, height).position(0, -height);
@@ -120,6 +123,11 @@ public final class CablesUI extends CanvasUI {
             : Scene2dElementFactory.createLabel(text, size, INK);
     label.setTouchable(Touchable.disabled);
     return label;
+  }
+
+  @Override
+  public void applyFeedback(Attributes feedback) {
+    plugging.applyFeedback(feedback);
   }
 
   private void plugged(CablePlugging.Result result) {
@@ -246,7 +254,7 @@ public final class CablesUI extends CanvasUI {
       boolean lit = lit();
       CanvasGraphics.fill(batch, SOCKET, alpha, x, y, width(), height());
       // The jack takes the color of the cable once the cable is in, so it gives nothing away.
-      CanvasGraphics.fill(batch, lit ? cableColor() : MUTED, alpha, x + 10, y + 7, 32, 32);
+      CanvasGraphics.fill(batch, cableColor().orElse(MUTED), alpha, x + 10, y + 7, 32, 32);
       CanvasGraphics.fill(batch, INK, alpha, x + 18, y + 15, 16, 16);
       CanvasGraphics.fill(batch, CARD, alpha, x + 50, y + 6, width() - 84, height() - 12);
       CanvasGraphics.fill(batch, lit ? GO : DIM, alpha, x + width() - 26, y + 17, 12, 12);

@@ -95,7 +95,7 @@ final class MorphCoAutoplay {
     add("mailbox", player -> answer(PhoneFactory.DIAL, ControlRoom.MAILBOX));
     add("fuse box", player -> dismissAndGo(player, "fuse-box"));
     show("cables", player -> use(player, "fuse-box"));
-    add("plug cables", player -> send(Cables.CONNECT, new DialogResponseMessage.IntList(wiring())));
+    add("plug cables", player -> plugCables());
     add("corridor", player -> dismissAndGo(player, "sign_f04"));
     add("hall F-04", player -> go(player, "f04_enter"));
     add("shelf", player -> dismissAndGo(player, "shelf-f04-a"));
@@ -272,8 +272,13 @@ final class MorphCoAutoplay {
     return new AffixPuzzle.WordAnswer(cuts, new ArrayList<>(Arrays.asList(bins)));
   }
 
-  private static int[] wiring() {
-    return ControlRoom.FUSE_BOX.cables().stream().mapToInt(CablePuzzle.Cable::socket).toArray();
+  private static void plugCables() {
+    List<CablePuzzle.Cable> cables = ControlRoom.FUSE_BOX.cables();
+    for (int cable = 0; cable < cables.size(); cable++) {
+      send(
+          Cables.PLUG,
+          new DialogResponseMessage.IntList(new int[] {cable, cables.get(cable).socket()}));
+    }
   }
 
   private static Map<String, AffixPuzzle.Shaft> shafts() {

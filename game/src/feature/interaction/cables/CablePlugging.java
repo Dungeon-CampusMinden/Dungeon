@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import engine.Game;
 import engine.language.Translation;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.sound.CoreSounds;
 import engine.sound.Sounds;
@@ -20,7 +21,10 @@ import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.stream.IntStream;
 
 /**
  * The plugging in an opened cable dialog, shared by the {@link CablesUI} and the dialogs a room
@@ -28,18 +32,19 @@ import java.util.function.Consumer;
  *
  * <p>Every cable has a {@link Plug} and every socket a {@link Socket} on the dialog's canvas; the
  * dialog subclasses both to draw them. The player drags a plug onto a socket, or clicks the plug
- * and then the socket. The right socket takes the cable, any other one sends it back. Once every
- * cable is in, the wiring goes to the server, which checks it again, see {@link Cables}.
+ * and then the socket. The plug goes in at once and to the server, which alone knows where the
+ * cables belong, see {@link Cables}. The dialog hands the server's answer to {@link
+ * #applyFeedback}: the right socket keeps the cable, any other one sends it back.
  */
 public final class CablePlugging {
 
   /** What the player did with a plug. */
   public enum Result {
-    /** The socket belongs to another cable, the plug springs back. */
+    /** The server sent the plug back: the socket belongs to another cable. */
     WRONG,
-    /** The cable sits in its socket, others still hang loose. */
+    /** The server kept the cable in its socket, others still hang loose. */
     PLUGGED,
-    /** The last cable went in and the wiring went to the server. */
+    /** The server kept the last cable in its socket. */
     CONNECTED,
     /** The player picked up a loose plug or chose it for a click on a socket. */
     PICKED
@@ -50,14 +55,14 @@ public final class CablePlugging {
 
   private static final int CABLE_PIECES = 16;
 
-  private final CablePuzzle puzzle;
+  private final CablePuzzle.View puzzle;
   private final Consumer<Result> onPlug;
   private final Plug[] plugs;
   private final Socket[] sockets;
-  // The socket each cable sits in, -1 while it hangs loose.
+  // The socket each cable sits in on the server, CablePuzzle.LOOSE while it hangs loose.
   private final int[] wiring;
-  // The cable that belongs in each socket.
-  private final int[] owners;
+  // The socket each cable went into and the server has not answered for yet, otherwise LOOSE.
+  private final int[] asked;
   private int selected = -1;
 
   /**
@@ -68,19 +73,14 @@ public final class CablePlugging {
    * @param onPlug shows what the player did with a plug, e.g. as feedback text
    */
   public CablePlugging(DialogContext context, Consumer<Result> onPlug) {
-    puzzle = CablePuzzle.from(context);
+    puzzle = CablePuzzle.View.from(context);
     this.onPlug = onPlug;
-    int count = puzzle.cables().size();
+    int count = puzzle.labels().size();
     plugs = new Plug[count];
     sockets = new Socket[count];
-    wiring = new int[count];
-    owners = new int[count];
-    boolean connected = context.find(Cables.SHOWS_CONNECTED, Boolean.class).orElse(false);
-    for (int cable = 0; cable < count; cable++) {
-      int socket = puzzle.cables().get(cable).socket();
-      wiring[cable] = connected ? socket : -1;
-      owners[socket] = cable;
-    }
+    wiring = puzzle.wiring().stream().mapToInt(Integer::intValue).toArray();
+    asked = new int[count];
+    Arrays.fill(asked, CablePuzzle.LOOSE);
   }
 
   /**
@@ -109,12 +109,12 @@ public final class CablePlugging {
   }
 
   /**
-   * Returns the cables and sockets.
+   * Returns how many cables the puzzle has; it has as many sockets.
    *
-   * @return the puzzle
+   * @return number of cables
    */
-  public CablePuzzle puzzle() {
-    return puzzle;
+  public int count() {
+    return plugs.length;
   }
 
   /**
@@ -123,7 +123,37 @@ public final class CablePlugging {
    * @return true once the puzzle is solved
    */
   public boolean allPlugged() {
-    return Arrays.stream(wiring).allMatch(socket -> socket >= 0);
+    return Arrays.stream(wiring).allMatch(socket -> socket != CablePuzzle.LOOSE);
+  }
+
+  /**
+   * Applies the server's answer to a plug; the dialog passes it on from {@link
+   * feature.hud.dialogs.DialogFeedbackReceiver#applyFeedback}. The cables sit as the server says:
+   * the plug stays in its socket, or springs back from another cable's socket.
+   *
+   * @param feedback the feedback the server sent to the dialog
+   */
+  public void applyFeedback(Attributes feedback) {
+    int cable = feedback.require(Cables.PLUGGED_CABLE);
+    int socket = feedback.require(Cables.PLUGGED_SOCKET);
+    List<Integer> accepted = feedback.require(Cables.WIRING);
+    for (int index = 0; index < wiring.length; index++) {
+      // Another player may have plugged a cable in since this dialog opened.
+      boolean moved = wiring[index] != accepted.get(index);
+      wiring[index] = accepted.get(index);
+      if (moved && index != cable) plugs[index].settle();
+    }
+    asked[cable] = CablePuzzle.LOOSE;
+    if (selected >= 0 && plugged(selected)) selected = -1;
+    // The server keeps the cable in this socket, or another player has already plugged it in.
+    if (plugged(cable)) {
+      plugs[cable].settle();
+      onPlug.accept(allPlugged() ? Result.CONNECTED : Result.PLUGGED);
+      return;
+    }
+    plugs[cable].bounce(sockets[socket]);
+    Sounds.playUi(CoreSounds.INTERFACE_BUTTON_BACKWARD);
+    onPlug.accept(Result.WRONG);
   }
 
   /**
@@ -195,35 +225,24 @@ public final class CablePlugging {
   }
 
   private boolean plugged(int cable) {
-    return wiring[cable] >= 0;
+    return wiring[cable] != CablePuzzle.LOOSE;
   }
 
-  // Plugs a cable into a socket; the socket of another cable sends it back.
+  // Whether the cable sits in a socket, kept by the server or still waiting for its answer.
+  private boolean seated(int cable) {
+    return plugged(cable) || asked[cable] != CablePuzzle.LOOSE;
+  }
+
+  // Puts a cable into a socket and asks the server whether it belongs there.
   private void plug(int cable, Socket socket) {
     selected = -1;
-    Plug plug = plugs[cable];
-    if (!puzzle.fits(cable, socket.index)) {
-      plug.bounce(socket);
-      Sounds.playUi(CoreSounds.INTERFACE_BUTTON_BACKWARD);
-      onPlug.accept(Result.WRONG);
-      socket
-          .canvas()
-          .fireServerEvent(
-              Cables.WRONG_PLUG,
-              new DialogResponseMessage.IntList(new int[] {cable, socket.index}));
-      return;
-    }
-    wiring[cable] = socket.index;
-    plug.settle();
+    asked[cable] = socket.index;
+    plugs[cable].settle();
     Sounds.playUi(CoreSounds.SETTINGS_TOGGLE_CLICK);
-    if (!allPlugged()) {
-      onPlug.accept(Result.PLUGGED);
-      return;
-    }
-    onPlug.accept(Result.CONNECTED);
     socket
         .canvas()
-        .fireServerEvent(Cables.CONNECT, new DialogResponseMessage.IntList(wiring.clone()));
+        .fireServerEvent(
+            Cables.PLUG, new DialogResponseMessage.IntList(new int[] {cable, socket.index}));
   }
 
   /**
@@ -261,8 +280,8 @@ public final class CablePlugging {
     /**
      * Places the plug: it hangs at its rest position unless it sits in its socket.
      *
-     * <p>A plug of a solved puzzle goes straight into its socket, so all sockets must exist before
-     * the first plug hangs.
+     * <p>A plug the server already keeps in a socket goes straight into it, so all sockets must
+     * exist before the first plug hangs.
      *
      * @param anchorX x where its cable comes out of the duct
      * @param anchorY y where its cable comes out of the duct
@@ -301,7 +320,7 @@ public final class CablePlugging {
      * @return text for the plug
      */
     protected String label() {
-      return localize(plugging.puzzle.cables().get(cable).label());
+      return localize(plugging.puzzle.labels().get(cable));
     }
 
     /**
@@ -310,7 +329,7 @@ public final class CablePlugging {
      * @return color of cable and plug
      */
     public Color cableColor() {
-      return plugging.puzzle.cables().get(cable).color();
+      return plugging.puzzle.colors().get(cable);
     }
 
     /**
@@ -331,40 +350,40 @@ public final class CablePlugging {
       return plugging.selected == cable;
     }
 
-    // Puts the plug into its socket or back to where it hangs.
+    // Puts the plug into the socket it sits in or back to where it hangs.
     private void settle() {
       clearActions();
       dragging = false;
-      // A plugged plug stays where it is, so the pad cursor passes it by.
-      movable(!plugging.plugged(cable));
-      if (plugging.plugged(cable)) {
-        Socket socket = plugging.sockets[plugging.wiring[cable]];
+      // A plug in a socket stays where it is, so the pad cursor passes it by.
+      movable(!plugging.seated(cable));
+      if (plugging.seated(cable)) {
+        int index = plugging.plugged(cable) ? plugging.wiring[cable] : plugging.asked[cable];
+        Socket socket = plugging.sockets[index];
         position(socket.plugX(), socket.plugY());
       } else {
         position(restX, restY);
       }
     }
 
-    // The plug hits the wrong socket and springs back to where it hangs.
+    // The server sent the plug back: it springs from the socket to where it hangs.
     private void bounce(Socket socket) {
       clearActions();
-      addAction(
-          Actions.sequence(
-              Actions.moveTo(socket.plugX(), socket.plugY(), dragging ? 0 : 0.15f),
-              Actions.moveTo(restX, restY, 0.3f, Interpolation.pow2Out)));
       dragging = false;
+      movable(true);
+      position(socket.plugX(), socket.plugY());
+      addAction(Actions.moveTo(restX, restY, 0.3f, Interpolation.pow2Out));
     }
 
     @Override
     public void act(float delta) {
       super.act(delta);
-      if (plugging.plugged(cable)) setUserObject(Cursors.DEFAULT);
+      if (plugging.seated(cable)) setUserObject(Cursors.DEFAULT);
       else setUserObject(dragging ? Cursors.GRABBING : Cursors.GRAB);
     }
 
     @Override
     public void onMove(float dx, float dy) {
-      if (plugging.plugged(cable)) return;
+      if (plugging.seated(cable)) return;
       if (!dragging) {
         clearActions();
         dragging = true;
@@ -377,20 +396,20 @@ public final class CablePlugging {
     // Let go anywhere but on a socket, the plug drops back to where it hangs.
     @Override
     public void onDrop(float worldX, float worldY) {
-      if (plugging.plugged(cable)) return;
+      if (plugging.seated(cable)) return;
       dragging = false;
       addAction(Actions.moveTo(restX, restY, 0.3f, Interpolation.pow2Out));
     }
 
     @Override
     public void onClick(float localX, float localY, int button) {
-      if (button != 0 || plugging.plugged(cable)) return;
+      if (button != 0 || plugging.seated(cable)) return;
       plugging.selected = chosen() ? -1 : cable;
       if (chosen()) plugging.onPlug.accept(Result.PICKED);
     }
   }
 
-  /** A socket; it takes the plug of its own cable, dropped onto it or chosen before a click. */
+  /** A socket; it takes a loose plug, dropped onto it or chosen before a click. */
   public abstract static class Socket extends CanvasNode {
     private final CablePlugging plugging;
     private final int index;
@@ -447,21 +466,24 @@ public final class CablePlugging {
     }
 
     /**
-     * Returns the color of the cable that belongs in this socket.
+     * Returns the color of the cable the socket holds.
      *
-     * @return color of its cable
+     * @return color of its cable; empty while the socket is not {@link #lit()}
      */
-    protected Color cableColor() {
-      return plugging.puzzle.cables().get(plugging.owners[index]).color();
+    protected Optional<Color> cableColor() {
+      return IntStream.range(0, plugging.wiring.length)
+          .filter(cable -> plugging.wiring[cable] == index)
+          .mapToObj(plugging.puzzle.colors()::get)
+          .findFirst();
     }
 
     /**
      * Returns whether the socket holds its cable.
      *
-     * @return true once its cable is plugged in
+     * @return true once the server kept its cable in it
      */
     protected boolean lit() {
-      return plugging.plugged(plugging.owners[index]);
+      return cableColor().isPresent();
     }
 
     /**
@@ -505,7 +527,7 @@ public final class CablePlugging {
 
     private boolean accepts(CanvasDragContext context) {
       return context.draggedNode() instanceof Plug plug
-          && !plugging.plugged(plug.cable)
+          && !plugging.seated(plug.cable)
           && context.localX() >= 0
           && context.localX() < width()
           && context.localY() >= 0

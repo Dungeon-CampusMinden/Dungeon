@@ -147,6 +147,12 @@ public enum MorphCoDialogs implements DialogType {
   /** Context key: circumfixes that have already been assembled. */
   public static final String ASSEMBLED = "morphCoAssembled";
 
+  /**
+   * Context key: the color of the jack of every socket in the fuse box, from top to bottom. The
+   * jacks show which cable belongs where.
+   */
+  public static final String FUSE_BOX_JACKS = "morphCoFuseBoxJacks";
+
   /** Context key: names of the circumfix parts in the pile of A-12. */
   public static final String PILE_PARTS = "morphCoPileParts";
 

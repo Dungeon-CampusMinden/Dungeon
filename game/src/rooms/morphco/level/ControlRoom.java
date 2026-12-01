@@ -25,6 +25,7 @@ import feature.interaction.phone.PhoneFactory;
 import feature.interaction.phone.PhoneLine;
 import feature.systems.EventScheduler;
 import feature.utils.EntityUtils;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
@@ -73,6 +74,13 @@ final class ControlRoom {
           Stream.of("control", "emergency", "f04", "corridor", "a12")
               .map(ControlRoom::fuseBoxLabel)
               .toList());
+
+  // The jack of every socket in the color of the cable that belongs in it: the hint of the box.
+  private static final String[] FUSE_BOX_JACKS =
+      FUSE_BOX.cables().stream()
+          .sorted(Comparator.comparingInt(CablePuzzle.Cable::socket))
+          .map(cable -> cable.color().toString())
+          .toArray(String[]::new);
 
   private final MorphCoLevel level;
   private final MorphCoState state;
@@ -294,7 +302,8 @@ final class ControlRoom {
         box,
         player,
         MorphCoText.key("world.control.fuse-box-title"),
-        MorphCoText.key("world.control.fuse-box-help"));
+        MorphCoText.key("world.control.fuse-box-help"),
+        Map.of(MorphCoDialogs.FUSE_BOX_JACKS, FUSE_BOX_JACKS));
   }
 
   private static String fuseBoxLabel(String part) {

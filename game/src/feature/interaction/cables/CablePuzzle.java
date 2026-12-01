@@ -2,7 +2,6 @@ package feature.interaction.cables;
 
 import com.badlogic.gdx.graphics.Color;
 import feature.hud.dialogs.DialogContext;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -25,10 +24,14 @@ public record CablePuzzle(List<Cable> cables, List<String> sockets) {
   /** Most cables of a puzzle; more do not fit on the screen. */
   public static final int MAX_CABLES = 8;
 
+  /** Socket of a cable that hangs loose. */
+  public static final int LOOSE = -1;
+
+  // Dialog attributes of the puzzle; the socket each cable belongs in stays on the server.
   private static final String LABELS = "cablesLabels";
   private static final String COLORS = "cablesColors";
-  private static final String TARGETS = "cablesTargets";
   private static final String SOCKETS = "cablesSockets";
+  private static final String WIRING = "cablesWiring";
 
   /**
    * A loose cable.
@@ -60,34 +63,43 @@ public record CablePuzzle(List<Cable> cables, List<String> sockets) {
   }
 
   /**
-   * Reads the puzzle that {@link #put(DialogContext.Builder)} put into a dialog context.
+   * What a cable dialog shows: the puzzle without the socket each cable belongs in.
    *
-   * @param context dialog context of a cable dialog
-   * @return the puzzle
+   * @param labels text on the plug of every cable, from top to bottom
+   * @param colors color of every cable and its plug
+   * @param sockets the socket labels, from top to bottom
+   * @param wiring the socket every cable sat in when the dialog opened, or {@link #LOOSE}
    */
-  public static CablePuzzle from(DialogContext context) {
-    String[] labels = context.require(LABELS, String[].class);
-    String[] colors = context.require(COLORS, String[].class);
-    int[] targets = context.require(TARGETS, int[].class);
-    List<Cable> cables = new ArrayList<>();
-    for (int cable = 0; cable < labels.length; cable++) {
-      cables.add(new Cable(labels[cable], Color.valueOf(colors[cable]), targets[cable]));
+  public record View(
+      List<String> labels, List<Color> colors, List<String> sockets, List<Integer> wiring) {
+
+    /**
+     * Reads the view that {@link CablePuzzle#put} put into a dialog context.
+     *
+     * @param context dialog context of a cable dialog
+     * @return the view
+     */
+    public static View from(DialogContext context) {
+      return new View(
+          List.of(context.require(LABELS, String[].class)),
+          Arrays.stream(context.require(COLORS, String[].class)).map(Color::valueOf).toList(),
+          List.of(context.require(SOCKETS, String[].class)),
+          Arrays.stream(context.require(WIRING, int[].class)).boxed().toList());
     }
-    return new CablePuzzle(cables, List.of(context.require(SOCKETS, String[].class)));
   }
 
   /**
-   * Puts the puzzle into the context of a dialog, so the client can show it and check every plug
-   * right away.
+   * Puts the puzzle into the context of a dialog, so the client can show it, see {@link View}.
    *
    * @param context builder of the dialog context
+   * @param wiring the socket every cable sits in, or {@link #LOOSE}
    */
-  public void put(DialogContext.Builder context) {
+  public void put(DialogContext.Builder context, List<Integer> wiring) {
     context
         .put(LABELS, cables.stream().map(Cable::label).toArray(String[]::new))
         .put(COLORS, cables.stream().map(cable -> cable.color().toString()).toArray(String[]::new))
-        .put(TARGETS, solution())
-        .put(SOCKETS, sockets.toArray(String[]::new));
+        .put(SOCKETS, sockets.toArray(String[]::new))
+        .put(WIRING, wiring.stream().mapToInt(Integer::intValue).toArray());
   }
 
   /**
@@ -99,34 +111,5 @@ public record CablePuzzle(List<Cable> cables, List<String> sockets) {
    */
   public boolean fits(int cable, int socket) {
     return cables.get(cable).socket() == socket;
-  }
-
-  /**
-   * Checks a plug a client reported as wrong.
-   *
-   * @param plug index of the cable and index of the socket
-   * @return true if both exist and the cable belongs in another socket
-   */
-  public boolean wrong(int[] plug) {
-    return plug.length == 2
-        && plug[0] >= 0
-        && plug[0] < cables.size()
-        && plug[1] >= 0
-        && plug[1] < sockets.size()
-        && !fits(plug[0], plug[1]);
-  }
-
-  /**
-   * Checks a finished wiring.
-   *
-   * @param wiring index of the socket of every cable
-   * @return true if every cable sits in its socket
-   */
-  public boolean connected(int[] wiring) {
-    return Arrays.equals(wiring, solution());
-  }
-
-  private int[] solution() {
-    return cables.stream().mapToInt(Cable::socket).toArray();
   }
 }

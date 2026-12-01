@@ -2,20 +2,24 @@ package feature.interaction.cables;
 
 import engine.Component;
 import engine.Entity;
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * A cable puzzle on an entity, such as a fuse box: its cables and sockets, whether all cables are
- * connected and the reactions to the players' plugging.
+ * A cable puzzle on an entity, such as a fuse box: its cables and sockets, the socket every cable
+ * sits in and the reactions to the players' plugging.
  *
  * <p>Only the server holds this component. {@link Cables#show} opens the puzzle for a player and
- * hands the wiring the player's dialog sends back to this component, which checks it again.
+ * hands every plug the player's dialog sends to this component, which checks it and keeps the
+ * cables that went into their sockets. All players plug the same cables.
  */
 public class CablesComponent implements Component {
 
   private final CablePuzzle puzzle;
   private final boolean staysSolved;
-  private boolean connected;
+  // The socket every cable sits in, or CablePuzzle.LOOSE.
+  private final int[] wiring;
   private Consumer<Entity> onConnected = player -> {};
   private Consumer<Entity> onWrongPlug = player -> {};
 
@@ -23,12 +27,14 @@ public class CablesComponent implements Component {
    * Creates the component of a puzzle whose cables all hang loose.
    *
    * @param puzzle the cables and sockets
-   * @param staysSolved whether the puzzle stays connected once solved; otherwise every opening
-   *     starts with loose cables and the puzzle can be solved again
+   * @param staysSolved whether the puzzle stays connected once solved; otherwise all cables hang
+   *     loose again right after and the puzzle can be solved again
    */
   public CablesComponent(CablePuzzle puzzle, boolean staysSolved) {
     this.puzzle = puzzle;
     this.staysSolved = staysSolved;
+    wiring = new int[puzzle.cables().size()];
+    Arrays.fill(wiring, CablePuzzle.LOOSE);
   }
 
   /**
@@ -41,26 +47,37 @@ public class CablesComponent implements Component {
   }
 
   /**
-   * Returns whether all cables are connected. A connected puzzle shows its cables plugged in and
-   * ignores further wirings.
+   * Returns whether all cables are connected. A puzzle that does not stay solved hangs loose again
+   * as soon as it has been connected.
    *
-   * @return true if the puzzle has been solved and stays solved
+   * @return true if every cable sits in its socket
    */
   public boolean connected() {
-    return connected;
+    return Arrays.stream(wiring).noneMatch(socket -> socket == CablePuzzle.LOOSE);
   }
 
   /**
-   * Sets whether all cables are connected, e.g. to restore a saved game.
+   * Plugs all cables in or pulls them all out, e.g. to restore a saved game.
    *
    * @param connected true if the puzzle has been solved
    */
   public void connected(boolean connected) {
-    this.connected = connected;
+    for (int cable = 0; cable < wiring.length; cable++) {
+      wiring[cable] = connected ? puzzle.cables().get(cable).socket() : CablePuzzle.LOOSE;
+    }
   }
 
   /**
-   * Sets the reaction to a correct wiring, called after the server checked it.
+   * Returns the socket every cable sits in.
+   *
+   * @return index of the socket of every cable, or {@link CablePuzzle#LOOSE}
+   */
+  public List<Integer> wiring() {
+    return Arrays.stream(wiring).boxed().toList();
+  }
+
+  /**
+   * Sets the reaction to the last cable going into its socket.
    *
    * @param onConnected receives the player that plugged in the last cable
    */
@@ -78,26 +95,28 @@ public class CablesComponent implements Component {
   }
 
   /**
-   * Checks the wiring a player's dialog sent and reacts to a correct one.
+   * Plugs a loose cable into a socket for a player. The socket of the cable keeps it; any other
+   * socket sends it back and counts as a wrong plug. The last cable connects the puzzle.
    *
-   * @param wiring index of the socket of every cable
-   * @param player the player that plugged in the last cable
-   * @return true if the wiring connected the puzzle
+   * @param cable index of the cable
+   * @param socket index of the socket
+   * @param player the player that plugged
+   * @return the socket every cable sits in after the plug, or {@link CablePuzzle#LOOSE}; without a
+   *     loose cable, the puzzle is connected
    */
-  boolean connect(int[] wiring, Entity player) {
-    if (connected || !puzzle.connected(wiring)) return false;
-    connected = staysSolved;
-    onConnected.accept(player);
-    return true;
-  }
-
-  /**
-   * Reacts to a plug a player's dialog reported as wrong, if it really is.
-   *
-   * @param plug index of the cable and index of the socket
-   * @param player the player that tried it
-   */
-  void plugWrong(int[] plug, Entity player) {
-    if (puzzle.wrong(plug)) onWrongPlug.accept(player);
+  List<Integer> plug(int cable, int socket, Entity player) {
+    boolean loose = cable >= 0 && cable < wiring.length && wiring[cable] == CablePuzzle.LOOSE;
+    if (!loose || socket < 0 || socket >= wiring.length) return wiring();
+    if (!puzzle.fits(cable, socket)) {
+      onWrongPlug.accept(player);
+      return wiring();
+    }
+    wiring[cable] = socket;
+    List<Integer> plugged = wiring();
+    if (connected()) {
+      if (!staysSolved) connected(false);
+      onConnected.accept(player);
+    }
+    return plugged;
   }
 }
