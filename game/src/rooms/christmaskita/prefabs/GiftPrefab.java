@@ -1,11 +1,9 @@
 package rooms.christmaskita.prefabs;
 
-import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
 import feature.canvas.CanvasNode;
-import feature.canvas.nodes.LabelNode;
 import feature.components.UIComponent;
 import feature.entities.deco.Deco;
 import feature.entities.deco.DecoFactory;
@@ -46,9 +44,9 @@ public final class GiftPrefab extends Prefab {
   private static final String DISPLAY_NAME = "Geschenk";
   private static final String STATE_UNWRAPPED = "unwrapped";
   private static final float INTERACTION_RADIUS = 1.2f;
-  private static final float BOX_X = 340f;
-  private static final float BOX_Y = 160f;
-  private static final float BOX_SIZE = 220f;
+  private static final float BOX_X = 470f;
+  private static final float BOX_Y = 150f;
+  private static final float BOX_SIZE = 230f;
   private static final InstanceState<boolean[]> UNWRAPPED = new InstanceState<>();
   private static final InstanceState<List<UIComponent>> OPEN = new InstanceState<>();
 
@@ -184,14 +182,14 @@ public final class GiftPrefab extends Prefab {
 
   private List<CanvasNode> nodes(PrefabInstance instance, ArtifactInput<ItemArtifact> content) {
     List<CanvasNode> nodes = new ArrayList<>();
-    nodes.add(KitaCanvasNodes.info("Zieh das Geschenkpapier vom Paket!", 40f, 24f, 820f));
-    LabelNode tag =
-        KitaCanvasNodes.fixed(
-            new LabelNode("tag", KitaCanvasNodes.plain("Anhänger:[n]" + value(instance, TAG))));
-    tag.maxWidth(260f);
-    tag.color(Color.valueOf("7b241cff"));
-    tag.position(30f, 330f);
-    nodes.add(tag);
+    nodes.add(
+        KitaCanvasNodes.BoardNode.of(
+            KitaCanvasNodes.Style.GIFT,
+            "Zieh das Geschenkpapier vom Paket!",
+            "Was da wohl drin ist?"));
+    nodes.add(
+        KitaCanvasNodes.NoteNode.of("tag", "Anhänger:\n" + value(instance, TAG))
+            .position(50f, 250f));
     nodes.add(
         KitaCanvasNodes.BoxNode.of(
                 content.value().map(KitaPrefabs::icon).orElse(""),
@@ -205,13 +203,13 @@ public final class GiftPrefab extends Prefab {
       float x;
       float y;
       if (index < 9) {
-        x = BOX_X - 10f + (index % 3) * 65f + random.nextFloat() * 10f;
-        y = BOX_Y - 10f + (index / 3) * 65f + random.nextFloat() * 10f;
+        x = BOX_X - 8f + (index % 3) * 70f + random.nextFloat() * 6f;
+        y = BOX_Y - 8f + (index / 3) * 70f + random.nextFloat() * 6f;
       } else {
-        x = BOX_X - 20f + random.nextFloat() * (BOX_SIZE - 50f);
-        y = BOX_Y - 20f + random.nextFloat() * (BOX_SIZE - 50f);
+        x = BOX_X - 20f + random.nextFloat() * (BOX_SIZE - 60f);
+        y = BOX_Y - 20f + random.nextFloat() * (BOX_SIZE - 60f);
       }
-      nodes.add(KitaCanvasNodes.PaperNode.of(index, random.nextInt(9)).position(x, y));
+      nodes.add(KitaCanvasNodes.PaperNode.of(index, random.nextInt(12)).position(x, y));
     }
     return nodes;
   }

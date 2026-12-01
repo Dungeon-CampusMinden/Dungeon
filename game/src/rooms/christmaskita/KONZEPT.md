@@ -123,6 +123,31 @@ Davor erklärt Fridolin, was noch fehlt. Auf dem Sofa folgen die vier Reime wie 
 Nach dem letzten Reim folgt der Abschluss: die Mail von Frau Tannberg, die die erkannten Lücken
 aufgreift.
 
+## Konsequenzen: Fridolins Wichtelstreiche
+
+Raten soll sich nicht lohnen. Fridolin kündigt im ersten Brief eine **Wichtelregel** an: *„Wer
+falsch rät, dem spiel ich einen Streich!“*. Nach einer falschen Antwort folgt erst das Feedback,
+dann taucht Fridolin auf und spielt einen Streich. Dieser ist ein kurzes Minigame, das man lösen
+muss, bevor es weitergeht. Das Minigame lässt sich nicht schließen.
+
+| Streich | Minigame | Story |
+| --- | --- | --- |
+| **Wichtel-Chaos** | Fridolin kippt die Spielkisten aus. Bücher, Verkleidung und Bastelsachen müssen per Drag & Drop zurück in die richtige Kiste, eine falsche Kiste wirft das Teil zurück. | Aufräumen gehört zum Kita-Alltag und ist zugleich ein Sortierspiel. |
+| **Fang den Wichtel** | Fridolin springt aus Schneehügeln und verschwindet wieder. Man muss ihn mehrmals erwischen, mit jedem Treffer wird er schneller. | Er hat dir die Antwort „geklaut“, du holst sie dir zurück. |
+
+Die beiden Streiche wechseln sich ab. Mit jeder weiteren falschen Antwort wird der nächste Streich
+etwas länger: mehr Teile, mehr Treffer, bis zu einer Obergrenze. Wo Streiche kommen:
+
+- **Spielszenen und Reimrätsel:** falsche Antwort → Feedback → Streich → dieselbe Frage noch
+  einmal. Beim Reimrätsel bleibt die Hilfe-Staffel (Hinweis, dann Auswahl) erhalten.
+- **Bilderrahmen und die vier Spielform-Plätze:** falscher Gegenstand → Feedback → Streich.
+- **Keine Streiche:** Türcomputer (Tippfehler sind keine Wissensfehler) und Kabel-Minigame.
+
+Umsetzung: Ein Prefab `wichtelstreich` ist für alle Fehlerquellen da. Spielszene und Reimrätsel
+haben das Event *Falsch beantwortet* und die Aktion *Erneut fragen*. Ist *Falsch beantwortet*
+verknüpft, wartet die Frage, bis *Erneut fragen* kommt. Sie fragt nur den Spieler erneut, der bei
+ihr falsch geantwortet hat. So kann ein einziger Streich alle Fragen bedienen.
+
 ## Minigames (Canvas)
 
 Alle Minigames sind eigene Canvas-Node-Typen. Ihr Verhalten steckt im Node selbst, deshalb sind
@@ -134,6 +159,16 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | Geschenk auspacken | `gift` | Geschenkpapierfetzen vom Paket ziehen, bis der Inhalt sichtbar ist | je 1 min |
 | Weihnachts-Memory | `memory` | 6 Paare aufdecken, Preis: die Würfel | 2–3 min |
 | Bücherregal | `bookshelf` | Buchrücken anklicken, im alten Buch steht der Code | 1–2 min |
+| Wichtel-Chaos | `wichtel-prank` | Streich: Spielsachen in Bücher-, Verkleide- und Bastelkiste sortieren | 30–60 s |
+| Fang den Wichtel | `wichtel-prank` | Streich: Fridolin anklicken, wenn er aus einem Schneehügel schaut | 20–40 s |
+
+**Optik:** Die Minigames folgen dem Look der vorhandenen Dungeon-Minigames (z. B. Kabel):
+Papier-Paneele mit Schlagschatten, dunkle Tinten-Schrift, das Spiel scheint dahinter durch. Jedes
+Minigame liegt auf einem eigenen Spielbrett (Nachthimmel mit Schneehügeln, Holztisch, Filz,
+Bücherregal mit aufgeschlagenem Buch, Kita-Boden, Schneegarten). Türchen schwingen auf, Karten
+drehen sich um, aus dem Geschenk steigt der Inhalt mit Funkeln. Grafiken wie Fridolin, Schleife
+und Stern sind kleine Pixel-Sprites aus Code (`KitaArt`). Sie brauchen keine Assets und lassen
+sich später durch generierte Grafiken ersetzen.
 
 Vorhandene Minigames, die wiederverwendet werden: **Bildpuzzle** (Außengelände),
 **Papierkorb** (Archiv), **Kabel** (Lichterkette), **Text-Keypad** (Einloggmaske).
@@ -150,8 +185,9 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `gift` | Geschenk zum Auspacken mit Anhänger-Text | Slot *Inhalt*, Event *Ausgepackt* |
 | `memory` | Memory mit 2–8 Paaren aus frei wählbaren Bildern | Slot *Preis*, Event *Gelöst* |
 | `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
-| `play-scene` (Spielszene) | Szene, 2–4 Antworten, richtige Antwort, Feedback je Antwort | Aktion *Szene zeigen*, Event *Gelöst* |
-| `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, Event *Gelöst* |
+| `play-scene` (Spielszene) | Szene, 2–4 Antworten, richtige Antwort, Feedback je Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
+| `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
+| `wichtel-prank` (Wichtelstreich) | Strafminigame nach falscher Antwort, abwechselnd oder fest, wird mit jedem Streich länger | Aktion *Streich spielen*, Event *Erledigt* |
 
 Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
 und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.

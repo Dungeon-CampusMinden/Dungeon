@@ -303,7 +303,10 @@ public final class AdventCalendarPrefab extends Prefab {
       PrefabInstance instance, State state, List<ArtifactInput<ItemArtifact>> rewards) {
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
-        KitaCanvasNodes.info("Fridolin hat 24 Türchen gebastelt. Klick eins an!", 40f, 24f, 820f));
+        KitaCanvasNodes.BoardNode.of(
+            KitaCanvasNodes.Style.ADVENT,
+            "Fridolin hat 24 Türchen gebastelt. Klick eins an!",
+            "Hinter manchen Türchen liegt mehr als Schokolade ..."));
     // Real calendars mix the numbers; a fixed seed keeps every door in its place.
     List<Integer> slots = new ArrayList<>(IntStream.range(0, DOORS).boxed().toList());
     Collections.shuffle(slots, new Random(LAYOUT_SEED));
@@ -325,7 +328,7 @@ public final class AdventCalendarPrefab extends Prefab {
               image,
               text,
               instance.get(LAST_LOCKED_TEXT));
-      door.position(130f + (slot % 8) * 82f, 420f - (slot / 8) * 96f);
+      door.position(54f + (slot % 8) * 96f, 380f - (slot / 8) * 100f);
       nodes.add(door);
     }
     return nodes;

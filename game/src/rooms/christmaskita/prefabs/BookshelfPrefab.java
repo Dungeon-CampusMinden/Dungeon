@@ -139,12 +139,16 @@ public final class BookshelfPrefab extends Prefab {
 
   private List<CanvasNode> nodes(PrefabInstance instance) {
     List<CanvasNode> nodes = new ArrayList<>();
-    nodes.add(KitaCanvasNodes.info("Klick ein Buch an, um darin zu blättern.", 530f, 40f, 340f));
+    nodes.add(
+        KitaCanvasNodes.BoardNode.of(
+            KitaCanvasNodes.Style.SHELF,
+            "Klick ein Buch an, um darin zu blättern.",
+            "Welches Buch möchtest du lesen?"));
     for (int index = 0; index < value(instance, BOOKS); index++) {
       nodes.add(
           KitaCanvasNodes.BookNode.of(
                   index, value(instance, TITLES.get(index)), value(instance, TEXTS.get(index)))
-              .position(30f + (index % 4) * 122f, 370f - (index / 4) * 170f));
+              .position(40f + (index % 4) * 116f, 254f - (index / 4) * 212f));
     }
     return nodes;
   }

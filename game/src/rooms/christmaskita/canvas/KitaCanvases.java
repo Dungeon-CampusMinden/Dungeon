@@ -1,18 +1,15 @@
 package rooms.christmaskita.canvas;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.scenes.scene2d.Touchable;
 import engine.Entity;
 import feature.canvas.CanvasContext;
 import feature.canvas.CanvasDefinition;
 import feature.canvas.CanvasMaker;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasStore;
-import feature.canvas.nodes.LabelNode;
 import feature.components.UIComponent;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.function.Function;
 
 /**
  * Canvas definitions of the Christmas Kita minigames.
@@ -24,12 +21,6 @@ import java.util.function.Supplier;
  */
 public final class KitaCanvases {
 
-  /** Width of every Kita canvas. */
-  public static final float WIDTH = 900f;
-
-  /** Height of every Kita canvas. */
-  public static final float HEIGHT = 560f;
-
   /** Highest number of memory cards. */
   public static final int MAX_CARDS = 16;
 
@@ -39,24 +30,39 @@ public final class KitaCanvases {
   /** Highest number of books on a shelf. */
   public static final int MAX_BOOKS = 8;
 
+  /** Highest number of toys in Fridolin's mess. */
+  public static final int MAX_TOYS = 15;
+
+  /** Number of crates in Fridolin's mess. */
+  public static final int CRATES = 3;
+
   // Nodes of the opening in progress; the definitions read them while CanvasDefinition#open runs.
   private static List<CanvasNode> pending = List.of();
 
   /** Advent calendar with 24 doors. */
   public static final CanvasDefinition ADVENT =
-      define("kita-advent", "Fridolins Adventskalender", KitaCanvases::adventPrototypes);
+      define("kita-advent", "Fridolins Adventskalender", true, KitaCanvases::adventPrototypes);
 
   /** Memory game. */
   public static final CanvasDefinition MEMORY =
-      define("kita-memory", "Weihnachts-Memory", KitaCanvases::memoryPrototypes);
+      define("kita-memory", "Weihnachts-Memory", true, KitaCanvases::memoryPrototypes);
 
   /** Gift to unwrap. */
   public static final CanvasDefinition GIFT =
-      define("kita-gift", "Geschenk auspacken", KitaCanvases::giftPrototypes);
+      define("kita-gift", "Geschenk auspacken", true, KitaCanvases::giftPrototypes);
 
   /** Bookshelf to browse. */
   public static final CanvasDefinition BOOKSHELF =
-      define("kita-bookshelf", "Bücherregal", KitaCanvases::bookshelfPrototypes);
+      define("kita-bookshelf", "Bücherregal", true, KitaCanvases::bookshelfPrototypes);
+
+  /** Prank: tidy up the toys Fridolin threw around. Players can not close it before they finish. */
+  public static final CanvasDefinition PRANK_CHAOS =
+      define("kita-prank-chaos", "Wichtelstreich: Chaos!", false, KitaCanvases::chaosPrototypes);
+
+  /** Prank: catch Fridolin in the snow. Players can not close it before they finish. */
+  public static final CanvasDefinition PRANK_CATCH =
+      define(
+          "kita-prank-catch", "Wichtelstreich: Fang mich!", false, KitaCanvases::catchPrototypes);
 
   private KitaCanvases() {}
 
@@ -78,21 +84,26 @@ public final class KitaCanvases {
   }
 
   private static CanvasDefinition define(
-      String id, String title, Supplier<List<CanvasNode>> prototypes) {
+      String id,
+      String title,
+      boolean closable,
+      Function<List<CanvasNode>, List<CanvasNode>> prototypes) {
     return CanvasMaker.define(
         id,
         KitaCanvases.class,
         canvas ->
             canvas
                 .title(title)
-                .areaSize(WIDTH, HEIGHT)
+                .areaSize(KitaCanvasNodes.BOARD_WIDTH, KitaCanvasNodes.BOARD_HEIGHT)
                 .showResetViewButton(false)
+                .closable(closable)
                 .options(options ->
                     options
                         .zoom(1f, 1f)
                         .grid(32f, false)
                         .snapToGrid(false)
-                        .backgroundColor(Color.valueOf("14281dff"))
+                        .panButton(-1)
+                        .selectionEnabled(false)
                         .multiSelectEnabled(false)
                         .rubberBandEnabled(false)
                         .keyboardShortcutsEnabled(false))
@@ -100,32 +111,32 @@ public final class KitaCanvases {
   }
 
   private static List<CanvasNode> nodes(
-      CanvasContext context, Supplier<List<CanvasNode>> prototypes) {
+      CanvasContext context, Function<List<CanvasNode>, List<CanvasNode>> prototypes) {
     if (!context.prototypeRun()) return pending;
     // Every prefab instance shares the definition, and the server holds the minigame state, so
     // local changes of an earlier opening, e.g. moved paper of another gift, must not come back.
     CanvasStore.clear(context.canvasId());
-    return prototypes.get();
+    List<CanvasNode> nodes = new ArrayList<>();
+    nodes.add(new KitaCanvasNodes.BoardNode(KitaCanvasNodes.BOARD_ID));
+    return prototypes.apply(nodes);
   }
 
-  private static List<CanvasNode> adventPrototypes() {
-    List<CanvasNode> nodes = withInfo();
-    for (int number = 1; number <= 24; number++)
+  private static List<CanvasNode> adventPrototypes(List<CanvasNode> nodes) {
+    for (int number = 1; number <= 24; number++) {
       nodes.add(new KitaCanvasNodes.DoorNode("door-" + number));
+    }
     return nodes;
   }
 
-  private static List<CanvasNode> memoryPrototypes() {
-    List<CanvasNode> nodes = withInfo();
+  private static List<CanvasNode> memoryPrototypes(List<CanvasNode> nodes) {
     for (int index = 0; index < MAX_CARDS; index++) {
       nodes.add(new KitaCanvasNodes.CardNode("card-" + index));
     }
     return nodes;
   }
 
-  private static List<CanvasNode> giftPrototypes() {
-    List<CanvasNode> nodes = withInfo();
-    nodes.add(passive(new LabelNode("tag", "")));
+  private static List<CanvasNode> giftPrototypes(List<CanvasNode> nodes) {
+    nodes.add(new KitaCanvasNodes.NoteNode("tag"));
     nodes.add(new KitaCanvasNodes.BoxNode("box"));
     for (int index = 0; index < MAX_PAPERS; index++) {
       nodes.add(new KitaCanvasNodes.PaperNode("paper-" + index));
@@ -133,23 +144,25 @@ public final class KitaCanvases {
     return nodes;
   }
 
-  private static List<CanvasNode> bookshelfPrototypes() {
-    List<CanvasNode> nodes = withInfo();
+  private static List<CanvasNode> bookshelfPrototypes(List<CanvasNode> nodes) {
     for (int index = 0; index < MAX_BOOKS; index++) {
       nodes.add(new KitaCanvasNodes.BookNode("book-" + index));
     }
     return nodes;
   }
 
-  // Text panels let clicks pass through, so they never come to the front over a minigame.
-  private static LabelNode passive(LabelNode label) {
-    label.setTouchable(Touchable.disabled);
-    return label;
+  private static List<CanvasNode> chaosPrototypes(List<CanvasNode> nodes) {
+    for (int kind = 0; kind < CRATES; kind++) {
+      nodes.add(new KitaCanvasNodes.CrateNode("crate-" + kind));
+    }
+    for (int index = 0; index < MAX_TOYS; index++) {
+      nodes.add(new KitaCanvasNodes.ToyNode("toy-" + index));
+    }
+    return nodes;
   }
 
-  private static List<CanvasNode> withInfo() {
-    List<CanvasNode> nodes = new ArrayList<>();
-    nodes.add(passive(new LabelNode(KitaCanvasNodes.INFO_ID, "")));
+  private static List<CanvasNode> catchPrototypes(List<CanvasNode> nodes) {
+    nodes.add(new KitaCanvasNodes.FieldNode("field"));
     return nodes;
   }
 }

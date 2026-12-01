@@ -365,7 +365,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hallo, Spielexpertin! Ich bin Fridolin, der Kita-Wichtel.[p]Die Großen hier reden nur noch über Förderpläne und Lernziele. Ich glaube, sie haben vergessen, WARUM Kinder spielen![p]Darum habe ich alles abgesperrt. Die Weihnachtsfeier gibt es erst zurück, wenn du mir zeigst, dass du das Spiel wirklich verstehst.[p]Drei Räume sind verschlossen, jeder steht für eine Funktion des Spiels. Vier Sachen habe ich versteckt, die gehören in die richtigen Spielbereiche. Und die Kinder brauchen dich auch![p]Wenn alles geschafft ist und der Baum leuchtet, darfst du auf mein Sofa. Dort warten meine Reime. Hihi!",
+        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hallo, Spielexpertin! Ich bin Fridolin, der Kita-Wichtel.[p]Die Großen hier reden nur noch über Förderpläne und Lernziele. Ich glaube, sie haben vergessen, WARUM Kinder spielen![p]Darum habe ich alles abgesperrt. Die Weihnachtsfeier gibt es erst zurück, wenn du mir zeigst, dass du das Spiel wirklich verstehst.[p]Drei Räume sind verschlossen, jeder steht für eine Funktion des Spiels. Vier Sachen habe ich versteckt, die gehören in die richtigen Spielbereiche. Und die Kinder brauchen dich auch![p]Und es gilt die Wichtelregel: Wer falsch rät, dem spiel ich einen Streich! Hihi![p]Wenn alles geschafft ist und der Baum leuchtet, darfst du auf mein Sofa. Dort warten meine Reime. Hihi!",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -984,7 +984,7 @@
         "text-4": "Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat. Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum steht über dieser Tür: Lernen mit Freude.",
         "title-5": "Förderplan Dezember",
         "text-5": "Tabellen, Kästchen, Lernziele. Fridolin hat ein trauriges Gesicht daneben gemalt.",
-        "title-6": "Weihnachtslieder für Kinder",
+        "title-6": "Lieder zum Advent",
         "text-6": "Lasst uns froh und munter sein und uns recht von Herzen freun ..."
       }
     },
@@ -2267,6 +2267,12 @@
             "source": "kind-lego-2",
             "port": "interacted"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
+          }
         ]
       }
     },
@@ -2324,6 +2330,12 @@
             "source": "kind-zauberschule-4",
             "port": "interacted"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
+          }
         ]
       }
     },
@@ -2376,6 +2388,12 @@
           {
             "source": "kind-remmidemmi-3",
             "port": "interacted"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
           }
         ]
       }
@@ -2433,6 +2451,12 @@
           {
             "source": "kind-fangen-4",
             "port": "interacted"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
           }
         ]
       }
@@ -2633,6 +2657,12 @@
             "source": "sofa-check",
             "port": "flag-2"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
+          }
         ]
       }
     },
@@ -2654,6 +2684,12 @@
           {
             "source": "reim-1",
             "port": "solved"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
           }
         ]
       }
@@ -2677,6 +2713,12 @@
             "source": "reim-2",
             "port": "solved"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
+          }
         ]
       }
     },
@@ -2698,6 +2740,12 @@
           {
             "source": "reim-3",
             "port": "solved"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "fridolins-streich",
+            "port": "done"
           }
         ]
       }
@@ -2754,6 +2802,80 @@
           {
             "source": "abschluss",
             "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fridolins-streich",
+      "type": "wichtel-prank",
+      "group": "logik",
+      "properties": {
+        "mode": "Abwechselnd",
+        "chaos-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch geraten! Hihi! Zur Strafe hab ich die Spielkisten ausgekippt.[p]Räum erst mal auf, dann darfst du es noch einmal versuchen!",
+        "catch-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Daneben! Die richtige Antwort hab ich mir geschnappt.[p]Fang mich doch, wenn du kannst!",
+        "toys": 6,
+        "catches": 3,
+        "growth": 1,
+        "done-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na gut, na gut. Denk nochmal nach und versuch es erneut!"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "bilderrahmen-falsch",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "brettspieltisch-falsch",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "kleiderstange-falsch",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "podeste-falsch",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "boxen-falsch",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "pinnwand-falsch",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "szene-lego",
+            "port": "wrong-answer"
+          },
+          {
+            "source": "szene-zauberschule",
+            "port": "wrong-answer"
+          },
+          {
+            "source": "szene-remmidemmi",
+            "port": "wrong-answer"
+          },
+          {
+            "source": "szene-fangen",
+            "port": "wrong-answer"
+          },
+          {
+            "source": "reim-1",
+            "port": "wrong-answer"
+          },
+          {
+            "source": "reim-2",
+            "port": "wrong-answer"
+          },
+          {
+            "source": "reim-3",
+            "port": "wrong-answer"
+          },
+          {
+            "source": "reim-4",
+            "port": "wrong-answer"
           }
         ]
       }
