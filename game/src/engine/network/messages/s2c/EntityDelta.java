@@ -6,8 +6,8 @@ import java.util.Set;
 /**
  * Delta for one entity against a full snapshot baseline.
  *
- * <p>Metadata contains only changed entries, merged into the baseline. Clearing {@code METADATA}
- * removes all baseline entries before applying the changed state.
+ * <p>Attributes contain only changed values, merged into the baseline. Clearing {@code ATTRIBUTES}
+ * removes all baseline values before applying the changed state.
  *
  * @param entityId entity identifier
  * @param changedState state containing only changed fields

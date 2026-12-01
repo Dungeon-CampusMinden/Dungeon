@@ -4,6 +4,7 @@ import com.google.protobuf.Parser;
 import engine.network.codec.CommonProtoConverters;
 import engine.network.codec.MessageConverter;
 import engine.network.codec.ShaderComponentCodec;
+import engine.network.codec.ValueCodec;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.InventorySlotState;
 import java.util.ArrayList;
@@ -57,7 +58,7 @@ public final class EntityStateConverter
             builder.addInventory(slot);
           }
         });
-    message.metadata().filter(metadata -> !metadata.isEmpty()).ifPresent(builder::putAllMetadata);
+    builder.addAllAttributes(ValueCodec.attributesToProto(message.attributes()));
     message
         .shaderComponent()
         .map(ShaderComponentCodec::toProto)
@@ -124,9 +125,7 @@ public final class EntityStateConverter
       builder.inventorySlots(inventorySlots);
     }
 
-    if (!proto.getMetadataMap().isEmpty()) {
-      builder.metadata(proto.getMetadataMap());
-    }
+    builder.attributes(ValueCodec.attributesFromProto(proto.getAttributesList()));
     if (proto.hasShaderComponent()) {
       builder.shaderComponent(ShaderComponentCodec.fromProto(proto.getShaderComponent()));
     }

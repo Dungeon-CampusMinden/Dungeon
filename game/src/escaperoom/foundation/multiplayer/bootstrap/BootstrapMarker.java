@@ -1,12 +1,13 @@
 package escaperoom.foundation.multiplayer.bootstrap;
 
+import engine.network.codec.Attributes;
 import engine.network.messages.s2c.EntitySpawnEvent;
-import java.util.Map;
 
 /** Exact data-only spawn marker that carries the Foundation room-input identity. */
 public final class BootstrapMarker {
-  /** Reserved marker metadata key. */
-  public static final String METADATA_KEY = "foundation.bootstrap";
+  /** Reserved marker attribute. */
+  public static final Attributes.Key<String> KEY =
+      Attributes.Key.of("foundation.bootstrap", String.class);
 
   private BootstrapMarker() {}
 
@@ -21,18 +22,18 @@ public final class BootstrapMarker {
     requireRoomInputSha256(roomInputSha256);
     return EntitySpawnEvent.builder()
         .entityId(entityId)
-        .metadata(Map.of(METADATA_KEY, roomInputSha256))
+        .attributes(Attributes.builder().put(KEY, roomInputSha256).build())
         .build();
   }
 
   /**
-   * Returns whether an event advertises the reserved Foundation bootstrap metadata key.
+   * Returns whether an event carries the reserved Foundation bootstrap attribute.
    *
    * @param event candidate spawn event
    * @return true when the reserved key is present
    */
   public static boolean isMarker(final EntitySpawnEvent event) {
-    return event != null && event.metadata().containsKey(METADATA_KEY);
+    return event != null && event.attributes().find(KEY).isPresent();
   }
 
   /**
@@ -48,11 +49,11 @@ public final class BootstrapMarker {
         || event.playerComponent() != null
         || event.shaderComponent() != null
         || event.characterClassId() != 0
-        || event.metadata().size() != 1
-        || !event.metadata().containsKey(METADATA_KEY)) {
+        || event.attributes().names().size() != 1
+        || event.attributes().find(KEY).isEmpty()) {
       throw new IllegalArgumentException("invalid Foundation bootstrap marker shape");
     }
-    return requireRoomInputSha256(event.metadata().get(METADATA_KEY));
+    return requireRoomInputSha256(event.attributes().require(KEY));
   }
 
   private static String requireRoomInputSha256(final String roomInputSha256) {

@@ -105,6 +105,13 @@ If the change affects input payloads (for example move/interact target structure
 
 ## 5. Framework example: add a new synced element
 
+Fields of `EntityState` are for state every game needs. State of a feature or a room needs no
+schema change: implement `engine.network.EntityStateSync` (`write` on the server, `apply` on the
+client, typed keys from `Attributes.Key`) and register it. The engine's syncs stand in
+`EntityStateSyncs`, a room passes its own to its starter with `stateSyncs(...)`. A sync that needs
+an entity without `DrawComponent` on the clients claims it with `claims(...)`, as the engine's
+`CollideSync` does for invisible walls.
+
 Example: Add stamina fields to framework snapshots (`EntityState`).
 
 ### Step 1: Extend protobuf schema

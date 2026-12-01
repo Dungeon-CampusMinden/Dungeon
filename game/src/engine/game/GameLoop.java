@@ -29,11 +29,11 @@ import engine.level.loader.DungeonLoader;
 import engine.level.loader.LevelParser;
 import engine.level.utils.Coordinate;
 import engine.network.ConnectionListener;
+import engine.network.EntityStateSyncs;
 import engine.network.MessageDispatcher;
 import engine.network.NetworkTelemetry;
 import engine.network.client.ClientNetwork;
 import engine.network.codec.ShaderComponentCodec;
-import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.delta.SnapshotDeltaCompressor;
 import engine.network.messages.c2s.InitialWorldReady;
 import engine.network.messages.c2s.InputMessage;
@@ -90,13 +90,9 @@ import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogFeedbackRouter;
 import feature.input.systems.GameplayInputSystem;
-import feature.interaction.InteractionComponent;
-import feature.interaction.combinationlock.CombinationLockSync;
-import feature.interaction.keypad.KeypadSync;
 import feature.prefabs.PrefabRuntime;
 import feature.prefabs.PrefabSide;
 import feature.prefabs.PrefabSpawner;
-import feature.puzzle.PuzzleNetworkSync;
 import feature.questlog.QuestLogHudSystem;
 import feature.questlog.QuestLogUtil;
 import feature.save.GameSaves;
@@ -104,7 +100,6 @@ import feature.shader.ShaderSyncSystem;
 import feature.shader.ShaderSystem;
 import feature.systems.AttributeBarSystem;
 import feature.systems.DebugDrawSystem;
-import feature.timer.WorldTimerSync;
 import feature.utils.CheckPatternPainter;
 import feature.utils.EntityUtils;
 import java.util.HashSet;
@@ -616,6 +611,17 @@ public final class GameLoop extends ScreenAdapter {
     }
   }
 
+  // Completes a spawned entity once its position and draw component are set: shader and
+  // synchronized state, then adds and tracks it.
+  private static void addSpawned(Session ctx, Entity entity, EntitySpawnEvent event) {
+    if (event.shaderComponent() != null) {
+      entity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
+    }
+    EntityStateSyncs.apply(entity, event.attributes());
+    Game.add(entity);
+    trackNetworkEntity(ctx, entity.id());
+  }
+
   private static Optional<ClientState> clientState(Session ctx) {
     return ctx == null ? Optional.empty() : ctx.clientState();
   }
@@ -681,6 +687,7 @@ public final class GameLoop extends ScreenAdapter {
               }
             }
 
+            EntityStateSyncs.prepare(event.attributes());
             Entity hero =
                 HeroBuilder.builder()
                     .id(event.entityId())
@@ -693,36 +700,24 @@ public final class GameLoop extends ScreenAdapter {
                   .ifPresent(position -> {
                     position.position(event.positionComponent().position());
                     position.viewDirection(event.positionComponent().viewDirection());
+                    position.rotation(event.positionComponent().rotation());
+                    position.scale(event.positionComponent().scale());
                   });
             }
-            if (event.shaderComponent() != null) {
-              hero.add(ShaderComponentCodec.fromState(event.shaderComponent()));
-            }
-            Game.add(hero);
-            trackNetworkEntity(ctx, event.entityId());
+            addSpawned(ctx, hero, event);
             return;
           }
 
           Entity newEntity = new Entity(event.entityId());
+          event.entityName().ifPresent(newEntity::name);
           if (event.positionComponent() != null) {
             newEntity.add(event.positionComponent());
           }
-          PuzzleNetworkSync.ensureTextures(event.metadata());
-          if ("true"
-              .equals(event.metadata().get(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE))) {
-            newEntity.add(new InteractionComponent());
-          }
-          KeypadSync.apply(newEntity, event.metadata());
-          CombinationLockSync.apply(newEntity, event.metadata());
-          WorldTimerSync.apply(newEntity, event.metadata());
+          EntityStateSyncs.prepare(event.attributes());
           if (event.drawInfo() != null) {
             newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
           }
-          if (event.shaderComponent() != null) {
-            newEntity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
-          }
-          Game.add(newEntity);
-          trackNetworkEntity(ctx, event.entityId());
+          addSpawned(ctx, newEntity, event);
         });
 
     dispatcher.registerHandler(

@@ -39,8 +39,13 @@ import rooms.systemRecovery.items.SystemCoreAccessChipItem;
 import rooms.systemRecovery.level.SystemRecoveryClientLevel;
 import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.modules.computer.SystemRecoveryComputerFactory;
-import rooms.systemRecovery.network.SystemRecoveryEntitySpawnStrategy;
-import rooms.systemRecovery.network.SystemRecoverySnapshotTranslator;
+import rooms.systemRecovery.network.ConveyorSortVisualSync;
+import rooms.systemRecovery.network.ManualSortVisualSync;
+import rooms.systemRecovery.network.ModuleScannerVisualSync;
+import rooms.systemRecovery.network.SearchRobotVisualSync;
+import rooms.systemRecovery.network.StorageVisualSync;
+import rooms.systemRecovery.network.SystemCoreVisualSync;
+import rooms.systemRecovery.network.SystemRecoveryComponentSync;
 import rooms.systemRecovery.save.SystemRecoveryLoad;
 import rooms.systemRecovery.save.SystemRecoverySave;
 import rooms.systemRecovery.time.SystemRecoveryTimedHintSystem;
@@ -127,8 +132,14 @@ public final class SystemRecovery {
             .characterClasses(MULTIPLAYER_CHARACTER_CLASSES)
             .levels(Tuple.of(LEVEL_KEY, SystemRecoveryLevel.class))
             .onConfigure(SystemRecovery::registerContent)
-            .snapshotTranslator(new SystemRecoverySnapshotTranslator())
-            .entitySpawnStrategy(new SystemRecoveryEntitySpawnStrategy())
+            .stateSyncs(
+                new SystemRecoveryComponentSync(),
+                new ManualSortVisualSync(),
+                new ConveyorSortVisualSync(),
+                new ModuleScannerVisualSync(),
+                new SearchRobotVisualSync(),
+                new StorageVisualSync(),
+                new SystemCoreVisualSync())
             .onFrame(SystemRecovery::onFrame)
             .build();
 

@@ -4,6 +4,7 @@ import engine.Entity;
 import engine.components.DrawComponent;
 import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
+import engine.network.codec.Attributes;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.messages.NetworkMessage;
 import engine.network.messages.c2s.RequestEntitySpawn;
@@ -11,8 +12,8 @@ import engine.utils.components.draw.DrawComponentFactory;
 import engine.utils.components.draw.DrawInfoData;
 import feature.components.CharacterClassComponent;
 import feature.shader.ShaderComponent;
-import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Server→client: spawn entity.
@@ -22,8 +23,8 @@ import java.util.Objects;
  * <p>This should be sent in response to a {@link RequestEntitySpawn} message and if a new entity is
  * created on the server that the client needs to know about.
  *
- * <p>For data-only entities, {@code positionComponent} and {@code drawInfo} can be absent and
- * custom state can be conveyed via {@code metadata}.
+ * <p>For entities without a draw component, {@code positionComponent} and {@code drawInfo} can be
+ * absent; their state travels in {@code attributes}.
  *
  * @see CharacterClassComponent CharacterClassComponent for mapping characterClassId to
  *     CharacterClass
@@ -31,99 +32,65 @@ import java.util.Objects;
 public final class EntitySpawnEvent implements NetworkMessage {
 
   private final int entityId;
+  private final String entityName;
   private final PositionComponent positionComponent;
   private final DrawInfoData drawInfo;
   private final PlayerComponent playerComponent;
   private final byte characterClassId;
   private final ShaderComponentState shaderComponent;
-  private final Map<String, String> metadata;
+  private final Attributes attributes;
 
   /**
-   * Constructor from Entity object.
-   *
-   * <p>This will throw {@link java.util.NoSuchElementException} if the entity does not have {@link
-   * PositionComponent} or {@link DrawComponent}.
+   * Constructs a spawn event from an entity; its {@link PositionComponent} and {@link
+   * DrawComponent} are optional.
    *
    * @param entity the entity to create the event from
+   * @param attributes state written by the entity state syncs
    */
-  public EntitySpawnEvent(Entity entity) {
+  public EntitySpawnEvent(Entity entity, Attributes attributes) {
     this(
         entity.id(),
-        entity.fetch(PositionComponent.class).orElseThrow(),
-        DrawComponentFactory.toDrawInfo(entity.fetch(DrawComponent.class).orElseThrow()),
+        entity.name(),
+        entity.fetch(PositionComponent.class).orElse(null),
+        entity.fetch(DrawComponent.class).map(DrawComponentFactory::toDrawInfo).orElse(null),
         entity.fetch(PlayerComponent.class).orElse(null),
         entity
             .fetch(CharacterClassComponent.class)
             .map(ccc -> (byte) ccc.characterClass().ordinal())
             .orElse((byte) 0),
         ShaderComponentCodec.toState(entity.fetch(ShaderComponent.class).orElse(null)),
-        Map.of());
-  }
-
-  /**
-   * Constructs a spawn event without metadata.
-   *
-   * @param entityId the entity id
-   * @param positionComponent the entity position component, may be null for data-only entities
-   * @param drawInfo the draw info, may be null for data-only entities
-   * @param playerComponent the player component, may be null
-   * @param characterClassId the character class id
-   */
-  public EntitySpawnEvent(
-      int entityId,
-      PositionComponent positionComponent,
-      DrawInfoData drawInfo,
-      PlayerComponent playerComponent,
-      byte characterClassId) {
-    this(entityId, positionComponent, drawInfo, playerComponent, characterClassId, null, Map.of());
+        attributes);
   }
 
   /**
    * Constructs a spawn event.
    *
    * @param entityId the entity id
-   * @param positionComponent the entity position component, may be null for data-only entities
-   * @param drawInfo the draw info, may be null for data-only entities
-   * @param playerComponent the player component, may be null
-   * @param characterClassId the character class id
-   * @param metadata metadata for subproject-specific state
-   */
-  public EntitySpawnEvent(
-      int entityId,
-      PositionComponent positionComponent,
-      DrawInfoData drawInfo,
-      PlayerComponent playerComponent,
-      byte characterClassId,
-      Map<String, String> metadata) {
-    this(entityId, positionComponent, drawInfo, playerComponent, characterClassId, null, metadata);
-  }
-
-  /**
-   * Constructs a spawn event.
-   *
-   * @param entityId the entity id
+   * @param entityName the entity name, may be null
    * @param positionComponent the entity position component, may be null for data-only entities
    * @param drawInfo the draw info, may be null for data-only entities
    * @param playerComponent the player component, may be null
    * @param characterClassId the character class id
    * @param shaderComponent synchronized shader state, may be null
-   * @param metadata metadata for subproject-specific state
+   * @param attributes state written by the entity state syncs
    */
   public EntitySpawnEvent(
       int entityId,
+      String entityName,
       PositionComponent positionComponent,
       DrawInfoData drawInfo,
       PlayerComponent playerComponent,
       byte characterClassId,
       ShaderComponentState shaderComponent,
-      Map<String, String> metadata) {
+      Attributes attributes) {
     this.entityId = entityId;
+    this.entityName = entityName;
     this.positionComponent = positionComponent;
     this.drawInfo = drawInfo;
     this.playerComponent = playerComponent;
     this.characterClassId = characterClassId;
     this.shaderComponent = shaderComponent;
-    this.metadata = metadata == null ? Map.of() : Map.copyOf(metadata);
+    this.attributes = Objects.requireNonNull(attributes, "attributes");
   }
 
   /**
@@ -142,6 +109,15 @@ public final class EntitySpawnEvent implements NetworkMessage {
    */
   public int entityId() {
     return entityId;
+  }
+
+  /**
+   * Gets the entity name.
+   *
+   * @return the name, or empty if the event carries none
+   */
+  public Optional<String> entityName() {
+    return Optional.ofNullable(entityName);
   }
 
   /**
@@ -190,12 +166,12 @@ public final class EntitySpawnEvent implements NetworkMessage {
   }
 
   /**
-   * Gets metadata for subproject-specific state.
+   * Gets the state the entity state syncs wrote.
    *
-   * @return immutable metadata map
+   * @return the attributes, empty if there are none
    */
-  public Map<String, String> metadata() {
-    return metadata;
+  public Attributes attributes() {
+    return attributes;
   }
 
   @Override
@@ -207,24 +183,26 @@ public final class EntitySpawnEvent implements NetworkMessage {
       return false;
     }
     return entityId == other.entityId
+        && Objects.equals(entityName, other.entityName)
         && characterClassId == other.characterClassId
         && Objects.equals(positionComponent, other.positionComponent)
         && Objects.equals(drawInfo, other.drawInfo)
         && Objects.equals(playerComponent, other.playerComponent)
         && Objects.equals(shaderComponent, other.shaderComponent)
-        && Objects.equals(metadata, other.metadata);
+        && Objects.equals(attributes, other.attributes);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
         entityId,
+        entityName,
         positionComponent,
         drawInfo,
         playerComponent,
         characterClassId,
         shaderComponent,
-        metadata);
+        attributes);
   }
 
   @Override
@@ -232,6 +210,8 @@ public final class EntitySpawnEvent implements NetworkMessage {
     return "EntitySpawnEvent{"
         + "entityId="
         + entityId
+        + ", entityName="
+        + entityName
         + ", positionComponent="
         + positionComponent
         + ", drawInfo="
@@ -242,20 +222,21 @@ public final class EntitySpawnEvent implements NetworkMessage {
         + characterClassId
         + ", shaderComponent="
         + shaderComponent
-        + ", metadata="
-        + metadata
+        + ", attributes="
+        + attributes
         + "}";
   }
 
   /** Builder for {@link EntitySpawnEvent}. */
   public static final class Builder {
     private int entityId;
+    private String entityName;
     private PositionComponent positionComponent;
     private DrawInfoData drawInfo;
     private PlayerComponent playerComponent;
     private byte characterClassId;
     private ShaderComponentState shaderComponent;
-    private Map<String, String> metadata = Map.of();
+    private Attributes attributes = Attributes.EMPTY;
 
     private Builder() {}
 
@@ -267,6 +248,17 @@ public final class EntitySpawnEvent implements NetworkMessage {
      */
     public Builder entityId(int entityId) {
       this.entityId = entityId;
+      return this;
+    }
+
+    /**
+     * Sets the entity name.
+     *
+     * @param entityName the entity name
+     * @return this builder
+     */
+    public Builder entityName(String entityName) {
+      this.entityName = entityName;
       return this;
     }
 
@@ -326,13 +318,13 @@ public final class EntitySpawnEvent implements NetworkMessage {
     }
 
     /**
-     * Sets metadata.
+     * Sets the state the entity state syncs wrote.
      *
-     * @param metadata metadata map
+     * @param attributes the attributes
      * @return this builder
      */
-    public Builder metadata(Map<String, String> metadata) {
-      this.metadata = metadata == null ? Map.of() : Map.copyOf(metadata);
+    public Builder attributes(Attributes attributes) {
+      this.attributes = Objects.requireNonNull(attributes, "attributes");
       return this;
     }
 
@@ -344,12 +336,13 @@ public final class EntitySpawnEvent implements NetworkMessage {
     public EntitySpawnEvent build() {
       return new EntitySpawnEvent(
           entityId,
+          entityName,
           positionComponent,
           drawInfo,
           playerComponent,
           characterClassId,
           shaderComponent,
-          metadata);
+          attributes);
     }
   }
 }

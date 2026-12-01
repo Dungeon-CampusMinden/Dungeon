@@ -77,7 +77,10 @@ public class NettyNetworkHandler implements INetworkHandler {
 
   @Override
   public CompletableFuture<Boolean> broadcast(NetworkMessage message, boolean reliable) {
+    Objects.requireNonNull(message, "message");
     if (serverMode) {
+      // Before the server runs there is no client to reach, e.g. for entities added during setup.
+      if (server == null) return CompletableFuture.completedFuture(false);
       return server.broadcastMessage(message, reliable);
     } else {
       throw new UnsupportedOperationException("Broadcast is not supported in client mode.");

@@ -74,11 +74,14 @@ message EntitySpawnEvent {
   // Character class ID (maps to CharacterClass enum ordinal).
   optional int32 character_class_id = 6;
 
-  // Optional metadata for subproject-specific state.
-  map<string, string> metadata = 7;
+  // State written by the registered entity state syncs.
+  repeated dungeon.common.Attribute attributes = 7;
 
   // Optional synchronized shader component.
   optional ShaderComponentInfo shader_component = 8;
+
+  // Optional entity name.
+  optional string entity_name = 9;
 }
 
 // Server-to-client: Batch spawn multiple entities.
@@ -267,8 +270,8 @@ message EntityState {
   // Optional: Inventory contents.
   repeated ItemSlot inventory = 10;
 
-  // Optional metadata for subproject-specific state.
-  map<string, string> metadata = 11;
+  // State written by the registered entity state syncs.
+  repeated dungeon.common.Attribute attributes = 11;
 
   // Optional synchronized shader component.
   optional ShaderComponentInfo shader_component = 12;

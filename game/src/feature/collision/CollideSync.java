@@ -1,226 +1,97 @@
 package feature.collision;
 
 import engine.Entity;
-import engine.utils.Point;
-import engine.utils.Vector2;
-import engine.utils.logging.DungeonLogger;
+import engine.components.DrawComponent;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import feature.components.CollideComponent;
 import feature.systems.PositionSync;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
 
-/** Synchronizes collider geometry and solidity through string metadata. */
-public final class CollideSync {
-  private static final String TYPE_HITBOX = "hitbox";
-  private static final String TYPE_HITCIRCLE = "hitcircle";
-  private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CollideSync.class);
+/**
+ * Carries the geometry and solidity of colliders, so clients collide with the same walls as the
+ * server. Collision callbacks stay on the server. The collider follows the entity's position on
+ * both sides, so its position and scale do not travel.
+ *
+ * <p>Claims entities with a collider, so those without a {@link DrawComponent}, such as invisible
+ * walls and trigger zones, reach the clients too. It is one of the engine's syncs, so every game
+ * has it.
+ */
+public final class CollideSync implements EntityStateSync {
 
-  private final String colliderTypeKey;
-  private final String colliderWidthKey;
-  private final String colliderHeightKey;
-  private final String colliderOffsetXKey;
-  private final String colliderOffsetYKey;
-  private final String colliderPositionXKey;
-  private final String colliderPositionYKey;
-  private final String colliderScaleXKey;
-  private final String colliderScaleYKey;
-  private final String colliderSolidKey;
+  /** Collider shape: {@code "hitbox"} or {@code "hitcircle"}. */
+  public static final Attributes.Key<String> TYPE =
+      Attributes.Key.of("collider.type", String.class);
 
-  private CollideSync(String metadataPrefix) {
-    String prefix = Objects.requireNonNull(metadataPrefix, "metadataPrefix").strip();
-    if (prefix.isEmpty()) {
-      throw new IllegalArgumentException("metadataPrefix must not be blank");
-    }
-    if (prefix.endsWith(".")) {
-      prefix = prefix.substring(0, prefix.length() - 1);
-    }
+  /** Collider width; the diameter of a hitcircle. */
+  public static final Attributes.Key<Float> WIDTH =
+      Attributes.Key.of("collider.width", Float.class);
 
-    colliderTypeKey = prefix + ".type";
-    colliderWidthKey = prefix + ".width";
-    colliderHeightKey = prefix + ".height";
-    colliderOffsetXKey = prefix + ".offset.x";
-    colliderOffsetYKey = prefix + ".offset.y";
-    colliderPositionXKey = prefix + ".position.x";
-    colliderPositionYKey = prefix + ".position.y";
-    colliderScaleXKey = prefix + ".scale.x";
-    colliderScaleYKey = prefix + ".scale.y";
-    colliderSolidKey = prefix + ".isSolid";
+  /** Collider height. */
+  public static final Attributes.Key<Float> HEIGHT =
+      Attributes.Key.of("collider.height", Float.class);
+
+  /** Horizontal offset from the entity's position. */
+  public static final Attributes.Key<Float> OFFSET_X =
+      Attributes.Key.of("collider.offsetX", Float.class);
+
+  /** Vertical offset from the entity's position. */
+  public static final Attributes.Key<Float> OFFSET_Y =
+      Attributes.Key.of("collider.offsetY", Float.class);
+
+  /** Whether the collider blocks movement. */
+  public static final Attributes.Key<Boolean> SOLID =
+      Attributes.Key.of("collider.solid", Boolean.class);
+
+  private static final String HITBOX = "hitbox";
+  private static final String HITCIRCLE = "hitcircle";
+
+  @Override
+  public boolean claims(Entity entity) {
+    return entity.isPresent(CollideComponent.class);
   }
 
-  /**
-   * Creates a collider metadata sync using keys such as {@code <metadataPrefix>.type}.
-   *
-   * @param metadataPrefix prefix for all collider metadata keys
-   * @return a sync instance for the given metadata prefix
-   */
-  public static CollideSync withPrefix(String metadataPrefix) {
-    return new CollideSync(metadataPrefix);
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
+    CollideComponent component = entity.fetch(CollideComponent.class).orElse(null);
+    if (component == null || component.collider() == null) return;
+    Collider collider = component.collider();
+    String type;
+    if (collider instanceof Hitbox) type = HITBOX;
+    else if (collider instanceof Hitcircle) type = HITCIRCLE;
+    else return;
+    state
+        .put(TYPE, type)
+        .put(WIDTH, collider.width())
+        .put(HEIGHT, collider.height())
+        .put(OFFSET_X, collider.offset().x())
+        .put(OFFSET_Y, collider.offset().y())
+        .put(SOLID, component.isSolid());
   }
 
-  /**
-   * Adds collider metadata for the entity when a {@link CollideComponent} is present.
-   *
-   * @param entity the source entity
-   * @param metadata metadata target map
-   */
-  public void appendMetadata(Entity entity, Map<String, String> metadata) {
-    entity
-        .fetch(CollideComponent.class)
-        .ifPresent(collideComponent -> metadata.putAll(metadataOf(collideComponent)));
-  }
-
-  /**
-   * Serializes collider geometry and solidity.
-   *
-   * <p>Collision callbacks are runtime behavior and are intentionally not serialized.
-   *
-   * @param collideComponent the component to serialize
-   * @return metadata entries describing the collider, or an empty map for unsupported colliders
-   */
-  public Map<String, String> metadataOf(CollideComponent collideComponent) {
-    Collider collider = collideComponent.collider();
-    if (collider == null) {
-      return Map.of();
-    }
-
-    String colliderType = colliderType(collider);
-    if (colliderType == null) {
-      LOGGER.warn("Skipping unsupported collider type '{}'.", collider.getClass().getSimpleName());
-      return Map.of();
-    }
-
-    Map<String, String> metadata = new HashMap<>();
-    metadata.put(colliderTypeKey, colliderType);
-    metadata.put(colliderWidthKey, String.valueOf(collider.width()));
-    metadata.put(colliderHeightKey, String.valueOf(collider.height()));
-    metadata.put(colliderOffsetXKey, String.valueOf(collider.offset().x()));
-    metadata.put(colliderOffsetYKey, String.valueOf(collider.offset().y()));
-    metadata.put(colliderPositionXKey, String.valueOf(collider.position().x()));
-    metadata.put(colliderPositionYKey, String.valueOf(collider.position().y()));
-    metadata.put(colliderScaleXKey, String.valueOf(collider.scale().x()));
-    metadata.put(colliderScaleYKey, String.valueOf(collider.scale().y()));
-    metadata.put(colliderSolidKey, String.valueOf(collideComponent.isSolid()));
-    return metadata;
-  }
-
-  /**
-   * Rebuilds a {@link CollideComponent} from metadata.
-   *
-   * @param metadata source metadata
-   * @return the reconstructed collider component, if metadata is present and valid
-   */
-  public Optional<CollideComponent> fromMetadata(Map<String, String> metadata) {
-    String colliderType = metadata.get(colliderTypeKey);
-    if (colliderType == null || colliderType.isBlank()) {
-      return Optional.empty();
-    }
-
-    Optional<Float> width = parseFloat(metadata, colliderWidthKey);
-    Optional<Float> height = parseFloat(metadata, colliderHeightKey);
-    Optional<Float> offsetX = parseFloat(metadata, colliderOffsetXKey);
-    Optional<Float> offsetY = parseFloat(metadata, colliderOffsetYKey);
-    if (width.isEmpty() || height.isEmpty() || offsetX.isEmpty() || offsetY.isEmpty()) {
-      LOGGER.warn("Incomplete collider metadata for collider type '{}'.", colliderType);
-      return Optional.empty();
-    }
-
+  /** Replaces the collider geometry and solidity, keeping the entity's collision callbacks. */
+  @Override
+  public void apply(Entity entity, Attributes state) {
+    String type = state.find(TYPE).orElse(null);
+    if (type == null) return;
+    float width = state.require(WIDTH);
+    float offsetX = state.require(OFFSET_X);
+    float offsetY = state.require(OFFSET_Y);
     Collider collider =
-        switch (colliderType) {
-          case TYPE_HITBOX ->
-              new Hitbox(
-                  width.orElseThrow(),
-                  height.orElseThrow(),
-                  offsetX.orElseThrow(),
-                  offsetY.orElseThrow());
-          case TYPE_HITCIRCLE -> {
-            if (Math.abs(width.orElseThrow() - height.orElseThrow()) > 1e-4f) {
-              LOGGER.warn(
-                  "Hitcircle metadata width '{}' and height '{}' differ. Using width as diameter.",
-                  width.orElseThrow(),
-                  height.orElseThrow());
-            }
-            yield new Hitcircle(
-                width.orElseThrow() / 2f, offsetX.orElseThrow(), offsetY.orElseThrow());
-          }
-          default -> null;
+        switch (type) {
+          case HITBOX -> new Hitbox(width, state.require(HEIGHT), offsetX, offsetY);
+          case HITCIRCLE -> new Hitcircle(width / 2f, offsetX, offsetY);
+          default -> throw new IllegalArgumentException("Unknown collider type " + type);
         };
-    if (collider == null) {
-      LOGGER.warn("Unknown collider metadata type '{}'.", colliderType);
-      return Optional.empty();
-    }
-
-    vectorFromMetadata(metadata, colliderScaleXKey, colliderScaleYKey).ifPresent(collider::scale);
-    pointFromMetadata(metadata, colliderPositionXKey, colliderPositionYKey)
-        .ifPresent(collider::position);
-
-    CollideComponent collideComponent = new CollideComponent();
-    collideComponent.collider(collider);
-    collideComponent.isSolid(Boolean.parseBoolean(metadata.getOrDefault(colliderSolidKey, "true")));
-    return Optional.of(collideComponent);
-  }
-
-  /**
-   * Applies serialized collider state to an entity without changing collision callbacks.
-   *
-   * @param entity the target entity
-   * @param collideComponent the decoded collider state
-   */
-  public void apply(Entity entity, CollideComponent collideComponent) {
     CollideComponent target =
         entity
             .fetch(CollideComponent.class)
             .orElseGet(() -> {
-              CollideComponent newComponent = new CollideComponent();
-              entity.add(newComponent);
-              return newComponent;
+              CollideComponent created = new CollideComponent();
+              entity.add(created);
+              return created;
             });
-    target.isSolid(collideComponent.isSolid());
-    target.collider(collideComponent.collider());
+    target.isSolid(state.require(SOLID));
+    target.collider(collider);
     PositionSync.syncPosition(entity);
-  }
-
-  private Optional<Point> pointFromMetadata(
-      Map<String, String> metadata, String xKey, String yKey) {
-    Optional<Float> x = parseFloat(metadata, xKey);
-    Optional<Float> y = parseFloat(metadata, yKey);
-    if (x.isEmpty() || y.isEmpty()) {
-      return Optional.empty();
-    }
-    return Optional.of(new Point(x.orElseThrow(), y.orElseThrow()));
-  }
-
-  private Optional<Vector2> vectorFromMetadata(
-      Map<String, String> metadata, String xKey, String yKey) {
-    Optional<Float> x = parseFloat(metadata, xKey);
-    Optional<Float> y = parseFloat(metadata, yKey);
-    if (x.isEmpty() || y.isEmpty()) {
-      return Optional.empty();
-    }
-    return Optional.of(Vector2.of(x.orElseThrow(), y.orElseThrow()));
-  }
-
-  private Optional<Float> parseFloat(Map<String, String> metadata, String key) {
-    String raw = metadata.get(key);
-    if (raw == null || raw.isBlank()) {
-      return Optional.empty();
-    }
-    try {
-      return Optional.of(Float.parseFloat(raw));
-    } catch (NumberFormatException ex) {
-      LOGGER.warn("Invalid collider metadata {}='{}'.", key, raw);
-      return Optional.empty();
-    }
-  }
-
-  private String colliderType(Collider collider) {
-    if (collider instanceof Hitbox) {
-      return TYPE_HITBOX;
-    }
-    if (collider instanceof Hitcircle) {
-      return TYPE_HITCIRCLE;
-    }
-    return null;
   }
 }

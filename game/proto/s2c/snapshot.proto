@@ -67,8 +67,8 @@ enum EntityStateField {
   // Inventory contents.
   ENTITY_STATE_FIELD_INVENTORY = 12;
 
-  // Metadata map.
-  ENTITY_STATE_FIELD_METADATA = 13;
+  // Attributes of the entity state syncs.
+  ENTITY_STATE_FIELD_ATTRIBUTES = 13;
 
   // Synchronized shader component.
   ENTITY_STATE_FIELD_SHADER_COMPONENT = 14;

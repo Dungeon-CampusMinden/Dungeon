@@ -2,27 +2,38 @@ package rooms.systemRecovery.network;
 
 import engine.Entity;
 import engine.Game;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import engine.utils.Point;
 import java.util.HashMap;
 import java.util.Map;
+import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.riddles.SearchRobotRiddle;
 
 /** Applies the server-authoritative tint for each search robot's active matrix cell. */
-final class SearchRobotVisualSync {
+public final class SearchRobotVisualSync implements EntityStateSync {
+  private static final Attributes.Key<Float> CELL_X =
+      Attributes.Key.of("systemRecovery.searchRobot.cellX", Float.class);
+  private static final Attributes.Key<Float> CELL_Y =
+      Attributes.Key.of("systemRecovery.searchRobot.cellY", Float.class);
+
   private final Map<Integer, Point> highlightedCells = new HashMap<>();
   private final Map<Integer, Integer> highlightedCellOriginalTints = new HashMap<>();
 
-  /**
-   * Updates the client-side matrix highlight from the robot metadata.
-   *
-   * @param entity synchronized search robot
-   * @param metadata server-authoritative robot state
-   */
-  void apply(Entity entity, Map<String, String> metadata) {
+  /** Writes the matrix cell a search robot examines, nothing while it examines none. */
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
+    if (!"search_robot".equals(entity.name())) return;
+    SystemRecoveryLevel.currentSearchRobotCell(entity)
+        .ifPresent(cell -> state.put(CELL_X, cell.x()).put(CELL_Y, cell.y()));
+  }
+
+  /** Updates the client-side matrix highlight from the robot state. */
+  @Override
+  public void apply(Entity entity, Attributes state) {
     if (!"search_robot".equals(entity.name())) return;
 
-    String cellValue = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_SEARCH_ROBOT_CELL);
-    Point nextCell = parsePoint(cellValue);
+    Point nextCell = state.find(CELL_X).map(x -> new Point(x, state.require(CELL_Y))).orElse(null);
     if (nextCell == null) {
       clearHighlight(entity.id());
       return;
@@ -38,28 +49,10 @@ final class SearchRobotVisualSync {
         });
   }
 
-  /** Clears the client-side highlight when the level or robot is removed. */
-  void reset() {
-    for (Integer robotId : highlightedCells.keySet().toArray(Integer[]::new)) {
-      clearHighlight(robotId);
-    }
-  }
-
   private void clearHighlight(int robotId) {
     Point cell = highlightedCells.remove(robotId);
     Integer originalTint = highlightedCellOriginalTints.remove(robotId);
     if (cell == null || originalTint == null) return;
     Game.tileAt(cell).ifPresent(tile -> tile.tintColor(originalTint));
-  }
-
-  private static Point parsePoint(String value) {
-    if (value == null || value.isBlank()) return null;
-    String[] coordinates = value.split(",", -1);
-    if (coordinates.length != 2) return null;
-    try {
-      return new Point(Float.parseFloat(coordinates[0]), Float.parseFloat(coordinates[1]));
-    } catch (NumberFormatException ignored) {
-      return null;
-    }
   }
 }

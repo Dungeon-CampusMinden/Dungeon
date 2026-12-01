@@ -1,55 +1,81 @@
 package rooms.systemRecovery.network;
 
 import com.badlogic.gdx.graphics.Color;
+import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import engine.utils.components.draw.shader.OutlineShader;
-import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 import rooms.systemRecovery.entities.TransportEntityFactory;
+import rooms.systemRecovery.level.SystemRecoveryLevel;
 
 /** Reconstructs conveyor value fills and the active scanner comparison on each client. */
-final class ConveyorSortVisualSync {
+public final class ConveyorSortVisualSync implements EntityStateSync {
+
+  static final Attributes.Key<Integer> LEFT_PACKAGE =
+      Attributes.Key.of("systemRecovery.belt.leftPackage", Integer.class);
+  static final Attributes.Key<Integer> RIGHT_PACKAGE =
+      Attributes.Key.of("systemRecovery.belt.rightPackage", Integer.class);
+  static final Attributes.Key<Integer> SCANNER =
+      Attributes.Key.of("systemRecovery.belt.scanner", Integer.class);
+  // Package IDs on the belt and their weights, in the same order.
+  static final Attributes.Key<List<Integer>> PACKAGE_IDS =
+      Attributes.Key.ints("systemRecovery.belt.packageIds");
+  static final Attributes.Key<List<Integer>> PACKAGE_WEIGHTS =
+      Attributes.Key.ints("systemRecovery.belt.packageWeights");
 
   private int lastLeftPackage = -1;
   private int lastRightPackage = -1;
   private int lastScanner = -1;
-  private String lastPackageMetadata;
+  private Map<Integer, Integer> lastPackages;
   private final Set<Integer> lastColoredPackageIds = new HashSet<>();
 
-  /**
-   * Applies the server-selected package pair, scanner and package colors.
-   *
-   * @param metadata synchronized conveyor metadata
-   */
-  void apply(Map<String, String> metadata) {
-    String leftPackage = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_BELT_LEFT_PACKAGE);
-    String rightPackage =
-        metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_BELT_RIGHT_PACKAGE);
-    String scanner = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_BELT_SCANNER);
-    String packageMetadata = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_BELT_PACKAGES);
-    if (leftPackage == null || rightPackage == null || scanner == null || packageMetadata == null) {
-      return;
-    }
+  /** Writes the compared packages, the scanner and the package weights on the sort machine. */
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
+    if (!"bubble_sort_machine".equals(entity.name())) return;
+    int[] belt = SystemRecoveryLevel.currentBeltSortEntityIds();
+    Map<Integer, Integer> packages = SystemRecoveryLevel.currentBeltPackages();
+    state
+        .put(LEFT_PACKAGE, belt[0])
+        .put(RIGHT_PACKAGE, belt[1])
+        .put(SCANNER, belt[2])
+        .put(PACKAGE_IDS, List.copyOf(packages.keySet()))
+        .put(PACKAGE_WEIGHTS, List.copyOf(packages.values()));
+  }
 
-    int leftPackageId = parseEntityId(leftPackage);
-    int rightPackageId = parseEntityId(rightPackage);
-    int scannerId = parseEntityId(scanner);
+  /** Applies the server-selected package pair, scanner and package colors. */
+  @Override
+  public void apply(Entity entity, Attributes state) {
+    Integer leftPackageId = state.find(LEFT_PACKAGE).orElse(null);
+    if (leftPackageId == null) return;
+    int rightPackageId = state.require(RIGHT_PACKAGE);
+    int scannerId = state.require(SCANNER);
+    List<Integer> ids = state.require(PACKAGE_IDS);
+    List<Integer> weights = state.require(PACKAGE_WEIGHTS);
+    Map<Integer, Integer> packages = new LinkedHashMap<>();
+    for (int index = 0; index < Math.min(ids.size(), weights.size()); index++) {
+      packages.put(ids.get(index), weights.get(index));
+    }
     if (leftPackageId == lastLeftPackage
         && rightPackageId == lastRightPackage
         && scannerId == lastScanner
-        && packageMetadata.equals(lastPackageMetadata)) {
+        && packages.equals(lastPackages)) {
       return;
     }
 
     lastColoredPackageIds.forEach(ConveyorSortVisualSync::resetTint);
     lastColoredPackageIds.clear();
     clear();
-    Map<Integer, Integer> packageValues = parsePackageMetadata(packageMetadata);
-    packageValues.forEach(this::addPackageColor);
-    lastColoredPackageIds.addAll(packageValues.keySet());
+    packages.forEach(this::addPackageColor);
+    lastColoredPackageIds.addAll(packages.keySet());
 
     if (leftPackageId >= 0 && rightPackageId >= 0) {
       addHighlight(leftPackageId, "beltSortLeft", Color.YELLOW);
@@ -59,18 +85,14 @@ final class ConveyorSortVisualSync {
     lastLeftPackage = leftPackageId;
     lastRightPackage = rightPackageId;
     lastScanner = scannerId;
-    lastPackageMetadata = packageMetadata;
-  }
-
-  /** Removes conveyor-specific shaders and forgets the previous comparison. */
-  void reset() {
-    lastColoredPackageIds.forEach(ConveyorSortVisualSync::resetTint);
-    lastColoredPackageIds.clear();
-    clear();
-    lastLeftPackage = -1;
-    lastRightPackage = -1;
-    lastScanner = -1;
-    lastPackageMetadata = null;
+    // A state that names entities the client does not have yet is not remembered, so the machine's
+    // next state applies again: on its next change or the next full snapshot.
+    boolean resolved =
+        Stream.concat(
+                packages.keySet().stream(), Stream.of(leftPackageId, rightPackageId, scannerId))
+            .filter(id -> id >= 0)
+            .allMatch(id -> Game.findEntityById(id).isPresent());
+    lastPackages = resolved ? packages : null;
   }
 
   private void clear() {
@@ -108,32 +130,10 @@ final class ConveyorSortVisualSync {
                 .ifPresent(draw -> draw.shaders().add(shaderName, new OutlineShader(1, color))));
   }
 
-  private static Map<Integer, Integer> parsePackageMetadata(String metadata) {
-    Map<Integer, Integer> values = new HashMap<>();
-    for (String entry : metadata.split(",")) {
-      String[] parts = entry.split(":", 2);
-      if (parts.length != 2) continue;
-      try {
-        values.put(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
-      } catch (NumberFormatException ignored) {
-        // Ignore malformed debug metadata and keep the remaining packages visible.
-      }
-    }
-    return values;
-  }
-
   private static void resetTint(int entityId) {
     if (entityId < 0) return;
     Game.findEntityById(entityId)
         .flatMap(entity -> entity.fetch(DrawComponent.class))
         .ifPresent(draw -> draw.tintColor(0xFFFFFFFF));
-  }
-
-  private static int parseEntityId(String value) {
-    try {
-      return Integer.parseInt(value);
-    } catch (NumberFormatException ignored) {
-      return -1;
-    }
   }
 }

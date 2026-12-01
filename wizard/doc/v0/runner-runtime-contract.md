@@ -130,9 +130,9 @@ Jeder Teilnehmer leitet aus seinem vollständig lokal validierten Projekt, also
 der vollständigen `deer.json` plus den verifizierten Custom-Assets, dieselbe
 `FoundationRoom` ab. Der Host überträgt daher kein zweites Raumabbild.
 Das einzige Foundation-spezifische Projekt- und Bootstrap-Metadatum ist der
-vollständige `hostInputSha256`. Im reservierten Metadata-Key
-`foundation.bootstrap` steht direkt der kleingeschriebene 64-stellige
-SHA-256-String. Die Dungeon-`PROTOCOL_VERSION` trägt die Wire-Kompatibilität.
+vollständige `hostInputSha256`. Im reservierten String-Attribut
+`foundation.bootstrap` des Spawn-Ereignisses steht direkt der kleingeschriebene
+64-stellige SHA-256-String. Die Dungeon-`PROTOCOL_VERSION` trägt die Wire-Kompatibilität.
 Der generische Dungeon-Handshake enthält daneben Tracking-Daten: `ConnectAck`
 liefert die `trackingRoomId` des Hosts, und `InitialWorldReady` meldet mit
 `roomPlayedBefore`, ob der Client diesen Raum laut seiner lokalen Historie

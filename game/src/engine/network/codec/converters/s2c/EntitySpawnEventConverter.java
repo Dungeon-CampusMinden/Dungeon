@@ -6,6 +6,7 @@ import engine.components.PositionComponent;
 import engine.network.codec.CommonProtoConverters;
 import engine.network.codec.MessageConverter;
 import engine.network.codec.ShaderComponentCodec;
+import engine.network.codec.ValueCodec;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.utils.components.draw.DrawInfoData;
 
@@ -36,9 +37,8 @@ public final class EntitySpawnEventConverter
       builder.setCharacterClassId(message.characterClassId());
     }
 
-    if (!message.metadata().isEmpty()) {
-      builder.putAllMetadata(message.metadata());
-    }
+    message.entityName().ifPresent(builder::setEntityName);
+    builder.addAllAttributes(ValueCodec.attributesToProto(message.attributes()));
 
     if (message.shaderComponent() != null) {
       builder.setShaderComponent(ShaderComponentCodec.toProto(message.shaderComponent()));
@@ -66,12 +66,13 @@ public final class EntitySpawnEventConverter
 
     return new EntitySpawnEvent(
         proto.getEntityId(),
+        proto.hasEntityName() ? proto.getEntityName() : null,
         position,
         drawInfo,
         playerComponent,
         characterClassId,
         shaderComponent,
-        proto.getMetadataMap());
+        ValueCodec.attributesFromProto(proto.getAttributesList()));
   }
 
   @Override

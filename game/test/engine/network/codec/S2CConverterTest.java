@@ -209,7 +209,16 @@ public class S2CConverterTest {
     DrawInfoData drawInfo = createDrawInfo();
     PlayerComponent playerComponent = new PlayerComponent(true, "Hero");
     EntitySpawnEvent message =
-        new EntitySpawnEvent(42, position, drawInfo, playerComponent, (byte) 1);
+        EntitySpawnEvent.builder()
+            .entityId(42)
+            .entityName("hero-42")
+            .positionComponent(position)
+            .drawInfo(drawInfo)
+            .playerComponent(playerComponent)
+            .characterClassId((byte) 1)
+            .attributes(
+                Attributes.builder().put(Attributes.Key.of("count", Integer.class), 3).build())
+            .build();
 
     engine.network.proto.s2c.EntitySpawnEvent proto = ENTITY_SPAWN_EVENT_CONVERTER.toProto(message);
     assertEquals(42, proto.getEntityId());
@@ -227,6 +236,8 @@ public class S2CConverterTest {
 
     EntitySpawnEvent roundTrip = ENTITY_SPAWN_EVENT_CONVERTER.fromProto(proto);
     assertEquals(42, roundTrip.entityId());
+    assertEquals("hero-42", roundTrip.entityName().orElseThrow());
+    assertEquals(message.attributes(), roundTrip.attributes());
     assertEquals(4.0f, roundTrip.positionComponent().position().x(), DELTA);
     assertEquals(5.0f, roundTrip.positionComponent().position().y(), DELTA);
     assertEquals(Direction.UP, roundTrip.positionComponent().viewDirection());
@@ -263,15 +274,19 @@ public class S2CConverterTest {
   @Test
   public void testEntitySpawnBatchRoundTrip() {
     EntitySpawnEvent first =
-        new EntitySpawnEvent(
-            1, new PositionComponent(new Point(1.0f, 1.0f)), createDrawInfo(), null, (byte) 0);
+        EntitySpawnEvent.builder()
+            .entityId(1)
+            .positionComponent(new PositionComponent(new Point(1.0f, 1.0f)))
+            .drawInfo(createDrawInfo())
+            .build();
     EntitySpawnEvent second =
-        new EntitySpawnEvent(
-            2,
-            new PositionComponent(new Point(2.0f, 2.0f)),
-            createDrawInfo(),
-            new PlayerComponent(false, "Other"),
-            (byte) 2);
+        EntitySpawnEvent.builder()
+            .entityId(2)
+            .positionComponent(new PositionComponent(new Point(2.0f, 2.0f)))
+            .drawInfo(createDrawInfo())
+            .playerComponent(new PlayerComponent(false, "Other"))
+            .characterClassId((byte) 2)
+            .build();
 
     EntitySpawnBatch message = new EntitySpawnBatch(List.of(first, second));
     engine.network.proto.s2c.EntitySpawnBatch proto = ENTITY_SPAWN_BATCH_CONVERTER.toProto(message);
@@ -378,14 +393,6 @@ public class S2CConverterTest {
     assertTrue(inventory.get(1).item() == null);
   }
 
-  /** Verifies empty metadata maps are normalized to absent metadata. */
-  @Test
-  public void testEntityStateEmptyMetadataIsAbsent() {
-    EntityState message = EntityState.builder().entityId(7).metadata(Map.of()).build();
-
-    assertTrue(message.metadata().isEmpty());
-  }
-
   /** Verifies item data without a registered factory fails instead of being ignored. */
   @Test
   public void testItemStateDataWithoutFactoryFails() {
@@ -459,7 +466,8 @@ public class S2CConverterTest {
         EntityState.builder()
             .entityId(5)
             .rotation(90.0f)
-            .metadata(Map.of("sync:type", "keypad"))
+            .attributes(
+                Attributes.builder().put(Attributes.Key.of("count", Integer.class), 3).build())
             .build();
     EntityDelta entityDelta =
         new EntityDelta(
@@ -482,6 +490,8 @@ public class S2CConverterTest {
     assertEquals(5, roundTrip.entityDeltas().getFirst().entityId());
     assertEquals(
         90.0f, roundTrip.entityDeltas().getFirst().changedState().rotation().orElseThrow());
+    assertEquals(
+        changedState.attributes(), roundTrip.entityDeltas().getFirst().changedState().attributes());
     assertTrue(
         roundTrip.entityDeltas().getFirst().clearedFields().contains(EntityStateField.POSITION));
     assertEquals(List.of(9), roundTrip.removedEntityIds());

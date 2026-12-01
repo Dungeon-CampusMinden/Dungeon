@@ -29,7 +29,7 @@ import rooms.soulweaver.level.SoulweaverLevel;
 import rooms.soulweaver.level.SoulweaverMethods;
 import rooms.soulweaver.level.SoulweaverTablePrefab;
 import rooms.soulweaver.level.SoulweaverTerminal;
-import rooms.soulweaver.network.SoulweaverSnapshotTranslator;
+import rooms.soulweaver.network.SoulweaverStateSync;
 import rooms.soulweaver.save.SoulweaverSave;
 import rooms.soulweaver.state.SoulweaverPhase;
 import rooms.soulweaver.util.SoulweaverTranslator;
@@ -91,7 +91,7 @@ public final class Soulweaver {
             .characterClasses(CHARACTER_CLASSES)
             .maximumPlayers(2)
             .levels(Tuple.of(LEVEL_KEY, SoulweaverLevel.class))
-            .snapshotTranslator(new SoulweaverSnapshotTranslator())
+            .stateSyncs(new SoulweaverStateSync())
             .onFrame(HeroController::drainAndApplyInputs)
             .build();
 

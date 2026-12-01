@@ -46,10 +46,10 @@ import javax.swing.WindowConstants;
 import rooms.lasthour.level.LastHourLevel;
 import rooms.lasthour.level.LastHourLevelClient;
 import rooms.lasthour.level.LastHourPlayerStateSystem;
+import rooms.lasthour.modules.computer.ComputerFactory;
 import rooms.lasthour.modules.computer.ComputerStateSyncSystem;
 import rooms.lasthour.modules.usbstick.UsbStickItem;
-import rooms.lasthour.network.LastHourEntitySpawnStrategy;
-import rooms.lasthour.network.LastHourSnapshotTranslator;
+import rooms.lasthour.network.ComputerStateSync;
 import rooms.lasthour.save.LastHourLoad;
 import rooms.lasthour.save.LastHourSave;
 import rooms.lasthour.util.LastHourAchievements;
@@ -144,10 +144,10 @@ public class TheLastHour {
               CreditsFeature.register();
               SurveyFeature.register();
               UsbStickItem.ensureRegistration();
+              ComputerFactory.ensureRegistration();
               initLocalization();
             })
-            .snapshotTranslator(new LastHourSnapshotTranslator())
-            .entitySpawnStrategy(new LastHourEntitySpawnStrategy())
+            .stateSyncs(new ComputerStateSync())
             .onFrame(TheLastHour::onFrame)
             .build();
 

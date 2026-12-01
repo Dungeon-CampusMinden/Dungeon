@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import engine.level.utils.Coordinate;
+import engine.network.codec.Attributes;
 import engine.network.messages.s2c.DeltaSnapshotMessage;
 import engine.network.messages.s2c.DoorTileState;
 import engine.network.messages.s2c.EntityDelta;
@@ -18,6 +19,7 @@ import engine.utils.Point;
 import feature.inventory.HealthPotionType;
 import feature.inventory.Item;
 import feature.inventory.items.ItemPotionHealth;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -50,9 +52,9 @@ public class SnapshotDeltaCompressorTest {
   /** Verifies changed fields are sent without unrelated unchanged fields. */
   @Test
   void compressIncludesOnlyChangedEntityFields() {
-    Map<String, String> baselineMetadata = Map.of("ui", "unchanged".repeat(300), "step", "1");
-    Map<String, String> currentMetadata =
-        Map.of("ui", baselineMetadata.get("ui"), "step", "2", "feedback", "ready");
+    Attributes baselineAttributes = text(Map.of("ui", "unchanged".repeat(300), "step", "1"));
+    Attributes currentAttributes =
+        text(Map.of("ui", "unchanged".repeat(300), "step", "2", "feedback", "ready"));
     SnapshotMessage baseline =
         new SnapshotMessage(
             10,
@@ -62,7 +64,7 @@ public class SnapshotDeltaCompressorTest {
                     .position(new Point(1, 2))
                     .viewDirection(Direction.LEFT)
                     .currentHealth(5)
-                    .metadata(baselineMetadata)
+                    .attributes(baselineAttributes)
                     .build()),
             new LevelState(Set.of()));
     SnapshotMessage current =
@@ -74,7 +76,7 @@ public class SnapshotDeltaCompressorTest {
                     .position(new Point(3, 4))
                     .viewDirection(Direction.LEFT)
                     .currentHealth(5)
-                    .metadata(currentMetadata)
+                    .attributes(currentAttributes)
                     .build()),
             new LevelState(Set.of()));
 
@@ -86,16 +88,45 @@ public class SnapshotDeltaCompressorTest {
     assertTrue(entityDelta.changedState().viewDirection().isEmpty());
     assertTrue(entityDelta.changedState().currentHealth().isEmpty());
     assertEquals(
-        Map.of("step", "2", "feedback", "ready"),
-        entityDelta.changedState().metadata().orElseThrow());
+        text(Map.of("step", "2", "feedback", "ready")), entityDelta.changedState().attributes());
 
     SnapshotMessage materialized = SnapshotDeltaCompressor.materializeSnapshot(baseline, delta);
     EntityState merged = materialized.entities().getFirst();
     assertEquals(new Point(3, 4), merged.position().orElseThrow());
     assertEquals("LEFT", merged.viewDirection().orElseThrow());
     assertEquals(5, merged.currentHealth().orElseThrow());
-    assertEquals(currentMetadata, merged.metadata().orElseThrow());
-    assertEquals(baselineMetadata, baseline.entities().getFirst().metadata().orElseThrow());
+    assertEquals(currentAttributes, merged.attributes());
+    assertEquals(baselineAttributes, baseline.entities().getFirst().attributes());
+  }
+
+  /** Verifies equal typed values in a new snapshot produce no delta. */
+  @Test
+  void compressSendsNothingForEqualAttributes() {
+    SnapshotMessage baseline =
+        new SnapshotMessage(10, List.of(typedState()), new LevelState(Set.of()));
+    SnapshotMessage current =
+        new SnapshotMessage(11, List.of(typedState()), new LevelState(Set.of()));
+
+    assertTrue(SnapshotDeltaCompressor.compress(baseline, current).entityDeltas().isEmpty());
+  }
+
+  // A fresh entity state with values of several types, equal to every other one it builds.
+  private static EntityState typedState() {
+    return EntityState.builder()
+        .entityId(1)
+        .attributes(
+            Attributes.builder()
+                .put(Attributes.Key.of("count", Integer.class), 3)
+                .put(Attributes.Key.of("since", Long.class), 1234L)
+                .put(Attributes.Key.ints("cells"), new ArrayList<>(List.of(1, 2, 3)))
+                .build())
+        .build();
+  }
+
+  private static Attributes text(Map<String, String> values) {
+    Attributes.Builder builder = Attributes.builder();
+    values.forEach((name, value) -> builder.put(Attributes.Key.of(name, String.class), value));
+    return builder.build();
   }
 
   /** Verifies fields can be explicitly cleared by a delta. */
@@ -297,7 +328,11 @@ public class SnapshotDeltaCompressorTest {
     SnapshotMessage baseline =
         new SnapshotMessage(
             10,
-            List.of(EntityState.builder().entityId(1).metadata(Map.of("state", "active")).build()),
+            List.of(
+                EntityState.builder()
+                    .entityId(1)
+                    .attributes(text(Map.of("state", "active")))
+                    .build()),
             new LevelState(Set.of()));
     DeltaSnapshotMessage delta =
         new DeltaSnapshotMessage(
@@ -307,14 +342,14 @@ public class SnapshotDeltaCompressorTest {
                 new EntityDelta(
                     1,
                     EntityState.builder().entityId(1).build(),
-                    Set.of(EntityStateField.METADATA))),
+                    Set.of(EntityStateField.ATTRIBUTES))),
             List.of(),
             null);
 
     EntityState materialized =
         SnapshotDeltaCompressor.materializeSnapshot(baseline, delta).entities().getFirst();
 
-    assertTrue(materialized.metadata().isEmpty());
+    assertTrue(materialized.attributes().isEmpty());
   }
 
   /** Verifies known entity removals are emitted after the baseline. */
@@ -357,25 +392,29 @@ public class SnapshotDeltaCompressorTest {
     assertEquals(currentItem.itemData(), materializedItem.itemData());
   }
 
-  /** Verifies removed metadata keys clear the baseline before applying remaining entries. */
+  /** Verifies removed attributes clear the baseline before applying remaining values. */
   @Test
-  void compressClearsMetadataWhenCurrentMetadataIsEmpty() {
+  void compressClearsAttributesWhenValuesDisappear() {
     SnapshotMessage baseline =
         new SnapshotMessage(
             10,
-            List.of(EntityState.builder().entityId(1).metadata(Map.of("state", "active")).build()),
+            List.of(
+                EntityState.builder()
+                    .entityId(1)
+                    .attributes(text(Map.of("state", "active")))
+                    .build()),
             new LevelState(Set.of()));
-    for (Map<String, String> metadata : List.of(Map.<String, String>of(), Map.of("other", "new"))) {
+    for (Attributes attributes : List.of(Attributes.EMPTY, text(Map.of("other", "new")))) {
       SnapshotMessage current =
           new SnapshotMessage(
               11,
-              List.of(EntityState.builder().entityId(1).metadata(metadata).build()),
+              List.of(EntityState.builder().entityId(1).attributes(attributes).build()),
               new LevelState(Set.of()));
       DeltaSnapshotMessage delta = SnapshotDeltaCompressor.compress(baseline, current);
       assertTrue(
-          delta.entityDeltas().getFirst().clearedFields().contains(EntityStateField.METADATA));
+          delta.entityDeltas().getFirst().clearedFields().contains(EntityStateField.ATTRIBUTES));
       SnapshotMessage materialized = SnapshotDeltaCompressor.materializeSnapshot(baseline, delta);
-      assertEquals(metadata, entity(materialized, 1).metadata().orElse(Map.of()));
+      assertEquals(attributes, entity(materialized, 1).attributes());
     }
   }
 

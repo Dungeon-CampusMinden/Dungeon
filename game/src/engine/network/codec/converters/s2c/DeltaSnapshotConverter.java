@@ -94,7 +94,7 @@ public final class DeltaSnapshotConverter
       case STATE_NAME -> engine.network.proto.s2c.EntityStateField.ENTITY_STATE_FIELD_STATE_NAME;
       case TINT_COLOR -> engine.network.proto.s2c.EntityStateField.ENTITY_STATE_FIELD_TINT_COLOR;
       case INVENTORY -> engine.network.proto.s2c.EntityStateField.ENTITY_STATE_FIELD_INVENTORY;
-      case METADATA -> engine.network.proto.s2c.EntityStateField.ENTITY_STATE_FIELD_METADATA;
+      case ATTRIBUTES -> engine.network.proto.s2c.EntityStateField.ENTITY_STATE_FIELD_ATTRIBUTES;
       case SHADER_COMPONENT ->
           engine.network.proto.s2c.EntityStateField.ENTITY_STATE_FIELD_SHADER_COMPONENT;
     };
@@ -115,7 +115,7 @@ public final class DeltaSnapshotConverter
       case ENTITY_STATE_FIELD_STATE_NAME -> Optional.of(EntityStateField.STATE_NAME);
       case ENTITY_STATE_FIELD_TINT_COLOR -> Optional.of(EntityStateField.TINT_COLOR);
       case ENTITY_STATE_FIELD_INVENTORY -> Optional.of(EntityStateField.INVENTORY);
-      case ENTITY_STATE_FIELD_METADATA -> Optional.of(EntityStateField.METADATA);
+      case ENTITY_STATE_FIELD_ATTRIBUTES -> Optional.of(EntityStateField.ATTRIBUTES);
       case ENTITY_STATE_FIELD_SHADER_COMPONENT -> Optional.of(EntityStateField.SHADER_COMPONENT);
       case ENTITY_STATE_FIELD_UNSPECIFIED, UNRECOGNIZED -> Optional.empty();
     };

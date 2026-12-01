@@ -42,7 +42,7 @@ import rooms.morphco.level.MorphCoClientLevel;
 import rooms.morphco.level.MorphCoLevel;
 import rooms.morphco.level.MorphCoMusic;
 import rooms.morphco.level.MorphCoObjectPrefab;
-import rooms.morphco.network.MorphCoSnapshotTranslator;
+import rooms.morphco.network.IntroSeenSync;
 import rooms.morphco.petrinet.MorphCoMilestone;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 import rooms.morphco.save.MorphCoSave;
@@ -130,7 +130,7 @@ public final class MorphCo {
             .characterClasses(CHARACTER_CLASSES)
             .maximumPlayers(MAXIMUM_PLAYERS)
             .levels(Tuple.of(LEVEL_KEY, MorphCoLevel.class))
-            .snapshotTranslator(new MorphCoSnapshotTranslator())
+            .stateSyncs(new IntroSeenSync())
             .onFrame(HeroController::drainAndApplyInputs)
             .build();
 

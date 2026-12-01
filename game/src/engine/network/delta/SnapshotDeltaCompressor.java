@@ -1,6 +1,7 @@
 package engine.network.delta;
 
 import engine.level.utils.Coordinate;
+import engine.network.codec.Attributes;
 import engine.network.messages.s2c.DeltaSnapshotMessage;
 import engine.network.messages.s2c.DoorTileState;
 import engine.network.messages.s2c.EntityDelta;
@@ -216,7 +217,7 @@ public final class SnapshotDeltaCompressor {
             clearedFields,
             EntityStateField.INVENTORY,
             Objects::equals);
-    hasChangedFields |= diffMetadata(baseline, current, builder, clearedFields);
+    hasChangedFields |= diffAttributes(baseline, current, builder, clearedFields);
     hasChangedFields |=
         diffOptional(
             baseline.shaderComponent(),
@@ -231,24 +232,20 @@ public final class SnapshotDeltaCompressor {
     return Optional.of(new EntityDelta(current.entityId(), builder.build(), clearedFields));
   }
 
-  private static boolean diffMetadata(
+  private static boolean diffAttributes(
       EntityState baseline,
       EntityState current,
       EntityState.Builder builder,
       Set<EntityStateField> clearedFields) {
-    Map<String, String> before = baseline.metadata().orElse(Map.of());
-    Map<String, String> after = current.metadata().orElse(Map.of());
+    Attributes before = baseline.attributes();
+    Attributes after = current.attributes();
     if (before.equals(after)) return false;
-    if (!after.keySet().containsAll(before.keySet())) {
-      // Reset before applying replacements when keys disappeared from the baseline.
-      clearedFields.add(EntityStateField.METADATA);
-      builder.metadata(after);
+    if (!after.names().containsAll(before.names())) {
+      // Reset before applying replacements when values disappeared from the baseline.
+      clearedFields.add(EntityStateField.ATTRIBUTES);
+      builder.attributes(after);
     } else {
-      Map<String, String> changed = new LinkedHashMap<>();
-      after.forEach((key, value) -> {
-        if (!Objects.equals(before.get(key), value)) changed.put(key, value);
-      });
-      builder.metadata(changed);
+      builder.attributes(after.changedFrom(before));
     }
     return true;
   }
@@ -349,7 +346,7 @@ public final class SnapshotDeltaCompressor {
     private String stateName;
     private Integer tintColor;
     private List<InventorySlotState> inventory;
-    private Map<String, String> metadata;
+    private Attributes attributes = Attributes.EMPTY;
     private ShaderComponentState shaderComponent;
 
     static MutableEntityState from(EntityState state) {
@@ -372,14 +369,9 @@ public final class SnapshotDeltaCompressor {
       state.stateName().ifPresent(value -> stateName = value);
       state.tintColor().ifPresent(value -> tintColor = value);
       state.inventory().ifPresent(items -> inventory = List.copyOf(items));
-      state
-          .metadata()
-          .ifPresent(value -> {
-            Map<String, String> merged = new LinkedHashMap<>();
-            if (metadata != null) merged.putAll(metadata);
-            merged.putAll(value);
-            metadata = Map.copyOf(merged);
-          });
+      if (!state.attributes().isEmpty()) {
+        attributes = Attributes.builder().putAll(attributes).putAll(state.attributes()).build();
+      }
       state.shaderComponent().ifPresent(value -> shaderComponent = value);
     }
 
@@ -397,7 +389,7 @@ public final class SnapshotDeltaCompressor {
         case STATE_NAME -> stateName = null;
         case TINT_COLOR -> tintColor = null;
         case INVENTORY -> inventory = null;
-        case METADATA -> metadata = null;
+        case ATTRIBUTES -> attributes = Attributes.EMPTY;
         case SHADER_COMPONENT -> shaderComponent = null;
       }
     }
@@ -416,7 +408,7 @@ public final class SnapshotDeltaCompressor {
       setIfNotNull(stateName, builder::stateName);
       setIfNotNull(tintColor, builder::tintColor);
       setIfNotNull(inventory, builder::inventorySlots);
-      setIfNotNull(metadata, builder::metadata);
+      builder.attributes(attributes);
       setIfNotNull(shaderComponent, builder::shaderComponent);
       return builder.build();
     }
