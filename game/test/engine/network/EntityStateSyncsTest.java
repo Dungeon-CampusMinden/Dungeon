@@ -3,10 +3,10 @@ package engine.network;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import engine.Entity;
 import engine.network.codec.Attributes;
-import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import feature.interaction.InteractionComponent;
 import java.util.List;
@@ -45,8 +45,9 @@ class EntityStateSyncsTest {
   void claimedEntityWithoutDrawComponentSpawnsWithItsState() {
     EntityStateSyncs.use(List.of(CLAIMING));
 
-    EntitySpawnEvent event =
-        new DefaultEntitySpawnStrategy().buildSpawnEvent(new Entity("claimed")).orElseThrow();
+    Entity claimed = new Entity("claimed");
+    assertTrue(EntityStateSyncs.replicates(claimed));
+    EntitySpawnEvent event = EntityStateSyncs.spawnEvent(claimed);
 
     assertNull(event.positionComponent());
     assertNull(event.drawInfo());

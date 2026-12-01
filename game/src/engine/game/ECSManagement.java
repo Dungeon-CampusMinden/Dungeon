@@ -6,7 +6,7 @@ import engine.Entity;
 import engine.Game;
 import engine.System;
 import engine.components.PlayerComponent;
-import engine.network.config.NetworkConfig;
+import engine.network.EntityStateSyncs;
 import engine.network.messages.s2c.EntityDespawnEvent;
 import engine.network.server.SoundTracker;
 import engine.systems.DrawSystem;
@@ -140,10 +140,8 @@ public final class ECSManagement {
     LOGGER.info(entity + " will be added to the Game.");
 
     try {
-      if (Game.network().isServer()) {
-        NetworkConfig.ENTITY_SPAWN_STRATEGY
-            .buildSpawnEvent(entity)
-            .ifPresent(event -> Game.network().broadcast(event, true));
+      if (Game.network().isServer() && EntityStateSyncs.replicates(entity)) {
+        Game.network().broadcast(EntityStateSyncs.spawnEvent(entity), true);
       }
     } catch (IllegalStateException e) {
       LOGGER.error("Failed to broadcast entity spawn for {}: {}", entity, e.getMessage());

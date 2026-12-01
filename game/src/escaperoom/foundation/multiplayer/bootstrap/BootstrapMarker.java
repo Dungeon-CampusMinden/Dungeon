@@ -12,21 +12,6 @@ public final class BootstrapMarker {
   private BootstrapMarker() {}
 
   /**
-   * Creates one data-only marker event for the supplied room-input identity.
-   *
-   * @param entityId server entity identifier reserved for this marker
-   * @param roomInputSha256 canonical complete DEER-project identity
-   * @return exact data-only marker event
-   */
-  public static EntitySpawnEvent event(final int entityId, final String roomInputSha256) {
-    requireRoomInputSha256(roomInputSha256);
-    return EntitySpawnEvent.builder()
-        .entityId(entityId)
-        .attributes(Attributes.builder().put(KEY, roomInputSha256).build())
-        .build();
-  }
-
-  /**
    * Returns whether an event carries the reserved Foundation bootstrap attribute.
    *
    * @param event candidate spawn event
@@ -56,7 +41,7 @@ public final class BootstrapMarker {
     return requireRoomInputSha256(event.attributes().require(KEY));
   }
 
-  private static String requireRoomInputSha256(final String roomInputSha256) {
+  static String requireRoomInputSha256(final String roomInputSha256) {
     if (roomInputSha256 == null || !roomInputSha256.matches("[0-9a-f]{64}")) {
       throw new IllegalArgumentException(
           "Foundation room input identity must be lowercase SHA-256");

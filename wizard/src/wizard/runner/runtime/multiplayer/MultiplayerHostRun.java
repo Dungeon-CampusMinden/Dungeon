@@ -8,7 +8,6 @@ import engine.level.Tile;
 import engine.level.elements.tile.DoorTile;
 import engine.level.elements.tile.ExitTile;
 import engine.level.loader.DungeonLoader;
-import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.handler.NettyNetworkHandler;
 import engine.network.server.ClientState;
 import engine.network.server.ServerTransport;
@@ -19,7 +18,7 @@ import engine.utils.Tuple;
 import engine.utils.logging.DungeonLoggerConfig;
 import escaperoom.foundation.definition.RoomDefinition;
 import escaperoom.foundation.multiplayer.binding.ServerBinding;
-import escaperoom.foundation.multiplayer.bootstrap.BootstrapEntitySpawnStrategy;
+import escaperoom.foundation.multiplayer.bootstrap.BootstrapMarkerSync;
 import escaperoom.foundation.multiplayer.game.ServerGameBinding;
 import escaperoom.foundation.multiplayer.session.MultiplayerSession;
 import escaperoom.foundation.room.level.RoomLevel;
@@ -91,16 +90,13 @@ public final class MultiplayerHostRun {
     operatorEmail.ifPresentOrElse(
         email -> Tracking.configureRoom(definition.id(), email),
         () -> Tracking.configureRoom(definition.id()));
-    var spawnStrategy =
-        new BootstrapEntitySpawnStrategy(
-            bootstrapMarker, room.inputSha256(), new DefaultEntitySpawnStrategy());
     try {
       var starter =
           ServerStarter.builder(this::install)
               .levels(Tuple.of(GENERIC_LEVEL_NAME, RoomLevel.class))
               .characterClasses(room.playableCharacterClasses().toArray(CharacterClass[]::new))
               .maximumPlayers(definition.roster().slots().size())
-              .entitySpawnStrategy(spawnStrategy)
+              .stateSyncs(new BootstrapMarkerSync(bootstrapMarker, room.inputSha256()))
               .onFrame(() -> {
                 ServerGameBinding binding = gameBinding;
                 if (binding == null) {

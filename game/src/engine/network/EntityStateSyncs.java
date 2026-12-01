@@ -4,6 +4,7 @@ import engine.Entity;
 import engine.components.DrawComponent;
 import engine.components.PositionComponent;
 import engine.network.codec.Attributes;
+import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.utils.logging.DungeonLogger;
 import feature.collision.CollideSync;
 import feature.interaction.InteractionSync;
@@ -66,6 +67,17 @@ public final class EntityStateSyncs {
       return true;
     }
     return syncs.stream().anyMatch(sync -> sync.claims(entity));
+  }
+
+  /**
+   * Builds the spawn event of an entity the server replicates, with the state the registered syncs
+   * write (server).
+   *
+   * @param entity server-side entity, already selected by {@link #replicates}
+   * @return the entity's spawn event
+   */
+  public static EntitySpawnEvent spawnEvent(Entity entity) {
+    return new EntitySpawnEvent(entity, write(entity));
   }
 
   /**
