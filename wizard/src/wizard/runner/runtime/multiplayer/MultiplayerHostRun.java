@@ -8,7 +8,6 @@ import engine.level.Tile;
 import engine.level.elements.tile.DoorTile;
 import engine.level.elements.tile.ExitTile;
 import engine.level.loader.DungeonLoader;
-import engine.network.DefaultSnapshotTranslator;
 import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.handler.NettyNetworkHandler;
 import engine.network.server.ClientState;
@@ -102,7 +101,6 @@ public final class MultiplayerHostRun {
               .characterClasses(room.playableCharacterClasses().toArray(CharacterClass[]::new))
               .maximumPlayers(definition.roster().slots().size())
               .entitySpawnStrategy(spawnStrategy)
-              .snapshotTranslator(new DefaultSnapshotTranslator())
               .onFrame(() -> {
                 ServerGameBinding binding = gameBinding;
                 if (binding == null) {

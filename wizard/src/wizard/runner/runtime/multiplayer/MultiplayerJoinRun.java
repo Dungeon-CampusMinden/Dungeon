@@ -4,7 +4,6 @@ import engine.Game;
 import engine.game.ClientStarter;
 import engine.game.GameStarter;
 import engine.game.MainMenu;
-import engine.network.DefaultSnapshotTranslator;
 import engine.utils.Tuple;
 import escaperoom.foundation.room.level.RoomLevel;
 import escaperoom.foundation.room.model.FoundationRoom;
@@ -68,7 +67,6 @@ public final class MultiplayerJoinRun {
   private ClientStarter clientStarter() {
     return ClientStarter.builder(setup::install)
         .levels(Tuple.of(MultiplayerHostRun.GENERIC_LEVEL_NAME, RoomLevel.class))
-        .snapshotTranslator(new DefaultSnapshotTranslator())
         .disableAudio(true)
         .build();
   }
