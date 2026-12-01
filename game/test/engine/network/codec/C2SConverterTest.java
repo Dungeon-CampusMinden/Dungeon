@@ -474,6 +474,11 @@ public class C2SConverterTest {
               String[] parts = new String(data, StandardCharsets.UTF_8).split("\\|");
               return new TestPayload(parts[0], Integer.parseInt(parts[1]));
             }
+
+            @Override
+            public boolean clientMaySend() {
+              return true;
+            }
           });
     }
 
@@ -517,6 +522,11 @@ public class C2SConverterTest {
               String[] parts = new String(data, StandardCharsets.UTF_8).split("\\|");
               return new TestData(parts[0], Integer.parseInt(parts[1]));
             }
+
+            @Override
+            public boolean clientMaySend() {
+              return true;
+            }
           });
     }
 
@@ -541,6 +551,41 @@ public class C2SConverterTest {
     TestData value = (TestData) wrapped.value();
     assertEquals("wrapped", value.label());
     assertEquals(99, value.count());
+  }
+
+  /** A custom type whose codec does not allow clients to send it is rejected undecoded. */
+  @Test
+  public void testDialogResponseRejectsCustomTypeClientsMayNotSend() {
+    CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
+    if (registry.byTypeId("C2SConverterTestServerOnly").isEmpty()) {
+      registry.register(
+          new CustomValueCodec<ServerOnly>() {
+            @Override
+            public String typeId() {
+              return "C2SConverterTestServerOnly";
+            }
+
+            @Override
+            public Class<ServerOnly> type() {
+              return ServerOnly.class;
+            }
+
+            @Override
+            public byte[] encode(ServerOnly value) {
+              return new byte[0];
+            }
+
+            @Override
+            public ServerOnly decode(byte[] data) {
+              throw new AssertionError("decoded a type clients may not send");
+            }
+          });
+    }
+    engine.network.proto.c2s.DialogResponseMessage proto =
+        DIALOG_RESPONSE_CONVERTER.toProto(
+            new DialogResponseMessage("dialog-1", "onConfirm", new ServerOnly()));
+
+    assertThrows(IllegalArgumentException.class, () -> DIALOG_RESPONSE_CONVERTER.fromProto(proto));
   }
 
   /** Verifies UDP registration conversion. */
@@ -664,4 +709,6 @@ public class C2SConverterTest {
   private record TestPayload(String label, int count) implements DialogResponseMessage.Payload {}
 
   private record TestData(String label, int count) implements Serializable {}
+
+  private record ServerOnly() implements DialogResponseMessage.Payload {}
 }

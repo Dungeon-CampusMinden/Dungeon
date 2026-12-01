@@ -47,4 +47,15 @@ public interface CustomValueCodec<T extends Serializable> {
    * @return the decoded value; must not be null
    */
   T decode(byte[] data);
+
+  /**
+   * Whether clients may send the type to the server, e.g. as the payload of a dialog response. The
+   * server rejects every other custom type from a client before decoding it, so only a codec whose
+   * {@link #decode} is safe for untrusted bytes allows it.
+   *
+   * @return true if the server accepts the type from clients
+   */
+  default boolean clientMaySend() {
+    return false;
+  }
 }
