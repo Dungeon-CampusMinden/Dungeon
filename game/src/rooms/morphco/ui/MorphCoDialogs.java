@@ -189,6 +189,10 @@ public enum MorphCoDialogs implements DialogType {
   public static final Attributes.Key<String> CHECKED =
       Attributes.Key.of("morphCoChecked", String.class);
 
+  /** Shared state of the console: whether the alarm is off. */
+  public static final Attributes.Key<Boolean> ALARM_OFF =
+      Attributes.Key.of("morphCoAlarmOff", Boolean.class);
+
   private final String type;
   private final Function<DialogContext, Group> builder;
 
