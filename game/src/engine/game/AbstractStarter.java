@@ -9,8 +9,11 @@ import engine.network.codec.CustomValueCodecRegistry;
 import engine.network.codec.codecs.TransitionSpeedCodec;
 import engine.utils.IVoidFunction;
 import engine.utils.Tuple;
+import feature.canvas.CanvasEditCodec;
 import feature.canvas.CanvasLayoutCodec;
 import feature.canvas.CanvasSnapshotCodec;
+import feature.canvas.CanvasSync;
+import feature.canvas.NodeStateCodec;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -78,12 +81,16 @@ public abstract class AbstractStarter {
     Game.userOnSetup(onSetup);
   }
 
-  // The custom value types of the engine's features; a room registers its own in onConfigure.
+  // The custom value types of the engine's features and the edits of their shared dialog state; a
+  // room registers its own in onConfigure.
   private static void registerValueCodecs() {
     CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
     registry.register(new TransitionSpeedCodec());
     registry.register(new CanvasLayoutCodec());
     registry.register(new CanvasSnapshotCodec());
+    registry.register(new NodeStateCodec());
+    registry.register(new CanvasEditCodec());
+    CanvasSync.register();
   }
 
   /**

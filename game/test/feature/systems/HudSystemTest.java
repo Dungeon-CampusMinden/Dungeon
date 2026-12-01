@@ -369,7 +369,9 @@ public class HudSystemTest {
     Attributes.Key<Integer> step = Attributes.Key.of("step", Integer.class);
     DialogTracker tracker = DialogTracker.instance();
     tracker.registerEdit(
-        "advance", (dialog, editor, payload) -> DialogState.of(dialog).put(step, 1, editor));
+        "advance",
+        (dialog, editor, payload) ->
+            DialogState.of(dialog).put(Attributes.builder().put(step, 1).build(), editor));
 
     assertTrue(tracker.edit(second.clientId(), secondId, "advance", null));
 

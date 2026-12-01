@@ -25,8 +25,7 @@ public final class DialogState {
   private static final Map<String, DialogState> STATES = new LinkedHashMap<>();
 
   private final String key;
-  // One value per name, each ready to send.
-  private final Map<String, Attributes> values = new LinkedHashMap<>();
+  private Attributes values = Attributes.EMPTY;
 
   private DialogState(String key) {
     this.key = key;
@@ -90,44 +89,22 @@ public final class DialogState {
    * @param <T> type of the value
    */
   public <T> void put(Attributes.Key<T> key, T value) {
-    put(key, value, null);
+    put(Attributes.builder().put(key, value).build(), null);
   }
 
   /**
-   * Sets a value and sends it to everyone who has the puzzle open, except the viewer it came from.
+   * Sets values and sends them as one change to everyone who has the puzzle open, except the viewer
+   * they came from.
    *
-   * @param key key of the value
-   * @param value the value
-   * @param except the viewer who already shows the value, or null
-   * @param <T> type of the value
+   * @param change the new values
+   * @param except the viewer who already shows the values, or null
    */
-  public <T> void put(Attributes.Key<T> key, T value, Viewer except) {
-    Attributes change = Attributes.builder().put(key, value).build();
-    values.put(key.name(), change);
-    send(change, except);
-  }
-
-  /**
-   * Sends values to everyone who has the puzzle open without keeping them, e.g. that something was
-   * removed for good.
-   *
-   * @param change the values to send
-   * @param except the viewer who already shows them, or null
-   */
-  public void send(Attributes change, Viewer except) {
+  public void put(Attributes change, Viewer except) {
+    values = Attributes.builder().putAll(values).putAll(change).build();
     DialogTracker tracker = DialogTracker.instance();
     for (Viewer viewer : tracker.viewers(key)) {
       if (!viewer.equals(except)) tracker.sendState(viewer, change, false);
     }
-  }
-
-  /**
-   * Removes a value; a dialog that opens later no longer gets it.
-   *
-   * @param key key of the value
-   */
-  public void forget(Attributes.Key<?> key) {
-    values.remove(key.name());
   }
 
   /**
@@ -138,7 +115,7 @@ public final class DialogState {
    * @return the value, or empty if there is none
    */
   public <T> Optional<T> find(Attributes.Key<T> key) {
-    return Optional.ofNullable(values.get(key.name())).flatMap(value -> value.find(key));
+    return values.find(key);
   }
 
   /**
@@ -147,8 +124,6 @@ public final class DialogState {
    * @return the complete state
    */
   public Attributes values() {
-    Attributes.Builder all = Attributes.builder();
-    values.values().forEach(all::putAll);
-    return all.build();
+    return values;
   }
 }

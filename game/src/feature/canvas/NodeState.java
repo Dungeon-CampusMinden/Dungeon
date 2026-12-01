@@ -1,5 +1,6 @@
 package feature.canvas;
 
+import java.io.Serializable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -7,12 +8,14 @@ import java.util.Objects;
 /**
  * Description of a single {@link CanvasNode}.
  *
- * <p>This is the single state format used for three purposes:
+ * <p>This is the single state format used for four purposes:
  *
  * <ul>
  *   <li>transporting the server-provided default nodes to the client (inside a {@link
  *       CanvasSnapshot}),
  *   <li>persisting local player changes, again as a {@link CanvasSnapshot},
+ *   <li>sharing the changes of a canvas between the players who have it open, see {@link
+ *       CanvasSync},
  *   <li>reconstructing concrete node instances through {@link CanvasNodeType}.
  * </ul>
  *
@@ -54,7 +57,8 @@ public record NodeState(
     boolean deletable,
     boolean sticky,
     boolean deleted,
-    Map<String, String> props) {
+    Map<String, String> props)
+    implements Serializable {
 
   /** Canonical constructor that validates required fields and defensively copies the props. */
   public NodeState {

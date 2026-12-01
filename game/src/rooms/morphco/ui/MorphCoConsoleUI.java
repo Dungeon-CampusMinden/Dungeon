@@ -26,6 +26,7 @@ import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.Cursors;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasOptions;
+import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.hud.UIUtils;
@@ -87,6 +88,7 @@ abstract class MorphCoConsoleUI extends CanvasUI {
             1,
             1,
             new CanvasOptions()
+                .sharing(CanvasSharing.NONE)
                 .backgroundColor(MorphCoUI.FLOOR)
                 .grid(24, true)
                 .gridColor(MorphCoUI.GROOVE)

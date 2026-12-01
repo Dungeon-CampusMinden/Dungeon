@@ -22,6 +22,7 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
+import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.hud.dialogs.DialogContext;
@@ -69,6 +70,7 @@ public final class CablesUI extends CanvasUI implements DialogFeedbackReceiver {
             WIDTH,
             600,
             new CanvasOptions()
+                .sharing(CanvasSharing.NONE)
                 .grid(32, false)
                 .selectionEnabled(false)
                 .multiSelectEnabled(false)

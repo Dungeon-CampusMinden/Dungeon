@@ -1,0 +1,186 @@
+package feature.canvas;
+
+import engine.network.codec.Attributes;
+import engine.network.messages.c2s.DialogResponseMessage;
+import engine.network.server.DialogTracker;
+import engine.network.server.DialogTracker.Viewer;
+import feature.components.UIComponent;
+import feature.hud.dialogs.DialogState;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Consumer;
+
+/**
+ * Shares the nodes of a canvas between the players who have its puzzle open.
+ *
+ * <p>The server keeps the last state of every node a player changed in the {@link DialogState} of
+ * the puzzle and passes each change on to the other players. A dialog that opens later, or whose
+ * client reconnects, gets all of them and applies them to the nodes it was opened with.
+ *
+ * <p>On the client one instance belongs to a {@link CanvasArea}. A few times per second it compares
+ * the nodes with the state it last sent or received and sends those that differ as one numbered
+ * {@link CanvasEdit}: moved, added, removed and changed nodes alike, so the canvas needs no hook
+ * per kind of change. The server confirms the number. Until then the canvas keeps its own state of
+ * the nodes in that edit and skips what the server sends for them: that is older than the edit, and
+ * the server answers in order. So two players who change the same node end with the state of the
+ * edit the server took last.
+ *
+ * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
+ */
+public final class CanvasSync {
+
+  /** Callback key under which a canvas sends a {@link CanvasEdit} to the server. */
+  public static final String EDIT = "canvasEdit";
+
+  // Changes of a node that is being dragged go out this often.
+  private static final float INTERVAL = 1 / 15f;
+  private static final String NODE = "canvasNode:";
+  static final Attributes.Key<Integer> CONFIRMED =
+      Attributes.Key.of("canvasEditConfirmed", Integer.class);
+
+  private final CanvasArea area;
+  private final boolean geometry;
+  private final Consumer<CanvasEdit> send;
+  // Per node the state the server has, as far as this canvas knows; a removed node as deletion.
+  private final Map<String, NodeState> known = new HashMap<>();
+  // The nodes the canvas started with, in the state the server has without any edit.
+  private final Map<String, NodeState> initial = new HashMap<>();
+  // Per node the number of the last edit of this canvas that changed it and is not yet confirmed.
+  private final Map<String, Integer> pending = new HashMap<>();
+  // Nodes that just took a state from the server and may still fit their size to it.
+  private final Set<String> settling = new HashSet<>();
+  private int sent;
+  private int confirmed;
+  private float sinceCheck;
+  private boolean started;
+
+  /**
+   * Creates the sharing of a canvas.
+   *
+   * @param area the canvas
+   * @param send sends an edit to the server
+   */
+  CanvasSync(CanvasArea area, Consumer<CanvasEdit> send) {
+    this.area = area;
+    this.geometry = area.options().sharing() == CanvasSharing.NODES;
+    this.send = send;
+  }
+
+  /** Registers how the server takes the edits of shared canvases; called by the starter. */
+  public static void register() {
+    DialogTracker.instance().registerEdit(EDIT, CanvasSync::store);
+  }
+
+  // Server: the last edit of a node counts; the others get it, the editor the confirmation.
+  private static void store(
+      UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
+    if (!(payload instanceof CanvasEdit edit)) return;
+    Attributes.Builder change = Attributes.builder();
+    edit.nodes().forEach(node -> change.put(key(node.id()), node));
+    DialogState.of(dialog).put(change.build(), editor);
+    DialogTracker.instance()
+        .sendState(editor, Attributes.builder().put(CONFIRMED, edit.number()).build(), false);
+  }
+
+  static Attributes.Key<NodeState> key(String nodeId) {
+    return Attributes.Key.of(NODE + nodeId, NodeState.class);
+  }
+
+  /**
+   * Looks for changed nodes at the sharing interval and sends them. Called with every frame once
+   * the canvas was drawn, so that the nodes have the size of their content.
+   *
+   * @param delta seconds since the last frame
+   */
+  void act(float delta) {
+    sinceCheck += delta;
+    if (sinceCheck < INTERVAL) return;
+    sinceCheck = 0;
+    sendChanges();
+  }
+
+  /** Sends the nodes that differ from what the server has, without waiting for the interval. */
+  void sendChanges() {
+    List<NodeState> changed = new ArrayList<>();
+    Set<String> live = new HashSet<>();
+    for (CanvasNode node : area.nodes()) {
+      NodeState now = stateOf(node);
+      live.add(node.id());
+      NodeState before = known.get(node.id());
+      if (now.equals(before)) continue;
+      known.put(node.id(), now);
+      // A node the canvas starts with is what the server has; so is one that only fitted its size.
+      if (before == null && !started) initial.put(node.id(), now);
+      else if (before == null || !settling.contains(node.id()) || !sameButSize(now, before))
+        changed.add(now);
+    }
+    // Which nodes there are is shared together with where they are.
+    if (geometry) {
+      known.forEach((id, before) -> {
+        if (!live.contains(id) && !before.deleted()) changed.add(NodeState.deletion(id));
+      });
+    }
+    started = true;
+    settling.clear();
+    if (changed.isEmpty()) return;
+    sent++;
+    for (NodeState state : changed) {
+      if (state.deleted()) known.put(state.id(), state);
+      pending.put(state.id(), sent);
+    }
+    send.accept(new CanvasEdit(sent, changed));
+  }
+
+  /**
+   * Takes shared state from the server: the confirmation of an edit and the nodes others changed.
+   *
+   * @param values the state values
+   * @param full whether these are all nodes anyone changed so far
+   */
+  void receive(Attributes values, boolean full) {
+    values.find(CONFIRMED).ifPresent(number -> confirmed = Math.max(confirmed, number));
+    pending.values().removeIf(number -> number <= confirmed);
+    // Whatever the server answers to an earlier edit no longer arrives after its full state.
+    if (full) pending.clear();
+    // What changed here since the last look is newer than what the server sends: it goes out
+    // first and then counts as pending.
+    else if (started) sendChanges();
+
+    Set<String> received = new HashSet<>();
+    List<NodeState> states = new ArrayList<>();
+    for (String name : values.names()) {
+      if (!name.startsWith(NODE)) continue;
+      NodeState state = values.require(Attributes.Key.of(name, NodeState.class));
+      received.add(state.id());
+      if (!pending.containsKey(state.id())) states.add(state);
+    }
+    states.forEach(state -> area.applyRemote(state, geometry));
+    for (NodeState state : states) {
+      known.put(
+          state.id(),
+          area.nodeById(state.id()).map(this::stateOf).orElse(NodeState.deletion(state.id())));
+      settling.add(state.id());
+    }
+    if (full) {
+      // What the server does not have was lost on the way to it and goes out again.
+      known.keySet().removeIf(id -> !received.contains(id) && !initial.containsKey(id));
+      initial.forEach((id, state) -> {
+        if (!received.contains(id)) known.put(id, state);
+      });
+    }
+  }
+
+  private static boolean sameButSize(NodeState now, NodeState before) {
+    return now.withSize(before.width(), before.height()).equals(before);
+  }
+
+  // The state of a node as it is shared.
+  private NodeState stateOf(CanvasNode node) {
+    NodeState state = node.toState();
+    return geometry ? state : state.withPosition(0, 0).withSize(0, 0).withZ(0).withSticky(false);
+  }
+}

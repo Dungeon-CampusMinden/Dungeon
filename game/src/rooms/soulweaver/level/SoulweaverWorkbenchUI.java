@@ -12,6 +12,7 @@ import engine.utils.Cursors;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
+import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.canvas.NodeOrigin;
@@ -44,6 +45,7 @@ abstract class SoulweaverWorkbenchUI extends CanvasUI {
             1,
             1,
             new CanvasOptions()
+                .sharing(CanvasSharing.NONE)
                 .backgroundColor(SoulweaverUI.INK)
                 .grid(32, false)
                 .selectionEnabled(false)

@@ -11,11 +11,13 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import engine.input.GameInput;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.CursorUtil;
 import engine.utils.Cursors;
 import engine.utils.logging.DungeonLogger;
 import feature.hud.dialogs.DialogCallbackResolver;
+import feature.hud.dialogs.DialogStateReceiver;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -58,8 +60,11 @@ import java.util.stream.Stream;
  *
  * <p>Interactions of individual nodes take precedence: if a child actor of a node (a button for
  * example) already handled a touch, the canvas does not start a drag.
+ *
+ * <p>Inside a dialog the canvas shares its nodes with the players who have the same puzzle open,
+ * unless its options say otherwise, see {@link CanvasSync}.
  */
-public class CanvasArea extends Group implements CursorUtil.CursorOverride {
+public class CanvasArea extends Group implements CursorUtil.CursorOverride, DialogStateReceiver {
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasArea.class);
 
@@ -75,6 +80,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
   private final List<CanvasListener> listeners = new ArrayList<>();
 
   private String dialogId;
+  private CanvasSync sync;
+  private Map<String, CanvasNode> prototypes = Map.of();
+  private boolean drawn;
 
   private float panX;
   private float panY;
@@ -169,6 +177,80 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
    */
   public void dialogId(String value) {
     this.dialogId = value;
+    this.sync =
+        value == null || options.sharing() == CanvasSharing.NONE
+            ? null
+            : new CanvasSync(this, edit -> fireServerEvent(CanvasSync.EDIT, edit));
+  }
+
+  /**
+   * Sets the nodes that carry the runtime behavior of the canvas definition. A node another player
+   * adds or brings back takes its instance from here, if there is a free one for its id.
+   *
+   * @param value callback-bearing prototypes indexed by node id
+   */
+  void prototypes(Map<String, CanvasNode> value) {
+    this.prototypes = Objects.requireNonNull(value, "prototypes");
+  }
+
+  @Override
+  public void act(float delta) {
+    super.act(delta);
+    if (sync != null && drawn) sync.act(delta);
+  }
+
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    if (sync != null) sync.receive(values, full);
+  }
+
+  /**
+   * Gives a node the state another player gave it; called by {@link CanvasSync} only. The canvas
+   * listeners hear of it like of a change made here.
+   *
+   * @param state the state of the node, or its deletion
+   * @param geometry whether the state also says where the node is and that it exists; without, only
+   *     the props of a node the canvas has are taken
+   */
+  void applyRemote(NodeState state, boolean geometry) {
+    CanvasNode node = nodesById.get(state.id());
+    if (!geometry) {
+      if (node == null || state.deleted()) return;
+      node.applyState(
+          state
+              .withPosition(node.x(), node.y())
+              .withSize(node.width(), node.height())
+              .withZ(node.z())
+              .withSticky(node.sticky()),
+          prototypes);
+      onNodeStateChanged(node);
+      return;
+    }
+    if (state.deleted()) {
+      removeNode(node);
+      return;
+    }
+    if (node == null) {
+      CanvasNode prototype = prototypes.get(state.id());
+      if (prototype != null
+          && prototype.typeId().equals(state.typeId())
+          && prototype.canvas() == null
+          && prototype.getParent() == null) {
+        prototype.applyState(state, prototypes);
+        addNode(prototype);
+      } else {
+        addNode(CanvasNodeType.create(state, prototypes));
+      }
+      return;
+    }
+    boolean wasSticky = node.sticky();
+    node.applyState(state, prototypes);
+    if (wasSticky != node.sticky()) {
+      // The state has the coordinates of the new space already.
+      (wasSticky ? sticky : world).removeActor(node);
+      groupOf(node).addActor(node);
+    }
+    onNodeStateChanged(node);
   }
 
   /**
@@ -734,6 +816,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
       LOGGER.warn("Canvas '{}' fired event '{}' without a dialog id; ignoring", canvasId, key);
       return;
     }
+    // The server gets the nodes as the player sees them before it gets the event.
+    if (sync != null && drawn && !key.equals(CanvasSync.EDIT)) sync.sendChanges();
     DialogCallbackResolver.createButtonCallback(dialogId, key).accept(payload);
   }
 
@@ -750,6 +834,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
 
   @Override
   public void draw(Batch batch, float parentAlpha) {
+    drawn = true;
     if (orderDirty) {
       orderDirty = false;
       world.getChildren().sort(NODE_ORDER);

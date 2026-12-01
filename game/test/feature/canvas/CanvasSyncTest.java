@@ -1,0 +1,111 @@
+package feature.canvas;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import engine.network.codec.Attributes;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+/** Tests for {@link CanvasSync}: two canvases of one puzzle, the test plays the server. */
+public class CanvasSyncTest {
+
+  private final List<CanvasEdit> fromFirst = new ArrayList<>();
+  private final List<CanvasEdit> fromSecond = new ArrayList<>();
+  private final CanvasArea first = canvas();
+  private final CanvasArea second = canvas();
+  private final CanvasSync firstSync = new CanvasSync(first, fromFirst::add);
+  private final CanvasSync secondSync = new CanvasSync(second, fromSecond::add);
+
+  /** A canvas sends what the player changed, and what it takes from the server it sends nowhere. */
+  @Test
+  public void changesReachTheOtherCanvasOnce() {
+    start();
+    first.nodeById("node").orElseThrow().position(40, 20);
+    first.removeNode("other");
+    first.addNode(new CanvasNode("added"));
+    firstSync.sendChanges();
+
+    CanvasEdit edit = fromFirst.getLast();
+    assertEquals(1, edit.number());
+    assertEquals(3, edit.nodes().size());
+    secondSync.receive(changes(edit), false);
+    secondSync.sendChanges();
+
+    assertEquals(40, second.nodeById("node").orElseThrow().x());
+    assertTrue(second.nodeById("other").isEmpty());
+    assertTrue(second.nodeById("added").isPresent());
+    assertTrue(fromSecond.isEmpty());
+  }
+
+  /**
+   * Both players move the same node and the server takes the second player's edit last. The server
+   * answers in order, so the second player gets the first one's state before the confirmation of
+   * its own edit: that state is older than the edit and is skipped.
+   */
+  @Test
+  public void editorsOfOneNodeEndWithTheLastEditTheServerTook() {
+    start();
+    first.nodeById("node").orElseThrow().position(40, 0);
+    second.nodeById("node").orElseThrow().position(90, 0);
+    firstSync.sendChanges();
+    secondSync.sendChanges();
+    Attributes confirmed = Attributes.builder().put(CanvasSync.CONFIRMED, 1).build();
+
+    firstSync.receive(confirmed, false);
+    firstSync.receive(changes(fromSecond.getLast()), false);
+    secondSync.receive(changes(fromFirst.getLast()), false);
+    secondSync.receive(confirmed, false);
+
+    assertEquals(90, first.nodeById("node").orElseThrow().x());
+    assertEquals(90, second.nodeById("node").orElseThrow().x());
+  }
+
+  /** A canvas that places its nodes itself shares their props and keeps its own layout. */
+  @Test
+  public void propsAreSharedWithoutTheLayout() {
+    CanvasOptions options = new CanvasOptions().sharing(CanvasSharing.PROPS);
+    CanvasArea placed = new CanvasArea("canvas", 100, 100, options);
+    CanvasArea other = new CanvasArea("canvas", 100, 100, options);
+    List<CanvasEdit> fromPlaced = new ArrayList<>();
+    CanvasSync placedSync = new CanvasSync(placed, fromPlaced::add);
+    CanvasSync otherSync = new CanvasSync(other, edit -> {});
+    CanvasNode node = placed.addNode(new CanvasNode("node"));
+    other.addNode(new CanvasNode("node")).position(7, 7);
+    placedSync.sendChanges();
+    otherSync.sendChanges();
+
+    node.position(40, 20);
+    placedSync.sendChanges();
+    assertTrue(fromPlaced.isEmpty());
+    node.color(com.badlogic.gdx.graphics.Color.RED);
+    placedSync.sendChanges();
+    otherSync.receive(changes(fromPlaced.getLast()), false);
+
+    CanvasNode shown = other.nodeById("node").orElseThrow();
+    assertEquals(com.badlogic.gdx.graphics.Color.RED, shown.color());
+    assertEquals(7, shown.x());
+  }
+
+  // Both canvases take the nodes they start with as what the server has.
+  private void start() {
+    firstSync.sendChanges();
+    secondSync.sendChanges();
+    assertTrue(fromFirst.isEmpty() && fromSecond.isEmpty());
+  }
+
+  private static CanvasArea canvas() {
+    CanvasArea area = new CanvasArea("canvas", 100, 100, new CanvasOptions());
+    area.addNode(new CanvasNode("node"));
+    area.addNode(new CanvasNode("other"));
+    return area;
+  }
+
+  // What the server passes on to the other players for an edit.
+  private static Attributes changes(CanvasEdit edit) {
+    Attributes.Builder change = Attributes.builder();
+    edit.nodes().forEach(node -> change.put(CanvasSync.key(node.id()), node));
+    return change.build();
+  }
+}

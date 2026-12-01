@@ -4,6 +4,7 @@ import engine.network.messages.c2s.DialogResponseMessage;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogType;
 import java.util.List;
@@ -99,6 +100,7 @@ public final class CanvasDefinition {
     DialogContext context =
         DialogContext.builder()
             .type(DialogType.DefaultTypes.CANVAS)
+            .put(DialogContextKeys.STATE, "canvas:" + id)
             .put(CanvasDialog.KEY_CANVAS_ID, id)
             .put(CanvasDialog.KEY_HERO_ID, heroId)
             .put(CanvasDialog.KEY_DEFAULT_NODES, new CanvasSnapshot(defaults))
