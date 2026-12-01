@@ -7,16 +7,19 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import engine.Game;
+import engine.network.codec.Attributes;
 import feature.canvas.CanvasNode;
+import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
-import java.util.EnumSet;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 import rooms.morphco.util.MorphCoText;
 
@@ -24,13 +27,14 @@ import rooms.morphco.util.MorphCoText;
  * The circumfix assembly station: a left bowl, a right bowl and a larger bowl in the middle, on a
  * workbench.
  *
- * <p>The tray shows the circumfix parts that the connected players carry. Assembling sends {@code
- * LEFT|RIGHT} to the server, which removes the parts from the inventories. The station stays open:
- * a fitting pair leaves the tray and the circumfix appears in the middle bowl. Task and controls
- * are in the help popup, so the tray and the middle bowl carry no labels and the middle bowl has no
- * name plate.
+ * <p>All players at the station work on the same bowls. The tray shows the circumfix parts that the
+ * connected players carry, as the server names them in the shared state of the station together
+ * with the circumfixes assembled so far. Assembling sends {@code LEFT|RIGHT} to the server, which
+ * removes the parts from the inventories. The station stays open: a fitting pair leaves the tray
+ * and the circumfix appears in the middle bowl, for everyone. Task and controls are in the help
+ * popup, so the tray and the middle bowl carry no labels and the middle bowl has no name plate.
  */
-final class StationUI extends MorphCoConsoleUI {
+final class StationUI extends MorphCoConsoleUI implements DialogStateReceiver {
 
   private static final String LEFT = "left";
   private static final String RIGHT = "right";
@@ -41,32 +45,23 @@ final class StationUI extends MorphCoConsoleUI {
       new MorphCoSortBoard(area(), MorphCoSortBoard.Look.BOWL, this::changed);
   private final PanelNode tray = area().addNode(new PanelNode("tray", PanelNode.Look.BELT, 10));
   private final PanelNode bench = area().addNode(new PanelNode("bench", PanelNode.Look.BENCH, 0));
-  private final Map<String, SortBoard.Slot> slots = new LinkedHashMap<>();
+  // Home slot per part on the tray, in the order of the tray.
+  private Map<String, SortBoard.Slot> slots = new LinkedHashMap<>();
   private final SortBoard.Bin left;
   private final SortBoard.Bin right;
   private final MiddleBowl middle = area().addNode(new MiddleBowl());
-  private final Set<CircumfixPuzzle.Circumfix> assembled =
-      EnumSet.noneOf(CircumfixPuzzle.Circumfix.class);
+  private List<CircumfixPuzzle.Circumfix> assembled = List.of();
 
   private StationUI(DialogContext context) {
     super(
         context,
         MorphCoText.text("ui.station.title"),
         "",
-        MorphCoText.text("ui.station.instruction") + "\n\n" + MorphCoText.text("ui.station.help"));
+        MorphCoText.text("ui.station.instruction") + "\n\n" + MorphCoText.text("ui.station.help"),
+        CanvasSharing.PROPS);
     bench.z(-1);
-    String[] fragments =
-        context.find(MorphCoDialogs.FRAGMENTS, String[].class).orElse(new String[0]);
-    for (int index = 0; index < fragments.length; index++) {
-      String id = fragments[index] + "#" + index;
-      CircumfixPuzzle.Fragment.parse(fragments[index])
-          .ifPresent(fragment -> slots.put(id, board.addItem(id, fragment.label(), 21)));
-    }
-
     left = board.addBin(LEFT, MorphCoText.text("ui.station.left"), 1, SIDE_HEIGHT);
     right = board.addBin(RIGHT, MorphCoText.text("ui.station.right"), 1, SIDE_HEIGHT);
-    String[] done = context.find(MorphCoDialogs.ASSEMBLED, String[].class).orElse(new String[0]);
-    for (String name : done) assembled.add(CircumfixPuzzle.Circumfix.valueOf(name));
     middle.refresh();
 
     button("ui.station.assemble", true, this::assemble);
@@ -107,6 +102,51 @@ final class StationUI extends MorphCoConsoleUI {
         .findFirst();
   }
 
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    Optional<List<String>> carried = values.find(MorphCoDialogs.FRAGMENTS);
+    Optional<List<String>> done = values.find(MorphCoDialogs.ASSEMBLED);
+    // The server names both together.
+    if (carried.isEmpty() || done.isEmpty()) return;
+    List<CircumfixPuzzle.Circumfix> before = assembled;
+    assembled =
+        Arrays.stream(CircumfixPuzzle.Circumfix.values())
+            .filter(circumfix -> done.get().contains(circumfix.name()))
+            .toList();
+    tray(carried.get());
+    middle.refresh();
+    changed();
+    // An opening station shows what is done without announcing it.
+    if (full) return;
+    for (CircumfixPuzzle.Circumfix circumfix : assembled) {
+      if (before.contains(circumfix)) continue;
+      String text =
+          MorphCoText.text("world.a12.station-assembled", circumfix.label(), circumfix.example());
+      if (assembled.size() == CircumfixPuzzle.Circumfix.values().length) {
+        text += " " + MorphCoText.text("world.a12.station-complete");
+      }
+      feedback(text, true);
+    }
+  }
+
+  // Puts the carried parts on the tray. A part is named by its fragment, its number among equal
+  // fragments and the number of circumfixes assembled so far: every assembly renews the names, so
+  // what the players shared about a part that went into a circumfix never meets a later part.
+  private void tray(List<String> carried) {
+    Map<String, SortBoard.Slot> next = new LinkedHashMap<>();
+    Map<CircumfixPuzzle.Fragment, Integer> seen = new HashMap<>();
+    for (String name : carried) {
+      Optional<CircumfixPuzzle.Fragment> fragment = CircumfixPuzzle.Fragment.parse(name);
+      if (fragment.isEmpty()) continue;
+      int number = seen.merge(fragment.get(), 1, Integer::sum);
+      String id = fragment.get().name() + "#" + number + "@" + assembled.size();
+      SortBoard.Slot slot = slots.get(id);
+      next.put(id, slot != null ? slot : board.addItem(id, fragment.get().label(), 21));
+    }
+    slots.keySet().stream().filter(id -> !next.containsKey(id)).forEach(board::removeItems);
+    slots = next;
+  }
+
   private static CircumfixPuzzle.Fragment fragment(String item) {
     return CircumfixPuzzle.Fragment.valueOf(item.split("#")[0]);
   }
@@ -122,25 +162,10 @@ final class StationUI extends MorphCoConsoleUI {
     CircumfixPuzzle.Fragment leftPart = fragment(leftItem.get());
     CircumfixPuzzle.Fragment rightPart = fragment(rightItem.get());
     submit(leftPart.name() + "|" + rightPart.name());
-    Optional<CircumfixPuzzle.Circumfix> circumfix = CircumfixPuzzle.combine(leftPart, rightPart);
-    if (circumfix.isEmpty()) {
+    // A fitting pair comes back from the server as shared state, for everyone at the station.
+    if (CircumfixPuzzle.combine(leftPart, rightPart).isEmpty()) {
       feedback(MorphCoText.text("world.a12.station-wrong"), false);
-      return;
     }
-    for (String item : List.of(leftItem.get(), rightItem.get())) {
-      board.removeItems(item);
-      slots.remove(item);
-    }
-    assembled.add(circumfix.get());
-    middle.refresh();
-    changed();
-    String text =
-        MorphCoText.text(
-            "world.a12.station-assembled", circumfix.get().label(), circumfix.get().example());
-    if (assembled.size() == CircumfixPuzzle.Circumfix.values().length) {
-      text += " " + MorphCoText.text("world.a12.station-complete");
-    }
-    feedback(text, true);
   }
 
   /** The larger bowl in the middle; the assembled circumfixes lie in its hollow. */

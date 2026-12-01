@@ -13,11 +13,11 @@ import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogFeedbackRouter;
+import feature.hud.dialogs.DialogState;
 import feature.inventory.Item;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.stream.Stream;
 import rooms.morphco.items.CircumfixFragmentItem;
 import rooms.morphco.items.CircumfixMagazineItem;
@@ -162,7 +162,6 @@ final class CircumfixStation {
   }
 
   private void station(Entity player) {
-    Set<CircumfixPuzzle.Circumfix> assembled = state.assembled();
     if (state.allAssembled()) {
       if (state.has(MorphCoState.MAGAZINE_INSERTED)) {
         MorphCoProps.popup(player, STATION, "world.a12.station-done");
@@ -184,13 +183,11 @@ final class CircumfixStation {
         DialogContext.builder()
             .type(MorphCoDialogs.STATION)
             .put(DialogContextKeys.ENTITY, player.id())
-            .put(
-                MorphCoDialogs.FRAGMENTS,
-                parts.stream().map(part -> part.fragment().name()).toArray(String[]::new))
-            .put(
-                MorphCoDialogs.ASSEMBLED, assembled.stream().map(Enum::name).toArray(String[]::new))
+            // The entity names the player, and all players work at the one station.
+            .put(DialogContextKeys.STATE, MorphCoDialogs.STATION.type())
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
+    publish(ui);
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
@@ -198,6 +195,20 @@ final class CircumfixStation {
             assemble(answer, player, ui);
           }
         });
+  }
+
+  // Tells every open station which parts the players carry and which circumfixes are assembled. A
+  // station shows nothing else, so each one that opens renews this for all of them.
+  private void publish(UIComponent station) {
+    DialogState.of(station)
+        .put(
+            Attributes.builder()
+                .put(
+                    MorphCoDialogs.FRAGMENTS,
+                    parts(Game.allPlayers()).stream().map(part -> part.fragment().name()).toList())
+                .put(MorphCoDialogs.ASSEMBLED, state.assembled().stream().map(Enum::name).toList())
+                .build(),
+            null);
   }
 
   private static List<CircumfixFragmentItem> parts(Stream<Entity> players) {
@@ -235,8 +246,7 @@ final class CircumfixStation {
     }
     if (!consume(Game.allPlayers().toList(), left.get(), right.get())) return;
     if (!level.assemble(circumfix.get())) return;
-    // Stations of the other players still show the circumfix as missing.
-    UIUtils.closeDialogs(MorphCoDialogs.STATION, context -> context != station.dialogContext());
+    publish(station);
     Sounds.play(MorphCoSounds.ASSEMBLED);
     if (state.allAssembled()) {
       MorphCoProps.emote(player, Emote.STARS);

@@ -141,11 +141,13 @@ public enum MorphCoDialogs implements DialogType {
   /** The computer shows the restart this long before the server starts the ending. */
   public static final long RESTART_MILLIS = 6500;
 
-  /** Context key: fragments that the connected players carry, for the station. */
-  public static final String FRAGMENTS = "morphCoFragments";
+  /** Shared state of the station: names of the fragments that the connected players carry. */
+  public static final Attributes.Key<List<String>> FRAGMENTS =
+      Attributes.Key.strings("morphCoFragments");
 
-  /** Context key: circumfixes that have already been assembled. */
-  public static final String ASSEMBLED = "morphCoAssembled";
+  /** Shared state of the station: names of the circumfixes assembled so far. */
+  public static final Attributes.Key<List<String>> ASSEMBLED =
+      Attributes.Key.strings("morphCoAssembled");
 
   /**
    * Context key: the color of the jack of every socket in the fuse box, from top to bottom. The

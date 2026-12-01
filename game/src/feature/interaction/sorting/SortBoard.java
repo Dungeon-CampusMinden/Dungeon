@@ -27,6 +27,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
@@ -537,8 +538,11 @@ public class SortBoard {
     @Override
     protected void readProps(NodeState state) {
       String shared = state.prop(PROP_BIN, null);
+      String before = bin;
+      int position = order;
       bin = bins.containsKey(shared) ? shared : null;
       order = state.intProp(PROP_ORDER, 0);
+      if (Objects.equals(before, bin) && position == order) return;
       if (id().equals(selected) && bin != null) selected = null;
       onChange.run();
     }
