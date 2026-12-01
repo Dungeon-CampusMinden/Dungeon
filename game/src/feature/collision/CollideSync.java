@@ -55,13 +55,10 @@ public final class CollideSync implements EntityStateSync {
     CollideComponent component = entity.fetch(CollideComponent.class).orElse(null);
     if (component == null || component.collider() == null) return;
     Collider collider = component.collider();
-    String type =
-        switch (collider) {
-          case Hitbox hitbox -> HITBOX;
-          case Hitcircle hitcircle -> HITCIRCLE;
-          default -> null;
-        };
-    if (type == null) return;
+    String type;
+    if (collider instanceof Hitbox) type = HITBOX;
+    else if (collider instanceof Hitcircle) type = HITCIRCLE;
+    else return;
     state
         .put(TYPE, type)
         .put(WIDTH, collider.width())

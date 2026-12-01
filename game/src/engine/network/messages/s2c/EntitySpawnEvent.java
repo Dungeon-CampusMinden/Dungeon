@@ -63,32 +63,6 @@ public final class EntitySpawnEvent implements NetworkMessage {
   }
 
   /**
-   * Constructs a spawn event without attributes.
-   *
-   * @param entityId the entity id
-   * @param positionComponent the entity position component, may be null for data-only entities
-   * @param drawInfo the draw info, may be null for data-only entities
-   * @param playerComponent the player component, may be null
-   * @param characterClassId the character class id
-   */
-  public EntitySpawnEvent(
-      int entityId,
-      PositionComponent positionComponent,
-      DrawInfoData drawInfo,
-      PlayerComponent playerComponent,
-      byte characterClassId) {
-    this(
-        entityId,
-        null,
-        positionComponent,
-        drawInfo,
-        playerComponent,
-        characterClassId,
-        null,
-        Attributes.EMPTY);
-  }
-
-  /**
    * Constructs a spawn event.
    *
    * @param entityId the entity id

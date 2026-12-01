@@ -216,6 +216,8 @@ public class S2CConverterTest {
             .drawInfo(drawInfo)
             .playerComponent(playerComponent)
             .characterClassId((byte) 1)
+            .attributes(
+                Attributes.builder().put(Attributes.Key.of("count", Integer.class), 3).build())
             .build();
 
     engine.network.proto.s2c.EntitySpawnEvent proto = ENTITY_SPAWN_EVENT_CONVERTER.toProto(message);
@@ -235,6 +237,7 @@ public class S2CConverterTest {
     EntitySpawnEvent roundTrip = ENTITY_SPAWN_EVENT_CONVERTER.fromProto(proto);
     assertEquals(42, roundTrip.entityId());
     assertEquals("hero-42", roundTrip.entityName().orElseThrow());
+    assertEquals(message.attributes(), roundTrip.attributes());
     assertEquals(4.0f, roundTrip.positionComponent().position().x(), DELTA);
     assertEquals(5.0f, roundTrip.positionComponent().position().y(), DELTA);
     assertEquals(Direction.UP, roundTrip.positionComponent().viewDirection());
@@ -271,15 +274,19 @@ public class S2CConverterTest {
   @Test
   public void testEntitySpawnBatchRoundTrip() {
     EntitySpawnEvent first =
-        new EntitySpawnEvent(
-            1, new PositionComponent(new Point(1.0f, 1.0f)), createDrawInfo(), null, (byte) 0);
+        EntitySpawnEvent.builder()
+            .entityId(1)
+            .positionComponent(new PositionComponent(new Point(1.0f, 1.0f)))
+            .drawInfo(createDrawInfo())
+            .build();
     EntitySpawnEvent second =
-        new EntitySpawnEvent(
-            2,
-            new PositionComponent(new Point(2.0f, 2.0f)),
-            createDrawInfo(),
-            new PlayerComponent(false, "Other"),
-            (byte) 2);
+        EntitySpawnEvent.builder()
+            .entityId(2)
+            .positionComponent(new PositionComponent(new Point(2.0f, 2.0f)))
+            .drawInfo(createDrawInfo())
+            .playerComponent(new PlayerComponent(false, "Other"))
+            .characterClassId((byte) 2)
+            .build();
 
     EntitySpawnBatch message = new EntitySpawnBatch(List.of(first, second));
     engine.network.proto.s2c.EntitySpawnBatch proto = ENTITY_SPAWN_BATCH_CONVERTER.toProto(message);

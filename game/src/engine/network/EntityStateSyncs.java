@@ -104,7 +104,7 @@ public final class EntityStateSyncs {
       try {
         call.accept(sync);
       } catch (RuntimeException e) {
-        LOGGER.warn("{} could not {} {}: {}", sync.getClass().getSimpleName(), action, subject, e);
+        LOGGER.warn("{} could not {} {}", sync.getClass().getSimpleName(), action, subject, e);
       }
     }
   }
