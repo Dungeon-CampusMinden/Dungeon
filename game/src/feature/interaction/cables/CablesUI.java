@@ -28,6 +28,7 @@ import feature.canvas.CanvasUI;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFeedbackReceiver;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +42,8 @@ import java.util.List;
  * <p>A room shows the puzzle in its own look by registering another builder for {@link
  * feature.hud.dialogs.DialogType.DefaultTypes#CABLES}.
  */
-public final class CablesUI extends CanvasUI implements DialogFeedbackReceiver {
+public final class CablesUI extends CanvasUI
+    implements DialogFeedbackReceiver, DialogStateReceiver {
 
   private static final Color SOCKET = Color.valueOf("cfc8b8");
   private static final Color TIP_METAL = Color.valueOf("9aa1ab");
@@ -130,6 +132,11 @@ public final class CablesUI extends CanvasUI implements DialogFeedbackReceiver {
   @Override
   public void applyFeedback(Attributes feedback) {
     plugging.applyFeedback(feedback);
+  }
+
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    plugging.applyState(values);
   }
 
   private void plugged(CablePlugging.Result result) {

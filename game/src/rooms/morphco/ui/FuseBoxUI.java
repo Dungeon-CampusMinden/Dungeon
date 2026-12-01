@@ -12,6 +12,7 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFeedbackReceiver;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.cables.CablePlugging;
 import java.util.ArrayList;
@@ -28,7 +29,8 @@ import java.util.List;
  * CablePlugging}, which also plays its sounds and gets the server's answer to every plug; once
  * every cable is in, the lamps of the box come on.
  */
-final class FuseBoxUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
+final class FuseBoxUI extends MorphCoConsoleUI
+    implements DialogFeedbackReceiver, DialogStateReceiver {
 
   private static final float BOX_WIDTH = 880;
   private static final float MARGIN = 16;
@@ -80,6 +82,11 @@ final class FuseBoxUI extends MorphCoConsoleUI implements DialogFeedbackReceiver
   @Override
   public void applyFeedback(Attributes feedback) {
     plugging.applyFeedback(feedback);
+  }
+
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    plugging.applyState(values);
   }
 
   private static float rowCenter(int row) {
