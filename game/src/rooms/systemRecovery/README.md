@@ -164,9 +164,10 @@ gemeinsame Questlog und verzögert sie, solange der betroffene Spieler einen Com
 ### Multiplayer
 
 Der Server entscheidet über Fortschritt, Items, Türen und zeitgesteuerte Abläufe.
-Die Entity-State-Syncs in `network/` übertragen den aktuellen Zustand; der Raum registriert sie
-über `stateSyncs(...)` in seinem Starter. Renderingeffekte werden nur auf grafischen Clients erzeugt; der Headless-Server
-lädt keine Texturen oder Schriftarten.
+Die Entity-State-Syncs in `network/` übertragen den aktuellen Zustand, der gemeinsame
+`CollideSync` die Kollider; der Raum registriert sie über `stateSyncs(...)` in seinem Starter.
+Renderingeffekte werden nur auf grafischen Clients erzeugt; der Headless-Server lädt keine
+Texturen oder Schriftarten.
 
 Das Savegame ist ein gemeinsamer, serverautoritärer Spielstand. Der Hostname wird beim Start des
 verwalteten Serverprozesses übergeben und zusätzlich vom Client im Netzwerk-Handshake bestätigt.

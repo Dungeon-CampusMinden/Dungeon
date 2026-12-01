@@ -225,7 +225,8 @@ Die Bilder sind vorhandene Sprites des Projekts (wie bei Soulweaver).
   ist das Kabel-Rätsel der Engine (`feature.interaction.cables`) im Aussehen des Raums:
   `MorphCoDialogs` registriert `FuseBoxUI` für den Dialogtyp `CABLES`, der Server prüft die fertige
   Verkabelung und schließt danach die Boxen der anderen Spieler.
-  `MorphCoSnapshotTranslator` überträgt Kollider und Interaktionsreichweiten.
+  Kollider überträgt `CollideSync`, Interaktionsreichweiten `InteractionSync`; der Raum meldet
+  zusätzlich `IntroSeenSync` an.
 - **Zuordnen:** Wortarten-Kisten, Affix-Fächer, Eingabeschächte und Zirkumfixstation sortieren auf
   dem Zuordnungs-Board des Engine-Features `feature.interaction.sorting` (`SortBoard`, im Aussehen
   der Halle `MorphCoSortBoard`). Rätselmodelle, Prüfungen und Antworten bleiben im Raum, deshalb
