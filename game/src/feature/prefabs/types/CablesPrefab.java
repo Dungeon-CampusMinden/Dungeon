@@ -168,7 +168,7 @@ public final class CablesPrefab extends Prefab {
     entity.add(
         new InteractionComponent(
             new Interaction(
-                (self, who) -> Cables.show(self, who, title, help, Map.of()), INTERACTION_RADIUS)));
+                (self, who) -> Cables.show(self, who, title, help), INTERACTION_RADIUS)));
     return List.of(entity);
   }
 

@@ -303,7 +303,7 @@ final class ControlRoom {
         player,
         MorphCoText.key("world.control.fuse-box-title"),
         MorphCoText.key("world.control.fuse-box-help"),
-        Map.of(MorphCoDialogs.FUSE_BOX_JACKS, FUSE_BOX_JACKS));
+        context -> context.put(MorphCoDialogs.FUSE_BOX_JACKS, FUSE_BOX_JACKS));
   }
 
   private static String fuseBoxLabel(String part) {

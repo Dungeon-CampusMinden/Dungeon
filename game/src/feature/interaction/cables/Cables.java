@@ -11,7 +11,7 @@ import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogFeedbackRouter;
 import feature.hud.dialogs.DialogType;
 import java.util.List;
-import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * Opens the dialog of a cable puzzle and checks the players' plugs on the server.
@@ -21,6 +21,10 @@ import java.util.Map;
  * own look for it. Every dialog plugs with a {@link CablePlugging}: it sends each plug as {@link
  * #PLUG} to the server, which keeps the cable in its socket or sends it back, and answers with the
  * wiring.
+ *
+ * <p>The answer goes only to the player who plugged. A dialog another player has open at the same
+ * time shows that player's cables as loose until its own next plug; a cable the server already
+ * keeps then goes into its socket, whichever socket the player chose.
  */
 public final class Cables {
 
@@ -51,11 +55,27 @@ public final class Cables {
    * @param player the player plugging the cables
    * @param title title of the dialog, may be a translation key; empty for the default title
    * @param help how to plug the cables, may be a translation key; empty for the default help
-   * @param attributes further attributes of the dialog context for a room's own look of the dialog,
-   *     e.g. a hint it draws on the sockets
+   */
+  public static void show(Entity entity, Entity player, String title, String help) {
+    show(entity, player, title, help, context -> {});
+  }
+
+  /**
+   * Shows the cable puzzle of an entity to a player in a room's own look of the dialog.
+   *
+   * @param entity entity with a {@link CablesComponent}
+   * @param player the player plugging the cables
+   * @param title title of the dialog, may be a translation key; empty for the default title
+   * @param help how to plug the cables, may be a translation key; empty for the default help
+   * @param look adds the attributes of the look to the dialog context, e.g. a hint it draws on the
+   *     sockets
    */
   public static void show(
-      Entity entity, Entity player, String title, String help, Map<String, Object> attributes) {
+      Entity entity,
+      Entity player,
+      String title,
+      String help,
+      Consumer<DialogContext.Builder> look) {
     CablesComponent cables = entity.fetch(CablesComponent.class).orElseThrow();
     DialogContext.Builder context =
         DialogContext.builder()
@@ -64,7 +84,7 @@ public final class Cables {
             .put(DialogContextKeys.TITLE, title)
             .put(DialogContextKeys.DESCRIPTION, help);
     cables.puzzle().put(context, cables.wiring());
-    attributes.forEach(context::put);
+    look.accept(context);
     UIComponent ui = DialogFactory.show(context.build(), player.id());
     ui.registerCallback(
         PLUG,
