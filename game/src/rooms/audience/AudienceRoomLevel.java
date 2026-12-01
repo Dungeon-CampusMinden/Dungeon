@@ -70,8 +70,9 @@ public final class AudienceRoomLevel extends DungeonLevel {
   static void intro() {
     DialogFactory.showTextDialog(
         "Ihr seid im Rechenzentrum eingeschlossen. Vier Terminals und eine Truhe verraten je eine"
-            + " Ziffer des Türcodes. Steuert die Figur mit eurem Gerät: Pfeile bewegen sie ein Feld"
-            + " weit, „Benutzen“ bedient, was direkt vor ihr steht.",
+            + " Ziffer des Türcodes, der Rechner neben der Tür hilft bei der Truhe. Steuert die Figur"
+            + " mit eurem Gerät: Pfeile bewegen sie ein Feld weit, „Benutzen“ bedient, was direkt vor"
+            + " ihr steht.",
         "Raus aus dem Rechenzentrum",
         () -> {},
         "Los",
@@ -232,9 +233,10 @@ public final class AudienceRoomLevel extends DungeonLevel {
         chest,
         hero,
         "Zahlenschloss",
-        "Wie viele Minuten dauert der kürzeste Weg vom Vorraum zum Serverraum? Das Graphmodell"
-            + " zeigt der Rechner neben der Tür.",
-        "Gebt die Zahl auf eurem Gerät ein. Das Schloss dreht seine Rädchen dann selbst.",
+        "Wie viele Minuten dauert der kürzeste Weg vom Vorraum zum Serverraum? Der Rechner neben"
+            + " der Tür zeigt das Graphmodell.",
+        "Gebt die zweistellige Zahl auf eurem Gerät ein. Das Schloss dreht seine Rädchen dann"
+            + " selbst.",
         false,
         code -> {
           boolean correct = code.equals(CHEST_CODE);
