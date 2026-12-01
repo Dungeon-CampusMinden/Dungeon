@@ -1,6 +1,6 @@
-- Quelle: Eigenes Morph-&-Co.-Asset (spielbarer Hamster in blauer Arbeitsjacke mit gelbem Schutzhelm, Stehen/Gehen in vier Richtungen und Umfallen, Draufsicht schräg von oben), per KI-Bildgenerierung erzeugt (Pixellab, im Auftrag von amatutat) und nachbearbeitet
+- Quelle: Eigenes Morph-&-Co.-Asset (spielbarer Hamster mit orangebraunem Fell in blauer Arbeitsjacke mit gelbem Schutzhelm, Stehen/Gehen in vier Richtungen und Umfallen, Draufsicht schräg von oben), Standbilder und Gehen per KI-Bildgenerierung erzeugt (Pixellab, im Auftrag von amatutat) und nachbearbeitet
 - Author: amatutat
-- Modified by: amatutat (Einzelbilder auf 32x32 Pixel zugeschnitten, auf die Farben der Standbilder vereinheitlicht und zu einem Bogen mit 128x288 Pixeln zusammengesetzt)
+- Modified by: amatutat (Gesicht und Ohren der Standbilder von Hand nachgezeichnet, Einzelbilder auf 32x32 Pixel zugeschnitten, auf die Farben der Standbilder vereinheitlicht und auf eine gemeinsame Fußlinie gesetzt, Umfallen aus dem Standbild von vorn zusammengesetzt, Bogen mit 128x288 Pixeln)
 - License: CC0 1.0
 - Hinweis: KI-generiertes bzw. KI-unterstützt bearbeitetes Asset.
 
