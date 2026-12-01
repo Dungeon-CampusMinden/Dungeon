@@ -404,14 +404,10 @@ final class ControlRoom {
     DialogContext context =
         DialogContext.builder()
             .type(MorphCoDialogs.COMPUTER)
-            .put(MorphCoDialogs.F04_OK, f04)
-            .put(MorphCoDialogs.A12_OK, a12)
-            .put(MorphCoDialogs.A12_EMPTY, state.waitsForCircumfixes())
-            .put(MorphCoDialogs.A12_MAGAZINE, state.waitsForMagazine())
-            .put(MorphCoDialogs.SHAFTS_OK, state.has(MorphCoState.SHAFTS_FILLED))
-            .put(MorphCoDialogs.POWER_OK, state.has(MorphCoState.FUSE_BOX_WIRED))
+            .put(DialogContextKeys.STATE, MorphCoDialogs.PLANT)
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
+    level.showPlant(ui);
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {

@@ -139,22 +139,18 @@ final class AffixSorter {
     DialogContext context =
         DialogContext.builder()
             .type(MorphCoDialogs.AFFIX_SORTER)
+            .put(DialogContextKeys.STATE, MorphCoDialogs.PLANT)
             .put(MorphCoDialogs.A12_PART, part)
-            .put(MorphCoDialogs.HATCH_OK, state.done(MorphCoMilestone.HATCH_UNLOCKED))
-            .put(MorphCoDialogs.AFFIXES_OK, state.done(MorphCoMilestone.AFFIXES_SORTED))
-            .put(MorphCoDialogs.SHAFTS_OK, filled())
-            .put(MorphCoDialogs.A12_OK, state.done(MorphCoMilestone.A12_REPAIRED))
-            .put(MorphCoDialogs.A12_EMPTY, state.waitsForCircumfixes())
-            .put(MorphCoDialogs.A12_MAGAZINE, state.waitsForMagazine())
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
+    level.showPlant(ui);
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
           if (!(payload instanceof DialogResponseMessage.StringValue(String encoded))) return;
           MorphCoDialogs.A12Answer answer = MorphCoDialogs.A12Answer.parse(encoded);
           switch (answer.part()) {
-            case MorphCoDialogs.A12_LOCK -> unlock(answer.value(), player, ui);
+            case MorphCoDialogs.A12_LOCK -> unlock(answer.value(), player);
             case MorphCoDialogs.A12_HATCH -> hatch(player, ui);
             default -> {
               // Nothing else in the close-up answers.
@@ -171,8 +167,6 @@ final class AffixSorter {
     inventory.remove(CircumfixMagazineItem.class, inventory.count(CircumfixMagazineItem.class));
     if (!level.observe(MorphCoState.MAGAZINE_INSERTED)) return false;
     level.save();
-    // Open close-ups of A-12 still show the missing magazine.
-    UIUtils.closeDialogs(MorphCoDialogs.AFFIX_SORTER, context -> true);
     Sounds.play(MorphCoSounds.ASSEMBLED);
     if (!state.leverStuck()) MorphCoTracking.started(MorphCoTracking.Puzzle.LEVER);
     return true;
@@ -187,7 +181,7 @@ final class AffixSorter {
     };
   }
 
-  private void unlock(String answer, Entity player, UIComponent closeUp) {
+  private void unlock(String answer, Entity player) {
     if (state.done(MorphCoMilestone.HATCH_UNLOCKED)) return;
     boolean correct = MorphemeQuestions.hatchAnswer(answer);
     MorphCoTracking.attempt(
@@ -197,10 +191,6 @@ final class AffixSorter {
       return;
     }
     if (!level.complete(MorphCoMilestone.HATCH_UNLOCKED)) return;
-    // Close-ups opened before a step still show the old state; clicking the sorter again opens a
-    // new one. The close-up of the player who took the step stays open.
-    UIUtils.closeDialogs(
-        MorphCoDialogs.AFFIX_SORTER, context -> context != closeUp.dialogContext());
     MorphCoProps.switchOn(lock);
     Game.audio().playGlobal(SoundSpec.builder("retro_event_correct"));
     MorphCoTracking.solved(MorphCoTracking.Puzzle.HATCH);
@@ -242,8 +232,6 @@ final class AffixSorter {
       return;
     }
     if (!level.complete(MorphCoMilestone.A12_REPAIRED)) return;
-    UIUtils.closeDialogs(
-        MorphCoDialogs.AFFIX_SORTER, context -> context != closeUp.dialogContext());
     MorphCoProps.switchOn(sorter);
     MorphCoProps.switchOn(display);
     Game.levelEntities()

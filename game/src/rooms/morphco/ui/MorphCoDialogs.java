@@ -87,41 +87,48 @@ public enum MorphCoDialogs implements DialogType {
   /** Number of jokes in the hamster book. */
   public static final int HAMSTER_JOKES = 100;
 
-  /** Context key: whether F-04 has been repaired. */
-  public static final String F04_OK = "morphCoF04Ok";
-
   /** Context key: whether the defect report in the waste paper basket of F-04 has been found. */
   public static final String COMPLAINT_FOUND = "morphCoComplaintFound";
 
   /** Context key: the number of the mailbox while it holds the unheard message. */
   public static final String MESSAGE_WAITING = "morphCoMessageWaiting";
 
-  /** Context key: whether A-12 has been repaired. */
-  public static final String A12_OK = "morphCoA12Ok";
+  /**
+   * Name of the shared state with the status of the plant, see {@link
+   * feature.hud.dialogs.DialogContextKeys#STATE}. The computer and the close-up of A-12 show it;
+   * the server keeps it current while one of them is open.
+   */
+  public static final String PLANT = "morphCoPlant";
+
+  /** Plant status: whether F-04 has been repaired. */
+  public static final Attributes.Key<Boolean> F04_OK = flag("morphCoF04Ok");
+
+  /** Plant status: whether the fuse box powers the door to the corridor. */
+  public static final Attributes.Key<Boolean> POWER_OK = flag("morphCoPowerOk");
+
+  /** Plant status: whether the hatch lock of A-12 is open. */
+  public static final Attributes.Key<Boolean> HATCH_OK = flag("morphCoHatchOk");
+
+  /** Plant status: whether the affixes of A-12 have been cut and sorted. */
+  public static final Attributes.Key<Boolean> AFFIXES_OK = flag("morphCoAffixesOk");
+
+  /** Plant status: whether the affixes lie in the input shafts of A-12. */
+  public static final Attributes.Key<Boolean> SHAFTS_OK = flag("morphCoShaftsOk");
 
   /**
-   * Context key: whether the affixes lie in the shafts of A-12 but its circumfixes are missing;
+   * Plant status: whether the affixes lie in the shafts of A-12 but its circumfixes are missing;
    * also true while the magazine waits, so {@link #A12_MAGAZINE} is checked first.
    */
-  public static final String A12_EMPTY = "morphCoA12Empty";
+  public static final Attributes.Key<Boolean> A12_EMPTY = flag("morphCoA12Empty");
 
   /**
-   * Context key: whether the shafts of A-12 are filled and the circumfixes assembled, but the
+   * Plant status: whether the shafts of A-12 are filled and the circumfixes assembled, but the
    * magazine is not in A-12 yet.
    */
-  public static final String A12_MAGAZINE = "morphCoA12Magazine";
+  public static final Attributes.Key<Boolean> A12_MAGAZINE = flag("morphCoA12Magazine");
 
-  /** Context key: whether the fuse box powers the door to the corridor. */
-  public static final String POWER_OK = "morphCoPowerOk";
-
-  /** Context key: whether the hatch lock of A-12 is open. */
-  public static final String HATCH_OK = "morphCoHatchOk";
-
-  /** Context key: whether the affixes of A-12 have been cut and sorted. */
-  public static final String AFFIXES_OK = "morphCoAffixesOk";
-
-  /** Context key: whether the affixes lie in the input shafts of A-12. */
-  public static final String SHAFTS_OK = "morphCoShaftsOk";
+  /** Plant status: whether A-12 has been repaired. */
+  public static final Attributes.Key<Boolean> A12_OK = flag("morphCoA12Ok");
 
   /** Context key: part of A-12 that was used in the world; the close-up highlights it. */
   public static final String A12_PART = "morphCoA12Part";
@@ -190,11 +197,14 @@ public enum MorphCoDialogs implements DialogType {
       Attributes.Key.of("morphCoChecked", String.class);
 
   /** Shared state of the console: whether the alarm is off. */
-  public static final Attributes.Key<Boolean> ALARM_OFF =
-      Attributes.Key.of("morphCoAlarmOff", Boolean.class);
+  public static final Attributes.Key<Boolean> ALARM_OFF = flag("morphCoAlarmOff");
 
   private final String type;
   private final Function<DialogContext, Group> builder;
+
+  private static Attributes.Key<Boolean> flag(String name) {
+    return Attributes.Key.of(name, Boolean.class);
+  }
 
   MorphCoDialogs(String type, Function<DialogContext, Group> builder) {
     this.type = type;

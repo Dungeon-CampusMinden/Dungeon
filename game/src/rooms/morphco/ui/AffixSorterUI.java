@@ -25,12 +25,14 @@ import engine.input.Binding.Pad;
 import engine.input.GameInput;
 import engine.input.InputDevice;
 import engine.input.UiActions;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogInput;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.phone.Dialer;
 import java.util.ArrayList;
@@ -50,8 +52,12 @@ import rooms.morphco.util.MorphCoText;
  * holds {@link #PULL}, or A on the lever with the pad, while the lever runs down on its own and
  * lets go at the bottom; the keypad takes the keys of the engine's {@link Dialer}. The view rates
  * every input right away, the keypad with {@link MorphemeQuestions}; the server checks it again.
+ *
+ * <p>The progress comes from the plant status, see {@link MorphCoDialogs#PLANT}, so an open
+ * close-up follows every step another player takes. The typed digits and the lever stay with each
+ * player.
  */
-final class AffixSorterUI extends MorphCoConsoleUI {
+final class AffixSorterUI extends MorphCoConsoleUI implements DialogStateReceiver {
 
   /** Progress of the sorter as far as the close-up shows it, with the display's two lines. */
   private enum Progress {
@@ -152,7 +158,9 @@ final class AffixSorterUI extends MorphCoConsoleUI {
   private final Lever lever = area().addNode(new Lever());
   private final Rectangle highlight;
   private final long openedAt = TimeUtils.millis();
-  private Progress progress;
+  // The plant status as far as it has arrived; the progress follows from it.
+  private Attributes plant = Attributes.EMPTY;
+  private Progress progress = Progress.LOCKED;
   private long startedAt = -1;
   private long arrivedAt = -1;
   private boolean keyRun;
@@ -160,7 +168,6 @@ final class AffixSorterUI extends MorphCoConsoleUI {
 
   private AffixSorterUI(DialogContext context) {
     super(context, MorphCoText.text("world.titles.a12"), "", MorphCoText.text("ui.sorter.help"));
-    progress = progressOf(context);
     highlight =
         switch (context.find(MorphCoDialogs.A12_PART, String.class).orElse("")) {
           case MorphCoDialogs.A12_HATCH -> HATCH;
@@ -177,7 +184,6 @@ final class AffixSorterUI extends MorphCoConsoleUI {
     sticker
         .content()
         .add(MorphCoUI.label(MorphCoText.text("world.a12.lock-question"), 14, MorphCoUI.INK));
-    if (progress != Progress.LOCKED) openLock();
     showProgress();
     keypad.listenTo(this);
   }
@@ -193,18 +199,29 @@ final class AffixSorterUI extends MorphCoConsoleUI {
     return new AffixSorterUI(context);
   }
 
-  private static Progress progressOf(DialogContext context) {
-    if (flag(context, MorphCoDialogs.A12_OK)) return Progress.REPAIRED;
-    if (flag(context, MorphCoDialogs.A12_MAGAZINE)) return Progress.MAGAZINE;
-    if (flag(context, MorphCoDialogs.A12_EMPTY)) return Progress.EMPTY;
-    if (flag(context, MorphCoDialogs.SHAFTS_OK)) return Progress.FILLED;
-    if (flag(context, MorphCoDialogs.AFFIXES_OK)) return Progress.SORTED;
-    if (flag(context, MorphCoDialogs.HATCH_OK)) return Progress.UNLOCKED;
+  // The close-up redraws only when the progress moves on; a step this player took is shown already.
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    plant = full ? values : Attributes.builder().putAll(plant).putAll(values).build();
+    Progress next = progressOf(plant);
+    if (next == progress) return;
+    progress = next;
+    if (progress != Progress.LOCKED) openLock();
+    showProgress();
+  }
+
+  private static Progress progressOf(Attributes plant) {
+    if (flag(plant, MorphCoDialogs.A12_OK)) return Progress.REPAIRED;
+    if (flag(plant, MorphCoDialogs.A12_MAGAZINE)) return Progress.MAGAZINE;
+    if (flag(plant, MorphCoDialogs.A12_EMPTY)) return Progress.EMPTY;
+    if (flag(plant, MorphCoDialogs.SHAFTS_OK)) return Progress.FILLED;
+    if (flag(plant, MorphCoDialogs.AFFIXES_OK)) return Progress.SORTED;
+    if (flag(plant, MorphCoDialogs.HATCH_OK)) return Progress.UNLOCKED;
     return Progress.LOCKED;
   }
 
-  private static boolean flag(DialogContext context, String key) {
-    return context.find(key, Boolean.class).orElse(false);
+  private static boolean flag(Attributes plant, Attributes.Key<Boolean> key) {
+    return plant.find(key).orElse(false);
   }
 
   private static float shaftX(int index) {
