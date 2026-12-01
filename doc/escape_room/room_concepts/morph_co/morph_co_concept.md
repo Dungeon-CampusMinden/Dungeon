@@ -30,11 +30,11 @@ Nach einem Intro (Schwarzblende) brüllt die Schichtleitung gegen den Alarm an. 
 „ZU LAUT. ALARM!“ ist nicht zu verstehen. Erst muss der Lärm aufhören. Eine Stunde nach dem
 Produktionsstopp greift der automatische Totalstopp, dann bricht die Kommunikation zusammen.
 Ein Countdown oben links und die Schichtuhr im Flur zeigen die verbleibende Zeit; der PC meldet
-„Automatischer Produktionsstopp um 13:37 Uhr - Totalstopp nach 60 Minuten“. Läuft die Zeit ab,
+„Automatischer Produktionsstopp um 13:37 Uhr - Totalstopp 60 Minuten später“. Läuft die Zeit ab,
 endet die Schicht mit „Schicht gescheitert“, danach folgen Abspann und Umfrage.
 
-Das Ende bleibt offen: War es Sabotage, ein Materialfehler oder Zufall? „Das muss bis zum nächsten Abenteuer offen
-bleiben …“
+Das Ende bleibt offen: War es Sabotage, ein Materialfehler oder Zufall? „Das muss bis zum
+nächsten Abenteuer offen bleiben …“
 
 # 3. Räume
 
@@ -106,8 +106,8 @@ per Drag & Drop oder Klick in Fächer gelegt. Stämme bleiben liegen.
 - Die Schicht dauert höchstens 60 Minuten aktive Spielzeit. Der Server misst sie; ein
   fortgesetzter Spielstand läuft mit der verbleibenden Zeit weiter. Ein gescheiterter Lauf wird
   nicht als Fortsetzung angeboten.
-- Falsche Eingaben kosten nichts außer Zeit. Die Sortier-UIs zeigen sofort, wie viele Wörter noch falsch
-  liegen; der Server prüft jede Eingabe erneut und trackt sie.
+- Falsche Eingaben kosten nichts außer Zeit. Die Sortier-UIs zeigen sofort, wie viele Wörter noch
+  falsch liegen; der Server prüft jede Eingabe erneut und trackt sie.
 - Die Schichtleitung gibt jederzeit einen Hinweis zum ersten offenen Schritt. Ein begonnener
   Zweig (A-12 oder F-04) wird dabei zuerst zu Ende geführt.
 - Die Technik-Hotline am Telefon ist das Hilfesystem des Raums. Sie gibt zum selben Schritt

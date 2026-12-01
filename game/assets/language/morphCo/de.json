@@ -525,7 +525,7 @@
       "screensaver-note": "Bildschirmschoner aktiv. Klicke, um ihn zu beenden.",
       "header": "MORPH & CO. KG - PRODUKTIONSLEITSYSTEM",
       "error": "KRITISCHER SYSTEMFEHLER: MEHRFACHSTÖRUNG",
-      "stop": "Automatischer Produktionsstopp um 13:37 Uhr - Totalstopp nach 60 Minuten",
+      "stop": "Automatischer Produktionsstopp um 13:37 Uhr - Totalstopp 60 Minuten später",
       "ok-header": "ALLE ANLAGEN BEREIT - NEUSTART MÖGLICH",
       "tab-status": "[ANLAGENSTATUS]",
       "tab-log": "[FEHLERPROTOKOLL]",

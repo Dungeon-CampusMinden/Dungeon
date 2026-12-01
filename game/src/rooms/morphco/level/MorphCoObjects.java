@@ -562,9 +562,8 @@ final class MorphCoObjects {
 
   // The shift clock on the wall: an invisible spot on which the clients draw the time left until
   // the automatic total stop as a red LED display. The spot is as large as the display, so that
-  // server and clients measure
-  // the reach of its interaction from the same centre.
-  private static List<Entity> shiftClock(String name, Point position, int number) {
+  // server and clients measure the reach of its interaction from the same centre.
+  static List<Entity> shiftClock(String name, Point position, int number) {
     Entity clock =
         MorphCoProps.buildTexture(
             name, position, ART + "hotspot.png", WorldTimerSystem.displaySize(), null);

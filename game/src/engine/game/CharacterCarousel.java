@@ -40,6 +40,7 @@ final class CharacterCarousel extends Table {
   private final Label availability;
   private final ImageButton previousButton;
   private final ImageButton nextButton;
+  private final boolean showNames;
 
   private List<CharacterOptions.Option> options = List.of();
   private int selectedIndex;
@@ -47,6 +48,7 @@ final class CharacterCarousel extends Table {
 
   CharacterCarousel(Skin skin, boolean showNames) {
     super(skin);
+    this.showNames = showNames;
     characterName = label("", 28, Color.BLACK);
     characterName.setAlignment(Align.center);
     availability = label("", 18, Color.GRAY);
@@ -156,7 +158,9 @@ final class CharacterCarousel extends Table {
     }
     updatePreview(selectedPreview, selected, true, 96, 144);
 
-    characterName.setText(trans.text("characters." + key(selected.characterClass())));
+    if (showNames) {
+      characterName.setText(trans.text("characters." + key(selected.characterClass())));
+    }
     availability.setText(
         selected.selectable()
             ? ""

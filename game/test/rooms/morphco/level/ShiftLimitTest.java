@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import engine.Entity;
 import engine.Game;
+import engine.utils.Point;
 import feature.timer.WorldTimerComponent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -21,7 +23,9 @@ class ShiftLimitTest {
   void aContinuedRunKeepsOnlyTheRestOfTheHour() {
     Game.playClock().restore(20 * 60_000);
 
-    assertEquals(40 * 60_000, new WorldTimerComponent(0, MorphCo.TIME_LIMIT_SECONDS).remainingMs());
+    Entity clock = MorphCoObjects.shiftClock("shift-clock", new Point(0, 0), 0).getFirst();
+
+    assertEquals(40 * 60_000, clock.fetch(WorldTimerComponent.class).orElseThrow().remainingMs());
     assertFalse(MorphCoLevel.shiftOver());
   }
 

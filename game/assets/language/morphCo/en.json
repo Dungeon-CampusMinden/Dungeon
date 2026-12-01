@@ -8,7 +8,7 @@
     "intro": {
       "page1": "For centuries, the famous word factory of Morph & Co. KG has been producing every single German word. Normally everything runs automatically: morphemes are delivered, word-formation affixes are attached, inflectional endings are mounted at the very end, and compounds are assembled.",
       "page2": "This morning, however, something went wrong: some of the machines have gone haywire and are producing nonsense or have stopped working altogether. Prefixes end up on the wrong words, and inflectional endings get mixed up beyond recognition.",
-      "page3": "Quality control stopped production immediately, but without new words and word forms, communication chaos is just around the corner! And the clock is ticking: one hour after the stop, the automatic total stop kicks in. After that, nothing works any more and communication collapses for good.",
+      "page3": "Quality control stopped production immediately, but without new words and word forms, communication chaos is just around the corner! And the clock is ticking: one hour after the stop, the automatic total stop kicks in. After that, nothing works anymore and communication collapses for good.",
       "page4": "You have one hour. Help get production running again!"
     },
     "story": {
@@ -525,7 +525,7 @@
       "screensaver-note": "Screensaver active. Click to exit.",
       "header": "MORPH & CO. KG - PRODUCTION CONTROL SYSTEM",
       "error": "CRITICAL SYSTEM ERROR: MULTIPLE FAILURES",
-      "stop": "Automatic production stop at 1:37 pm - total stop after 60 minutes",
+      "stop": "Automatic production stop at 1:37 pm - total stop 60 minutes later",
       "ok-header": "ALL UNITS READY - RESTART POSSIBLE",
       "tab-status": "[UNIT STATUS]",
       "tab-log": "[ERROR LOG]",
@@ -565,7 +565,7 @@
     },
     "failure": {
       "stop": "A long beep sounds through the hall. The display reads: AUTOMATIC TOTAL STOP. One machine after another falls silent.",
-      "final": "Without new words, communication collapses. Nobody understands anybody any more, and the orders of Morph & Co. KG stay where they are. Maybe the next shift will be luckier ...",
+      "final": "Without new words, communication collapses. Nobody understands anybody anymore, and the orders of Morph & Co. KG stay where they are. Maybe the next shift will be luckier ...",
       "title": "Shift failed"
     },
     "hud": {
