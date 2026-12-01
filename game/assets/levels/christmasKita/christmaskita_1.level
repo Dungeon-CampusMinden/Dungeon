@@ -1,0 +1,2762 @@
+{
+  "version": 5,
+  "design": "DEFAULT",
+  "layout": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWDWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFDFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWWWWWWWWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFDFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWWWDWWWWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFDFFFFFFDFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WWWWWWDWWWWWWWWWDWWWWWDWWWWWWWWWWWWWWDWWWWWWWWWWDWWWWWWWWW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFDFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ],
+  "startTiles": [
+    {
+      "x": 22.0,
+      "y": 2.0
+    }
+  ],
+  "namedPoints": {},
+  "decorations": [
+    {
+      "type": "TreeMedium",
+      "position": {
+        "x": 24.5,
+        "y": 16.5
+      }
+    },
+    {
+      "type": "TableLong",
+      "position": {
+        "x": 28.5,
+        "y": 12.5
+      }
+    },
+    {
+      "type": "ChairRed",
+      "position": {
+        "x": 27.5,
+        "y": 13.0
+      }
+    },
+    {
+      "type": "ChairBlue",
+      "position": {
+        "x": 31.0,
+        "y": 13.0
+      }
+    },
+    {
+      "type": "TableShort",
+      "position": {
+        "x": 32.0,
+        "y": 13.2
+      }
+    },
+    {
+      "type": "PottedTree",
+      "position": {
+        "x": 14.5,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "PottedTree",
+      "position": {
+        "x": 33.5,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "Clock",
+      "position": {
+        "x": 20.0,
+        "y": 21.2
+      }
+    },
+    {
+      "type": "BookShelf",
+      "position": {
+        "x": 54.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "CoffeeMaker",
+      "position": {
+        "x": 46.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "TableShort",
+      "position": {
+        "x": 46.0,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "ChairYellow",
+      "position": {
+        "x": 45.0,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "ChairGreen",
+      "position": {
+        "x": 48.0,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "Plant",
+      "position": {
+        "x": 56.0,
+        "y": 12.0
+      }
+    },
+    {
+      "type": "Desk",
+      "position": {
+        "x": 27.0,
+        "y": 2.0
+      }
+    },
+    {
+      "type": "Chair",
+      "position": {
+        "x": 28.0,
+        "y": 3.0
+      }
+    },
+    {
+      "type": "Cabinet",
+      "position": {
+        "x": 32.0,
+        "y": 2.0
+      }
+    },
+    {
+      "type": "BookshelfLarge",
+      "position": {
+        "x": 35.0,
+        "y": 7.0
+      }
+    },
+    {
+      "type": "TableShort",
+      "position": {
+        "x": 4.0,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "ChairRed",
+      "position": {
+        "x": 3.5,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "ChairBlue",
+      "position": {
+        "x": 5.5,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "TreeBig",
+      "position": {
+        "x": 3.0,
+        "y": 26.0
+      }
+    },
+    {
+      "type": "TreeBig",
+      "position": {
+        "x": 50.0,
+        "y": 26.0
+      }
+    },
+    {
+      "type": "TreeMedium",
+      "position": {
+        "x": 8.0,
+        "y": 28.0
+      }
+    },
+    {
+      "type": "TreeSmall",
+      "position": {
+        "x": 42.0,
+        "y": 28.0
+      }
+    },
+    {
+      "type": "Bush1",
+      "position": {
+        "x": 15.0,
+        "y": 24.0
+      }
+    },
+    {
+      "type": "Bush2",
+      "position": {
+        "x": 38.0,
+        "y": 24.0
+      }
+    },
+    {
+      "type": "StumpSmall",
+      "position": {
+        "x": 22.0,
+        "y": 28.0
+      }
+    },
+    {
+      "type": "Painting3",
+      "position": {
+        "x": 9.0,
+        "y": 21.2
+      }
+    },
+    {
+      "type": "ChairWhite",
+      "position": {
+        "x": 47.0,
+        "y": 4.0
+      }
+    },
+    {
+      "type": "ChairWhite",
+      "position": {
+        "x": 48.5,
+        "y": 4.0
+      }
+    }
+  ],
+  "prefabGroups": [
+    "spiel",
+    "eingang",
+    "piazza",
+    "gruppenraum1",
+    "theater",
+    "gruppenraum2",
+    "bauraum",
+    "stauraum",
+    "service",
+    "garten",
+    "logik",
+    "finale"
+  ],
+  "prefabs": [
+    {
+      "name": "intro",
+      "type": "intro-text",
+      "group": "spiel",
+      "properties": {
+        "page-count": 3,
+        "page-1": "Kita Sternschnuppe, 23. Dezember.\nHeute Abend ist die große Weihnachtsfeier.",
+        "page-2": "Du bist Spielexpertin. Frau Tannberg, die Kita-Leiterin, hat dich eingeladen: Du sollst dir die Spielbereiche der Kita ansehen und Ideen mitbringen, wie sie noch vielfältiger werden.",
+        "page-3": "Doch jemand war schneller als du ...",
+        "font-size": 32
+      }
+    },
+    {
+      "name": "design-garten",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 1.0,
+            "y": 23.0
+          },
+          "topRight": {
+            "x": 56.0,
+            "y": 30.0
+          }
+        },
+        "designLabel": "ICE"
+      }
+    },
+    {
+      "name": "char-wizard",
+      "type": "available-character",
+      "group": "spiel",
+      "properties": {
+        "characterClass": "WIZARD",
+        "maxCount": 1
+      }
+    },
+    {
+      "name": "char-hunter",
+      "type": "available-character",
+      "group": "spiel",
+      "properties": {
+        "characterClass": "HUNTER",
+        "maxCount": 1
+      }
+    },
+    {
+      "name": "tannberg",
+      "type": "npc",
+      "group": "eingang",
+      "properties": {
+        "position": {
+          "x": 21.0,
+          "y": 6.0
+        },
+        "character": "Wizard",
+        "mode": "Dialog",
+        "view-direction": "Right",
+        "face-interactor": true,
+        "translate": false,
+        "dialog-count": 3,
+        "dialog-1": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Wie gut, dass Sie da sind! Hier ist alles verrammelt: die Gruppenräume, der Garten - und das Sofa auf der Piazza ist voller Geschenkpapier![p]Das war bestimmt Fridolin, unser Kita-Wichtel. An seiner Wichteltür auf der Piazza hängt ein Brief.",
+        "dialog-2": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Fridolin versteckt gern Dinge: im Adventskalender, unter dem Baum, in Schränken ... Schauen Sie überall nach!",
+        "dialog-3": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Ich backe im Büro Plätzchen für heute Abend. Viel Erfolg!"
+      }
+    },
+    {
+      "name": "wichteltuer",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 21.0,
+          "y": 20.0
+        },
+        "deco": "Stickies",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wichteltuer-text",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hallo, Spielexpertin! Ich bin Fridolin, der Kita-Wichtel.[p]Die Großen hier reden nur noch über Förderpläne und Lernziele. Ich glaube, sie haben vergessen, WARUM Kinder spielen![p]Darum habe ich alles abgesperrt. Die Weihnachtsfeier gibt es erst zurück, wenn du mir zeigst, dass du das Spiel wirklich verstehst.[p]Drei Räume sind verschlossen, jeder steht für eine Funktion des Spiels. Vier Sachen habe ich versteckt, die gehören in die richtigen Spielbereiche. Und die Kinder brauchen dich auch![p]Wenn alles geschafft ist und der Baum leuchtet, darfst du auf mein Sofa. Dort warten meine Reime. Hihi!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wichteltuer",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fotowand",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 14.0,
+          "y": 18.0
+        },
+        "deco": "Painting1",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "fotowand-text",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "Die Ausstellungsfläche vor Gruppenraum I. Neben der Tür hängt ein leerer Bilderrahmen. Darüber steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Die Fotos hab ich mir ausgeliehen. Wo sie sind? Hinter ein paar kleinen Türchen!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "fotowand",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "foto-natur",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Foto: Naturmaterial",
+        "description": "Beschriftung: \"Kinder bauen mit Naturmaterialien ohne vorgegebenes Ziel\"",
+        "icon": "items/rpg/item_paper.png",
+        "image": "images/random_nothing.png"
+      }
+    },
+    {
+      "name": "foto-origami",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Foto: Origami-Boot",
+        "description": "Beschriftung: \"Kinder falten nach Bastelvorlage ein Origami-Boot\"",
+        "icon": "items/rpg/item_paper.png",
+        "image": "images/random_nothing.png"
+      }
+    },
+    {
+      "name": "foto-brettspiel",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Foto: Brettspiel",
+        "description": "Beschriftung: \"Kinder würfeln reihum bei einem Brettspiel\"",
+        "icon": "items/rpg/item_paper.png",
+        "image": "images/random_nothing.png"
+      }
+    },
+    {
+      "name": "murmeln",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Murmeln",
+        "description": "Ein Säckchen bunter Murmeln. Wohin die wohl rollen wollen?",
+        "icon": "items/rpg/item_pearl.png",
+        "image": "items/rpg/item_pearl.png"
+      }
+    },
+    {
+      "name": "huete",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Hüte",
+        "description": "Krone, Zylinder und Zauberhut - zum Verkleiden.",
+        "icon": "items/rpg/armor_helmet_crusty.png",
+        "image": "items/rpg/armor_helmet_crusty.png"
+      }
+    },
+    {
+      "name": "wuerfel",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Würfel",
+        "description": "Zwei Holzwürfel. Ohne Spielregeln sind es nur Klötzchen.",
+        "icon": "items/rpg/item_gem_quartz.png",
+        "image": "items/rpg/item_gem_quartz.png"
+      }
+    },
+    {
+      "name": "kartons",
+      "type": "kita-item",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 40.0,
+          "y": 19.0
+        },
+        "name": "Leere Kartons",
+        "description": "Schachteln in allen Größen. Daraus lässt sich alles bauen!",
+        "icon": "items/rpg/item_sack.png",
+        "image": "items/rpg/item_sack.png"
+      }
+    },
+    {
+      "name": "adventskalender",
+      "type": "advent-calendar",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 17.0,
+          "y": 20.0
+        },
+        "deco": "Board",
+        "reward-count": 5,
+        "reward-1-door": 5,
+        "reward-text-1": "Ein Foto! Kinder falten ein Origami-Boot.",
+        "reward-2-door": 9,
+        "reward-text-2": "Ein Foto! Kinder bauen mit Ästen und Zapfen.",
+        "reward-3-door": 14,
+        "reward-text-3": "Ein Foto! Kinder würfeln bei einem Brettspiel.",
+        "reward-4-door": 17,
+        "reward-text-4": "Ein zerrissenes Bildstück!",
+        "reward-5-door": 21,
+        "reward-text-5": "Noch ein Bildstück!",
+        "last-locked": true,
+        "last-locked-text": "Türchen 24 klemmt. Fridolin hat \"Erst ganz am Schluss!\" draufgekritzelt.",
+        "last-text": "Ein goldener Schlüssel und ein Zettel: \"Mein Sofa ist frei. Setz dich! - F.\""
+      },
+      "inputs": {
+        "reward-1": [
+          {
+            "source": "foto-origami",
+            "port": "item"
+          }
+        ],
+        "reward-2": [
+          {
+            "source": "foto-natur",
+            "port": "item"
+          }
+        ],
+        "reward-3": [
+          {
+            "source": "foto-brettspiel",
+            "port": "item"
+          }
+        ],
+        "reward-4": [
+          {
+            "source": "bildpuzzle",
+            "port": "piece-3"
+          }
+        ],
+        "reward-5": [
+          {
+            "source": "bildpuzzle",
+            "port": "piece-4"
+          }
+        ],
+        "unlock-last": [
+          {
+            "source": "finale-tuerchen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "geschenk-murmeln",
+      "type": "gift",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 23.0,
+          "y": 15.0
+        },
+        "deco": "FolderRed",
+        "papers": 14,
+        "tag": "Ich klackere, rolle und sause bergab - wo es hoch und runter geht, halt ich alle auf Trab!"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "murmeln",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "geschenk-huete",
+      "type": "gift",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 25.0,
+          "y": 15.0
+        },
+        "deco": "FolderGreen",
+        "papers": 16,
+        "tag": "Wer mich trägt, ist König, Zauberin oder Pirat - ganz wie es gefällt."
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "huete",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "geschenk-bildstueck",
+      "type": "gift",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 27.0,
+          "y": 15.0
+        },
+        "deco": "FolderBlue",
+        "papers": 18,
+        "tag": "Für die Kinder draußen. Zusammen ist man weniger allein!"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "bildpuzzle",
+            "port": "piece-5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "memory",
+      "type": "memory",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 17.0,
+          "y": 13.0
+        },
+        "deco": "TableShort",
+        "pairs": 6,
+        "solved-text": "Alle Paare gefunden! Unter der letzten Karte lagen zwei Würfel."
+      },
+      "inputs": {
+        "prize": [
+          {
+            "source": "wuerfel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "spieletisch-schild",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 19.0,
+          "y": 13.0
+        },
+        "deco": "SheetWritten2",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "spieletisch-schild-text",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "Ein Schild am Spieletisch: \"Weihnachts-Memory - wer alle Paare findet, gewinnt!\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "spieletisch-schild",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baumlicht-1",
+      "type": "torch",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 23.0,
+          "y": 18.0
+        },
+        "on": false,
+        "toggleable": "Not toggleable",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "inputs": {
+        "light": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baumlicht-2",
+      "type": "torch",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 27.0,
+          "y": 18.0
+        },
+        "on": false,
+        "toggleable": "Not toggleable",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "inputs": {
+        "light": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-remmidemmi-1",
+      "type": "npc",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 28.0,
+          "y": 14.0
+        },
+        "character": "Villager",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-remmidemmi-2",
+      "type": "npc",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 30.0,
+          "y": 14.0
+        },
+        "character": "Rogue",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-remmidemmi-3",
+      "type": "npc",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 32.0,
+          "y": 12.0
+        },
+        "character": "Villager",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "sofa",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 30.0,
+          "y": 19.0
+        },
+        "deco": "CouchOrange",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "sofa-check",
+      "type": "flag-switch",
+      "group": "piazza",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "fertig",
+        "flag-2": "sofa-bereit"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "sofa",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sofa-noch-nicht",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "Das Sofa ist unter Bergen von Geschenkpapier begraben.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Nix da! Erst wenn alle drei Räume offen sind, die vier Spielsachen an ihrem Platz liegen, die Kinder zufrieden spielen und der Baum leuchtet!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "sofa-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sofa-fertig",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "Ein gemütliches Sofa. Frohe Weihnachten!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "sofa-check",
+            "port": "flag-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen",
+      "type": "item-receptacle",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 14.0,
+          "y": 16.0
+        },
+        "deco": "Painting2",
+        "title": "Bilderrahmen an der Tür",
+        "consume": true
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "foto-natur",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-richtig",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "Das Foto passt in den Rahmen: Kinder bauen mit Naturmaterialien - ohne Ziel, ohne Vorlage. Genau das ist freies, zweckfreies Spiel: Freiheit und Selbstentfaltung.[p]Klick! Die Tür zu Gruppenraum I springt auf.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "bilderrahmen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-falsch",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "Das passt nicht in den Rahmen. Origami nach Bastelvorlage oder Würfeln nach Spielregeln: Da geben Vorlage oder Regeln das Ziel vor.[p]Gesucht ist Spiel, bei dem Kinder ganz frei und ohne Zweck entscheiden, was sie tun.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "bilderrahmen",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-flag",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "gr1-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "bilderrahmen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuer-gr1",
+      "type": "door-control",
+      "group": "gruppenraum1",
+      "properties": {
+        "doorPosition": {
+          "x": 13.0,
+          "y": 15.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "bilderrahmen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buecherregal",
+      "type": "bookshelf",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 2.0,
+          "y": 20.0
+        },
+        "deco": "BookShelf",
+        "books": 6,
+        "title-1": "Die kleine Raupe Nimmersatt",
+        "text-1": "Am Montag fraß sie sich durch einen Apfel. Aber satt war sie noch immer nicht ...",
+        "title-2": "Wo ist Fridolin?",
+        "text-2": "Ein Wimmelbuch. Auf jeder Seite versteckt sich ein Wichtel. Auf der letzten Seite steht: \"Ich bin nicht im Buch. Ich bin hinter dir!\"",
+        "title-3": "Bastelideen für den Advent",
+        "text-3": "Seite 12: Sterne aus Butterbrotpapier. Seite 13: Origami-Boot nach Vorlage. Jemand hat \"Langweilig!\" an den Rand gekritzelt.",
+        "title-4": "Ein uraltes Buch",
+        "text-4": "Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat. Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum steht über dieser Tür: Lernen mit Freude.",
+        "title-5": "Förderplan Dezember",
+        "text-5": "Tabellen, Kästchen, Lernziele. Fridolin hat ein trauriges Gesicht daneben gemalt.",
+        "title-6": "Weihnachtslieder für Kinder",
+        "text-6": "Lasst uns froh und munter sein und uns recht von Herzen freun ..."
+      }
+    },
+    {
+      "name": "altes-buch-hinweis",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Psst! Ein Satz über einer Tür ... Irgendwo will ein Computer genau so ein Passwort haben.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "buecherregal",
+            "port": "read-4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kuschelecke",
+      "type": "deco-interaction",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 2.0,
+          "y": 12.0
+        },
+        "deco": "CouchBlue",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "kuschelecke-text",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "Die Kuschelecke. Zwischen den Kissen liegen Kastanien, Bänder und ein Tannenzapfen-Igel. Hier hat niemand eine Aufgabe gestellt, und trotzdem ist etwas entstanden.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kuschelecke",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-gr1",
+      "type": "deco-interaction",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 10.0,
+          "y": 19.0
+        },
+        "deco": "SheetWritten1",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-gr1-text",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "Ein Wunschzettel vom Brettspieltisch:[p]\"Wir spielen so gern Mensch-ärgere-dich-nicht! Aber jemand hat unsere Würfel geklaut. - Yusuf\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-gr1",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch",
+      "type": "item-receptacle",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 7.0,
+          "y": 15.0
+        },
+        "deco": "TableShort",
+        "title": "Brettspieltisch",
+        "consume": true
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "wuerfel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-richtig",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "Die Würfel liegen jetzt beim Brettspiel. Regelspiel: Kinder halten sich an gemeinsame Regeln, warten, bis sie dran sind, gewinnen und verlieren.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "brettspieltisch",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-falsch",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "Das gehört nicht auf den Brettspieltisch. Hier wird nach Regeln gespielt - was braucht man dafür?",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "brettspieltisch",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-flag",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "wuerfel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "brettspieltisch",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buehne",
+      "type": "deco-interaction",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 2.0,
+          "y": 7.0
+        },
+        "deco": "ThinWallHorizontal",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "buehne-text",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "Die Bühne. Ein Vorhang aus roten Tüchern, ein Stern aus Pappe. Hier wird jeden Tag ein anderes Stück gespielt.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "buehne",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange",
+      "type": "item-receptacle",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 10.0,
+          "y": 7.0
+        },
+        "deco": "LabLocker",
+        "title": "Kleiderstange",
+        "consume": true
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "huete",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-richtig",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "Die Hüte hängen an der Kleiderstange. Fantasie- und Rollenspiel: Mit Verkleidung schlüpfen Kinder in andere Rollen und tun so, als ob.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kleiderstange",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-falsch",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "Das passt nicht an die Kleiderstange. Hier verkleiden sich Kinder und spielen Theater - was fehlt noch?",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kleiderstange",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-flag",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "huete",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "kleiderstange",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-theater",
+      "type": "deco-interaction",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 11.0,
+          "y": 4.0
+        },
+        "deco": "SheetWritten1",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-theater-text",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "Ein Wunschzettel der Theatergruppe:[p]\"Wir wollen Könige, Zauberinnen und Piraten sein! Uns fehlt nur noch etwas für den Kopf.\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-theater",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-zauberschule-1",
+      "type": "npc",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 4.0,
+          "y": 5.0
+        },
+        "character": "Villager",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-zauberschule-2",
+      "type": "npc",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 5.0,
+          "y": 6.0
+        },
+        "character": "Rogue",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-zauberschule-3",
+      "type": "npc",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 6.0,
+          "y": 4.0
+        },
+        "character": "Villager",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-zauberschule-4",
+      "type": "npc",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 9.0,
+          "y": 4.0
+        },
+        "character": "Rogue",
+        "mode": "Advanced",
+        "view-direction": "Left",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "tuercomputer",
+      "type": "text-keypad",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 40.0,
+          "y": 11.0
+        },
+        "acceptedAnswers": "Lernen mit Freude|Lernenmitfreude",
+        "clearOnWrong": true
+      }
+    },
+    {
+      "name": "tuercomputer-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 39.0,
+          "y": 13.0
+        },
+        "deco": "Stickies",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "tuercomputer-schild-text",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Ein Zettel am Türcomputer: \"Gruppenraum II - bitte einloggen. Das Passwort steht über dieser Tür.\"[p]Über der Tür hängt allerdings nur Lametta.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tuercomputer-schild",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuer-gr2",
+      "type": "door-control",
+      "group": "gruppenraum2",
+      "properties": {
+        "doorPosition": {
+          "x": 42.0,
+          "y": 12.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "tuercomputer",
+            "port": "correct-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuercomputer-richtig",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Zugang gewährt. Lernen mit Freude: Im Spiel lernen Kinder, ganz ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tuercomputer",
+            "port": "correct-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuercomputer-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "gr2-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "tuercomputer",
+            "port": "correct-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste",
+      "type": "item-receptacle",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 52.0,
+          "y": 15.0
+        },
+        "deco": "StampingTable",
+        "title": "Podeste in verschiedenen Höhen",
+        "consume": true
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "murmeln",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste-richtig",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Die Murmeln rollen über die Podeste, hoch und runter, immer wieder. Funktionsspiel: Kinder erproben ihren Körper und die Dinge - aus Freude an Bewegung und Wirkung.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "podeste",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste-falsch",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Das gehört nicht auf die Podeste. Hier wird geklettert, gerollt und ausprobiert - was rollt hier gern?",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "podeste",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "murmeln",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "podeste",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-gr2",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 50.0,
+          "y": 19.0
+        },
+        "deco": "SheetWritten1",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-gr2-text",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Ein Wunschzettel:[p]\"Auf unseren Podesten kann man klettern und Sachen runterrollen lassen. Wir hätten gern etwas, das richtig schön klackert!\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-gr2",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kueche",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 44.0,
+          "y": 20.0
+        },
+        "deco": "Sink",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "kueche-text",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Die kleine Küche. Es riecht nach Zimt. Auf einem Teller liegt ein angebissener Lebkuchen - mit winzigen Zahnabdrücken.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kueche",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen",
+      "type": "item-receptacle",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 54.0,
+          "y": 7.0
+        },
+        "deco": "Cabinet",
+        "title": "Boxen mit Stöckchen und Tannenzapfen",
+        "consume": true
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "kartons",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen-richtig",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "Die Kartons kommen zu den Stöckchen und Tannenzapfen. Konstruktionsspiel: Kinder bauen, gestalten und erschaffen etwas Neues.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "boxen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen-falsch",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "Das passt nicht in die Bauecke. Hier wird gebaut und konstruiert - womit geht das besonders gut?",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "boxen",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen-flag",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "kartons",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "boxen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-bauraum",
+      "type": "deco-interaction",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 52.0,
+          "y": 8.0
+        },
+        "deco": "SheetWritten1",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-bauraum-text",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "Ein Wunschzettel der Bauecke:[p]\"Stöckchen und Tannenzapfen haben wir genug. Wir brauchen noch etwas Großes zum Bauen - am besten leer!\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-bauraum",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lego-tisch",
+      "type": "deco-interaction",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 46.0,
+          "y": 3.0
+        },
+        "deco": "TableLong",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "lego-tisch-text",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "Der Lego-Tisch. Zwei halbfertige Fahrzeuge, eine Kiste mit sortierten Steinen.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "lego-tisch",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-lego-1",
+      "type": "npc",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 45.0,
+          "y": 5.0
+        },
+        "character": "Villager",
+        "mode": "Advanced",
+        "view-direction": "Right",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-lego-2",
+      "type": "npc",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 49.0,
+          "y": 5.0
+        },
+        "character": "Rogue",
+        "mode": "Advanced",
+        "view-direction": "Left",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "lichterkette",
+      "type": "cables",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 37.0,
+          "y": 20.0
+        },
+        "deco": "Cabinet",
+        "title": "Lichterkette",
+        "help": "Steck jeden Stecker in die passende Buchse!",
+        "shuffle": true,
+        "stays-solved": true,
+        "cable-count": 3,
+        "cable-1": "Sternenlicht",
+        "cable-2": "Kugelkette",
+        "cable-3": "Lichterschlauch"
+      }
+    },
+    {
+      "name": "lichterkette-fertig",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "Die Lichterkette funktioniert wieder! Draußen auf der Piazza leuchtet der Weihnachtsbaum.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterkette-flag",
+      "type": "flag-set",
+      "group": "stauraum",
+      "properties": {
+        "flag": "lichterkette",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wc2-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 40.0,
+          "y": 16.0
+        },
+        "deco": "Stickies",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wc2-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Auch Wichtel müssen mal. Bitte nicht stören!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wc2-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wc1-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 15.0,
+          "y": 7.0
+        },
+        "deco": "Sink",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wc1-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "Ein Waschbecken auf Kinderhöhe. Daneben ein Zettel: \"Hände waschen nicht vergessen! - Fridolin, der Wichtel mit den saubersten Händen\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wc1-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buero-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 26.0,
+          "y": 5.0
+        },
+        "deco": "Desk",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "buero-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "Frau Tannbergs Schreibtisch. Ein Stapel Förderpläne, darauf ein Zettel:[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]In deinem Schrank hab ich was Hübsches gefunden. Das gehört eigentlich nach draußen.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "buero-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "papierkorb",
+      "type": "trash-minigame",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 34.0,
+          "y": 3.0
+        },
+        "deco": "TrashCanRed",
+        "paper-count": 30,
+        "reward": "Linked Item"
+      },
+      "inputs": {
+        "reward-item": [
+          {
+            "source": "bildpuzzle",
+            "port": "piece-6"
+          }
+        ]
+      }
+    },
+    {
+      "name": "archiv-regal",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 32.0,
+          "y": 7.0
+        },
+        "deco": "BookshelfLarge",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "archiv-regal-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "Ordner voller Lernziel-Tabellen. Fridolin hat die Hälfte davon in den Papierkorb geworfen.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "archiv-regal",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bildpuzzle",
+      "type": "image-puzzle",
+      "group": "garten",
+      "properties": {
+        "image": "images/lasthour.png",
+        "pieceItemName": "Bildstück",
+        "pieceItemDescription": "Ein Stück eines Fotos. Benutze es, um es mit anderen Stücken zusammenzusetzen.",
+        "hintItemName": "Foto: Hüttenbau",
+        "hintItemDescription": "Kinder bauen gemeinsam eine Hütte aus Ästen. Jeder hilft mit.",
+        "settings": {
+          "pieceCount": 6,
+          "seed": 2312,
+          "pieces": [
+            {
+              "position": {
+                "x": 29.0,
+                "y": 7.0
+              },
+              "destination": "deco-inventory",
+              "deco": "Cabinet"
+            },
+            {
+              "position": {
+                "x": 2.0,
+                "y": 2.0
+              },
+              "destination": "deco-inventory",
+              "deco": "Cabinet"
+            },
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "destination": "world-item",
+              "deco": "BookshelfLarge"
+            },
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "destination": "world-item",
+              "deco": "BookshelfLarge"
+            },
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "destination": "world-item",
+              "deco": "BookshelfLarge"
+            },
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "destination": "world-item",
+              "deco": "BookshelfLarge"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pinnwand",
+      "type": "item-receptacle",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 26.0,
+          "y": 20.0
+        },
+        "deco": "Board",
+        "title": "Pinnwand an der Gartentür",
+        "consume": true
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "bildpuzzle",
+            "port": "completion-item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pinnwand-richtig",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "Das Foto hängt an der Pinnwand: Kinder bauen gemeinsam eine Hütte. Interaktion und Integration: Im Spiel kommen Kinder zusammen, handeln aus, helfen sich und gehören dazu.[p]Die Gartentür geht auf!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "pinnwand",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pinnwand-falsch",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "Das gehört nicht an die Pinnwand. Hier fehlt ein Foto von Kindern, die draußen zusammen spielen.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "pinnwand",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pinnwand-flag",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "garten-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "pinnwand",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuer-garten",
+      "type": "door-control",
+      "group": "garten",
+      "properties": {
+        "doorPosition": {
+          "x": 24.0,
+          "y": 22.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "pinnwand",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sandkasten",
+      "type": "deco-interaction",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 20.0,
+          "y": 26.0
+        },
+        "deco": "LogBig",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "sandkasten-text",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "Der Sandkasten, heute unter einer Schneedecke. Jemand hat eine Burg aus Schnee gebaut.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "sandkasten",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-fangen-1",
+      "type": "npc",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 28.0,
+          "y": 27.0
+        },
+        "character": "Villager",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-fangen-2",
+      "type": "npc",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 31.0,
+          "y": 25.0
+        },
+        "character": "Rogue",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-fangen-3",
+      "type": "npc",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 33.0,
+          "y": 27.0
+        },
+        "character": "Villager",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-fangen-4",
+      "type": "npc",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 25.0,
+          "y": 24.0
+        },
+        "character": "Rogue",
+        "mode": "Advanced",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "szene-lego",
+      "type": "play-scene",
+      "group": "bauraum",
+      "properties": {
+        "scene": "Ole und Finn sitzen am Lego-Tisch in der Konstruktionsecke, jeder vertieft in sein eigenes Fahrzeug. Zwischen den beiden liegt eine Kiste mit sortierten Bausteinen - doch der letzte blaue 2x4-Baustein liegt genau in der Mitte.[p]Als beide gleichzeitig danach greifen, ist Finn eine Sekunde schneller und hält ihn fest umklammert. Oles Gesicht verzieht sich, er zieht am anderen Ende des Steins.[p]\"Der ist meiner!\", ruft er, die Stimme kippt ins Weinerliche. Die anderen Kinder am Tisch schauen auf, ihr eigenes Bauen gerät kurz ins Stocken.",
+        "question": "Wie reagiert die pädagogische Fachkraft am besten?",
+        "option-count": 4,
+        "correct": 1,
+        "solved-text": "\"Wir haben den blauen Stein in die Mitte gebaut - als Brücke zwischen unseren Autos!\"",
+        "option-1": "Sie schlägt vor, dass beide gemeinsam überlegen, wie sie den Stein nutzen.",
+        "feedback-1": "Richtig! Konflikte im Spiel bieten Kindern die Chance, selbst Aushandlungsprozesse zu erleben und Kompromisse zu finden.",
+        "option-2": "Sie entscheidet, wer den Stein bekommt.",
+        "feedback-2": "Dann ist der Streit zwar vorbei - aber Ole und Finn lernen nicht, selbst eine Lösung auszuhandeln.",
+        "option-3": "Sie nimmt den Stein weg, damit keiner ihn hat.",
+        "feedback-3": "Wegnehmen beendet den Streit, aber beide verlieren. Und die Chance auf einen Kompromiss ist auch weg.",
+        "option-4": "Sie lenkt beide auf ein anderes Spiel um.",
+        "feedback-4": "Ablenken vertagt den Konflikt nur. Dabei steckt im Streit eine echte Lernchance."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-lego-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-lego-2",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-lego-flag",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "szene-lego",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-lego",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule",
+      "type": "play-scene",
+      "group": "theater",
+      "properties": {
+        "scene": "Im Rollenspielbereich ist gerade eine \"Zauberschule\" in vollem Gange: Elin, Noah und Pia schwingen imaginäre Zauberstäbe, rufen sich Sprüche zu, lachen.[p]Am Rand, direkt vor der Kleiderstange, steht Mira. Sie greift nach einem der Umhänge, zögert, hängt ihn zurück. Wieder greift sie danach.[p]Ihr Blick wandert immer wieder zu den anderen, aber sie sagt nichts, tritt nicht näher. Die drei sind so in ihr Spiel vertieft, dass sie Mira gar nicht bemerken.",
+        "question": "Wie reagiert die pädagogische Fachkraft am besten?",
+        "option-count": 4,
+        "correct": 3,
+        "solved-text": "Mira trägt jetzt einen Umhang. \"Ich bin die neue Zauberschülerin! Simsalabim!\"",
+        "option-1": "Sie sagt Mira, sie solle warten, bis die anderen fertig sind.",
+        "feedback-1": "Warten lässt Mira allein am Rand stehen - und so ein Spiel kann noch lange dauern.",
+        "option-2": "Sie weist Mira selbst eine feste Rolle zu.",
+        "feedback-2": "Eine von außen zugewiesene Rolle wirkt aufgesetzt. Die Kinder steuern ihr Spiel lieber selbst.",
+        "option-3": "Sie schlägt Elin vor, Mira eine Rolle im Spiel anzubieten.",
+        "feedback-3": "Richtig! Kinder geben sich im Rollenspiel oft gegenseitig Regieanweisungen - das lässt sich nutzen, um neue Mitspieler:innen einzubinden.",
+        "option-4": "Sie unterbricht das Spiel, um alle neu einzuteilen.",
+        "feedback-4": "Unterbrechen reißt alle aus ihrem Spiel. Das Spiel gehört den Kindern."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-zauberschule-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-zauberschule-2",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-zauberschule-3",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-zauberschule-4",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule-flag",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "szene-zauberschule",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-zauberschule",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi",
+      "type": "play-scene",
+      "group": "piazza",
+      "properties": {
+        "scene": "An dem runden Tisch auf der Piazza würfeln Yusuf, Ben und Lotta bei \"Mensch ärgere dich nicht\". Bei jedem Wurf wird es lauter: Jubel, wenn jemand rausschmeißt, lautes Stöhnen bei Pech.[p]Direkt daneben sitzen Amelie und Theo über einem filigranen Bauwerk aus Zapfen und Stöckchen.[p]Der Nachbartisch wackelt mit, als Ben in seiner Begeisterung aufspringt - ein Turm aus Zapfen kippt um. \"Jetzt ist alles kaputt!\", ruft Theo. Amelie starrt auf die umgefallenen Zapfen, die Unterlippe zittert leicht.",
+        "question": "Wie reagiert die pädagogische Fachkraft am besten?",
+        "option-count": 4,
+        "correct": 2,
+        "solved-text": "Am Nebentisch steht wieder ein Turm aus Zapfen. Vom anderen Ende der Piazza hört man: \"Raus bist du!\"",
+        "option-1": "Sie verbietet der lauten Gruppe das Spiel.",
+        "feedback-1": "Ein Verbot nimmt der Gruppe ihr Spiel weg. Lautes Regelspiel ist nicht falsch - nur am falschen Ort.",
+        "option-2": "Sie bittet die Gruppe mit dem Regelspiel, an einem anderen Platz weiterzuspielen.",
+        "feedback-2": "Richtig! Unterschiedliche Spielformen brauchen oft unterschiedliche Räume oder Bereiche, um nebeneinander gut zu funktionieren.",
+        "option-3": "Sie unternimmt nichts, beide spielen ja nur.",
+        "feedback-3": "Beide spielen, ja. Aber so stören sie sich gegenseitig, und Amelie und Theo verlieren ihr Bauwerk.",
+        "option-4": "Sie schickt Amelie und Theo weg.",
+        "feedback-4": "Amelie und Theo haben nichts falsch gemacht. Ihr ruhiges Bauspiel braucht Schutz, keinen Platzverweis."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-remmidemmi-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-remmidemmi-2",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-remmidemmi-3",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi-flag",
+      "type": "flag-set",
+      "group": "piazza",
+      "properties": {
+        "flag": "szene-remmidemmi",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-remmidemmi",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen",
+      "type": "play-scene",
+      "group": "garten",
+      "properties": {
+        "scene": "Auf der Rasenfläche neben dem Sandkasten jagen sich Jonas, Ida und Femi in einem selbst erfundenen Fangenspiel, immer wieder unterbrochen von neuen, spontan ausgehandelten Regeln.[p]Karla steht am Rand, die Hände in den Taschen ihrer Jacke vergraben, und beobachtet. \"Kann ich mitspielen?\", fragt sie schließlich leise.[p]Jonas bleibt kurz stehen, mustert sie. \"Du bist noch zu langsam, dich fangen wir sofort\", sagt er und rennt schon weiter. Karla bleibt stehen, wo sie ist, und schaut den anderen hinterher.",
+        "question": "Wie reagiert die pädagogische Fachkraft am besten?",
+        "option-count": 4,
+        "correct": 4,
+        "solved-text": "\"Karla hat drei Leben!\", ruft Jonas. Karla lacht und rennt los.",
+        "option-1": "Sie sagt Karla, sie solle es einfach noch mal versuchen.",
+        "feedback-1": "Noch mal fragen ändert nichts - die Gruppe hat sie gerade abgewiesen.",
+        "option-2": "Sie sagt den älteren Kindern, sie sollen ein leichteres Spiel spielen.",
+        "feedback-2": "Ein anderes Spiel vorzuschreiben nimmt den Großen ihr selbst erfundenes Spiel weg.",
+        "option-3": "Sie spielt selbst mit Karla abseits der Gruppe.",
+        "feedback-3": "Das ist lieb gemeint, aber Karla bleibt außerhalb der Gruppe.",
+        "option-4": "Sie schlägt eine Sonderregel vor, die Karla einbezieht.",
+        "feedback-4": "Richtig! Sonder- und Metaregeln ermöglichen es, jüngere oder ungeübte Kinder fair in ein Spiel zu integrieren."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-fangen-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-fangen-2",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-fangen-3",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-fangen-4",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen-flag",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "szene-fangen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-fangen",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "spielformen-check",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 4,
+        "flag-1": "murmeln",
+        "flag-2": "huete",
+        "flag-3": "wuerfel",
+        "flag-4": "kartons",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "spielformen-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "spielformen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "spielformen-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "spielformen-fertig",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Murmeln, Hüte, Würfel und Kartons - alles am richtigen Platz! Funktionsspiel, Rollenspiel, Regelspiel, Konstruktionsspiel. Nicht schlecht!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "spielformen-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szenen-check",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 4,
+        "flag-1": "szene-lego",
+        "flag-2": "szene-zauberschule",
+        "flag-3": "szene-remmidemmi",
+        "flag-4": "szene-fangen",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "szenen-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "szenen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szenen-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szenen-fertig",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Alle Kinder spielen wieder zufrieden. Du lässt ihnen ihr Spiel und hilfst nur, wo es hakt. So mag ich das!",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "szenen-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "finale-check",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 6,
+        "flag-1": "gr1-offen",
+        "flag-2": "garten-offen",
+        "flag-3": "gr2-offen",
+        "flag-4": "spielformen",
+        "flag-5": "szenen",
+        "flag-6": "lichterkette",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "finale-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "sofa-bereit",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "finale-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "finale-tuerchen",
+      "type": "once",
+      "group": "logik",
+      "properties": {},
+      "inputs": {
+        "trigger": [
+          {
+            "source": "finale-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "finale-ansage",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "Klingeling! Irgendwo auf der Piazza klemmt jetzt nichts mehr ...[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Du hast alles geschafft! Schau mal in Türchen 24. Und dann: ab aufs Sofa!",
+        "translate": false,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "finale-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-1",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "Fridolins Reim 1 von 4",
+        "rhyme": "Ich bring ein Lachen, ein Kribbeln im Bauch,\nbin niemals Pflicht, nur Freude im Brauch.\nWas fühlst du, wenn du ganz in mir steckst?",
+        "answers": "Freude|positive Emotionen|Emotion|Spaß",
+        "hint": "Denk an das Gefühl, das ein Kind hat, wenn es beim Spielen lacht und strahlt.",
+        "choice-right": "Freude",
+        "choice-wrong": "Langeweile",
+        "solved-text": "Freude! Spielen geht mit positiven Gefühlen einher - Kinder spielen, weil es Spaß macht."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "sofa-check",
+            "port": "flag-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-2",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "Fridolins Reim 2 von 4",
+        "rhyme": "Kein Muss, kein Zwang, kein fremder Befehl,\nich komm nur, wenn du selber willst.\nWie nennt man's, wenn niemand dich treibt?",
+        "answers": "Freiwilligkeit|freiwillig|kein Zwang",
+        "hint": "Denk an den Unterschied zwischen 'ich will' und 'ich muss'.",
+        "choice-right": "Freiwilligkeit",
+        "choice-wrong": "Verpflichtung",
+        "solved-text": "Freiwilligkeit! Echtes Spiel lässt sich nicht verordnen."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "reim-1",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-3",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "Fridolins Reim 3 von 4",
+        "rhyme": "Ein Stock wird zum Schwert, ein Tuch zum Kleid,\nich tu nur so - und schaff eine neue Zeit.\nWie heißt es, wenn Dinge zu anderem werden?",
+        "answers": "Symbolhaftigkeit|Fantasie|Phantasie|Als-ob|So-tun-als-ob|Symbolspiel",
+        "hint": "Denk an das Kind, das aus einem Stock ein Schwert macht oder aus einem Tuch einen Umhang.",
+        "choice-right": "Fantasie",
+        "choice-wrong": "Nachahmung",
+        "solved-text": "Fantasie! Im Als-ob-Spiel werden Dinge zu Symbolen für etwas anderes."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "reim-2",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-4",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "Fridolins Reim 4 von 4",
+        "rhyme": "Ich frag nicht: Wann bist du fertig, sag an?\nDer Weg selbst ist's, der mich tragen kann.\nWie nennt man's, wenn nicht das Ziel, sondern das Tun zählt?",
+        "answers": "Prozess|Prozesscharakter|Weg statt Ziel",
+        "hint": "Denk daran, dass es beim Bauen eines Turms nicht nur um den fertigen Turm geht, sondern ums Bauen selbst.",
+        "choice-right": "Prozess",
+        "choice-wrong": "Ergebnis",
+        "solved-text": "Prozess! Beim Spielen zählt das Tun, nicht das fertige Ergebnis."
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "reim-3",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fertig-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "fertig",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "abschluss",
+      "type": "outro-text",
+      "group": "finale",
+      "properties": {
+        "page-count": 5,
+        "page-1": "Fridolin klatscht in die Hände. Das Geschenkpapier fliegt vom Sofa, die Türen springen auf, und aus der Küche duftet es nach Plätzchen.",
+        "page-2": "Eine Mail von Frau Tannberg:\n\"Liebe Spielexpertin, vielen Dank für Ihren Besuch! Fridolin hat uns die Weihnachtsfeier zurückgegeben - und uns ganz schön zum Nachdenken gebracht.\"",
+        "page-3": "\"Wir haben verstanden: Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
+        "page-4": "\"Im neuen Jahr schaffen wir mehr Gelegenheiten für freies, zweckfreies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele.\"",
+        "page-5": "\"Frohe Weihnachten!\nIhre Petra Tannberg - und Fridolin\"",
+        "font-size": 28,
+        "end-on-black": true
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ende",
+      "type": "quit-game",
+      "group": "finale",
+      "properties": {
+        "result": "Solved"
+      },
+      "inputs": {
+        "quit": [
+          {
+            "source": "abschluss",
+            "port": "finished"
+          }
+        ]
+      }
+    }
+  ]
+}

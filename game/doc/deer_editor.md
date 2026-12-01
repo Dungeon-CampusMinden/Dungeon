@@ -19,6 +19,7 @@ Each escape room has its own task:
 ./gradlew :game:runSystemRecoveryLevelEditor
 ./gradlew :game:runSoulweaverLevelEditor
 ./gradlew :game:runGameOfGamesLevelEditor
+./gradlew :game:runChristmasKitaLevelEditor
 ./gradlew :game:runMorphCoLevelEditor
 ```
 

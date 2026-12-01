@@ -208,6 +208,19 @@ tasks.register('runGameOfGamesLevelEditor', JavaExec) {
     args '--leveleditor'
 }
 
+tasks.register('runChristmasKita', JavaExec) {
+    group 'starter'
+    mainClass = 'rooms.christmaskita.ChristmasKita'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.register('runChristmasKitaLevelEditor', JavaExec) {
+    group 'starter'
+    mainClass = 'rooms.christmaskita.ChristmasKita'
+    classpath = sourceSets.main.runtimeClasspath
+    args '--leveleditor'
+}
+
 tasks.register('runSystemRecovery', JavaExec) {
     group 'starter'
     mainClass = 'rooms.systemRecovery.SystemRecovery'

@@ -1,0 +1,103 @@
+package rooms.christmaskita.prefabs;
+
+import engine.Entity;
+import engine.components.PositionComponent;
+import feature.components.InventoryComponent;
+import feature.components.UIComponent;
+import feature.hud.UIUtils;
+import feature.inventory.Item;
+import feature.inventory.items.HintItem;
+import feature.prefabs.ItemArtifact;
+import feature.prefabs.PrefabProperty;
+import feature.prefabs.PrefabRegistry;
+import feature.puzzle.PuzzlePieceItem;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.IntFunction;
+import rooms.christmaskita.canvas.KitaCanvasNodes;
+
+/**
+ * Registers the Christmas Kita prefabs and holds helpers they share.
+ *
+ * <p>{@link #register()} must run in every runtime before levels are parsed, because the prefab and
+ * canvas node types are looked up by their serialized IDs.
+ */
+public final class KitaPrefabs {
+
+  private KitaPrefabs() {}
+
+  /** Registers all room prefabs and canvas node types; repeated calls are no-ops. */
+  public static void register() {
+    KitaCanvasNodes.register();
+    if (PrefabRegistry.find(KitaItemPrefab.TYPE).isPresent()) return;
+    PrefabRegistry.register(new KitaItemPrefab(), KitaItemPrefab::new);
+    PrefabRegistry.register(new AdventCalendarPrefab(), AdventCalendarPrefab::new);
+    PrefabRegistry.register(new GiftPrefab(), GiftPrefab::new);
+    PrefabRegistry.register(new MemoryPrefab(), MemoryPrefab::new);
+    PrefabRegistry.register(new BookshelfPrefab(), BookshelfPrefab::new);
+    PrefabRegistry.register(new PlayScenePrefab(), PlayScenePrefab::new);
+    PrefabRegistry.register(new RhymeRiddlePrefab(), RhymeRiddlePrefab::new);
+  }
+
+  /**
+   * Creates a list of text properties of which only the first {@code count} are shown, e.g. the
+   * answers of a scene.
+   *
+   * @param count property holding the number of used entries
+   * @param max number of entries
+   * @param key key prefix, entries are numbered from 1
+   * @param name editor name prefix
+   * @param defaults default text by zero-based index
+   * @return one property per entry
+   */
+  static List<PrefabProperty<String>> texts(
+      PrefabProperty<Integer> count,
+      int max,
+      String key,
+      String name,
+      IntFunction<String> defaults) {
+    List<PrefabProperty<String>> entries = new ArrayList<>(max);
+    for (int index = 0; index < max; index++) {
+      int number = index + 1;
+      entries.add(
+          PrefabProperty.string(
+                  key + "-" + number, name + " " + number, defaults.apply(index), value -> true)
+              .visibleWhen(values -> count.get(values) >= number));
+    }
+    return List.copyOf(entries);
+  }
+
+  /**
+   * Gives an item to a player, or drops it at the player's feet if the inventory is full.
+   *
+   * @param who receiving player
+   * @param item item to give
+   */
+  static void give(Entity who, Item item) {
+    boolean added =
+        who.fetch(InventoryComponent.class).map(inventory -> inventory.add(item)).orElse(false);
+    if (added) return;
+    who.fetch(PositionComponent.class).ifPresent(position -> item.drop(position.position()));
+  }
+
+  /**
+   * Returns the picture a minigame shows for an item kind.
+   *
+   * @param item item kind
+   * @return icon path of a Kita item, a generic picture for other items
+   */
+  static String icon(ItemArtifact item) {
+    String sprite = item.itemData().get(HintItem.DATA_KEY_WORLD_SPRITE);
+    if (sprite != null) return sprite;
+    if (item.itemData().containsKey(PuzzlePieceItem.DATA_KEY_PUZZLE_ID)) {
+      return "items/puzzle-piece.png";
+    }
+    return "items/rpg/item_sack.png";
+  }
+
+  /** Closes dialogs a despawned instance still shows. */
+  static void closeAll(List<UIComponent> open) {
+    for (UIComponent ui : List.copyOf(open)) UIUtils.closeDialog(ui, true);
+    open.clear();
+  }
+}
