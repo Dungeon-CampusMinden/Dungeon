@@ -32,10 +32,13 @@ public record Sorting(
   /** Bin of a term outside of all bins. */
   public static final int NONE = -1;
 
-  /** Feedback key: the placement the server checked, the bin of every term or {@link #NONE}. */
+  /**
+   * Shared state of the board: the placement the server checked last, the bin of every term or
+   * {@link #NONE}.
+   */
   static final Attributes.Key<List<Integer>> CHECKED = Attributes.Key.ints("sortingChecked");
 
-  /** Feedback key: how many terms of the checked placement do not lie where they belong. */
+  /** Shared state: how many terms of the checked placement do not lie where they belong. */
   static final Attributes.Key<Integer> WRONG = Attributes.Key.of("sortingWrong", Integer.class);
 
   // Dialog attributes of the board; the targets only travel once the task is solved.

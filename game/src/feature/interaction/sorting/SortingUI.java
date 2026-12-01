@@ -30,7 +30,7 @@ import feature.canvas.CanvasOptions;
 import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
-import feature.hud.dialogs.DialogFeedbackReceiver;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,11 +42,12 @@ import java.util.stream.IntStream;
  * The engine's dialog of a sorting board: title and help, the terms in rows, the bins below them,
  * and the buttons with the result of the last check.
  *
- * <p>"Check" sends the placement to the server, which answers with the number of wrong terms, see
- * {@link SortingFactory}; the dialog shows it unless the player has moved a term since. A solved
- * board shows the solution and takes no input.
+ * <p>All players who have the board open sort on it together: the canvas shares where the terms
+ * lie. "Check" sends the placement to the server, which tells all of them the number of wrong
+ * terms, see {@link SortingFactory}; the dialog shows it while the terms lie as they were checked.
+ * A solved board shows the solution and takes no input.
  */
-public final class SortingUI extends Table implements DialogFeedbackReceiver {
+public final class SortingUI extends Table implements DialogStateReceiver {
 
   private static final Translation TRANSLATION = new Translation("dialog.sorting_dialog");
   private static final float MAX_WIDTH = 960;
@@ -63,6 +64,10 @@ public final class SortingUI extends Table implements DialogFeedbackReceiver {
   private final List<SortBoard.Bin> bins = new ArrayList<>();
   private final Table buttons = new Table();
   private float arrangedWidth = -1;
+  // The server's last check: the placement it checked and how many of its terms are wrong.
+  private List<Integer> checked;
+  private int wrong;
+  private boolean locked;
 
   private SortingUI(DialogContext context) {
     sorting = Sorting.View.from(context);
@@ -72,7 +77,7 @@ public final class SortingUI extends Table implements DialogFeedbackReceiver {
             MAX_WIDTH,
             BIN_HEIGHT,
             new CanvasOptions()
-                .sharing(CanvasSharing.NONE)
+                .sharing(CanvasSharing.PROPS)
                 .backgroundColor(PANEL)
                 .grid(24, false)
                 .selectionEnabled(false)
@@ -161,8 +166,8 @@ public final class SortingUI extends Table implements DialogFeedbackReceiver {
   }
 
   private void changed() {
-    feedback.setText("");
     arrangedWidth = -1;
+    showCheck();
   }
 
   private void check() {
@@ -171,13 +176,22 @@ public final class SortingUI extends Table implements DialogFeedbackReceiver {
   }
 
   @Override
-  public void applyFeedback(Attributes feedback) {
-    // The player has moved a term since the check.
-    if (!feedback.require(Sorting.CHECKED).equals(Arrays.stream(placement()).boxed().toList())) {
-      return;
-    }
-    int wrong = feedback.require(Sorting.WRONG);
-    if (wrong > 0) {
+  public void applyState(Attributes values, boolean full) {
+    values
+        .find(Sorting.CHECKED)
+        .ifPresent(placement -> {
+          checked = placement;
+          wrong = values.require(Sorting.WRONG);
+          showCheck();
+        });
+  }
+
+  // Shows the result of the last check while the terms lie as they were checked.
+  private void showCheck() {
+    if (locked) return;
+    if (checked == null || !checked.equals(Arrays.stream(placement()).boxed().toList())) {
+      feedback.setText("");
+    } else if (wrong > 0) {
       feedback(TRANSLATION.text("wrong", wrong), false);
     } else {
       // The server closes the dialog in a moment.
@@ -203,6 +217,7 @@ public final class SortingUI extends Table implements DialogFeedbackReceiver {
   }
 
   private void lock() {
+    locked = true;
     area.setTouchable(Touchable.disabled);
     buttons.remove();
     feedback(TRANSLATION.text("solved"), true);

@@ -2,7 +2,10 @@ package rooms.morphco.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Game;
+import engine.network.codec.Attributes;
+import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
 import java.util.ArrayList;
@@ -16,14 +19,17 @@ import rooms.morphco.util.MorphCoText;
  * The crates next to the inflection machine F-04.
  *
  * <p>The words of two sentences arrive on conveyor belts. Players drag them into the crates of the
- * inflectable word classes; words without a fitting crate stay on the belt. The client gives
- * immediate feedback; the server checks every submitted placement again and closes the dialog when
- * it is correct.
+ * inflectable word classes; words without a fitting crate stay on the belt. All players at the
+ * crates sort together: the canvas shares where the words lie. The server checks every submitted
+ * placement and closes the dialog when it is correct; a wrong one it tells all players, who see
+ * what is wrong with it while the words lie as checked.
  */
-final class WordClassUI extends MorphCoConsoleUI {
+final class WordClassUI extends MorphCoConsoleUI implements DialogStateReceiver {
 
   private final SortBoard board =
-      new MorphCoSortBoard(area(), MorphCoSortBoard.Look.CRATE, this::changed);
+      new MorphCoSortBoard(area(), MorphCoSortBoard.Look.CRATE, this::placed);
+  // The answer the server checked last, as all players at the crates got it.
+  private String checked = "";
   private final List<PanelNode> belts = new ArrayList<>();
   private final List<List<SortBoard.Slot>> sentences = new ArrayList<>();
   private final List<SortBoard.Bin> crates = new ArrayList<>();
@@ -33,7 +39,8 @@ final class WordClassUI extends MorphCoConsoleUI {
         context,
         MorphCoText.text("ui.word-classes.title"),
         MorphCoText.text("ui.word-classes.instruction"),
-        MorphCoText.text("ui.word-classes.help"));
+        MorphCoText.text("ui.word-classes.help"),
+        CanvasSharing.PROPS);
     for (int sentence = 0; sentence < WordClassPuzzle.sentenceCount(); sentence++) {
       PanelNode belt = area().addNode(new PanelNode("belt" + sentence, PanelNode.Look.BELT, 10));
       belt.content()
@@ -79,16 +86,31 @@ final class WordClassUI extends MorphCoConsoleUI {
   }
 
   private void check() {
-    Map<String, WordClassPuzzle.Crate> placement = new LinkedHashMap<>();
-    board
-        .placement()
-        .forEach((word, crate) ->
-            WordClassPuzzle.Crate.parse(crate).ifPresent(parsed -> placement.put(word, parsed)));
+    submit(WordClassPuzzle.encode(placement()));
+  }
+
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    values
+        .find(MorphCoDialogs.CHECKED)
+        .ifPresent(answer -> {
+          checked = answer;
+          showCheck();
+        });
+  }
+
+  // A player moved a word.
+  private void placed() {
+    changed();
+    showCheck();
+  }
+
+  // Shows what is wrong with the checked answer while the words lie as they were checked.
+  private void showCheck() {
+    Map<String, WordClassPuzzle.Crate> placement = placement();
+    if (!checked.equals(WordClassPuzzle.encode(placement))) return;
     WordClassPuzzle.Result result = WordClassPuzzle.check(placement);
-    submit(WordClassPuzzle.encode(placement));
-    if (result.solved()) {
-      feedback(MorphCoText.text("world.f04.crates-solved"), true);
-    } else if (result.misplaced() > 0 && result.missing() > 0) {
+    if (result.misplaced() > 0 && result.missing() > 0) {
       feedback(
           MorphCoText.text("ui.word-classes.feedback", result.misplaced(), result.missing()),
           false);
@@ -97,5 +119,14 @@ final class WordClassUI extends MorphCoConsoleUI {
     } else {
       feedback(MorphCoText.text("ui.word-classes.feedback-missing", result.missing()), false);
     }
+  }
+
+  private Map<String, WordClassPuzzle.Crate> placement() {
+    Map<String, WordClassPuzzle.Crate> placement = new LinkedHashMap<>();
+    board
+        .placement()
+        .forEach((word, crate) ->
+            WordClassPuzzle.Crate.parse(crate).ifPresent(parsed -> placement.put(word, parsed)));
+    return placement;
   }
 }

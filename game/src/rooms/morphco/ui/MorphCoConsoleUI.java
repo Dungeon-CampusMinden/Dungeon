@@ -81,6 +81,21 @@ abstract class MorphCoConsoleUI extends CanvasUI {
    * @param help localized text of the help popup; without one the dialog has no "?" button
    */
   MorphCoConsoleUI(DialogContext context, String title, String instruction, String help) {
+    this(context, title, instruction, help, CanvasSharing.NONE);
+  }
+
+  /**
+   * Creates the frame with an empty canvas that shares its nodes with the other players at the
+   * puzzle.
+   *
+   * @param context dialog context of the server dialog
+   * @param title localized title
+   * @param instruction localized instruction, may be empty
+   * @param help localized text of the help popup; without one the dialog has no "?" button
+   * @param sharing what the nodes share; the dialog places them itself, so at most their props
+   */
+  MorphCoConsoleUI(
+      DialogContext context, String title, String instruction, String help, CanvasSharing sharing) {
     super(
         context.dialogType().type(),
         new CanvasLayout(
@@ -88,7 +103,7 @@ abstract class MorphCoConsoleUI extends CanvasUI {
             1,
             1,
             new CanvasOptions()
-                .sharing(CanvasSharing.NONE)
+                .sharing(sharing)
                 .backgroundColor(MorphCoUI.FLOOR)
                 .grid(24, true)
                 .gridColor(MorphCoUI.GROOVE)

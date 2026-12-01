@@ -12,6 +12,7 @@ import feature.hud.UIUtils;
 import feature.hud.dialogs.ChoiceOption;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFactory;
+import feature.hud.dialogs.DialogState;
 import java.util.ArrayList;
 import java.util.List;
 import rooms.morphco.items.MorphCoBookItem;
@@ -215,6 +216,8 @@ final class FlexionLine {
               player);
           if (!result.solved()) {
             Sounds.playFor(MorphCoSounds.WRONG, player);
+            // Everyone at the crates sees what is wrong while the words lie as checked.
+            DialogState.of(ui).put(MorphCoDialogs.CHECKED, answer);
             return;
           }
           UIUtils.closeDialogs(MorphCoDialogs.WORD_CLASSES, context -> true);

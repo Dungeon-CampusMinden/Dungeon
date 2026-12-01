@@ -171,6 +171,13 @@ public enum MorphCoDialogs implements DialogType {
   public static final Attributes.Key<String> FEEDBACK_PART =
       Attributes.Key.of("morphCoFeedbackPart", String.class);
 
+  /**
+   * Shared state of a puzzle the players solve together: the answer the server checked last and
+   * found wrong, as it came in with {@link #SUBMIT}.
+   */
+  public static final Attributes.Key<String> CHECKED =
+      Attributes.Key.of("morphCoChecked", String.class);
+
   /** Context key: cuts and bins the maintenance hatch was closed with, as the player sent them. */
   public static final String AFFIX_DRAFT = "morphCoAffixDraft";
 

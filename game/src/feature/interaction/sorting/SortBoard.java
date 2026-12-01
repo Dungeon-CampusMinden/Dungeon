@@ -21,10 +21,13 @@ import feature.canvas.CanvasArea;
 import feature.canvas.CanvasDragContext;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
+import feature.canvas.NodeState;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 /**
  * Items that players sort into bins on the canvas, by dragging a chip onto a bin or by clicking the
@@ -33,6 +36,10 @@ import java.util.Map;
  * <p>Every item has a home slot where its chip lies until it is placed. A placed item's chip lies
  * in its bin and the slot shows a grey ghost of it; clicking that chip, or dragging it out of all
  * bins, puts the item back.
+ *
+ * <p>Where an item lies is state of its chip, see {@link Chip#writeProps}: a canvas that shares the
+ * props of its nodes shows every player the items the others placed, see {@link
+ * feature.canvas.CanvasSharing#PROPS}.
  *
  * <p>Bins handle their clicks themselves: the canvas raises every node it handles a press on, which
  * would cover the chips lying in them.
@@ -59,6 +66,8 @@ public class SortBoard {
 
   private static final float BIN_GAP = 12;
   private static final String HOME = "#home";
+  private static final String PROP_BIN = "bin";
+  private static final String PROP_ORDER = "order";
   private static final float TEXT_LEFT = 16;
   private static final float TEXT_RIGHT = 6;
   private static final float TEXT_BOTTOM = 4;
@@ -73,7 +82,6 @@ public class SortBoard {
   private final Map<String, Chip> chips = new LinkedHashMap<>();
   private final Map<String, Slot> slots = new LinkedHashMap<>();
   private final Map<String, Bin> bins = new LinkedHashMap<>();
-  private final Map<String, String> placement = new LinkedHashMap<>();
   private String selected;
 
   /**
@@ -182,7 +190,6 @@ public class SortBoard {
    * @param prefix ID prefix
    */
   public void removeItems(String prefix) {
-    placement.keySet().removeIf(id -> id.startsWith(prefix));
     for (String id : List.copyOf(chips.keySet())) {
       if (!id.startsWith(prefix)) continue;
       area.removeNode(chips.remove(id));
@@ -198,14 +205,19 @@ public class SortBoard {
    * @param bin bin ID
    */
   protected void place(String item, String bin) {
-    if (!chips.containsKey(item) || !bins.containsKey(bin)) return;
+    Chip chip = chips.get(item);
+    if (chip == null || !bins.containsKey(bin)) return;
     int capacity = bins.get(bin).capacity;
-    if (capacity > 0 && !bin.equals(placement.get(item))) {
+    if (capacity > 0 && !bin.equals(chip.bin)) {
+      // More than one only after two players filled the bin at the same moment.
       List<String> inBin = itemsIn(bin);
-      if (inBin.size() >= capacity) placement.remove(inBin.getFirst());
+      for (int index = 0; index <= inBin.size() - capacity; index++) {
+        chips.get(inBin.get(index)).bin = null;
+      }
     }
-    placement.remove(item);
-    placement.put(item, bin);
+    chip.bin = null;
+    chip.order = placed().mapToInt(other -> other.order).max().orElse(-1) + 1;
+    chip.bin = bin;
     selected = null;
     onChange.run();
   }
@@ -216,13 +228,15 @@ public class SortBoard {
    * @param item item ID
    */
   void remove(String item) {
-    if (placement.remove(item) == null) return;
+    Chip chip = chips.get(item);
+    if (chip == null || chip.bin == null) return;
+    chip.bin = null;
     onChange.run();
   }
 
   /** Puts all items back home. */
   public void clear() {
-    placement.clear();
+    chips.values().forEach(chip -> chip.bin = null);
     selected = null;
     onChange.run();
   }
@@ -230,10 +244,23 @@ public class SortBoard {
   /**
    * Returns the current placement.
    *
-   * @return copy of the bin of every placed item
+   * @return the bin of every placed item, in the order the items were placed
    */
   public Map<String, String> placement() {
-    return new LinkedHashMap<>(placement);
+    Map<String, String> placement = new LinkedHashMap<>();
+    placed().forEach(chip -> placement.put(chip.id(), chip.bin));
+    return placement;
+  }
+
+  // The chips of the placed items, in the order the items were placed.
+  private Stream<Chip> placed() {
+    return chips.values().stream()
+        .filter(chip -> chip.bin != null)
+        .sorted(Comparator.comparingInt((Chip chip) -> chip.order).thenComparing(Chip::id));
+  }
+
+  private boolean isPlaced(String item) {
+    return chips.get(item).bin != null;
   }
 
   /**
@@ -245,7 +272,7 @@ public class SortBoard {
    * @param item item ID
    */
   private void clickChip(String item) {
-    String bin = placement.get(item);
+    String bin = chips.get(item).bin;
     if (bin == null) selected = item.equals(selected) ? null : item;
     else if (selected != null && !selected.equals(item)) place(selected, bin);
     else remove(item);
@@ -257,7 +284,7 @@ public class SortBoard {
    * @param item item ID
    */
   private void clickSlot(String item) {
-    if (placement.containsKey(item)) selected = item.equals(selected) ? null : item;
+    if (isPlaced(item)) selected = item.equals(selected) ? null : item;
   }
 
   /**
@@ -269,7 +296,10 @@ public class SortBoard {
     if (selected != null) place(selected, bin);
   }
 
-  /** Moves every chip to its slot or into its bin; slots and bins must be placed already. */
+  /**
+   * Moves every chip to its slot or into its bin; slots and bins must be placed already. A chip the
+   * player is dragging stays in the hand.
+   */
   public void arrange() {
     for (Bin bin : bins.values()) {
       List<String> items = itemsIn(bin.id());
@@ -277,24 +307,20 @@ public class SortBoard {
       float top = bin.y() + bin.height() - BIN_HEADER - BIN_PAD;
       for (int index = 0; index < items.size(); index++) {
         Vector2 offset = flow.offsets().get(index);
-        chips
-            .get(items.get(index))
-            .position(bin.x() + BIN_PAD + offset.x, top - offset.y - CHIP_HEIGHT);
+        Chip chip = chips.get(items.get(index));
+        if (!chip.dragging) {
+          chip.position(bin.x() + BIN_PAD + offset.x, top - offset.y - CHIP_HEIGHT);
+        }
       }
     }
     chips.forEach((id, chip) -> {
-      chip.dragging = false;
-      chip.setUserObject(Cursors.GRAB);
       Slot slot = slots.get(id);
-      if (!placement.containsKey(id)) chip.position(slot.x(), slot.y());
+      if (chip.bin == null && !chip.dragging) chip.position(slot.x(), slot.y());
     });
   }
 
   private List<String> itemsIn(String bin) {
-    return placement.entrySet().stream()
-        .filter(entry -> entry.getValue().equals(bin))
-        .map(Map.Entry::getKey)
-        .toList();
+    return placed().filter(chip -> chip.bin.equals(bin)).map(Chip::id).toList();
   }
 
   private List<Float> widths(List<String> items) {
@@ -428,6 +454,9 @@ public class SortBoard {
     private boolean dragging;
     private float startX;
     private float startY;
+    // The bin the item lies in, null at home, and its turn among the placed items.
+    private String bin;
+    private int order;
 
     private Chip(String id, String text, int size) {
       super(id, 60, CHIP_HEIGHT);
@@ -473,18 +502,45 @@ public class SortBoard {
       super.onMove(dx, dy);
     }
 
-    // A chip whose item stays where it was goes back to where the drag started.
-    private void returnToStart() {
+    // The player let go of the chip; arrange() or the caller puts it where it belongs.
+    private void release() {
       dragging = false;
       setUserObject(Cursors.GRAB);
+    }
+
+    // A chip whose item stays where it was goes back to where the drag started.
+    private void returnToStart() {
+      release();
       position(startX, startY);
     }
 
     // Released outside of all bins, a placed item goes back home.
     @Override
     public void onDrop(float worldX, float worldY) {
-      if (placement.containsKey(id())) SortBoard.this.remove(id());
-      else returnToStart();
+      if (bin == null) {
+        returnToStart();
+        return;
+      }
+      release();
+      SortBoard.this.remove(id());
+    }
+
+    /** Where the item lies is the chip's state, so that a canvas can share it. */
+    @Override
+    protected void writeProps(NodeState.Props props) {
+      if (bin == null) return;
+      props.put(PROP_BIN, bin);
+      props.put(PROP_ORDER, order);
+    }
+
+    // Another player moved the item.
+    @Override
+    protected void readProps(NodeState state) {
+      String shared = state.prop(PROP_BIN, null);
+      bin = bins.containsKey(shared) ? shared : null;
+      order = state.intProp(PROP_ORDER, 0);
+      if (id().equals(selected) && bin != null) selected = null;
+      onChange.run();
     }
 
     @Override
@@ -540,7 +596,7 @@ public class SortBoard {
     @Override
     public void act(float delta) {
       super.act(delta);
-      boolean placed = placement.containsKey(item);
+      boolean placed = isPlaced(item);
       if (ghost != null) {
         ghost.setVisible(placed);
         ghost.setColor(dragging ? ink() : ghost());
@@ -556,7 +612,7 @@ public class SortBoard {
 
     @Override
     public void onMove(float dx, float dy) {
-      if (!placement.containsKey(item)) return;
+      if (!isPlaced(item)) return;
       if (!dragging) {
         dragging = true;
         homeX = x();
@@ -679,7 +735,8 @@ public class SortBoard {
         slot.returnHome();
         item = slot.item;
       }
-      if (!id().equals(placement.get(item))) place(item, id());
+      if (dragged instanceof Chip chip) chip.release();
+      if (!id().equals(chips.get(item).bin)) place(item, id());
       else if (dragged instanceof Chip chip) chip.returnToStart();
       return true;
     }
