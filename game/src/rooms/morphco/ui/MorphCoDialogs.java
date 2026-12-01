@@ -60,9 +60,6 @@ public enum MorphCoDialogs implements DialogType {
    */
   public static final String LEVER_INCOMPLETE = "morphCoLeverIncomplete";
 
-  /** Callback key for the unfinished cuts and bins of the maintenance hatch, sent on closing. */
-  public static final String DRAFT = "morphCoDraft";
-
   /** Context key: name of the document, see {@link DocumentUI}. */
   public static final String DOCUMENT_ID = "morphCoDocumentId";
 
@@ -179,9 +176,6 @@ public enum MorphCoDialogs implements DialogType {
    */
   public static final Attributes.Key<String> CHECKED =
       Attributes.Key.of("morphCoChecked", String.class);
-
-  /** Context key: cuts and bins the maintenance hatch was closed with, as the player sent them. */
-  public static final String AFFIX_DRAFT = "morphCoAffixDraft";
 
   private final String type;
   private final Function<DialogContext, Group> builder;

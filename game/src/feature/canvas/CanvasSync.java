@@ -158,7 +158,14 @@ public final class CanvasSync {
       received.add(state.id());
       if (!pending.containsKey(state.id())) states.add(state);
     }
-    states.forEach(state -> area.applyRemote(state, geometry));
+    // A canvas that shares props only may build a node from the props of another one: the state of
+    // such a node is taken once the others made it.
+    List<NodeState> built = new ArrayList<>();
+    for (NodeState state : states) {
+      if (!geometry && area.nodeById(state.id()).isEmpty()) built.add(state);
+      else area.applyRemote(state, geometry);
+    }
+    built.forEach(state -> area.applyRemote(state, false));
     for (NodeState state : states) {
       known.put(
           state.id(),

@@ -18,9 +18,7 @@ import feature.hud.dialogs.DialogState;
 import feature.systems.EventScheduler;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 import rooms.morphco.items.CircumfixMagazineItem;
 import rooms.morphco.items.MorphCoBookItem;
@@ -62,8 +60,6 @@ final class AffixSorter {
   private final MorphCoState state;
   private final List<Integer> hamsterJokes = new ArrayList<>();
   private int lastJoke;
-  // What the players cut and sorted so far; it comes back when the hatch opens again.
-  private String affixDraft = "";
   private Entity sorter;
   private Entity lock;
   private Entity display;
@@ -266,47 +262,16 @@ final class AffixSorter {
         RESTART_MILLIS);
   }
 
-  // Keeps only the known words, their cuts sorted and once each where they fall between two
-  // letters, and a bin per part.
-  private static String cleanDraft(String draft) {
-    Map<String, AffixPuzzle.WordAnswer> sent = AffixPuzzle.decodeWords(draft);
-    Map<String, AffixPuzzle.WordAnswer> kept = new LinkedHashMap<>();
-    for (AffixPuzzle.Word word : AffixPuzzle.words()) {
-      AffixPuzzle.WordAnswer answer = sent.get(word.id());
-      if (answer == null) continue;
-      List<Integer> cuts =
-          answer.cuts().stream()
-              .filter(cut -> cut > 0 && cut < word.text().length())
-              .distinct()
-              .sorted()
-              .toList();
-      // A dropped cut also drops the bin of the part it would have made.
-      int parts = AffixPuzzle.split(word.text(), cuts).size();
-      List<AffixPuzzle.Bin> bins = answer.bins().subList(0, Math.min(answer.bins().size(), parts));
-      kept.put(word.id(), new AffixPuzzle.WordAnswer(cuts, bins));
-    }
-    return AffixPuzzle.encodeWords(kept);
-  }
-
   /**
-   * Opens the maintenance hatch with the cuts and bins it was last closed with.
+   * Opens the maintenance hatch. The cuts and bins of the players are shared state of the dialog,
+   * so the hatch opens as it was left.
    *
    * @param player player at the hatch
    */
   void affixes(Entity player) {
     UIComponent ui =
         DialogFactory.show(
-            DialogContext.builder()
-                .type(MorphCoDialogs.AFFIXES)
-                .put(MorphCoDialogs.AFFIX_DRAFT, affixDraft)
-                .build(),
-            player.id());
-    ui.registerCallback(
-        MorphCoDialogs.DRAFT,
-        payload -> {
-          if (payload instanceof DialogResponseMessage.StringValue(String draft))
-            affixDraft = cleanDraft(draft);
-        });
+            DialogContext.builder().type(MorphCoDialogs.AFFIXES).build(), player.id());
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
@@ -322,7 +287,7 @@ final class AffixSorter {
               player);
           if (!result.solved()) {
             Sounds.playFor(MorphCoSounds.WRONG, player);
-            // Everyone at the shafts sees what is wrong while the affixes lie as checked.
+            // Everyone at the hatch sees what is wrong while cuts and bins are as checked.
             DialogState.of(ui).put(MorphCoDialogs.CHECKED, answer);
             return;
           }
@@ -350,6 +315,8 @@ final class AffixSorter {
               MorphCoTracking.Puzzle.SHAFTS, "input-shafts", "assignment", answer, correct, player);
           if (!correct) {
             Sounds.playFor(MorphCoSounds.WRONG, player);
+            // Everyone at the shafts sees what is wrong while the affixes lie as checked.
+            DialogState.of(ui).put(MorphCoDialogs.CHECKED, answer);
             return;
           }
           UIUtils.closeDialogs(MorphCoDialogs.SHAFTS, context -> true);

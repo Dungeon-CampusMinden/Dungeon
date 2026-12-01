@@ -12,11 +12,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
-import engine.network.messages.c2s.DialogResponseMessage;
+import engine.network.codec.Attributes;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
-import feature.hud.UIUtils;
+import feature.canvas.CanvasSharing;
+import feature.canvas.NodeState;
 import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
 import java.util.ArrayList;
@@ -25,6 +27,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 import rooms.morphco.puzzles.AffixPuzzle;
 import rooms.morphco.util.MorphCoText;
 
@@ -34,23 +37,26 @@ import rooms.morphco.util.MorphCoText;
  * <p>Every word lies on a cutting bench. Clicking between two letters cuts it there. The parts
  * become chips that can be sorted into the prefix, suffix and circumfix bins; a word without any
  * affix goes as a whole into the bin "Kein Affix". Another cut or a joined cut takes only the
- * changed parts out of the bins, so the rest of a word can be cut further. Closing the hatch leaves
- * changed cuts and bins with the server, which hands them back on the next opening. A hatch closed
- * unchanged sends nothing, so it does not undo what another player left there in the meantime.
+ * changed parts out of the bins, so the rest of a word can be cut further.
+ *
+ * <p>All players at the hatch work on the same words: the cuts of a word are a prop of its bench
+ * and the bin of a part is one of its chip, so the canvas shares both, and the server keeps them
+ * while the hatch is closed. Everyone also sees what the server found wrong with the last check.
  */
-final class AffixUI extends MorphCoConsoleUI {
+final class AffixUI extends MorphCoConsoleUI implements DialogStateReceiver {
 
   private static final float SPACE = 16;
+  private static final String PROP_CUTS = "cuts";
 
   private final MorphCoSortBoard board =
-      new MorphCoSortBoard(area(), MorphCoSortBoard.Look.COMPARTMENT, this::changed);
+      new MorphCoSortBoard(area(), MorphCoSortBoard.Look.COMPARTMENT, this::placed);
+  // The answer the server checked last, as all players at the hatch got it.
+  private String checked = "";
   private final Map<String, TreeSet<Integer>> cuts = new HashMap<>();
   private final Map<String, PanelNode> benches = new LinkedHashMap<>();
   private final Map<String, Table> letterRows = new HashMap<>();
   private final Map<String, Map<String, SortBoard.Slot>> parts = new HashMap<>();
   private final Map<String, Label> marks = new HashMap<>();
-  // The cuts and bins the hatch opened with.
-  private final String opened;
   private final List<SortBoard.Bin> bins = new ArrayList<>();
 
   private AffixUI(DialogContext context) {
@@ -58,16 +64,11 @@ final class AffixUI extends MorphCoConsoleUI {
         context,
         MorphCoText.text("ui.affixes.title"),
         "",
-        MorphCoText.text("ui.affixes.instruction") + "\n\n" + MorphCoText.text("ui.affixes.help"));
-    Map<String, AffixPuzzle.WordAnswer> draft =
-        AffixPuzzle.decodeWords(context.find(MorphCoDialogs.AFFIX_DRAFT, String.class).orElse(""));
+        MorphCoText.text("ui.affixes.instruction") + "\n\n" + MorphCoText.text("ui.affixes.help"),
+        CanvasSharing.PROPS);
     for (AffixPuzzle.Word word : AffixPuzzle.words()) {
-      TreeSet<Integer> wordCuts = new TreeSet<>();
-      AffixPuzzle.WordAnswer earlier = draft.get(word.id());
-      if (earlier != null) wordCuts.addAll(earlier.cuts());
-      cuts.put(word.id(), wordCuts);
-      PanelNode bench =
-          area().addNode(new PanelNode("bench-" + word.id(), PanelNode.Look.PLATE, 6));
+      cuts.put(word.id(), new TreeSet<>());
+      PanelNode bench = area().addNode(new Bench(word));
       Table letters = new Table();
       Label mark = MorphCoUI.bold("", 16, Color.WHITE);
       mark.setAlignment(Align.center);
@@ -86,10 +87,6 @@ final class AffixUI extends MorphCoConsoleUI {
     for (AffixPuzzle.Bin bin : AffixPuzzle.Bin.values()) {
       bins.add(board.addBin(bin.name(), MorphCoText.text("ui.affixes." + bin.name()), 0, 130));
     }
-    restoreBins(draft);
-    opened = AffixPuzzle.encodeWords(answers());
-    // Escape and the pad's back button close the hatch the same way as its close button.
-    UIUtils.onCloseRequest(this, this::requestClose);
     button("ui.reset", false, this::reset);
     button("ui.check", true, this::check);
   }
@@ -164,23 +161,39 @@ final class AffixUI extends MorphCoConsoleUI {
     changed();
   }
 
-  private void restoreBins(Map<String, AffixPuzzle.WordAnswer> draft) {
-    draft.forEach((wordId, answer) -> {
-      List<String> ids = List.copyOf(parts.getOrDefault(wordId, Map.of()).keySet());
-      for (int index = 0; index < Math.min(ids.size(), answer.bins().size()); index++) {
-        AffixPuzzle.Bin bin = answer.bins().get(index);
-        if (bin != null) board.restore(ids.get(index), bin.name());
-      }
-    });
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    values
+        .find(MorphCoDialogs.CHECKED)
+        .ifPresent(answer -> {
+          checked = answer;
+          showCheck();
+        });
   }
 
-  /** Leaves changed cuts and bins with the server, so the next opening starts from them. */
-  @Override
-  public void requestClose() {
-    String draft = AffixPuzzle.encodeWords(answers());
-    if (!draft.equals(opened))
-      area().fireServerEvent(MorphCoDialogs.DRAFT, new DialogResponseMessage.StringValue(draft));
-    super.requestClose();
+  // A player cut a word or moved a part.
+  private void placed() {
+    changed();
+    showCheck();
+  }
+
+  // Shows what is wrong with the checked answer while cuts and bins are as they were checked.
+  private void showCheck() {
+    Map<String, AffixPuzzle.WordAnswer> answers = answers();
+    if (!checked.equals(AffixPuzzle.encodeWords(answers))) return;
+    mark(answers);
+    AffixPuzzle.Result result = AffixPuzzle.check(answers);
+    feedback(
+        MorphCoText.text("ui.affixes.feedback", result.correctWords(), result.totalWords()), false);
+  }
+
+  private void mark(Map<String, AffixPuzzle.WordAnswer> answers) {
+    for (AffixPuzzle.Word word : AffixPuzzle.words()) {
+      boolean correct = AffixPuzzle.correct(word, answers.get(word.id()));
+      Label mark = marks.get(word.id());
+      mark.setText(MorphCoText.text(correct ? "ui.affixes.mark-ok" : "ui.affixes.mark-wrong"));
+      mark.setColor(correct ? MorphCoUI.GO : MorphCoUI.STOP);
+    }
   }
 
   private void reset() {
@@ -206,20 +219,40 @@ final class AffixUI extends MorphCoConsoleUI {
 
   private void check() {
     Map<String, AffixPuzzle.WordAnswer> answers = answers();
-    AffixPuzzle.Result result = AffixPuzzle.check(answers);
     submit(AffixPuzzle.encodeWords(answers));
-    for (AffixPuzzle.Word word : AffixPuzzle.words()) {
-      boolean correct = AffixPuzzle.correct(word, answers.get(word.id()));
-      Label mark = marks.get(word.id());
-      mark.setText(MorphCoText.text(correct ? "ui.affixes.mark-ok" : "ui.affixes.mark-wrong"));
-      mark.setColor(correct ? MorphCoUI.GO : MorphCoUI.STOP);
+    // A wrong answer comes back from the server as shared state, for everyone at the hatch.
+    if (!AffixPuzzle.check(answers).solved()) return;
+    mark(answers);
+    feedback(MorphCoText.text("world.a12.affixes-solved"), true);
+  }
+
+  /** The cutting bench of a word; its cuts are the prop the players share. */
+  private final class Bench extends PanelNode {
+    private final AffixPuzzle.Word word;
+
+    private Bench(AffixPuzzle.Word word) {
+      super("bench-" + word.id(), PanelNode.Look.PLATE, 6);
+      this.word = word;
     }
-    if (result.solved()) {
-      feedback(MorphCoText.text("world.a12.affixes-solved"), true);
-    } else {
-      feedback(
-          MorphCoText.text("ui.affixes.feedback", result.correctWords(), result.totalWords()),
-          false);
+
+    @Override
+    protected void writeProps(NodeState.Props props) {
+      props.put(
+          PROP_CUTS,
+          cuts.get(word.id()).stream().map(String::valueOf).collect(Collectors.joining(",")));
+    }
+
+    // Another player cut the word.
+    @Override
+    protected void readProps(NodeState state) {
+      TreeSet<Integer> shared = new TreeSet<>();
+      for (String cut : state.prop(PROP_CUTS, "").split(",")) {
+        if (cut.matches("\\d{1,3}")) shared.add(Integer.parseInt(cut));
+      }
+      if (shared.equals(cuts.get(word.id()))) return;
+      cuts.put(word.id(), shared);
+      rebuildWord(word);
+      placed();
     }
   }
 
@@ -239,6 +272,7 @@ final class AffixUI extends MorphCoConsoleUI {
               TreeSet<Integer> wordCuts = cuts.get(word.id());
               if (!wordCuts.remove(position)) wordCuts.add(position);
               rebuildWord(word);
+              showCheck();
             }
           };
       addListener(click);

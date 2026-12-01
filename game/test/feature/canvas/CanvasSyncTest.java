@@ -3,6 +3,7 @@ package feature.canvas;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.badlogic.gdx.graphics.Color;
 import engine.network.codec.Attributes;
 import feature.canvas.nodes.LabelNode;
 import feature.canvas.nodes.SocketNode;
@@ -67,9 +68,8 @@ public class CanvasSyncTest {
   /** A canvas that places its nodes itself shares their props and keeps its own layout. */
   @Test
   public void propsAreSharedWithoutTheLayout() {
-    CanvasOptions options = new CanvasOptions().sharing(CanvasSharing.PROPS);
-    CanvasArea placed = new CanvasArea("canvas", 100, 100, options);
-    CanvasArea other = new CanvasArea("canvas", 100, 100, options);
+    CanvasArea placed = new CanvasArea("canvas", 100, 100, sharedProps());
+    CanvasArea other = new CanvasArea("canvas", 100, 100, sharedProps());
     List<CanvasEdit> fromPlaced = new ArrayList<>();
     CanvasSync placedSync = new CanvasSync(placed, fromPlaced::add);
     CanvasSync otherSync = new CanvasSync(other, edit -> {});
@@ -81,13 +81,42 @@ public class CanvasSyncTest {
     node.position(40, 20);
     placedSync.sendChanges();
     assertTrue(fromPlaced.isEmpty());
-    node.color(com.badlogic.gdx.graphics.Color.RED);
+    node.color(Color.RED);
     placedSync.sendChanges();
     otherSync.receive(changes(fromPlaced.getLast()), false);
 
     CanvasNode shown = other.nodeById("node").orElseThrow();
-    assertEquals(com.badlogic.gdx.graphics.Color.RED, shown.color());
+    assertEquals(Color.RED, shown.color());
     assertEquals(7, shown.x());
+  }
+
+  /**
+   * A canvas that shares props builds a node from the props of another one. The state of the built
+   * node is taken although it stands before the state it is built from.
+   */
+  @Test
+  public void stateOfANodeBuiltFromPropsIsTaken() {
+    CanvasArea area = new CanvasArea("canvas", 100, 100, sharedProps());
+    CanvasSync sync = new CanvasSync(area, edit -> {});
+    area.addNode(
+        new CanvasNode("maker") {
+          @Override
+          protected void readProps(NodeState state) {
+            if (area.nodeById("made").isEmpty()) area.addNode(new CanvasNode("made"));
+          }
+        });
+    sync.sendChanges();
+
+    NodeState made = new CanvasNode("made").color(Color.RED).toState();
+    NodeState maker = new CanvasNode("maker").color(Color.BLUE).toState();
+    Attributes change =
+        Attributes.builder()
+            .put(CanvasSync.key("made"), made)
+            .put(CanvasSync.key("maker"), maker)
+            .build();
+    sync.receive(change, false);
+
+    assertEquals(Color.RED, area.nodeById("made").orElseThrow().color());
   }
 
   /**
@@ -129,6 +158,10 @@ public class CanvasSyncTest {
     area.addNode(new CanvasNode("node"));
     area.addNode(new CanvasNode("other"));
     return area;
+  }
+
+  private static CanvasOptions sharedProps() {
+    return new CanvasOptions().sharing(CanvasSharing.PROPS);
   }
 
   // What the server passes on to the other players for an edit.
