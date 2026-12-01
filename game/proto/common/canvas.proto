@@ -1,0 +1,90 @@
+// Canvas values carried as CustomValue.data through the dialog attribute channel.
+
+syntax = "proto3";
+
+package dungeon.common;
+
+option java_multiple_files = true;
+option java_package = "engine.network.proto.common";
+option java_outer_classname = "CanvasProto";
+
+// Whether the server provided a node or the player created it.
+// Maps to: feature.canvas.NodeOrigin
+enum CanvasNodeOrigin {
+  CANVAS_NODE_ORIGIN_UNSPECIFIED = 0;
+  CANVAS_NODE_ORIGIN_DEFAULT = 1;
+  CANVAS_NODE_ORIGIN_LOCAL = 2;
+}
+
+// State of a single canvas node.
+// Maps to: feature.canvas.NodeState
+message CanvasNodeState {
+  // Stable identifier of the node type.
+  string type_id = 1;
+
+  // Unique node id within a canvas.
+  string id = 2;
+
+  CanvasNodeOrigin origin = 3;
+  float x = 4;
+  float y = 5;
+
+  // Render order; higher values are drawn in front.
+  int32 z = 6;
+
+  float width = 7;
+  float height = 8;
+  bool movable = 9;
+  bool deletable = 10;
+
+  // Whether the node is pinned to the viewport.
+  bool sticky = 11;
+
+  // Marks a removed default node inside a snapshot of local changes.
+  bool deleted = 12;
+
+  // Type specific state.
+  map<string, string> props = 13;
+}
+
+// List of node states.
+// Maps to: feature.canvas.CanvasSnapshot
+message CanvasSnapshot {
+  repeated CanvasNodeState nodes = 1;
+}
+
+// Interaction and rendering options of a canvas. Colors are RGBA8888.
+// Maps to: feature.canvas.CanvasOptions
+message CanvasOptions {
+  float min_zoom = 1;
+  float max_zoom = 2;
+  float initial_zoom = 3;
+  float zoom_speed = 4;
+  bool grid_enabled = 5;
+  float grid_size = 6;
+  bool snap_to_grid = 7;
+
+  // Mouse button used for panning (com.badlogic.gdx.Input.Buttons).
+  int32 pan_button = 8;
+
+  fixed32 background_color = 9;
+  fixed32 grid_color = 10;
+  fixed32 selection_color = 11;
+  bool selection_enabled = 12;
+  bool multi_select_enabled = 13;
+  bool rubber_band_enabled = 14;
+  bool keyboard_shortcuts_enabled = 15;
+  float nudge_step = 16;
+  bool prune_stale_overrides = 17;
+  bool prune_stale_tombstones = 18;
+}
+
+// Visual configuration needed to render a canvas without its local definition.
+// Maps to: feature.canvas.CanvasLayout
+message CanvasLayout {
+  string title = 1;
+  float area_width = 2;
+  float area_height = 3;
+  CanvasOptions options = 4;
+  bool show_reset_view_button = 5;
+}

@@ -11,7 +11,7 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * Serializable container for a list of {@link NodeState}s.
+ * Container for a list of {@link NodeState}s.
  *
  * <p>This is the one and only collection type of the canvas framework. The very same class is used
  * for all three roles:
@@ -37,8 +37,6 @@ import java.util.Set;
  * default set between two openings of a canvas without invalidating the player's work.
  */
 public final class CanvasSnapshot implements Serializable {
-
-  private static final long serialVersionUID = 1L;
 
   private final List<NodeState> nodes;
 

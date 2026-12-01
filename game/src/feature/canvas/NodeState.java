@@ -1,12 +1,11 @@
 package feature.canvas;
 
-import java.io.Serializable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
 /**
- * Serializable description of a single {@link CanvasNode}.
+ * Description of a single {@link CanvasNode}.
  *
  * <p>This is the single state format used for three purposes:
  *
@@ -55,8 +54,7 @@ public record NodeState(
     boolean deletable,
     boolean sticky,
     boolean deleted,
-    Map<String, String> props)
-    implements Serializable {
+    Map<String, String> props) {
 
   /** Canonical constructor that validates required fields and defensively copies the props. */
   public NodeState {
