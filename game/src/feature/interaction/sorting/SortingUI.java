@@ -175,9 +175,12 @@ public final class SortingUI extends Table implements DialogFeedbackReceiver {
       return;
     }
     int wrong = feedback.require(Sorting.WRONG);
-    if (wrong > 0) feedback(TRANSLATION.text("wrong", wrong), false);
-    // The server closes the dialog in a moment.
-    else lock();
+    if (wrong > 0) {
+      feedback(TRANSLATION.text("wrong", wrong), false);
+    } else {
+      // The server closes the dialog in a moment.
+      lock();
+    }
   }
 
   private int[] placement() {

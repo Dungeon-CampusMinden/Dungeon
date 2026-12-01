@@ -55,4 +55,11 @@ class ValueCodecTest {
         IllegalArgumentException.class, () -> attributes.find(Key.of("count", String.class)));
     assertThrows(IllegalArgumentException.class, () -> attributes.find(Key.strings("count")));
   }
+
+  @Test
+  void listKeyOfOtherItemsIsRejected() {
+    Attributes attributes = Attributes.builder().put(SLOTS, List.of(2, -1)).build();
+
+    assertThrows(IllegalArgumentException.class, () -> attributes.find(Key.strings("slots")));
+  }
 }

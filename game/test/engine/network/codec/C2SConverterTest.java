@@ -398,20 +398,36 @@ public class C2SConverterTest {
   public void testDialogResponseClosedRoundTrip() {
     DialogResponseMessage message =
         new DialogResponseMessage(
-            "dialog-1", null, new DialogResponseMessage.IntList(new int[] {2, -1}));
+            "dialog-1", null, new DialogResponseMessage.StringValue("payload"));
 
     engine.network.proto.c2s.DialogResponseMessage proto =
         DIALOG_RESPONSE_CONVERTER.toProto(message);
     assertEquals("dialog-1", proto.getDialogId());
     assertEquals("CLOSED", proto.getCallbackKey());
-    assertEquals(List.of(2, -1), proto.getPayload().getIntList().getValuesList());
+    assertEquals("payload", proto.getPayload().getStringValue());
 
     DialogResponseMessage roundTrip = DIALOG_RESPONSE_CONVERTER.fromProto(proto);
     assertEquals("dialog-1", roundTrip.dialogId());
     assertNull(roundTrip.callbackKey());
-    DialogResponseMessage.IntList payload =
-        roundTrip.payloadAs(DialogResponseMessage.IntList.class);
-    assertArrayEquals(new int[] {2, -1}, payload.values());
+    DialogResponseMessage.StringValue payload =
+        roundTrip.payloadAs(DialogResponseMessage.StringValue.class);
+    assertEquals("payload", payload.value());
+  }
+
+  /** Verifies dialog response conversion with a list of ints, the payload of a placement. */
+  @Test
+  public void testDialogResponseIntListRoundTrip() {
+    DialogResponseMessage message =
+        new DialogResponseMessage(
+            "dialog-1", "onConfirm", new DialogResponseMessage.IntList(new int[] {2, -1}));
+
+    engine.network.proto.c2s.DialogResponseMessage proto =
+        DIALOG_RESPONSE_CONVERTER.toProto(message);
+    assertEquals(List.of(2, -1), proto.getPayload().getIntList().getValuesList());
+
+    DialogResponseMessage roundTrip = DIALOG_RESPONSE_CONVERTER.fromProto(proto);
+    assertArrayEquals(
+        new int[] {2, -1}, roundTrip.payloadAs(DialogResponseMessage.IntList.class).values());
   }
 
   /** Verifies dialog response conversion without custom data. */
