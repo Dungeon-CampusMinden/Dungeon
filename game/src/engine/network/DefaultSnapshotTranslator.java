@@ -3,12 +3,9 @@ package engine.network;
 import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
-import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
 import engine.level.elements.tile.DoorTile;
-import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
-import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.messages.c2s.RequestEntitySpawn;
 import engine.network.messages.s2c.DoorTileState;
 import engine.network.messages.s2c.EntityState;
@@ -21,18 +18,10 @@ import feature.components.HealthComponent;
 import feature.components.InventoryComponent;
 import feature.components.ManaComponent;
 import feature.components.UIComponent;
-import feature.interaction.InteractionComponent;
-import feature.interaction.combinationlock.CombinationLockSync;
-import feature.interaction.keypad.KeypadSync;
-import feature.puzzle.PuzzleNetworkSync;
-import feature.save.SaveSync;
 import feature.shader.ShaderComponent;
 import feature.systems.PositionSync;
-import feature.timer.WorldTimerSync;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -53,9 +42,6 @@ import java.util.stream.Collectors;
 public final class DefaultSnapshotTranslator implements SnapshotTranslator {
   private static final DungeonLogger LOGGER =
       DungeonLogger.getLogger(DefaultSnapshotTranslator.class);
-
-  /** Metadata key of a hero's server-side control lock. */
-  private static final String METADATA_CONTROLS_LOCKED = "controlsLocked";
 
   private long latestServerTick = -1;
 
@@ -140,19 +126,7 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
 
           // Inventory
           e.fetch(InventoryComponent.class).ifPresent(ic -> builder.inventory(ic.items()));
-          Map<String, String> metadata = new HashMap<>();
-          metadata.putAll(PuzzleNetworkSync.metadata(e));
-          metadata.putAll(KeypadSync.metadata(e));
-          e.fetch(PlayerComponent.class)
-              .ifPresent(player ->
-                  metadata.put(METADATA_CONTROLS_LOCKED, String.valueOf(player.controlsLocked())));
-          metadata.putAll(CombinationLockSync.metadata(e));
-          metadata.putAll(SaveSync.metadata(e));
-          WorldTimerSync.append(e, metadata);
-          if (e.isPresent(InteractionComponent.class)) {
-            metadata.put(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE, "true");
-          }
-          builder.attributes(LegacyMetadata.attributes(metadata));
+          builder.attributes(EntityStateSyncs.write(e));
           e.fetch(ShaderComponent.class)
               .map(ShaderComponentCodec::toState)
               .ifPresent(builder::shaderComponent);
@@ -203,23 +177,7 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
 
             Entity entity = targetEntity.get();
             snap.entityName().ifPresent(entity::name);
-            Map<String, String> metadata = LegacyMetadata.metadata(snap).orElse(Map.of());
-            PuzzleNetworkSync.ensureTextures(metadata);
-            if ("true".equals(metadata.get(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE))
-                && !entity.isPresent(InteractionComponent.class)) {
-              entity.add(new InteractionComponent());
-            }
-            KeypadSync.apply(entity, metadata);
-            if (metadata.containsKey(METADATA_CONTROLS_LOCKED)) {
-              entity
-                  .fetch(PlayerComponent.class)
-                  .ifPresent(player ->
-                      player.controlsLocked(
-                          Boolean.parseBoolean(metadata.get(METADATA_CONTROLS_LOCKED))));
-            }
-            CombinationLockSync.apply(entity, metadata);
-            SaveSync.apply(metadata);
-            WorldTimerSync.apply(entity, metadata);
+            EntityStateSyncs.apply(entity, snap.attributes());
 
             entity
                 .fetch(PositionComponent.class)

@@ -9,6 +9,7 @@ import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
 import engine.game.PreRunConfiguration;
 import engine.network.ConnectionListener;
+import engine.network.EntityStateSyncs;
 import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.messages.s2c.EntitySpawnEvent;
@@ -27,9 +28,7 @@ import feature.entities.HeroBuilder;
 import feature.hud.AutoSaveIndicator;
 import feature.input.systems.ControlsDialogSystem;
 import feature.interaction.InteractionComponent;
-import feature.interaction.keypad.KeypadSync;
 import feature.puzzle.PuzzleMaker;
-import feature.puzzle.PuzzleNetworkSync;
 import feature.puzzle.PuzzlePieceItem;
 import feature.puzzle.PuzzleTextureGenerator;
 import feature.survey.SurveyFeature;
@@ -121,8 +120,8 @@ public final class LastHourClient {
               if (event.positionComponent() != null) {
                 newEntity.add(event.positionComponent());
               }
-              PuzzleNetworkSync.ensureTextures(LegacyMetadata.metadata(event));
-              KeypadSync.apply(newEntity, LegacyMetadata.metadata(event));
+              EntityStateSyncs.prepare(event.attributes());
+              EntityStateSyncs.apply(newEntity, event.attributes());
               ensurePuzzlePieceTextures(LegacyMetadata.metadata(event));
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));

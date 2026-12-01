@@ -29,12 +29,11 @@ import engine.level.loader.DungeonLoader;
 import engine.level.loader.LevelParser;
 import engine.level.utils.Coordinate;
 import engine.network.ConnectionListener;
+import engine.network.EntityStateSyncs;
 import engine.network.MessageDispatcher;
 import engine.network.NetworkTelemetry;
 import engine.network.client.ClientNetwork;
-import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
-import engine.network.config.DefaultEntitySpawnStrategy;
 import engine.network.delta.SnapshotDeltaCompressor;
 import engine.network.messages.c2s.InitialWorldReady;
 import engine.network.messages.c2s.InputMessage;
@@ -91,13 +90,9 @@ import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogFeedbackRouter;
 import feature.input.systems.GameplayInputSystem;
-import feature.interaction.InteractionComponent;
-import feature.interaction.combinationlock.CombinationLockSync;
-import feature.interaction.keypad.KeypadSync;
 import feature.prefabs.PrefabRuntime;
 import feature.prefabs.PrefabSide;
 import feature.prefabs.PrefabSpawner;
-import feature.puzzle.PuzzleNetworkSync;
 import feature.questlog.QuestLogHudSystem;
 import feature.questlog.QuestLogUtil;
 import feature.save.GameSaves;
@@ -105,7 +100,6 @@ import feature.shader.ShaderSyncSystem;
 import feature.shader.ShaderSystem;
 import feature.systems.AttributeBarSystem;
 import feature.systems.DebugDrawSystem;
-import feature.timer.WorldTimerSync;
 import feature.utils.CheckPatternPainter;
 import feature.utils.EntityUtils;
 import java.util.HashSet;
@@ -708,16 +702,8 @@ public final class GameLoop extends ScreenAdapter {
           if (event.positionComponent() != null) {
             newEntity.add(event.positionComponent());
           }
-          PuzzleNetworkSync.ensureTextures(LegacyMetadata.metadata(event));
-          if ("true"
-              .equals(
-                  LegacyMetadata.metadata(event)
-                      .get(DefaultEntitySpawnStrategy.METADATA_INTERACTABLE))) {
-            newEntity.add(new InteractionComponent());
-          }
-          KeypadSync.apply(newEntity, LegacyMetadata.metadata(event));
-          CombinationLockSync.apply(newEntity, LegacyMetadata.metadata(event));
-          WorldTimerSync.apply(newEntity, LegacyMetadata.metadata(event));
+          EntityStateSyncs.prepare(event.attributes());
+          EntityStateSyncs.apply(newEntity, event.attributes());
           if (event.drawInfo() != null) {
             newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
           }

@@ -1,62 +1,43 @@
 package feature.interaction.combinationlock;
 
 import engine.Entity;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import engine.utils.logging.DungeonLogger;
-import java.util.Map;
 
 /**
- * Encodes the wheels of a combination lock in generic entity metadata, so a client can render the
- * {@link CombinationLockUI} of a lock owned by the server.
+ * Carries the wheels of a combination lock, so a client can render the {@link CombinationLockUI} of
+ * a lock owned by the server.
  */
-public final class CombinationLockSync {
+public final class CombinationLockSync implements EntityStateSync {
 
-  /** Metadata key of the digits the wheels show. */
-  public static final String DIGITS_KEY = "combinationLock.digits";
+  /** The digits the wheels show. */
+  public static final Attributes.Key<String> DIGITS =
+      Attributes.Key.of("combinationLock.digits", String.class);
 
-  /** Metadata key of the selected wheel. */
-  public static final String SELECTED_KEY = "combinationLock.selected";
+  /** The selected wheel. */
+  public static final Attributes.Key<Integer> SELECTED =
+      Attributes.Key.of("combinationLock.selected", Integer.class);
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CombinationLockSync.class);
 
-  private CombinationLockSync() {}
-
-  /**
-   * Encodes the current wheels, if the entity has a combination lock.
-   *
-   * @param entity entity to inspect
-   * @return an immutable metadata map, or an empty map for entities without a lock
-   */
-  public static Map<String, String> metadata(Entity entity) {
-    return entity
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
+    entity
         .fetch(CombinationLockComponent.class)
-        .map(component ->
-            Map.of(
-                DIGITS_KEY,
-                component.digits(),
-                SELECTED_KEY,
-                Integer.toString(component.selected())))
-        .orElseGet(Map::of);
+        .ifPresent(
+            component -> state.put(DIGITS, component.digits()).put(SELECTED, component.selected()));
   }
 
   /**
-   * Applies synchronized state to an entity, creating or replacing its lock component if the number
-   * of wheels differs.
-   *
-   * <p>Metadata without lock state leaves the entity unchanged.
-   *
-   * @param entity client-side entity receiving the metadata
-   * @param metadata synchronized entity metadata
+   * Creates or replaces the lock component if the number of wheels differs; state without a lock
+   * leaves the entity unchanged.
    */
-  public static void apply(Entity entity, Map<String, String> metadata) {
-    String digits = metadata.get(DIGITS_KEY);
+  @Override
+  public void apply(Entity entity, Attributes state) {
+    String digits = state.find(DIGITS).orElse(null);
     if (digits == null) return;
-    int selected;
-    try {
-      selected = Integer.parseInt(metadata.getOrDefault(SELECTED_KEY, ""));
-    } catch (NumberFormatException e) {
-      LOGGER.warn("Ignoring invalid combination lock wheel for entity {}", entity.id());
-      return;
-    }
+    int selected = state.require(SELECTED);
     if (!digits.matches("[0-9]+") || selected < 0 || selected >= digits.length()) {
       LOGGER.warn("Ignoring invalid combination lock state for entity {}", entity.id());
       return;

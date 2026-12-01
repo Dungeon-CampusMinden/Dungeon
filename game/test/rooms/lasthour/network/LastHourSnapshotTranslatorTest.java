@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import engine.Entity;
 import engine.Game;
 import engine.components.PositionComponent;
+import engine.network.codec.Attributes;
 import engine.network.codec.LegacyMetadata;
 import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.network.messages.s2c.EntityState;
@@ -19,9 +20,7 @@ import feature.components.CollideComponent;
 import feature.interaction.keypad.KeypadComponent;
 import feature.interaction.keypad.KeypadSync;
 import feature.systems.PositionSync;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -118,12 +117,13 @@ public class LastHourSnapshotTranslatorTest {
     updatedCollider.collider().position(new Point(10f, 11f));
     updatedCollider.collider().scale(Vector2.of(1.1f, 0.9f));
 
-    Map<String, String> metadata = new HashMap<>();
-    metadata.put(KeypadSync.ENTERED_TEXT_KEY, "12");
-    metadata.put(KeypadSync.MAX_LENGTH_KEY, "3");
-    metadata.put(KeypadSync.SHOW_LENGTH_KEY, "true");
-    metadata.put(KeypadSync.UNLOCKED_KEY, "true");
-    metadata.putAll(LastHourSnapshotTranslator.collideMetadata(updatedCollider));
+    Attributes keypad =
+        Attributes.builder()
+            .put(KeypadSync.ENTERED_TEXT, "12")
+            .put(KeypadSync.MAX_LENGTH, 3)
+            .put(KeypadSync.SHOW_LENGTH, true)
+            .put(KeypadSync.UNLOCKED, true)
+            .build();
 
     SnapshotMessage snapshot =
         new SnapshotMessage(
@@ -133,7 +133,9 @@ public class LastHourSnapshotTranslatorTest {
                     .entityId(entity.id())
                     .position(new Point(10f, 11f))
                     .scale(Vector2.of(1.1f, 0.9f))
-                    .attributes(LegacyMetadata.attributes(metadata))
+                    .attributes(
+                        LegacyMetadata.merge(
+                            keypad, LastHourSnapshotTranslator.collideMetadata(updatedCollider)))
                     .build()),
             new LevelState(Set.of()));
 

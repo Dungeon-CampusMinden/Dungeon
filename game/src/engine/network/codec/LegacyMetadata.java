@@ -39,14 +39,14 @@ public final class LegacyMetadata {
   }
 
   /**
-   * Adds text values to attributes, replacing values of the same name.
+   * Adds text values to attributes; typed values of the same name stay.
    *
    * @param attributes the attributes to start from
    * @param metadata the text values to add
    * @return the merged attributes
    */
   public static Attributes merge(Attributes attributes, Map<String, String> metadata) {
-    return Attributes.builder().putAll(attributes).putAll(attributes(metadata)).build();
+    return Attributes.builder().putAll(attributes(metadata)).putAll(attributes).build();
   }
 
   /**

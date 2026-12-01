@@ -7,13 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import engine.Entity;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import feature.components.UIComponent;
 import feature.hud.dialogs.DialogContextKeys;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -139,7 +138,7 @@ class CombinationLockTest {
     component.digits("83");
     component.selected(1);
     Entity copy = new Entity("copy");
-    CombinationLockSync.apply(copy, CombinationLockSync.metadata(lock));
+    new CombinationLockSync().apply(copy, state());
     CombinationLockComponent synced = copy.fetch(CombinationLockComponent.class).orElseThrow();
     assertEquals("83", synced.digits());
     assertEquals(1, synced.selected());
@@ -147,11 +146,17 @@ class CombinationLockTest {
 
   @Test
   void invalidStateLeavesTheClientUnchanged() {
-    Map<String, String> metadata = new HashMap<>(CombinationLockSync.metadata(lock));
-    metadata.put(CombinationLockSync.SELECTED_KEY, "2");
+    Attributes state =
+        Attributes.builder().putAll(state()).put(CombinationLockSync.SELECTED, 2).build();
     Entity copy = new Entity("copy");
-    CombinationLockSync.apply(copy, metadata);
+    new CombinationLockSync().apply(copy, state);
     assertFalse(copy.isPresent(CombinationLockComponent.class));
+  }
+
+  private Attributes state() {
+    Attributes.Builder state = Attributes.builder();
+    new CombinationLockSync().write(lock, state);
+    return state.build();
   }
 
   private static void press(UIComponent ui, String action) {

@@ -3,6 +3,8 @@ package engine.game;
 import engine.Game;
 import engine.level.DungeonLevel;
 import engine.level.loader.DungeonLoader;
+import engine.network.EntityStateSync;
+import engine.network.EntityStateSyncs;
 import engine.network.SnapshotTranslator;
 import engine.network.codec.CustomValueCodecRegistry;
 import engine.network.codec.codecs.TransitionSpeedCodec;
@@ -21,10 +23,10 @@ import java.util.Objects;
  * Base configuration shared by the multiplayer {@link ClientStarter} and {@link ServerStarter}.
  *
  * <p>It captures the pre-run configuration that is identical for client and server (levels, config
- * file, audio, frame rate, network translators, registration and setup callbacks) and applies it in
- * {@link #applyShared()}, which also registers the custom value codecs of the engine's features.
- * Concrete subclasses add their role-specific configuration in {@link #apply()} (which the {@link
- * MainMenu} invokes before {@link Game#run()}).
+ * file, audio, frame rate, network translators, entity state syncs, registration and setup
+ * callbacks) and applies it in {@link #applyShared()}, which also registers the custom value codecs
+ * of the engine's features. Concrete subclasses add their role-specific configuration in {@link
+ * #apply()} (which the {@link MainMenu} invokes before {@link Game#run()}).
  *
  * <p>Instances are immutable and created through the role-specific builders, which extend the
  * self-referential {@link Builder} so all shared options are defined exactly once.
@@ -40,6 +42,7 @@ public abstract class AbstractStarter {
   private final boolean disableAudio;
   private final SnapshotTranslator snapshotTranslator;
   private final EntitySpawnStrategy entitySpawnStrategy;
+  private final List<EntityStateSync> stateSyncs;
 
   /**
    * Creates a starter from the given builder.
@@ -54,6 +57,7 @@ public abstract class AbstractStarter {
     this.disableAudio = builder.disableAudio;
     this.snapshotTranslator = builder.snapshotTranslator;
     this.entitySpawnStrategy = builder.entitySpawnStrategy;
+    this.stateSyncs = List.copyOf(builder.stateSyncs);
   }
 
   /**
@@ -83,6 +87,7 @@ public abstract class AbstractStarter {
     if (entitySpawnStrategy != null) {
       NetworkConfig.ENTITY_SPAWN_STRATEGY = entitySpawnStrategy;
     }
+    EntityStateSyncs.use(stateSyncs);
     Game.userOnSetup(onSetup);
   }
 
@@ -108,6 +113,7 @@ public abstract class AbstractStarter {
     private boolean disableAudio = false;
     private SnapshotTranslator snapshotTranslator;
     private EntitySpawnStrategy entitySpawnStrategy;
+    private List<EntityStateSync> stateSyncs = List.of();
 
     /**
      * Creates the builder with the required setup callback.
@@ -125,7 +131,8 @@ public abstract class AbstractStarter {
 
     /**
      * Copies the configuration that is identical for all roles of one project (config file,
-     * snapshot translator and entity spawn strategy) from an already created starter.
+     * snapshot translator, entity spawn strategy and entity state syncs) from an already created
+     * starter.
      *
      * @param starter the starter to inherit the shared configuration from
      * @return this builder
@@ -134,6 +141,7 @@ public abstract class AbstractStarter {
       Objects.requireNonNull(starter, "starter");
       this.snapshotTranslator = starter.snapshotTranslator;
       this.entitySpawnStrategy = starter.entitySpawnStrategy;
+      this.stateSyncs = starter.stateSyncs;
       return self();
     }
 
@@ -204,6 +212,18 @@ public abstract class AbstractStarter {
      */
     public T entitySpawnStrategy(EntitySpawnStrategy entitySpawnStrategy) {
       this.entitySpawnStrategy = Objects.requireNonNull(entitySpawnStrategy, "entitySpawnStrategy");
+      return self();
+    }
+
+    /**
+     * Sets the room's {@link EntityStateSync}s, registered next to the engine's in {@link
+     * EntityStateSyncs}.
+     *
+     * @param stateSyncs the room's syncs
+     * @return this builder
+     */
+    public T stateSyncs(EntityStateSync... stateSyncs) {
+      this.stateSyncs = List.of(stateSyncs);
       return self();
     }
   }

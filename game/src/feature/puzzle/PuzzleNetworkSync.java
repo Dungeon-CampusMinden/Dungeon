@@ -1,90 +1,67 @@
 package feature.puzzle;
 
 import engine.Entity;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import engine.utils.components.path.SimpleIPath;
 import feature.components.ItemComponent;
-import java.util.HashMap;
-import java.util.Map;
 
-/** Shared item metadata and client texture preparation for networked puzzle-piece world items. */
-public final class PuzzleNetworkSync {
+/**
+ * Carries what identifies a puzzle-piece world item, so a client generates the piece's texture
+ * before it builds the item's draw component.
+ */
+public final class PuzzleNetworkSync implements EntityStateSync {
 
-  /** Spawn/snapshot metadata key containing the deterministic puzzle ID. */
-  public static final String PUZZLE_ID = "puzzlePiece.puzzleId";
+  /** The deterministic puzzle ID. */
+  public static final Attributes.Key<String> PUZZLE_ID =
+      Attributes.Key.of("puzzlePiece.puzzleId", String.class);
 
-  /** Spawn/snapshot metadata key containing the source image path. */
-  public static final String IMAGE_PATH = "puzzlePiece.imagePath";
+  /** The source image path. */
+  public static final Attributes.Key<String> IMAGE_PATH =
+      Attributes.Key.of("puzzlePiece.imagePath", String.class);
 
-  /** Spawn/snapshot metadata key containing the piece count. */
-  public static final String PIECE_COUNT = "puzzlePiece.pieceCount";
+  /** The piece count. */
+  public static final Attributes.Key<Integer> PIECE_COUNT =
+      Attributes.Key.of("puzzlePiece.pieceCount", Integer.class);
 
-  /** Spawn/snapshot metadata key containing the deterministic slicing seed. */
-  public static final String SEED = "puzzlePiece.seed";
+  /** The deterministic slicing seed. */
+  public static final Attributes.Key<Long> SEED = Attributes.Key.of("puzzlePiece.seed", Long.class);
 
-  /** Spawn metadata key containing this fragment's index. */
-  public static final String PIECE_INDEX = "puzzlePiece.pieceIndex";
-
-  /** Spawn metadata key containing the compatible puzzle-family identifier. */
-  public static final String PIECE_FAMILY_ID = "puzzlePiece.pieceFamilyId";
+  /** The compatible puzzle-family identifier. */
+  public static final Attributes.Key<String> PIECE_FAMILY_ID =
+      Attributes.Key.of("puzzlePiece.pieceFamilyId", String.class);
 
   static {
     PuzzlePieceItem.ensureRegistration();
   }
 
-  private PuzzleNetworkSync() {}
-
-  /**
-   * Returns the identifying metadata for a puzzle-piece world item.
-   *
-   * @param entity entity to inspect
-   * @return empty metadata for other entities
-   */
-  public static Map<String, String> metadata(Entity entity) {
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
     ItemComponent component = entity.fetch(ItemComponent.class).orElse(null);
-    if (component == null || !(component.item() instanceof PuzzlePieceItem piece)) {
-      return Map.of();
-    }
-    Map<String, String> metadata = new HashMap<>();
-    metadata.put(PUZZLE_ID, piece.puzzleId());
-    metadata.put(IMAGE_PATH, piece.imagePath().pathString());
-    metadata.put(PIECE_COUNT, Integer.toString(piece.pieceCount()));
-    metadata.put(SEED, Long.toString(piece.seed()));
-    metadata.put(PIECE_INDEX, Integer.toString(piece.pieceIndex()));
-    metadata.put(PIECE_FAMILY_ID, piece.pieceFamilyId());
-    return Map.copyOf(metadata);
+    if (component == null || !(component.item() instanceof PuzzlePieceItem piece)) return;
+    state
+        .put(PUZZLE_ID, piece.puzzleId())
+        .put(IMAGE_PATH, piece.imagePath().pathString())
+        .put(PIECE_COUNT, piece.pieceCount())
+        .put(SEED, piece.seed())
+        .put(PIECE_FAMILY_ID, piece.pieceFamilyId());
   }
 
-  /**
-   * Ensures the matching generated fragment textures are registered before a client builds its draw
-   * component from spawn information.
-   *
-   * @param metadata spawn or snapshot metadata
-   */
-  public static void ensureTextures(Map<String, String> metadata) {
-    if (!metadata.containsKey(PUZZLE_ID)
-        && !metadata.containsKey(IMAGE_PATH)
-        && !metadata.containsKey(PIECE_COUNT)
-        && !metadata.containsKey(SEED)
-        && !metadata.containsKey(PIECE_INDEX)) return;
-    String puzzleId = require(metadata, PUZZLE_ID);
-    String imagePath = require(metadata, IMAGE_PATH);
-    int pieceCount = Integer.parseInt(require(metadata, PIECE_COUNT));
-    long seed = Long.parseLong(require(metadata, SEED));
+  @Override
+  public void apply(Entity entity, Attributes state) {}
+
+  /** Registers the generated fragment textures of a puzzle piece. */
+  @Override
+  public void prepare(Attributes state) {
+    String puzzleId = state.find(PUZZLE_ID).orElse(null);
+    if (puzzleId == null) return;
     Puzzle puzzle =
         PuzzleMaker.ensurePuzzle(
             puzzleId,
-            new SimpleIPath(imagePath),
-            pieceCount,
-            seed,
-            metadata.getOrDefault(PIECE_FAMILY_ID, puzzleId));
+            new SimpleIPath(state.require(IMAGE_PATH)),
+            state.require(PIECE_COUNT),
+            state.require(SEED),
+            state.find(PIECE_FAMILY_ID).orElse(puzzleId));
     PuzzleTextureGenerator.ensureRegistered(puzzle);
-  }
-
-  private static String require(Map<String, String> metadata, String key) {
-    String value = metadata.get(key);
-    if (value == null || value.isBlank()) {
-      throw new IllegalArgumentException("Puzzle metadata is missing required key '" + key + "'");
-    }
-    return value;
   }
 }

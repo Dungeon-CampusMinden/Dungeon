@@ -6,6 +6,7 @@ import engine.components.PlayerComponent;
 import engine.components.PositionComponent;
 import engine.game.PreRunConfiguration;
 import engine.network.ConnectionListener;
+import engine.network.EntityStateSyncs;
 import engine.network.codec.LegacyMetadata;
 import engine.network.codec.ShaderComponentCodec;
 import engine.network.messages.s2c.EntitySpawnEvent;
@@ -13,13 +14,10 @@ import engine.utils.components.draw.DrawComponentFactory;
 import feature.components.Debugger;
 import feature.entities.CharacterClass;
 import feature.entities.HeroBuilder;
-import feature.interaction.keypad.KeypadSync;
-import feature.puzzle.PuzzleNetworkSync;
 import feature.systems.AttributeBarSystem;
 import feature.systems.DebugDrawSystem;
 import feature.systems.LevelEditorSystem;
 import feature.systems.PositionSync;
-import feature.timer.WorldTimerSync;
 import java.util.Objects;
 import rooms.gameofgames.network.GameOfGamesSnapshotTranslator;
 
@@ -73,9 +71,8 @@ public final class GameOfGamesClient {
               if (event.positionComponent() != null) {
                 newEntity.add(event.positionComponent());
               }
-              PuzzleNetworkSync.ensureTextures(LegacyMetadata.metadata(event));
-              KeypadSync.apply(newEntity, LegacyMetadata.metadata(event));
-              WorldTimerSync.apply(newEntity, LegacyMetadata.metadata(event));
+              EntityStateSyncs.prepare(event.attributes());
+              EntityStateSyncs.apply(newEntity, event.attributes());
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
               }
