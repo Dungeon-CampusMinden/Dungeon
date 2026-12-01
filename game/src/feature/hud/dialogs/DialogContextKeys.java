@@ -28,6 +28,12 @@ public class DialogContextKeys {
   /** Marks an explicit pause screen for active play time, independently of simulation freezing. */
   public static final String PAUSES_PLAY_CLOCK = "pausesPlayClock";
 
+  /**
+   * Names the puzzle whose shared state the dialog shows, see {@link DialogState}. Without it the
+   * dialog type and {@link #ENTITY} name the puzzle.
+   */
+  public static final String STATE = "state";
+
   /** The key for the associated entity in the dialog context. */
   public static final String ENTITY = "entity";
 

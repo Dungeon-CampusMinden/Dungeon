@@ -43,6 +43,7 @@ import engine.network.messages.s2c.DeltaSnapshotMessage;
 import engine.network.messages.s2c.DialogCloseMessage;
 import engine.network.messages.s2c.DialogFeedbackMessage;
 import engine.network.messages.s2c.DialogShowMessage;
+import engine.network.messages.s2c.DialogStateMessage;
 import engine.network.messages.s2c.DoorTileState;
 import engine.network.messages.s2c.EntityDelta;
 import engine.network.messages.s2c.EntityDespawnEvent;
@@ -89,6 +90,8 @@ import feature.hud.PauseMenuHudSystem;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogFeedbackRouter;
+import feature.hud.dialogs.DialogState;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.input.systems.GameplayInputSystem;
 import feature.prefabs.PrefabRuntime;
 import feature.prefabs.PrefabSide;
@@ -172,6 +175,7 @@ public final class GameLoop extends ScreenAdapter {
 
         if (serverAuthority) {
           SoundTracker.instance().clear();
+          DialogState.clear();
           Game.system(ShaderSystem.class, ShaderSystem::clear);
         } else if (!PreRunConfiguration.multiplayerEnabled()) {
           Game.system(ShaderSystem.class, ShaderSystem::clear);
@@ -1054,6 +1058,9 @@ public final class GameLoop extends ScreenAdapter {
           LOGGER.debug("Received dialog feedback for dialog: {}", msg.dialogId());
           DialogFeedbackRouter.deliver(msg);
         });
+
+    dispatcher.registerHandler(
+        DialogStateMessage.class, (ctx, msg) -> DialogStateReceiver.deliver(msg));
   }
 
   /**
