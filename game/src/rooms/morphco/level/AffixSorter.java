@@ -14,6 +14,7 @@ import feature.hud.dialogs.ChoiceOption;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
+import feature.hud.dialogs.DialogState;
 import feature.systems.EventScheduler;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -321,6 +322,8 @@ final class AffixSorter {
               player);
           if (!result.solved()) {
             Sounds.playFor(MorphCoSounds.WRONG, player);
+            // Everyone at the shafts sees what is wrong while the affixes lie as checked.
+            DialogState.of(ui).put(MorphCoDialogs.CHECKED, answer);
             return;
           }
           UIUtils.closeDialogs(MorphCoDialogs.AFFIXES, context -> true);

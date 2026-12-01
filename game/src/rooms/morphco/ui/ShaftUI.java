@@ -2,7 +2,10 @@ package rooms.morphco.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Game;
+import engine.network.codec.Attributes;
+import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
 import java.util.ArrayList;
@@ -12,13 +15,20 @@ import java.util.Map;
 import rooms.morphco.puzzles.AffixPuzzle;
 import rooms.morphco.util.MorphCoText;
 
-/** The input shafts of A-12: freed affixes go to word formation or to inflection. */
-final class ShaftUI extends MorphCoConsoleUI {
+/**
+ * The input shafts of A-12: freed affixes go to word formation or to inflection.
+ *
+ * <p>All players at the shafts fill them together: an affix one of them pushes into a shaft lies
+ * there for everyone, and everyone sees what the server found wrong with the last check.
+ */
+final class ShaftUI extends MorphCoConsoleUI implements DialogStateReceiver {
 
   private static final float MARGIN = 24;
 
   private final SortBoard board =
-      new MorphCoSortBoard(area(), MorphCoSortBoard.Look.SHAFT, this::changed);
+      new MorphCoSortBoard(area(), MorphCoSortBoard.Look.SHAFT, this::placed);
+  // The answer the server checked last, as all players at the shafts got it.
+  private String checked = "";
   private final PanelNode tray = area().addNode(new PanelNode("tray", PanelNode.Look.BELT, 10));
   private final PanelNode housing =
       area().addNode(new PanelNode("housing", PanelNode.Look.PLATE, 0));
@@ -30,7 +40,8 @@ final class ShaftUI extends MorphCoConsoleUI {
         context,
         MorphCoText.text("ui.affixes.shafts-title"),
         MorphCoText.text("ui.affixes.shafts-instruction"),
-        MorphCoText.text("ui.affixes.shafts-help"));
+        MorphCoText.text("ui.affixes.shafts-help"),
+        CanvasSharing.PROPS);
     housing.z(-1);
     for (AffixPuzzle.FreedAffix affix : AffixPuzzle.affixes()) {
       slots.add(board.addItem(affix.id(), affix.label(), 21));
@@ -67,15 +78,39 @@ final class ShaftUI extends MorphCoConsoleUI {
   }
 
   private void check() {
+    Map<String, AffixPuzzle.Shaft> placement = placement();
+    submit(AffixPuzzle.encodeShafts(placement));
+    if (AffixPuzzle.checkShafts(placement))
+      feedback(MorphCoText.text("world.a12.shafts-correct"), true);
+  }
+
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    values
+        .find(MorphCoDialogs.CHECKED)
+        .ifPresent(answer -> {
+          checked = answer;
+          showCheck();
+        });
+  }
+
+  // A player moved an affix.
+  private void placed() {
+    changed();
+    showCheck();
+  }
+
+  // Shows what is wrong with the checked answer while the affixes lie as they were checked.
+  private void showCheck() {
+    Map<String, AffixPuzzle.Shaft> placement = placement();
+    if (!checked.equals(AffixPuzzle.encodeShafts(placement))) return;
+    feedback(
+        MorphCoText.text("ui.affixes.shafts-feedback", AffixPuzzle.wrongShafts(placement)), false);
+  }
+
+  private Map<String, AffixPuzzle.Shaft> placement() {
     Map<String, AffixPuzzle.Shaft> placement = new LinkedHashMap<>();
     board.placement().forEach((id, shaft) -> placement.put(id, AffixPuzzle.Shaft.valueOf(shaft)));
-    submit(AffixPuzzle.encodeShafts(placement));
-    if (AffixPuzzle.checkShafts(placement)) {
-      feedback(MorphCoText.text("world.a12.shafts-correct"), true);
-    } else {
-      feedback(
-          MorphCoText.text("ui.affixes.shafts-feedback", AffixPuzzle.wrongShafts(placement)),
-          false);
-    }
+    return placement;
   }
 }
