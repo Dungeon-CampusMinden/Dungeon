@@ -137,19 +137,6 @@ public final class TwoDimensionalStorageRiddle {
   }
 
   /**
-   * Returns the synchronized visual state for a matrix cell.
-   *
-   * @param row matrix row
-   * @param column matrix column
-   * @return empty, active, target or filled
-   */
-  public String cellState(int row, int column) {
-    if (stage >= 2 && FILLED_VALUES.containsKey(row + "_" + column)) return "filled";
-    if (stage == 1 && FILLED_VALUES.containsKey(row + "_" + column)) return "target";
-    return stage >= 1 ? "active" : "empty";
-  }
-
-  /**
    * Returns the value shown by a filled matrix cell, or zero for an empty cell.
    *
    * @param row matrix row

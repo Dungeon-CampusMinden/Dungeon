@@ -3,52 +3,43 @@ package rooms.systemRecovery.network;
 import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.components.DrawComponent;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import engine.utils.components.draw.shader.OutlineShader;
-import java.util.Map;
-import java.util.Optional;
+import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.util.SystemRecoveryMusic;
 
 /** Reconstructs the system-core alarm and per-area completion visuals on clients. */
-public final class SystemCoreVisualSync {
+public final class SystemCoreVisualSync implements EntityStateSync {
 
-  private SystemCoreVisualSync() {}
+  /** Whether the system-core alarm sounds. */
+  static final Attributes.Key<Boolean> ALARM =
+      Attributes.Key.of("systemRecovery.systemCoreAlarm", Boolean.class);
 
-  /**
-   * Applies the authoritative system-core alarm state.
-   *
-   * @param metadata synchronized system-core metadata
-   */
-  public static void applyAlarm(Map<String, String> metadata) {
-    alarmState(metadata).ifPresent(SystemRecoveryMusic::syncAlarmLayer);
-  }
+  /** How many parts of the system core are complete. */
+  static final Attributes.Key<Integer> STAGE =
+      Attributes.Key.of("systemRecovery.systemCoreStage", Integer.class);
 
-  static Optional<Boolean> alarmState(Map<String, String> metadata) {
-    String alarm = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_SYSTEM_CORE_ALARM);
-    String access = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_SYSTEM_CORE_ACCESS);
-    // This sync runs for every metadata-bearing entity; unrelated entities must not turn it off.
-    if (alarm == null && access == null) return Optional.empty();
-
-    boolean active = alarm != null ? Boolean.parseBoolean(alarm) : Boolean.parseBoolean(access);
-    return Optional.of(active);
-  }
-
-  /**
-   * Projects the synchronized system-core stage into the local completion shader.
-   *
-   * @param entity system-core visual entity
-   * @param metadata synchronized System Recovery metadata
-   */
-  public static void applyCompletionMetadata(Entity entity, Map<String, String> metadata) {
-    String stageValue = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_SYSTEM_CORE_STAGE);
-    if (stageValue == null || entity.name() == null) return;
-
-    int stage;
-    try {
-      stage = Integer.parseInt(stageValue);
-    } catch (NumberFormatException ignored) {
-      return;
+  /** Writes the alarm on the system-core label and the stage on the core's parts. */
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
+    if ("label_systemcore".equals(entity.name())) {
+      state.put(ALARM, SystemRecoveryLevel.systemCoreAlarmActive());
     }
+    if (entity.name() != null && entity.name().startsWith("system_core_")) {
+      state.put(STAGE, SystemRecoveryLevel.systemCoreStage());
+    }
+  }
 
+  /** Applies the alarm and projects the stage into the local completion shader. */
+  @Override
+  public void apply(Entity entity, Attributes state) {
+    state.find(ALARM).ifPresent(SystemRecoveryMusic::syncAlarmLayer);
+    state.find(STAGE).ifPresent(stage -> applyStage(entity, stage));
+  }
+
+  static void applyStage(Entity entity, int stage) {
+    if (entity.name() == null) return;
     int requiredStage = requiredStage(entity.name());
     if (requiredStage < 0) return;
     boolean completed = stage >= requiredStage;

@@ -1431,22 +1431,12 @@ public class SystemRecoveryLevel extends DungeonLevel {
   }
 
   /**
-   * Returns the matrix cell currently examined by the search robot, if any.
-   *
-   * @return current matrix cell as a coordinate string, or an empty string
-   */
-  public static String currentSearchRobotCell() {
-    engine.utils.Point point = active().searchRobot.currentCellPoint();
-    return point == null ? "" : point.x() + "," + point.y();
-  }
-
-  /**
    * Returns the matrix cell currently examined by the specified synchronized robot entity.
    *
    * @param robotEntity synchronized robot entity to inspect
-   * @return current matrix cell as a coordinate string, or an empty string
+   * @return current matrix cell, or empty while the robot examines none
    */
-  public static String currentSearchRobotCell(Entity robotEntity) {
+  public static Optional<engine.utils.Point> currentSearchRobotCell(Entity robotEntity) {
     SystemRecoveryLevel level = active();
     engine.utils.Point point =
         level.searchRobot.controls(robotEntity)
@@ -1454,7 +1444,7 @@ public class SystemRecoveryLevel extends DungeonLevel {
             : level.systemCoreSearchRobot.controls(robotEntity)
                 ? level.systemCoreSearchRobot.currentCellPoint()
                 : null;
-    return point == null ? "" : point.x() + "," + point.y();
+    return Optional.ofNullable(point);
   }
 
   /** Spawns the packages for transport riddle four exactly once. */
@@ -1491,10 +1481,10 @@ public class SystemRecoveryLevel extends DungeonLevel {
   /**
    * Returns all active conveyor package IDs paired with their authoritative weights.
    *
-   * @return serialized package metadata for the current conveyor sequence
+   * @return the weight of every package by package ID, in belt order
    */
-  public static String currentBeltPackageMetadata() {
-    return active().bubbleSort.currentBeltPackageMetadata();
+  public static Map<Integer, Integer> currentBeltPackages() {
+    return active().bubbleSort.currentBeltPackages();
   }
 
   /** Enables the array lever after the energy puzzle has been solved. */
@@ -1515,33 +1505,6 @@ public class SystemRecoveryLevel extends DungeonLevel {
   /** Completes riddle 8 and starts the authoritative chip delivery animation. */
   public static void completeStorageMatrix() {
     active().twoDimensionalStorage.complete();
-  }
-
-  /**
-   * Returns the server-authoritative state of one storage matrix cell.
-   *
-   * @param entityName synchronized matrix-cell entity name
-   * @return empty, active, target or filled
-   */
-  public static String storageCellState(String entityName) {
-    String[] parts = entityName.split("_");
-    if (parts.length < 5) return "empty";
-    try {
-      return active()
-          .twoDimensionalStorage
-          .cellState(Integer.parseInt(parts[3]), Integer.parseInt(parts[4]));
-    } catch (NumberFormatException ignored) {
-      return "empty";
-    }
-  }
-
-  /**
-   * Returns whether the system-core access script has been accepted by the server.
-   *
-   * @return whether system-core access was granted
-   */
-  public static boolean systemCoreAccessGranted() {
-    return active().systemCoreAccessGranted;
   }
 
   /**

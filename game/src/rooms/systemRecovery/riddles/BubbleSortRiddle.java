@@ -16,7 +16,9 @@ import feature.hud.dialogs.DialogFactory;
 import feature.inventory.items.ItemKey;
 import feature.systems.EventScheduler;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import rooms.systemRecovery.entities.SortingEntityFactory;
 import rooms.systemRecovery.entities.TransportEntityFactory;
 import rooms.systemRecovery.items.SortProgramStickItem;
@@ -327,16 +329,14 @@ public final class BubbleSortRiddle {
   /**
    * Returns all active conveyor package IDs paired with their authoritative weights.
    *
-   * @return comma-separated package ID and weight pairs
+   * @return the weight of every package by package ID, in belt order
    */
-  public String currentBeltPackageMetadata() {
-    StringBuilder metadata = new StringBuilder();
+  public Map<Integer, Integer> currentBeltPackages() {
+    Map<Integer, Integer> packages = new LinkedHashMap<>();
     for (int index = 0; index < sortBeltPackages.length; index++) {
       Entity packageEntity = sortBeltPackages[index];
-      if (packageEntity == null) continue;
-      if (metadata.length() > 0) metadata.append(',');
-      metadata.append(packageEntity.id()).append(':').append(sortBeltValues[index]);
+      if (packageEntity != null) packages.put(packageEntity.id(), sortBeltValues[index]);
     }
-    return metadata.toString();
+    return packages;
   }
 }

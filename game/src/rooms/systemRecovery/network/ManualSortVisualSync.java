@@ -4,32 +4,41 @@ import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import engine.utils.components.draw.shader.EnergyFillShader;
 import engine.utils.components.draw.shader.OutlineShader;
-import java.util.Map;
+import java.util.List;
 import rooms.systemRecovery.entities.EnergyEntityFactory;
+import rooms.systemRecovery.level.SystemRecoveryLevel;
 
-/** Reconstructs the current manual-sort comparison visuals from server metadata. */
-final class ManualSortVisualSync {
+/** Reconstructs the current manual-sort comparison visuals from the server state. */
+public final class ManualSortVisualSync implements EntityStateSync {
+
+  private static final Attributes.Key<Integer> LEFT =
+      Attributes.Key.of("systemRecovery.sort.leftEntity", Integer.class);
+  private static final Attributes.Key<Integer> RIGHT =
+      Attributes.Key.of("systemRecovery.sort.rightEntity", Integer.class);
 
   private int lastLeftEntity = Integer.MIN_VALUE;
   private int lastRightEntity = Integer.MIN_VALUE;
   private int lastDisplayEntity = Integer.MIN_VALUE;
   private boolean initialized;
 
-  /**
-   * Applies one authoritative comparison pair to the local sort entities.
-   *
-   * @param display entity publishing the comparison metadata
-   * @param metadata synchronized comparison metadata
-   */
-  void apply(Entity display, Map<String, String> metadata) {
-    String leftValue = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_SORT_LEFT_ENTITY);
-    String rightValue = metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_SORT_RIGHT_ENTITY);
-    if (leftValue == null || rightValue == null) return;
+  /** Writes the compared pair on the sort display. */
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
+    if (!"sort_compare_display".equals(entity.name())) return;
+    int[] comparison = SystemRecoveryLevel.currentSortComparisonEntityIds();
+    state.put(LEFT, comparison[0]).put(RIGHT, comparison[1]);
+  }
 
-    int leftEntityId = parseEntityId(leftValue);
-    int rightEntityId = parseEntityId(rightValue);
+  /** Applies one authoritative comparison pair to the local sort entities. */
+  @Override
+  public void apply(Entity display, Attributes state) {
+    Integer leftEntityId = state.find(LEFT).orElse(null);
+    Integer rightEntityId = state.find(RIGHT).orElse(null);
+    if (leftEntityId == null || rightEntityId == null) return;
     if (initialized
         && display.id() == lastDisplayEntity
         && leftEntityId == lastLeftEntity
@@ -38,24 +47,18 @@ final class ManualSortVisualSync {
     }
 
     clear();
-    Game.levelEntities()
-        .filter(entity -> entity.name() != null && entity.name().startsWith("sort_data_"))
-        .forEach(this::addSortFill);
+    List<Entity> crystals =
+        Game.levelEntities()
+            .filter(entity -> entity.name() != null && entity.name().startsWith("sort_data_"))
+            .toList();
+    crystals.forEach(this::addSortFill);
     addComparisonHighlight(leftEntityId);
     addComparisonHighlight(rightEntityId);
     lastLeftEntity = leftEntityId;
     lastRightEntity = rightEntityId;
     lastDisplayEntity = display.id();
-    initialized = true;
-  }
-
-  /** Removes all sort-specific shaders and forgets the previous comparison pair. */
-  void reset() {
-    clear();
-    lastLeftEntity = Integer.MIN_VALUE;
-    lastRightEntity = Integer.MIN_VALUE;
-    lastDisplayEntity = Integer.MIN_VALUE;
-    initialized = false;
+    // A spawned display may come before its crystals have their names; it applies again then.
+    initialized = !crystals.isEmpty();
   }
 
   private void clear() {
@@ -102,14 +105,6 @@ final class ManualSortVisualSync {
       return Integer.parseInt(name.substring(separator + 1));
     } catch (NumberFormatException ignored) {
       return 0;
-    }
-  }
-
-  private static int parseEntityId(String value) {
-    try {
-      return Integer.parseInt(value);
-    } catch (NumberFormatException ignored) {
-      return -1;
     }
   }
 }

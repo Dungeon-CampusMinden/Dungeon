@@ -4,31 +4,41 @@ import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
+import engine.network.EntityStateSync;
+import engine.network.codec.Attributes;
 import engine.utils.components.draw.shader.OutlineShader;
-import java.util.Map;
+import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.modules.scanner.ModuleScannerVisualState;
 
 /** Reconstructs the module scanner animation state and persistent GPU fault highlight. */
-final class ModuleScannerVisualSync {
+public final class ModuleScannerVisualSync implements EntityStateSync {
+
+  static final Attributes.Key<Boolean> SCAN_RUNNING =
+      Attributes.Key.of("systemRecovery.module.scanRunning", Boolean.class);
+  static final Attributes.Key<Boolean> SCAN_FAULT =
+      Attributes.Key.of("systemRecovery.module.scanFault", Boolean.class);
 
   private boolean lastScanFault;
   private int lastScannerEntityId = -1;
 
-  /**
-   * Applies scanner metadata to the scanner entity and the defective GPU.
-   *
-   * @param entity scanner entity receiving the animation state
-   * @param metadata synchronized scanner metadata
-   */
-  void apply(Entity entity, Map<String, String> metadata) {
+  /** Writes whether the module scanner runs and whether it found the fault. */
+  @Override
+  public void write(Entity entity, Attributes.Builder state) {
+    if (!"module_scanner".equals(entity.name())) return;
+    state
+        .put(SCAN_RUNNING, SystemRecoveryLevel.scannerRunning())
+        .put(SCAN_FAULT, SystemRecoveryLevel.scannerFaultDetected());
+  }
+
+  /** Applies the scanner state to the scanner entity and the defective GPU. */
+  @Override
+  public void apply(Entity entity, Attributes state) {
     if (!"module_scanner".equals(entity.name())) return;
 
-    String scanRunningValue =
-        metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_MODULE_SCAN_RUNNING);
-    String scanFaultValue =
-        metadata.get(SystemRecoveryEntitySpawnStrategy.METADATA_MODULE_SCAN_FAULT);
-    if (scanRunningValue != null) {
-      ModuleScannerVisualState state =
+    Boolean scanRunning = state.find(SCAN_RUNNING).orElse(null);
+    Boolean scanFaultValue = state.find(SCAN_FAULT).orElse(null);
+    if (scanRunning != null) {
+      ModuleScannerVisualState visualState =
           entity
               .fetch(ModuleScannerVisualState.class)
               .orElseGet(() -> {
@@ -36,24 +46,17 @@ final class ModuleScannerVisualSync {
                 entity.add(created);
                 return created;
               });
-      state.scanning(Boolean.parseBoolean(scanRunningValue));
+      visualState.scanning(scanRunning);
     }
 
     if (scanFaultValue == null) return;
-    boolean scanFault = Boolean.parseBoolean(scanFaultValue);
+    boolean scanFault = scanFaultValue;
     if (entity.id() == lastScannerEntityId && scanFault == lastScanFault) return;
 
     clearFaultHighlight();
     if (scanFault) addFaultHighlight();
     lastScanFault = scanFault;
     lastScannerEntityId = entity.id();
-  }
-
-  /** Removes the persistent GPU fault shader and forgets the previous scan state. */
-  void reset() {
-    clearFaultHighlight();
-    lastScanFault = false;
-    lastScannerEntityId = -1;
   }
 
   private void clearFaultHighlight() {
