@@ -5,23 +5,37 @@ import engine.network.EntityStateSync;
 import engine.network.codec.Attributes;
 
 /**
- * Marks replicated entities that the player can interact with on the server, so a client shows them
- * as interactable. The interaction itself runs on the server.
+ * Carries the interaction range of replicated entities the player can interact with, so a client
+ * targets the same entities as the server. The interaction itself runs on the server; an entity
+ * without the range has no interaction on the client either.
  */
 public final class InteractionSync implements EntityStateSync {
 
-  private static final Attributes.Key<Boolean> INTERACTABLE =
-      Attributes.Key.of("entity.interactable", Boolean.class);
+  /** Interaction range; absent for entities without interaction. */
+  public static final Attributes.Key<Float> RANGE =
+      Attributes.Key.of("interaction.range", Float.class);
 
   @Override
   public void write(Entity entity, Attributes.Builder state) {
-    if (entity.isPresent(InteractionComponent.class)) state.put(INTERACTABLE, true);
+    entity
+        .fetch(InteractionComponent.class)
+        .ifPresent(component -> state.put(RANGE, component.interaction().range()));
   }
 
   @Override
   public void apply(Entity entity, Attributes state) {
-    if (state.find(INTERACTABLE).orElse(false) && !entity.isPresent(InteractionComponent.class)) {
-      entity.add(new InteractionComponent());
+    Float range = state.find(RANGE).orElse(null);
+    if (range == null) {
+      entity.remove(InteractionComponent.class);
+      return;
+    }
+    boolean current =
+        entity
+            .fetch(InteractionComponent.class)
+            .map(component -> component.interaction().range() == range)
+            .orElse(false);
+    if (!current) {
+      entity.add(new InteractionComponent(new Interaction((target, who) -> {}, range)));
     }
   }
 }
