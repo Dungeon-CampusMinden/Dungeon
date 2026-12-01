@@ -611,6 +611,17 @@ public final class GameLoop extends ScreenAdapter {
     }
   }
 
+  // Completes a spawned entity once its position and draw component are set: shader and
+  // synchronized state, then adds and tracks it.
+  private static void addSpawned(Session ctx, Entity entity, EntitySpawnEvent event) {
+    if (event.shaderComponent() != null) {
+      entity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
+    }
+    EntityStateSyncs.apply(entity, event.attributes());
+    Game.add(entity);
+    trackNetworkEntity(ctx, entity.id());
+  }
+
   private static Optional<ClientState> clientState(Session ctx) {
     return ctx == null ? Optional.empty() : ctx.clientState();
   }
@@ -676,6 +687,7 @@ public final class GameLoop extends ScreenAdapter {
               }
             }
 
+            EntityStateSyncs.prepare(event.attributes());
             Entity hero =
                 HeroBuilder.builder()
                     .id(event.entityId())
@@ -688,13 +700,11 @@ public final class GameLoop extends ScreenAdapter {
                   .ifPresent(position -> {
                     position.position(event.positionComponent().position());
                     position.viewDirection(event.positionComponent().viewDirection());
+                    position.rotation(event.positionComponent().rotation());
+                    position.scale(event.positionComponent().scale());
                   });
             }
-            if (event.shaderComponent() != null) {
-              hero.add(ShaderComponentCodec.fromState(event.shaderComponent()));
-            }
-            Game.add(hero);
-            trackNetworkEntity(ctx, event.entityId());
+            addSpawned(ctx, hero, event);
             return;
           }
 
@@ -703,15 +713,10 @@ public final class GameLoop extends ScreenAdapter {
             newEntity.add(event.positionComponent());
           }
           EntityStateSyncs.prepare(event.attributes());
-          EntityStateSyncs.apply(newEntity, event.attributes());
           if (event.drawInfo() != null) {
             newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
           }
-          if (event.shaderComponent() != null) {
-            newEntity.add(ShaderComponentCodec.fromState(event.shaderComponent()));
-          }
-          Game.add(newEntity);
-          trackNetworkEntity(ctx, event.entityId());
+          addSpawned(ctx, newEntity, event);
         });
 
     dispatcher.registerHandler(

@@ -1,6 +1,8 @@
 package engine.network;
 
 import engine.Entity;
+import engine.components.DrawComponent;
+import engine.components.PositionComponent;
 import engine.network.codec.Attributes;
 import engine.utils.logging.DungeonLogger;
 import feature.interaction.InteractionSync;
@@ -47,6 +49,19 @@ public final class EntityStateSyncs {
     List<EntityStateSync> all = new ArrayList<>(ENGINE);
     all.addAll(roomSyncs);
     syncs = List.copyOf(all);
+  }
+
+  /**
+   * Returns whether the server replicates an entity to the clients: a non-local entity with a
+   * position and a draw component.
+   *
+   * @param entity server-side entity
+   * @return true if clients get spawn events and snapshot state for the entity
+   */
+  public static boolean replicates(Entity entity) {
+    return !entity.isLocal()
+        && entity.isPresent(PositionComponent.class)
+        && entity.isPresent(DrawComponent.class);
   }
 
   /**

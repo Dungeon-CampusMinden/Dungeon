@@ -121,7 +121,6 @@ public final class LastHourClient {
                 newEntity.add(event.positionComponent());
               }
               EntityStateSyncs.prepare(event.attributes());
-              EntityStateSyncs.apply(newEntity, event.attributes());
               ensurePuzzlePieceTextures(LegacyMetadata.metadata(event));
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
@@ -142,6 +141,7 @@ public final class LastHourClient {
                   .ifPresent(newEntity::add);
               LastHourSnapshotTranslator.applyCollideMetadata(
                   newEntity, LegacyMetadata.metadata(event));
+              EntityStateSyncs.apply(newEntity, event.attributes());
               Game.add(newEntity);
               if (ctx != null) {
                 ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));

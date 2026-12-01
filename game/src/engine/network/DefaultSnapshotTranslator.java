@@ -17,7 +17,6 @@ import engine.utils.logging.DungeonLogger;
 import feature.components.HealthComponent;
 import feature.components.InventoryComponent;
 import feature.components.ManaComponent;
-import feature.components.UIComponent;
 import feature.shader.ShaderComponent;
 import feature.systems.PositionSync;
 import java.util.ArrayList;
@@ -34,8 +33,7 @@ import java.util.stream.Collectors;
  * <p>Client-side: applies a {@link SnapshotMessage} by dispatching granular updates via {@link
  * MessageDispatcher}.
  *
- * <p>By default, it includes entities with {@link PositionComponent} and {@link DrawComponent}, as
- * well as UI entities (with {@link UIComponent}).
+ * <p>It includes the entities {@link EntityStateSyncs#replicates replicated} to clients.
  *
  * @see SnapshotTranslator
  */
@@ -88,7 +86,7 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
     List<EntityState> list = new ArrayList<>();
 
     Game.levelEntities()
-        .filter(this::isClientRelevant)
+        .filter(EntityStateSyncs::replicates)
         .forEach(e -> {
           EntityState.Builder builder = EntityState.builder();
           builder.entityId(e.id());
@@ -147,16 +145,6 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
     return new LevelState(doorStates);
   }
 
-  private boolean isClientRelevant(Entity entity) {
-    if (!entity.isLocal()
-        && entity.isPresent(PositionComponent.class)
-        && entity.isPresent(DrawComponent.class)) {
-      // Normal Entity
-      return true;
-    }
-    return false;
-  }
-
   // Client-side
   @Override
   public void applySnapshot(SnapshotMessage snapshot, MessageDispatcher dispatcher) {
@@ -177,7 +165,6 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
 
             Entity entity = targetEntity.get();
             snap.entityName().ifPresent(entity::name);
-            EntityStateSyncs.apply(entity, snap.attributes());
 
             entity
                 .fetch(PositionComponent.class)
@@ -282,6 +269,13 @@ public final class DefaultSnapshotTranslator implements SnapshotTranslator {
                 e);
           }
         });
+
+    // Syncs may read other entities, so they run once every entity has its name and position.
+    snapshot
+        .entities()
+        .forEach(snap ->
+            Game.findEntityById(snap.entityId())
+                .ifPresent(entity -> EntityStateSyncs.apply(entity, snap.attributes())));
   }
 
   private void applyLevelState(LevelState levelState) {

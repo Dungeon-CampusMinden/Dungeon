@@ -87,7 +87,6 @@ public final class SystemRecoveryClient {
                 newEntity.add(event.positionComponent());
               }
               EntityStateSyncs.prepare(event.attributes());
-              EntityStateSyncs.apply(newEntity, event.attributes());
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
               }
@@ -102,6 +101,7 @@ public final class SystemRecoveryClient {
               SystemCoreVisualSync.applyAlarm(LegacyMetadata.metadata(event));
               SystemCoreVisualSync.applyCompletionMetadata(
                   newEntity, LegacyMetadata.metadata(event));
+              EntityStateSyncs.apply(newEntity, event.attributes());
               Game.add(newEntity);
               if (ctx != null) {
                 ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));

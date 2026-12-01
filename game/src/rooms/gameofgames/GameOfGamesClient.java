@@ -72,7 +72,6 @@ public final class GameOfGamesClient {
                 newEntity.add(event.positionComponent());
               }
               EntityStateSyncs.prepare(event.attributes());
-              EntityStateSyncs.apply(newEntity, event.attributes());
               if (event.drawInfo() != null) {
                 newEntity.add(DrawComponentFactory.fromDrawInfo(event.drawInfo()));
               }
@@ -83,6 +82,7 @@ public final class GameOfGamesClient {
                   newEntity, LegacyMetadata.metadata(event));
               GameOfGamesSnapshotTranslator.applyCollideMetadata(
                   newEntity, LegacyMetadata.metadata(event));
+              EntityStateSyncs.apply(newEntity, event.attributes());
               Game.add(newEntity);
               if (ctx != null) {
                 ctx.clientState().ifPresent(state -> state.trackNetworkEntity(event.entityId()));
