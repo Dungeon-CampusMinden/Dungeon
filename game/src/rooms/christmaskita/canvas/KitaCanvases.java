@@ -73,13 +73,17 @@ public final class KitaCanvases {
   /** Number of lines of Fridolin's rhymes. */
   public static final int LINES = 8;
 
-  /** A play scene: observe first, then intervene. */
+  /** A play scene: observe first, then choose how to react below the cards. */
   public static final CanvasDefinition SCENE =
       define("kita-scene", "Beobachten", true, KitaCanvases::scenePrototypes);
 
+  /** Highest number of places to search in a repair. */
+  public static final int MAX_SPOTS = 8;
+
   /** Repairing what Fridolin broke after a wrong answer. Players can not close it. */
   public static final CanvasDefinition REPAIR =
-      define("kita-repair", "Wichtelstreich: Wiedergutmachung", false, KitaCanvases::layPrototypes);
+      define(
+          "kita-repair", "Wichtelstreich: Wiedergutmachung", false, KitaCanvases::repairPrototypes);
 
   /** The cardboard bridge workshop. */
   public static final CanvasDefinition BRIDGE =
@@ -196,7 +200,17 @@ public final class KitaCanvases {
     for (int index = 0; index < OBSERVATIONS; index++) {
       nodes.add(new KitaPuzzleNodes.ObservationNode("observation-" + index));
     }
-    nodes.add(new KitaPuzzleNodes.ButtonNode("button"));
+    nodes.add(new KitaGameNodes.ChoiceNode("choices"));
+    return nodes;
+  }
+
+  private static List<CanvasNode> repairPrototypes(List<CanvasNode> nodes) {
+    layPrototypes(nodes);
+    nodes.add(new KitaGameNodes.HanoiNode("hanoi"));
+    nodes.add(new KitaGameNodes.SlideNode("slide"));
+    for (int index = 0; index < MAX_SPOTS; index++) {
+      nodes.add(new KitaGameNodes.SpotNode("spot-" + index));
+    }
     return nodes;
   }
 

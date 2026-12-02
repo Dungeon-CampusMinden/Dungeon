@@ -1,8 +1,10 @@
 package rooms.christmaskita.prefabs;
 
 import engine.Entity;
+import engine.Game;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
+import feature.components.CollideComponent;
 import feature.entities.deco.Deco;
 import feature.entities.deco.DecoFactory;
 import feature.hud.dialogs.DialogFactory;
@@ -21,19 +23,23 @@ import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import java.util.List;
 import java.util.Optional;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
  * Server-side line of one of Fridolin's rhymes, hidden somewhere in the Kita. Finding it records
  * the line in Fridolin's rhyme book, see {@link RhymeBookPrefab}.
  *
- * <p>A visible line lies at its position; a hidden one has no decoration and is handed out through
- * {@link #FIND}, e.g. as the reward of a workshop. Found lines are game flags, so they are saved.
+ * <p>A visible line lies at its position, players walk over it and pick it up; it disappears once
+ * found. A hidden one has no decoration and is handed out through {@link #FIND}, e.g. as the reward
+ * of a workshop. Found lines are game flags, so they are saved.
  */
 public final class RhymeLinePrefab extends Prefab {
 
   static final String TYPE = "rhyme-line";
   private static final String DISPLAY_NAME = "Reimzeile";
   private static final float INTERACTION_RADIUS = 1.3f;
+  private static final String STATE_FOUND = "found";
 
   /** Position of the line. */
   public static final PrefabProperty<Point> POSITION =
@@ -123,12 +129,30 @@ public final class RhymeLinePrefab extends Prefab {
   @Override
   public List<Entity> create(PrefabCreationContext context, PrefabInstance instance) {
     if (!value(instance, VISIBLE)) return List.of();
+    // Flags are restored after the level, so the saved state tells whether the line was found.
+    boolean found =
+        restoredState(context, instance).map(s -> s.path(STATE_FOUND).asBoolean()).orElse(false);
+    if (found) return List.of();
     Entity paper = context.createEntity(instance.name());
     DecoFactory.applyProp(paper, value(instance, POSITION), Deco.valueOf(value(instance, DECO)));
+    // A note on the floor must not block the way.
+    paper.remove(CollideComponent.class);
     paper.add(
         new InteractionComponent(
-            new Interaction((self, who) -> reveal(context, instance, who), INTERACTION_RADIUS)));
+            new Interaction(
+                (self, who) -> {
+                  reveal(context, instance, who);
+                  Game.remove(self);
+                },
+                INTERACTION_RADIUS)));
     return List.of(paper);
+  }
+
+  @Override
+  public Optional<JsonNode> captureState(
+      PrefabCreationContext context, PrefabInstance instance, List<Entity> entities) {
+    if (!GameFlags.isSet(flag(instance.get(RHYME), instance.get(LINE)))) return Optional.empty();
+    return Optional.of(JsonNodeFactory.instance.objectNode().put(STATE_FOUND, true));
   }
 
   @Override

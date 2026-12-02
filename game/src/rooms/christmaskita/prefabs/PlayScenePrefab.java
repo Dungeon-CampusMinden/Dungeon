@@ -6,7 +6,6 @@ import engine.network.messages.c2s.DialogResponseMessage;
 import feature.canvas.CanvasNode;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
-import feature.hud.dialogs.ChoiceOption;
 import feature.hud.dialogs.DialogFactory;
 import feature.prefabs.ActionContext;
 import feature.prefabs.Prefab;
@@ -19,26 +18,31 @@ import feature.prefabs.PrefabProblem;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
-import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
+import rooms.christmaskita.canvas.KitaGameNodes.ChoiceNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ObservationNode;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
- * Server-side play scene: a situation from everyday Kita life with a question about how a teacher
+ * Server-side play scene: a situation from everyday Kita life with a question about how the player
  * reacts best, e.g. two children fighting over the last Lego brick.
  *
- * <p>{@link #SHOW} plays the scene and asks the question. A wrong answer shows its own feedback and
- * asks again, unless {@link #WRONG_ANSWER} is linked: then the scene waits for {@link #ASK_AGAIN},
- * e.g. until the player finished a prank. The right answer shows the feedback of the scene and
- * raises {@link #SOLVED}. Once solved, the scene shows a closing text instead. Link the Interacted
- * event of the children, e.g. NPCs in Advanced mode, to {@link #SHOW}.
+ * <p>{@link #SHOW} opens the scene as a picture with cards to observe; the answers appear below the
+ * cards once every card was looked at, so the scene stays in sight. Every answer shows what happens
+ * and its feedback. A wrong answer asks again, unless {@link #WRONG_ANSWER} is linked: then the
+ * scene waits for {@link #ASK_AGAIN}, e.g. until the player finished a repair. Choosing the same
+ * wrong answer again only earns one of Fridolin's comments. The right answer raises {@link
+ * #SOLVED}; once solved, the scene shows a closing text instead. Link the Interacted event of the
+ * children, e.g. NPCs in Advanced mode, to {@link #SHOW}.
  */
 public final class PlayScenePrefab extends Prefab {
 
@@ -51,6 +55,8 @@ public final class PlayScenePrefab extends Prefab {
   private static final InstanceState<boolean[]> SOLVED_STATE = new InstanceState<>();
   // Players who answered wrong and wait for Ask Again, e.g. until they finished a prank.
   private static final InstanceState<Set<Integer>> WAITING = new InstanceState<>();
+  // Wrong answers every player chose so far.
+  private static final InstanceState<Map<Integer, Set<Integer>>> TRIED = new InstanceState<>();
 
   /** The scene, may contain several pages separated by {@code [p]}. */
   public static final PrefabProperty<String> SCENE =
@@ -58,11 +64,7 @@ public final class PlayScenePrefab extends Prefab {
 
   /** Question asked after the scene. */
   public static final PrefabProperty<String> QUESTION =
-      PrefabProperty.string(
-          "question",
-          "Frage",
-          "Wie reagiert die pädagogische Fachkraft am besten?",
-          value -> !value.isBlank());
+      PrefabProperty.string("question", "Frage", "Wie reagierst du?", value -> !value.isBlank());
 
   /** Number of answers. */
   public static final PrefabProperty<Integer> OPTION_COUNT =
@@ -127,6 +129,14 @@ public final class PlayScenePrefab extends Prefab {
   public static final List<PrefabProperty<String>> OUTCOMES =
       KitaPrefabs.texts(OPTION_COUNT, MAX_OPTIONS, "outcome", "Folge von Antwort", i -> "");
 
+  /** Fridolin's comments when a player chooses a wrong answer again, separated by {@code |}. */
+  public static final PrefabProperty<String> REPEAT_COMMENTS =
+      PrefabProperty.string(
+          "repeat-comments",
+          "Kommentare bei wiederholter falscher Antwort (getrennt durch |)",
+          "Das hattest du doch schon. Wird nicht richtiger!",
+          v -> true);
+
   /** Text shown when the scene is shown again after it was solved. */
   public static final PrefabProperty<String> SOLVED_TEXT =
       PrefabProperty.string("solved-text", "Text nach dem Lösen", "Danke!", v -> !v.isBlank());
@@ -168,9 +178,11 @@ public final class PlayScenePrefab extends Prefab {
 
   @Override
   public String description() {
-    return "Eine Spielszene mit Frage und Antworten; jede Antwort hat ihr eigenes Feedback. Nach"
-        + " einer falschen Antwort wird erneut gefragt, außer 'Falsch beantwortet' ist verknüpft:"
-        + " dann wartet die Szene auf 'Erneut fragen', z. B. nach einem Wichtelstreich.";
+    return "Eine Spielszene mit Beobachtungskarten, Frage und Antworten im selben Bild; jede Antwort"
+        + " hat ihre Folge und ihr Feedback. Nach einer falschen Antwort wird erneut gefragt, außer"
+        + " 'Falsch beantwortet' ist verknüpft: dann wartet die Szene auf 'Erneut fragen', z. B."
+        + " nach einer Wiedergutmachung. Dieselbe falsche Antwort noch einmal bringt nur einen"
+        + " Kommentar.";
   }
 
   @Override
@@ -204,6 +216,7 @@ public final class PlayScenePrefab extends Prefab {
   @Override
   public List<Entity> create(PrefabCreationContext context, PrefabInstance instance) {
     WAITING.start(context.level(), instance.name(), new HashSet<>());
+    TRIED.start(context.level(), instance.name(), new HashMap<>());
     boolean[] solved = SOLVED_STATE.start(context.level(), instance.name(), new boolean[1]);
     solved[0] =
         restoredState(context, instance)
@@ -216,6 +229,7 @@ public final class PlayScenePrefab extends Prefab {
   public void onDespawn(PrefabCreationContext context, PrefabInstance instance) {
     SOLVED_STATE.end(context.level(), instance.name());
     WAITING.end(context.level(), instance.name());
+    TRIED.end(context.level(), instance.name());
   }
 
   @Override
@@ -240,24 +254,32 @@ public final class PlayScenePrefab extends Prefab {
     for (Entity player : context.players()) {
       if (solved[0]) {
         DialogFactory.showDialogDialog(instance.get(SOLVED_TEXT), () -> {}, player.id());
-      } else if (instance.get(OBSERVATION_COUNT) > 0) {
-        observe(context, solved, player);
+      } else if (instance.get(OBSERVATION_COUNT) == 0) {
+        // Without cards the scene is told first, the picture only holds the question.
+        DialogFactory.showDialogDialog(
+            instance.get(SCENE), () -> open(context, solved, player, false), player.id());
       } else {
-        ask(context, solved, player, instance.get(SCENE) + "[p]" + instance.get(QUESTION));
+        open(context, solved, player, false);
       }
     }
   }
 
-  // Shows the scene as cards to observe; the question follows once every card was looked at.
-  private static void observe(ActionContext context, boolean[] solved, Entity player) {
+  // Shows the scene with its cards and the answers below them.
+  private static void open(ActionContext context, boolean[] solved, Entity player, boolean seen) {
     PrefabInstance instance = context.instance();
+    Set<Integer> tried =
+        TRIED
+            .get(context.level(), instance.name())
+            .map(all -> all.computeIfAbsent(player.id(), id -> new HashSet<>()))
+            .orElse(null);
+    if (tried == null) return;
     int count = instance.get(OBSERVATION_COUNT);
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ROOM,
-            instance.get(OBSERVATION_TASK),
-            "Klick die Karten an, um genauer hinzusehen."));
+            count > 0 ? instance.get(OBSERVATION_TASK) : instance.get(QUESTION),
+            count > 0 && !seen ? "Klick die Karten an, um genauer hinzusehen." : ""));
     float width = 230f;
     float gap = 30f;
     float left = (KitaCanvasNodes.BOARD_WIDTH - count * width - (count - 1) * gap) / 2f;
@@ -268,61 +290,55 @@ public final class PlayScenePrefab extends Prefab {
                   instance.get(OBSERVATION_TITLES.get(i)),
                   instance.get(OBSERVATION_TEXTS.get(i)),
                   instance.get(OBSERVATION_ICONS.get(i)))
-              .position(left + i * (width + gap), 190f));
+              .seen(seen)
+              .size(width, 170f)
+              .position(left + i * (width + gap), 312f));
     }
+    List<String> options = new ArrayList<>();
+    List<String> results = new ArrayList<>();
+    for (int index = 0; index < instance.get(OPTION_COUNT); index++) {
+      options.add(instance.get(OPTIONS.get(index)));
+      String outcome = instance.get(OUTCOMES.get(index));
+      String feedback = instance.get(FEEDBACK.get(index));
+      results.add((outcome.isBlank() ? "" : outcome + "\n\n") + feedback.replace("[p]", "\n"));
+    }
+    List<String> comments =
+        Arrays.stream(instance.get(REPEAT_COMMENTS).split("\\|"))
+            .map(String::strip)
+            .filter(comment -> !comment.isEmpty())
+            .toList();
     nodes.add(
-        ButtonNode.of(ButtonNode.MODE_OBSERVED, "Eingreifen", 0)
-            .position((KitaCanvasNodes.BOARD_WIDTH - 220f) / 2f, 100f));
+        ChoiceNode.of(
+                instance.get(QUESTION),
+                options,
+                results,
+                instance.get(CORRECT) - 1,
+                tried,
+                comments)
+            .position((KitaCanvasNodes.BOARD_WIDTH - 780f) / 2f, 76f));
     UIComponent ui = KitaCanvases.open(KitaCanvases.SCENE, nodes, player);
     ui.registerCallback(
-        KitaCanvasNodes.EVENT_DONE,
+        KitaCanvasNodes.EVENT_ANSWER,
         payload -> {
+          if (!(payload instanceof DialogResponseMessage.IntValue(int chosen))) return;
           UIUtils.closeDialog(ui, true);
-          ask(context, solved, player, instance.get(QUESTION));
+          answered(context, solved, player, tried, chosen);
         });
   }
 
-  private static void ask(ActionContext context, boolean[] solved, Entity player, String script) {
-    PrefabInstance instance = context.instance();
-    List<ChoiceOption> options = new ArrayList<>();
-    for (int index = 0; index < instance.get(OPTION_COUNT); index++) {
-      options.add(ChoiceOption.of(instance.get(OPTIONS.get(index)), String.valueOf(index)));
-    }
-    DialogFactory.showMultipleChoiceDialog(
-        script,
-        "",
-        options,
-        false,
-        true,
-        payload -> {
-          if (!(payload instanceof DialogResponseMessage.StringValue(String value))) return;
-          int chosen = Integer.parseInt(value);
-          String outcome = instance.get(OUTCOMES.get(chosen));
-          String feedback =
-              (outcome.isBlank() ? "" : outcome + "[p]") + instance.get(FEEDBACK.get(chosen));
-          if (chosen + 1 == instance.get(CORRECT)) {
-            DialogFactory.showDialogDialog(
-                feedback,
-                () -> {
-                  if (solved[0]) return;
-                  solved[0] = true;
-                  fire(context.creationContext(), instance, SOLVED, player);
-                },
-                player.id());
-          } else {
-            DialogFactory.showDialogDialog(
-                feedback, () -> answeredWrong(context, solved, player), player.id());
-          }
-        },
-        () -> {},
-        player.id());
-  }
-
-  private static void answeredWrong(ActionContext context, boolean[] solved, Entity player) {
+  private static void answered(
+      ActionContext context, boolean[] solved, Entity player, Set<Integer> tried, int chosen) {
     PrefabInstance instance = context.instance();
     PrefabCreationContext creation = context.creationContext();
-    if (!KitaPrefabs.linked(creation, instance, WRONG_ANSWER)) {
-      ask(context, solved, player, instance.get(QUESTION));
+    if (chosen + 1 == instance.get(CORRECT)) {
+      if (solved[0]) return;
+      solved[0] = true;
+      fire(creation, instance, SOLVED, player);
+      return;
+    }
+    // A wrong answer chosen again, or no repair linked: choose again right away.
+    if (!tried.add(chosen) || !KitaPrefabs.linked(creation, instance, WRONG_ANSWER)) {
+      open(context, solved, player, true);
       return;
     }
     WAITING.get(context.level(), instance.name()).ifPresent(waiting -> waiting.add(player.id()));
@@ -335,7 +351,7 @@ public final class PlayScenePrefab extends Prefab {
     Set<Integer> waiting = WAITING.get(context.level(), instance.name()).orElse(null);
     if (solved == null || waiting == null) return;
     for (Entity player : context.players()) {
-      if (waiting.remove(player.id())) ask(context, solved, player, instance.get(QUESTION));
+      if (waiting.remove(player.id())) open(context, solved, player, true);
     }
   }
 
@@ -348,6 +364,7 @@ public final class PlayScenePrefab extends Prefab {
       properties.add(OUTCOMES.get(index));
     }
     properties.add(SOLVED_TEXT);
+    properties.add(REPEAT_COMMENTS);
     properties.add(OBSERVATION_COUNT);
     properties.add(OBSERVATION_TASK);
     for (int index = 0; index < MAX_OBSERVATIONS; index++) {

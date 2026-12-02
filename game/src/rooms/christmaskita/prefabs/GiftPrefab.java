@@ -71,6 +71,13 @@ public final class GiftPrefab extends Prefab {
       PrefabProperty.string(
           "empty-text", "Text wenn leer", "Nur noch Geschenkpapier übrig.", value -> true);
 
+  /** Game flag that unlocks the gift, e.g. once the room it belongs to is open. */
+  public static final PrefabProperty<String> REQUIRED_FLAG = KitaPrefabs.requiredFlag();
+
+  /** Text while the gift is locked. */
+  public static final PrefabProperty<String> LOCKED_TEXT =
+      KitaPrefabs.lockedText("Das Paket ist noch zugeklebt.");
+
   /** Item inside the gift, held by the gift. */
   public static final ArtifactSlot<ItemArtifact> CONTENT =
       ArtifactSlot.single("content", "Inhalt", ArtifactType.ITEM).holding();
@@ -80,7 +87,7 @@ public final class GiftPrefab extends Prefab {
       PrefabEvent.withPlayer("unwrapped", "Ausgepackt");
 
   private static final List<PrefabProperty<?>> PROPERTIES =
-      List.of(POSITION, DECO, TAG, PAPERS, EMPTY_TEXT);
+      List.of(POSITION, DECO, TAG, PAPERS, EMPTY_TEXT, REQUIRED_FLAG, LOCKED_TEXT);
 
   /** Creates the gift definition. */
   public GiftPrefab() {
@@ -100,7 +107,8 @@ public final class GiftPrefab extends Prefab {
   @Override
   public String description() {
     return "Ein Geschenk, das man im Minigame auspackt, indem man das Papier wegzieht. Der Inhalt"
-        + " ist ein Gegenstand eines anderen Prefabs, z. B. eines Kita-Gegenstands.";
+        + " ist ein Gegenstand eines anderen Prefabs, z. B. eines Kita-Gegenstands. Mit einem Flag"
+        + " bleibt es zugeklebt, bis das Flag gesetzt ist.";
   }
 
   @Override
@@ -137,6 +145,10 @@ public final class GiftPrefab extends Prefab {
                 (self, who) -> {
                   if (unwrapped[0]) {
                     DialogFactory.showDialogDialog(value(instance, EMPTY_TEXT), () -> {}, who.id());
+                    return;
+                  }
+                  if (KitaPrefabs.locked(
+                      value(instance, REQUIRED_FLAG), value(instance, LOCKED_TEXT), who)) {
                     return;
                   }
                   UIComponent ui =
@@ -185,7 +197,7 @@ public final class GiftPrefab extends Prefab {
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.GIFT,
-            "Zieh das Geschenkpapier vom Paket!",
+            "Zieh das Geschenkpapier weit weg, raus aus dem goldenen Rahmen!",
             "Was da wohl drin ist?"));
     nodes.add(
         KitaCanvasNodes.NoteNode.of("tag", "Anhänger:\n" + value(instance, TAG))

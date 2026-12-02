@@ -84,6 +84,13 @@ public final class MemoryPrefab extends Prefab {
   public static final ArtifactSlot<ItemArtifact> PRIZE =
       ArtifactSlot.single("prize", "Preis", ArtifactType.ITEM).holding();
 
+  /** Game flag that unlocks the memory, e.g. once the room its prize belongs to is open. */
+  public static final PrefabProperty<String> REQUIRED_FLAG = KitaPrefabs.requiredFlag();
+
+  /** Text while the memory is locked. */
+  public static final PrefabProperty<String> LOCKED_TEXT =
+      KitaPrefabs.lockedText("Die Memory-Schachtel ist noch zugeklebt.");
+
   /** Raised when a player found all pairs. */
   public static final PrefabEvent<Entity> SOLVED = PrefabEvent.withPlayer("solved", "Gelöst");
 
@@ -107,7 +114,8 @@ public final class MemoryPrefab extends Prefab {
   @Override
   public String description() {
     return "Ein Memory-Minigame mit 2 bis 8 Bildpaaren. Wer alle Paare findet, bekommt den Preis,"
-        + " einen Gegenstand eines anderen Prefabs.";
+        + " einen Gegenstand eines anderen Prefabs. Mit einem Flag bleibt es gesperrt, bis das Flag"
+        + " gesetzt ist.";
   }
 
   @Override
@@ -142,6 +150,11 @@ public final class MemoryPrefab extends Prefab {
         new InteractionComponent(
             new Interaction(
                 (self, who) -> {
+                  if (!solved[0]
+                      && KitaPrefabs.locked(
+                          value(instance, REQUIRED_FLAG), value(instance, LOCKED_TEXT), who)) {
+                    return;
+                  }
                   UIComponent ui =
                       KitaCanvases.open(KitaCanvases.MEMORY, nodes(instance, solved[0]), who);
                   open.add(ui);
@@ -214,6 +227,8 @@ public final class MemoryPrefab extends Prefab {
     List<PrefabProperty<?>> properties = new ArrayList<>(List.of(POSITION, DECO, PAIRS));
     properties.addAll(IMAGES);
     properties.add(SOLVED_TEXT);
+    properties.add(REQUIRED_FLAG);
+    properties.add(LOCKED_TEXT);
     return List.copyOf(properties);
   }
 }

@@ -233,7 +233,7 @@ public final class KitaPuzzleNodes {
 
   /**
    * A piece players drag into a slot. A piece that fits snaps into the slot, one that does not
-   * jumps back. Pieces of a bridge stay movable, so a weak plank can be swapped.
+   * jumps back. Pieces stay movable, so a piece can be taken out again, e.g. to swap a weak plank.
    */
   public static final class PieceNode extends LabeledNode {
 
@@ -348,7 +348,7 @@ public final class KitaPuzzleNodes {
     @Override
     public void onMove(float dx, float dy) {
       super.onMove(dx, dy);
-      if (slot != null && movable()) {
+      if (slot != null) {
         slot.piece = null;
         slot.broken = false;
         slot.refresh();
@@ -384,10 +384,6 @@ public final class KitaPuzzleNodes {
           target.x() + (target.getWidth() - getWidth()) / 2f,
           target.y() + (target.getHeight() - getHeight()) / 2f);
       boolean bridge = length > 0;
-      if (!bridge) {
-        movable(false);
-        selectable(false);
-      }
       boolean full =
           KitaCanvasNodes.all(this, SlotNode.class).stream().allMatch(s -> s.piece != null);
       if (bridge) {
@@ -446,10 +442,7 @@ public final class KitaPuzzleNodes {
     }
   }
 
-  /**
-   * A button on the board. It tests a bridge, lets the marble roll, or, in a play scene, appears
-   * once every observation was made and finishes the observing.
-   */
+  /** A button on the board. It tests a bridge or lets the marble roll. */
   public static final class ButtonNode extends LabeledNode {
 
     static final String TYPE = "kita.button";
@@ -459,9 +452,6 @@ public final class KitaPuzzleNodes {
 
     /** Lets the marble of the marble run roll. */
     public static final String MODE_MARBLE = "marble";
-
-    /** Finishes observing a play scene; hidden until every card was turned. */
-    public static final String MODE_OBSERVED = "observed";
 
     private String mode = MODE_BRIDGE;
     private String label = "";
@@ -487,12 +477,6 @@ public final class KitaPuzzleNodes {
       return button;
     }
 
-    private boolean active() {
-      if (!mode.equals(MODE_OBSERVED)) return true;
-      List<ObservationNode> cards = KitaCanvasNodes.all(this, ObservationNode.class);
-      return !cards.isEmpty() && cards.stream().allMatch(card -> card.seen);
-    }
-
     @Override
     String text() {
       return label;
@@ -514,19 +498,11 @@ public final class KitaPuzzleNodes {
     }
 
     @Override
-    public void act(float delta) {
-      super.act(delta);
-      setVisible(active());
-    }
-
-    @Override
     public void onClick(float localX, float localY, int button) {
-      if (!active()) return;
-      switch (mode) {
-        case MODE_MARBLE ->
-            KitaCanvasNodes.all(this, MarbleNode.class).forEach(MarbleNode::release);
-        case MODE_OBSERVED -> done(this);
-        default -> testBridge();
+      if (mode.equals(MODE_MARBLE)) {
+        KitaCanvasNodes.all(this, MarbleNode.class).forEach(MarbleNode::release);
+      } else {
+        testBridge();
       }
     }
 
@@ -611,6 +587,21 @@ public final class KitaPuzzleNodes {
       return card;
     }
 
+    /**
+     * Marks the card as looked at, e.g. when the scene opens again after a repair.
+     *
+     * @param newSeen whether the card was looked at
+     * @return this card
+     */
+    public ObservationNode seen(boolean newSeen) {
+      seen = newSeen;
+      return this;
+    }
+
+    boolean seen() {
+      return seen;
+    }
+
     @Override
     String text() {
       return title;
@@ -667,6 +658,7 @@ public final class KitaPuzzleNodes {
       props.put("title", title);
       props.put("text", text);
       props.put("icon", icon);
+      props.put("seen", seen);
     }
 
     @Override
@@ -674,6 +666,7 @@ public final class KitaPuzzleNodes {
       title = state.prop("title", "");
       text = state.prop("text", "");
       icon = state.prop("icon", "");
+      seen = state.boolProp("seen", false);
       rebuildContent();
     }
   }

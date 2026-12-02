@@ -58,7 +58,7 @@ Der Plan folgt der Skizze. Der Level ist 58 × 32 Kacheln groß, y = 0 ist unten
       │ Gruppen-   │  Adventskalender         Sofa (Ende)   │Stau-  │ Gruppenraum II          │
       │ raum I     │                                        │raum   │ Küche, Podeste, Bücher  │
       │ Bücherregal│  Weihnachtsbaum + Geschenke   Tische   ├───────┤                         │
-      │ Brettspiel-🔒Foto  Fotowand  Spieletisch (Memory)   │ WC    │                         │
+      │ Brettspiel-🔒Foto  Fotowand  Würfeltisch            │ WC    │                         │
       │ tisch      │                                        ├───────┼─🔒Login                 │
  y=10 ├───D────────┼──D─────┬──D──┬─────────────────┬──D────┤ Flur  │──────────D──────────────┤
       │ Theater-   │ WC     │Ein- │ Büro            │Archiv │       │ Bauraum                 │
@@ -89,14 +89,19 @@ Rätselzutaten in Minigames und Orten und lässt die Spielerin Zusammenhänge se
 
 ### Rätsel 2 – Spielformen (Gegenstände in die richtigen Räume)
 
-Die vier Gegenstände liegen nicht einfach herum, jeder steckt in einem Minigame auf der Piazza:
+Die vier Gegenstände liegen nicht einfach herum, jeder steckt in einem Minigame in den beiden
+Lagerräumen. Die Minigames lassen sich erst spielen, wenn der passende Raum offen ist. Vorher
+liegt dort ein Glitzerzettel von Fridolin (*„Erst die Tür, dann die Schätze!“*):
 
-| Gegenstand | Versteck | Ziel (Receptacle) | Spielform |
-| --- | --- | --- | --- |
-| Murmeln | Geschenk 1 unter dem Baum | Podeste in Gruppenraum II | Funktionsspiel |
-| Hüte | Geschenk 2 unter dem Baum | Kleiderstange im Theaterraum | Fantasie- und Rollenspiel |
-| Würfel | Preis im **Weihnachts-Memory** am Spieletisch | Brettspieltisch in Gruppenraum I | Regelspiel |
-| Leere Kartons | Stauraum | Boxen im Bauraum | Konstruktionsspiel |
+| Gegenstand | Versteck | Spielbar ab | Ziel (Receptacle) | Spielform |
+| --- | --- | --- | --- | --- |
+| Würfel | **Weihnachts-Memory** im Stauraum | `gr1-offen` | Brettspieltisch in Gruppenraum I | Regelspiel |
+| Hüte | Geschenk im Stauraum | `gr1-offen` | Kleiderstange im Theaterraum | Fantasie- und Rollenspiel |
+| Murmeln | **Murmel-Memory** im Archiv | `gr2-offen` | Podeste in Gruppenraum II | Funktionsspiel |
+| Leere Kartons | Geschenk im Archiv | `gr2-offen` | Boxen im Bauraum | Konstruktionsspiel |
+
+Ist eine Ablage erledigt, öffnet sie kein Inventar mehr, sondern zeigt nur noch einen Text
+(`done-text`), z. B. *„Die Würfel liegen beim Brettspiel bereit.“*
 
 Die Geschenkanhänger und die **Wunschzettel** in den Räumen sind kleine Rätsel, z. B.
 Theaterraum: *„Wir wollen in andere Rollen schlüpfen – uns fehlt noch etwas für den Kopf!“*.
@@ -192,9 +197,9 @@ einzelnen Minigames im Playtest gebraucht haben. Lesen, Suchen und Laufen sind g
 | --- | --- | --- |
 | Ankunft, Spurensuche | Intro, Frau Tannberg, Wichteltür, Glitzerspur, Wunschzettel | 4–6 min |
 | Gruppenraum I | Adventskalender (drei Fotos), Fotowand, Höhle bei falschem Foto | 5–8 min |
-| Außengelände | Geschenke, Memory, vier Puzzleteile, Pinnwand | 6–9 min |
+| Außengelände | Geschenk, vier Puzzleteile, Pinnwand | 4–6 min |
 | Gruppenraum II | drei Wortstempel, Türcomputer | 4–6 min |
-| Spielsachen | vier Ablagen | 3–5 min |
+| Spielsachen | zwei Memorys und zwei Geschenke in den Lagerräumen, vier Ablagen | 7–10 min |
 | Werkstätten | Murmelbahn und Kartonbrücke, je drei Runden | 7–10 min |
 | Die Kinder | vier Beobachtungsszenen, Wiedergutmachungen bei Fehlern | 10–14 min |
 | Lichterkette | Kabel-Minigame | 2–3 min |
@@ -245,20 +250,24 @@ Liegen alle vier Spielsachen richtig (Flag `spielformen`), öffnen zwei Werkstä
 ### 3. Spielszenen als Beobachtung mit Folgen
 
 Jede Szene öffnet ein **Szenenbild** (Canvas) mit drei anklickbaren Karten, z. B. Ole, die
-Bausteinkiste, Finn. Erst nach allen Beobachtungen erscheint „Eingreifen“ und die Frage mit vier
-Antworten. Jede Antwort erzählt zuerst ihre **Folge**, dann kommt das Feedback.
+Bausteinkiste, Finn. Erst nach allen Beobachtungen erscheint unter den Karten die Frage
+*„Wie reagierst du?“* mit vier Antworten in Ich-Form. Alles bleibt im Canvas, die Szene bleibt
+also sichtbar, während man entscheidet. Jede Antwort erzählt zuerst ihre **Folge**, dann kommt
+das Feedback.
 
 Bei einer falschen Antwort sabotiert Fridolin genau diese Situation. Die Spielenden machen sie in
-einem kleinen Minigame wieder gut (`repair`) und dürfen dann neu entscheiden:
+einem kleinen Minigame wieder gut (`repair`) und dürfen dann neu entscheiden. Wählt man dieselbe
+falsche Antwort noch einmal, gibt es kein Minigame mehr, nur einen frechen Kommentar von Fridolin.
 
 | Szene | Fridolins Streich | Wiedergutmachung |
 | --- | --- | --- |
 | Der Lego-Stein | zerreißt die gemeinsame Fahrzeugskizze | Skizze legen: Fahrerhaus links, Ladefläche rechts, Ladung oben, Räder unten |
-| Die Zauberschule | versteckt Miras Umhang | Einladung für Mira: Frage oben, Sternstab und Umhang in der Mitte, Unterschriften unten |
-| Remmidemmi | stößt den Zapfenturm um | Turm neu stapeln: festes Brett unten, breiter Zapfen Mitte, Sternspitze oben |
+| Die Zauberschule | reißt das Plakat ab, zerknüllt die Einladung, versteckt Miras Umhang | drei Stufen, leichter werdend: Schiebepuzzle „ZAUBEREI“, Einladung legen, Umhang suchen |
+| Remmidemmi | stößt den Zapfenturm um | Zapfenturm (Türme von Hanoi, 4 Teile): Teil für Teil zum ruhigen Tisch, nie groß auf klein |
 | Fangenspielen | verwischt die Laufbahn im Schnee | Rundkurs um den Sandkasten mit Ecken, Geraden und Ruhebank für Karla |
 
-Jede Wiedergutmachung hat ein Ablenkteil, das nirgends passt. Die allgemeinen Streiche (Chaos,
+Die Lege-Spiele haben ein Ablenkteil, das nirgends passt. Gelegte Teile lassen sich wieder
+herausziehen und neu legen. Die allgemeinen Streiche (Chaos,
 Fangen) bleiben für Ablagen, Pinnwand, Wortstempel und Reime.
 
 ### 4. Fridolins Reime: Zeilen sammeln
@@ -273,7 +282,7 @@ Reime wie bisher im Freitext.
 | --- | --- | --- | --- |
 | Freude | Kuschelecke, Gruppenraum I | Murmelbahn | Freude |
 | Freiwilligkeit | Wunschbaum, Piazza | Baumstamm im Garten | Freiwilligkeit |
-| Fantasie | Kleiderstange, Theater | Spieletisch, Piazza | Fantasie |
+| Fantasie | Kleiderstange, Theater | Würfeltisch, Piazza | Fantasie |
 | Prozess | Holzvorrat, Bauecke | Kartonbrücke | Prozess |
 
 ### 5. Festplan: weggelassen
@@ -307,16 +316,16 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 
 | Minigame | Prefab | Was man tut | Dauer |
 | --- | --- | --- | --- |
-| Adventskalender | `advent-calendar` | 24 Türchen öffnen: Fotos, Puzzleteile, Wichtelsprüche, Spiel-Fakten. Türchen 24 öffnet erst im Finale. | 3–5 min |
-| Geschenk auspacken | `gift` | Geschenkpapierfetzen vom Paket ziehen, bis der Inhalt sichtbar ist | je 1 min |
-| Weihnachts-Memory | `memory` | 6 Paare aufdecken, Preis: die Würfel | 2–3 min |
+| Adventskalender | `advent-calendar` | 24 Türchen in fester, gemischter Anordnung öffnen: Fotos, Puzzleteile, Wichtelsprüche, Spiel-Fakten. Türchen 24 öffnet erst im Finale. | 3–5 min |
+| Geschenk auspacken | `gift` | Geschenkpapierfetzen aus dem goldenen Rahmen um das Paket ziehen, bis keiner mehr darin liegt | je 1 min |
+| Memory | `memory` | 6 Paare (Würfel) bzw. 8 Paare (Murmeln) aufdecken | je 2–3 min |
 | Bücherregal | `bookshelf` | Buchrücken anklicken, im alten Buch steht der Code | 1–2 min |
 | Wichtel-Chaos | `wichtel-prank` | Streich: Spielsachen in Bücher-, Verkleide- und Bastelkiste sortieren | 30–60 s |
 | Fang den Wichtel | `wichtel-prank` | Streich: Fridolin anklicken, wenn er aus einem Schneehügel schaut | 20–40 s |
-| Wiedergutmachung | `repair` | Teile an ihren Platz ziehen: Höhle, Fahrzeugskizze, Einladung, Zapfenturm, Rundkurs | je 30–60 s |
+| Wiedergutmachung | `repair` | Teile legen (Höhle, Fahrzeugskizze, Einladung, Rundkurs), Zapfenturm (Hanoi), Plakat (Schiebepuzzle), Umhang suchen | je 30–90 s |
 | Murmelbahn | `workshop` | Rinnen drehen, Murmel loslassen, drei Bahnen | 3–5 min |
 | Kartonbrücke | `workshop` | Kartons nach Länge und Tragkraft legen, drei Fahrten | 3–5 min |
-| Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann eingreifen | je 30 s |
+| Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann im selben Bild antworten | je 30 s |
 | Reimbuch | `rhyme-book` | gefundene Zeilen paarweise auf vier Seiten legen | 1–2 min |
 
 **Optik:** Die Minigames folgen dem Look der vorhandenen Dungeon-Minigames (z. B. Kabel):
@@ -339,15 +348,15 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | --- | --- | --- |
 | `kita-item` (Kita-Gegenstand) | Gegenstand mit eigenem Namen, Text, Icon und Bild (beim Benutzen). Liegt in der Welt oder wird von einem anderen Prefab gehalten. | Ausgang *Gegenstand* |
 | `advent-calendar` | Adventskalender mit bis zu 6 Belohnungen an frei wählbaren Türchen | Slots *Belohnung 1–6*, Aktion *Türchen 24 freigeben*, Events *Belohnung gefunden*, *Türchen 24 geöffnet* |
-| `gift` | Geschenk zum Auspacken mit Anhänger-Text | Slot *Inhalt*, Event *Ausgepackt* |
-| `memory` | Memory mit 2–8 Paaren aus frei wählbaren Bildern | Slot *Preis*, Event *Gelöst* |
+| `gift` | Geschenk zum Auspacken mit Anhänger-Text, optional erst ab einem Flag | Slot *Inhalt*, Event *Ausgepackt* |
+| `memory` | Memory mit 2–8 Paaren aus frei wählbaren Bildern, optional erst ab einem Flag | Slot *Preis*, Event *Gelöst* |
 | `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
-| `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
+| `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback, Kommentare bei wiederholter Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `wichtel-prank` (Wichtelstreich) | Strafminigame nach falscher Antwort, abwechselnd oder fest, wird mit jedem Streich länger | Aktion *Streich spielen*, Event *Erledigt* |
-| `repair` (Wiedergutmachung) | Teile-Minigame in fünf Varianten, nicht schließbar | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
+| `repair` (Wiedergutmachung) | Minigame in sieben Varianten, bis zu drei Stufen pro Start, nicht schließbar | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
 | `workshop` (Werkstatt) | Murmelbahn oder Kartonbrücke mit drei Runden, öffnet ab einem Flag | Event *Fertig* |
-| `rhyme-line` (Reimzeile) | Zeile eines Reims, sichtbar im Level oder versteckt | Aktion *Finden*, Event *Gefunden* |
+| `rhyme-line` (Reimzeile) | Zeile eines Reims, sichtbar im Level (ohne Kollision, verschwindet beim Aufheben) oder versteckt | Aktion *Finden*, Event *Gefunden* |
 | `rhyme-book` (Reimbuch) | paart die gefundenen Zeilen, setzt ein Flag | Event *Vollständig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
 

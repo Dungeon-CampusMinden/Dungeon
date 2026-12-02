@@ -118,18 +118,28 @@ final class PrefabItems {
   static void addInventoryInteraction(Entity container, String title) {
     container.add(
         new InteractionComponent(
-            new Interaction((interacted, interactor) -> {
-              if (interactor.fetch(InventoryComponent.class).isEmpty()) return;
-              DialogContext dialog =
-                  DialogContext.builder()
-                      .type(DialogType.DefaultTypes.DUAL_INVENTORY)
-                      .put(DialogContextKeys.ENTITY, interactor.id())
-                      .put(DialogContextKeys.SECONDARY_ENTITY, interacted.id())
-                      .put(DialogContextKeys.SECONDARY_TITLE, title)
-                      .put(DialogContextKeys.OWNER_ENTITY, interactor.id())
-                      .build();
-              interactor.add(new UIComponent(dialog, true, interactor.id()));
-            })));
+            new Interaction(
+                (interacted, interactor) -> openInventory(interacted, interactor, title))));
+  }
+
+  /**
+   * Opens the inventory of a container next to the inventory of a player.
+   *
+   * @param container container entity with an {@link InventoryComponent}
+   * @param player player that looks into the container
+   * @param title title of the container in the dialog; empty lets the dialog name it
+   */
+  static void openInventory(Entity container, Entity player, String title) {
+    if (player.fetch(InventoryComponent.class).isEmpty()) return;
+    DialogContext dialog =
+        DialogContext.builder()
+            .type(DialogType.DefaultTypes.DUAL_INVENTORY)
+            .put(DialogContextKeys.ENTITY, player.id())
+            .put(DialogContextKeys.SECONDARY_ENTITY, container.id())
+            .put(DialogContextKeys.SECONDARY_TITLE, title)
+            .put(DialogContextKeys.OWNER_ENTITY, player.id())
+            .build();
+    player.add(new UIComponent(dialog, true, player.id()));
   }
 
   /**
