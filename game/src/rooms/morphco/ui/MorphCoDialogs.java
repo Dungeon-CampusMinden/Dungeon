@@ -130,6 +130,12 @@ public enum MorphCoDialogs implements DialogType {
   /** Plant status: whether A-12 has been repaired. */
   public static final Attributes.Key<Boolean> A12_OK = flag("morphCoA12Ok");
 
+  /**
+   * Plant status: whether a player has answered the security question and the production restarts;
+   * every open computer shows the restart until the server starts the ending.
+   */
+  public static final Attributes.Key<Boolean> RESTARTING = flag("morphCoRestarting");
+
   /** Context key: part of A-12 that was used in the world; the close-up highlights it. */
   public static final String A12_PART = "morphCoA12Part";
 

@@ -33,7 +33,8 @@ import rooms.morphco.util.MorphCoText;
  * behind a blinking cursor, until the server starts the ending.
  *
  * <p>The status comes from the plant status, see {@link MorphCoDialogs#PLANT}, and the screen
- * follows it while the computer is open.
+ * follows it while the computer is open. The restart runs on every open computer once the server
+ * has accepted a player's answer; a wrong answer only the player who typed it sees.
  */
 final class ComputerUI extends MorphCoConsoleUI implements DialogStateReceiver {
 
@@ -66,7 +67,13 @@ final class ComputerUI extends MorphCoConsoleUI implements DialogStateReceiver {
   public void applyState(Attributes values, boolean full) {
     Attributes before = plant;
     plant = full ? values : Attributes.builder().putAll(plant).putAll(values).build();
-    if (awake && !restarting && !plant.equals(before)) showSystem();
+    if (restarting) return;
+    if (ok(MorphCoDialogs.RESTARTING)) {
+      restarting = true;
+      showTerminal();
+    } else if (awake && !plant.equals(before)) {
+      showSystem();
+    }
   }
 
   private boolean ok(Attributes.Key<Boolean> key) {
@@ -234,11 +241,7 @@ final class ComputerUI extends MorphCoConsoleUI implements DialogStateReceiver {
 
   private void answer(String value) {
     if (restarting || value == null || value.isBlank()) return;
-    boolean correct = MorphemeQuestions.restartAnswer(value);
-    if (correct) {
-      restarting = true;
-      showTerminal();
-    } else {
+    if (!MorphemeQuestions.restartAnswer(value)) {
       feedback(MorphCoText.text("pc.security-wrong"), false);
     }
     submit(value.trim());
@@ -251,6 +254,10 @@ final class ComputerUI extends MorphCoConsoleUI implements DialogStateReceiver {
     restartedAt = TimeUtils.millis();
     terminal = MorphCoUI.display("", 34, MorphCoUI.GO);
     monitor.look(PanelNode.Look.TERMINAL);
+    // The restart may also wake the computer from its screen saver.
+    screen.clearListeners();
+    screen.setTouchable(Touchable.childrenOnly);
+    screen.setUserObject(null);
     screen.clearChildren();
     screen.top().left();
     screen.add(terminal).growX();

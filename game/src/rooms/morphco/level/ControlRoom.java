@@ -423,10 +423,12 @@ final class ControlRoom {
               answer,
               correct,
               player);
-          // The ending waits until the systems have reported back on the screen.
-          if (correct)
-            EventScheduler.scheduleAction(
-                () -> level.finish(player), MorphCoDialogs.RESTART_MILLIS);
+          DialogState plant = DialogState.of(ui);
+          if (!correct || plant.find(MorphCoDialogs.RESTARTING).orElse(false)) return;
+          // Every open computer shows the restart; the ending waits until the systems have
+          // reported back on the screen.
+          plant.put(MorphCoDialogs.RESTARTING, true);
+          EventScheduler.scheduleAction(() -> level.finish(player), MorphCoDialogs.RESTART_MILLIS);
         });
   }
 }
