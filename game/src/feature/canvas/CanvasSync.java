@@ -69,7 +69,7 @@ public final class CanvasSync {
   // The full state goes to a player in one message, which must stay below its size limit.
   private static final int MAX_BYTES = 512 * 1024;
   // Server: the size of a stored node on the wire, so that a check does not encode every node of
-  // the canvas again. An entry goes with the last state equal to its node.
+  // the canvas again. An entry goes with the state it was made for.
   private static final Map<NodeState, Integer> SIZES =
       Collections.synchronizedMap(new WeakHashMap<>());
 

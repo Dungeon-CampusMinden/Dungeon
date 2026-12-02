@@ -34,6 +34,9 @@ public class CanvasNodeTypeTest {
     assertFalse(CanvasNodeType.valid(new LabelNode("label", "[font=a b/../x.ttf]text").toState()));
     assertFalse(
         CanvasNodeType.valid(
+            new LabelNode("label", "[img-block path=\"a b/../x.png\"]").toState()));
+    assertFalse(
+        CanvasNodeType.valid(
             new LabelNode("label", "label")
                 .toState()
                 .withProps(Map.of(LabelNode.PROP_FONT_SIZE, "129"))));
