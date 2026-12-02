@@ -12,13 +12,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
-import engine.network.codec.Attributes;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasSharing;
 import feature.canvas.NodeState;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
 import java.util.ArrayList;
@@ -43,15 +41,13 @@ import rooms.morphco.util.MorphCoText;
  * and the bin of a part is one of its chip, so the canvas shares both, and the server keeps them
  * while the hatch is closed. Everyone also sees what the server found wrong with the last check.
  */
-final class AffixUI extends MorphCoConsoleUI implements DialogStateReceiver {
+final class AffixUI extends MorphCoConsoleUI {
 
   private static final float SPACE = 16;
   private static final String PROP_CUTS = "cuts";
 
   private final MorphCoSortBoard board =
       new MorphCoSortBoard(area(), MorphCoSortBoard.Look.COMPARTMENT, this::placed);
-  // The answer the server checked last, as all players at the hatch got it.
-  private String checked = "";
   private final Map<String, TreeSet<Integer>> cuts = new HashMap<>();
   private final Map<String, PanelNode> benches = new LinkedHashMap<>();
   private final Map<String, Table> letterRows = new HashMap<>();
@@ -162,25 +158,13 @@ final class AffixUI extends MorphCoConsoleUI implements DialogStateReceiver {
   }
 
   @Override
-  public void applyState(Attributes values, boolean full) {
-    values
-        .find(MorphCoDialogs.CHECKED)
-        .ifPresent(answer -> {
-          checked = answer;
-          showCheck();
-        });
+  protected String answer() {
+    return AffixPuzzle.encodeWords(answers());
   }
 
-  // A player cut a word or moved a part.
-  private void placed() {
-    changed();
-    showCheck();
-  }
-
-  // Shows what is wrong with the checked answer while cuts and bins are as they were checked.
-  private void showCheck() {
+  @Override
+  protected void showWrong() {
     Map<String, AffixPuzzle.WordAnswer> answers = answers();
-    if (!checked.equals(AffixPuzzle.encodeWords(answers))) return;
     mark(answers);
     AffixPuzzle.Result result = AffixPuzzle.check(answers);
     feedback(

@@ -11,7 +11,6 @@ import engine.network.codec.Attributes;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
 import java.util.Arrays;
@@ -34,7 +33,7 @@ import rooms.morphco.util.MorphCoText;
  * and the circumfix appears in the middle bowl, for everyone. Task and controls are in the help
  * popup, so the tray and the middle bowl carry no labels and the middle bowl has no name plate.
  */
-final class StationUI extends MorphCoConsoleUI implements DialogStateReceiver {
+final class StationUI extends MorphCoConsoleUI {
 
   private static final String LEFT = "left";
   private static final String RIGHT = "right";

@@ -22,6 +22,7 @@ import engine.input.ContextSpec;
 import engine.input.GameInput;
 import engine.input.InputContext;
 import engine.input.UiActions;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.Cursors;
 import feature.canvas.CanvasLayout;
@@ -32,6 +33,7 @@ import feature.canvas.CanvasUI;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
+import feature.hud.dialogs.DialogStateReceiver;
 import java.util.List;
 import rooms.morphco.util.MorphCoText;
 
@@ -49,7 +51,10 @@ import rooms.morphco.util.MorphCoText;
  * take {@link #HELP} so that keyboard and pad open it as well, see {@link
  * MorphCoDialogs#register()}.
  */
-abstract class MorphCoConsoleUI extends CanvasUI {
+abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver {
+
+  // The answer the server checked last, as all players at the console got it; null before.
+  private String checked;
 
   /** Opens the help popup; closes it as well. */
   static final ActionId HELP = new ActionId("morphco", "help", key(Keys.H), pad(Pad.Y));
@@ -237,6 +242,43 @@ abstract class MorphCoConsoleUI extends CanvasUI {
   protected final void changed() {
     feedback("", true);
     arrangedWidth = -1;
+  }
+
+  /**
+   * Takes the answer the server checked last, see {@link MorphCoDialogs#CHECKED}. A console that
+   * shows more of the shared state overrides this.
+   */
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    values
+        .find(MorphCoDialogs.CHECKED)
+        .ifPresent(answer -> {
+          checked = answer;
+          showCheck();
+        });
+  }
+
+  /**
+   * Returns the answer as the console submits it, for a console whose answer the server checks.
+   *
+   * @return the answer, or null if the console submits none
+   */
+  protected String answer() {
+    return null;
+  }
+
+  /** Shows what is wrong with the answer; called while it is as the server checked it. */
+  protected void showWrong() {}
+
+  /** A player changed the answer: the feedback goes, and comes back with the checked answer. */
+  protected final void placed() {
+    changed();
+    showCheck();
+  }
+
+  /** Shows what is wrong with the answer if it is as the server checked it. */
+  protected final void showCheck() {
+    if (checked != null && checked.equals(answer())) showWrong();
   }
 
   @Override

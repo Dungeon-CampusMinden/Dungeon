@@ -32,7 +32,6 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogInput;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.phone.Dialer;
 import java.util.ArrayList;
@@ -57,7 +56,7 @@ import rooms.morphco.util.MorphCoText;
  * close-up follows every step another player takes. The typed digits and the lever stay with each
  * player.
  */
-final class AffixSorterUI extends MorphCoConsoleUI implements DialogStateReceiver {
+final class AffixSorterUI extends MorphCoConsoleUI {
 
   /** Progress of the sorter as far as the close-up shows it, with the display's two lines. */
   private enum Progress {

@@ -16,7 +16,6 @@ import engine.network.codec.Attributes;
 import engine.utils.Cursors;
 import engine.utils.Scene2dElementFactory;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +35,7 @@ import rooms.morphco.util.MorphCoText;
  * follows it while the computer is open. The restart runs on every open computer once the server
  * has accepted a player's answer; a wrong answer only the player who typed it sees.
  */
-final class ComputerUI extends MorphCoConsoleUI implements DialogStateReceiver {
+final class ComputerUI extends MorphCoConsoleUI {
 
   // The terminal types a character every CHAR_MILLIS and waits LINE_MILLIS after every line; all
   // lines are on the screen well before MorphCoDialogs.RESTART_MILLIS.

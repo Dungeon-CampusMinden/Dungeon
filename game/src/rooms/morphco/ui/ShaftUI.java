@@ -2,10 +2,8 @@ package rooms.morphco.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Game;
-import engine.network.codec.Attributes;
 import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
 import java.util.ArrayList;
@@ -21,14 +19,12 @@ import rooms.morphco.util.MorphCoText;
  * <p>All players at the shafts fill them together: an affix one of them pushes into a shaft lies
  * there for everyone, and everyone sees what the server found wrong with the last check.
  */
-final class ShaftUI extends MorphCoConsoleUI implements DialogStateReceiver {
+final class ShaftUI extends MorphCoConsoleUI {
 
   private static final float MARGIN = 24;
 
   private final SortBoard board =
       new MorphCoSortBoard(area(), MorphCoSortBoard.Look.SHAFT, this::placed);
-  // The answer the server checked last, as all players at the shafts got it.
-  private String checked = "";
   private final PanelNode tray = area().addNode(new PanelNode("tray", PanelNode.Look.BELT, 10));
   private final PanelNode housing =
       area().addNode(new PanelNode("housing", PanelNode.Look.PLATE, 0));
@@ -85,25 +81,13 @@ final class ShaftUI extends MorphCoConsoleUI implements DialogStateReceiver {
   }
 
   @Override
-  public void applyState(Attributes values, boolean full) {
-    values
-        .find(MorphCoDialogs.CHECKED)
-        .ifPresent(answer -> {
-          checked = answer;
-          showCheck();
-        });
+  protected String answer() {
+    return AffixPuzzle.encodeShafts(placement());
   }
 
-  // A player moved an affix.
-  private void placed() {
-    changed();
-    showCheck();
-  }
-
-  // Shows what is wrong with the checked answer while the affixes lie as they were checked.
-  private void showCheck() {
+  @Override
+  protected void showWrong() {
     Map<String, AffixPuzzle.Shaft> placement = placement();
-    if (!checked.equals(AffixPuzzle.encodeShafts(placement))) return;
     feedback(
         MorphCoText.text("ui.affixes.shafts-feedback", AffixPuzzle.wrongShafts(placement)), false);
   }

@@ -2,10 +2,8 @@ package rooms.morphco.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Game;
-import engine.network.codec.Attributes;
 import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
 import java.util.ArrayList;
@@ -24,12 +22,10 @@ import rooms.morphco.util.MorphCoText;
  * placement and closes the dialog when it is correct; a wrong one it tells all players, who see
  * what is wrong with it while the words lie as checked.
  */
-final class WordClassUI extends MorphCoConsoleUI implements DialogStateReceiver {
+final class WordClassUI extends MorphCoConsoleUI {
 
   private final SortBoard board =
       new MorphCoSortBoard(area(), MorphCoSortBoard.Look.CRATE, this::placed);
-  // The answer the server checked last, as all players at the crates got it.
-  private String checked = "";
   private final List<PanelNode> belts = new ArrayList<>();
   private final List<List<SortBoard.Slot>> sentences = new ArrayList<>();
   private final List<SortBoard.Bin> crates = new ArrayList<>();
@@ -86,29 +82,17 @@ final class WordClassUI extends MorphCoConsoleUI implements DialogStateReceiver 
   }
 
   private void check() {
-    submit(WordClassPuzzle.encode(placement()));
+    submit(answer());
   }
 
   @Override
-  public void applyState(Attributes values, boolean full) {
-    values
-        .find(MorphCoDialogs.CHECKED)
-        .ifPresent(answer -> {
-          checked = answer;
-          showCheck();
-        });
+  protected String answer() {
+    return WordClassPuzzle.encode(placement());
   }
 
-  // A player moved a word.
-  private void placed() {
-    changed();
-    showCheck();
-  }
-
-  // Shows what is wrong with the checked answer while the words lie as they were checked.
-  private void showCheck() {
+  @Override
+  protected void showWrong() {
     Map<String, WordClassPuzzle.Crate> placement = placement();
-    if (!checked.equals(WordClassPuzzle.encode(placement))) return;
     WordClassPuzzle.Result result = WordClassPuzzle.check(placement);
     if (result.misplaced() > 0 && result.missing() > 0) {
       feedback(
