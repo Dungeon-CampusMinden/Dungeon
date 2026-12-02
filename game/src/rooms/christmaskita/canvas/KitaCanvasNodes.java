@@ -62,7 +62,7 @@ public final class KitaCanvasNodes {
   /** Server event raised when every memory pair was found. */
   public static final String EVENT_MEMORY_SOLVED = "kita-memory-solved";
 
-  /** Server event raised when the wrapping paper no longer covers the gift box. */
+  /** Server event raised when the wrapping paper lies well away from the gift box. */
   public static final String EVENT_UNWRAPPED = "kita-unwrapped";
 
   /** Server event of a book, with the book index as {@link DialogResponseMessage.IntValue}. */
@@ -70,6 +70,12 @@ public final class KitaCanvasNodes {
 
   /** Server event raised when a minigame was finished, e.g. a prank or a repair. */
   public static final String EVENT_DONE = "kita-done";
+
+  /**
+   * Server event of the answer chosen in a play scene, with its index as {@link
+   * DialogResponseMessage.IntValue}.
+   */
+  public static final String EVENT_ANSWER = "kita-answer";
 
   private KitaCanvasNodes() {}
 
@@ -87,6 +93,7 @@ public final class KitaCanvasNodes {
     CanvasNodeType.register(CrateNode.TYPE, state -> new CrateNode(state.id()));
     CanvasNodeType.register(FieldNode.TYPE, state -> new FieldNode(state.id()));
     KitaPuzzleNodes.register();
+    KitaGameNodes.register();
   }
 
   /**
@@ -767,13 +774,15 @@ public final class KitaCanvasNodes {
   }
 
   /**
-   * The gift box under the wrapping paper. Once no paper covers it, the lid comes off and the
-   * content rises out of the box.
+   * The gift box under the wrapping paper. Once every scrap lies well away from it, outside a
+   * margin around the box, the lid comes off and the content rises out of the box.
    */
   public static final class BoxNode extends CanvasNode {
 
     static final String TYPE = "kita.box";
     static final float SIZE = 230f;
+    // Paper has to lie this far away from the box, not just next to it.
+    static final float MARGIN = 60f;
     private static final float REVEAL_SECONDS = 0.8f;
 
     private String image = "";
@@ -810,10 +819,15 @@ public final class KitaCanvasNodes {
       return TYPE;
     }
 
-    /** Reveals the content once the last paper left the box. */
+    /** Reveals the content once the last paper lies outside the margin around the box. */
     void checkUncovered() {
       if (unwrapped || revealing || canvas() == null) return;
-      Rectangle bounds = bounds();
+      Rectangle bounds = new Rectangle(bounds());
+      bounds.set(
+          bounds.x - MARGIN,
+          bounds.y - MARGIN,
+          bounds.width + 2f * MARGIN,
+          bounds.height + 2f * MARGIN);
       boolean covered =
           all(this, PaperNode.class).stream().anyMatch(paper -> paper.bounds().overlaps(bounds));
       if (covered) return;
@@ -845,6 +859,16 @@ public final class KitaCanvasNodes {
       float bodyHeight = s * 0.72f;
       KitaArt.shadow(batch, alpha, x, y, s, bodyHeight, 6f);
       if (progress <= 0f) {
+        // The area the paper has to leave.
+        KitaArt.outline(
+            batch,
+            GOLD,
+            alpha * 0.6f,
+            x - MARGIN,
+            y - MARGIN,
+            s + 2f * MARGIN,
+            s + 2f * MARGIN,
+            2f);
         // A wrapped box: red with a golden ribbon and a bow on the lid.
         KitaArt.fill(batch, RED, alpha, x, y, s, bodyHeight);
         KitaArt.fill(batch, RED_DARK, alpha, x - 8f, y + bodyHeight - 30f, s + 16f, 34f);

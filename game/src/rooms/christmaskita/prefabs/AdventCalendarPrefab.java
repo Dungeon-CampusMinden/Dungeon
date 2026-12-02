@@ -28,10 +28,8 @@ import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import feature.save.GameSaves;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.IntStream;
@@ -58,7 +56,13 @@ public final class AdventCalendarPrefab extends Prefab {
   private static final String DISPLAY_NAME = "Adventskalender";
   private static final int DOORS = 24;
   private static final float INTERACTION_RADIUS = 1.5f;
-  private static final long LAYOUT_SEED = 2412L;
+  // Door numbers row by row from the top left, mixed like on a real calendar. Doors that usually
+  // hide something (5, 9, 14, 17, 21) lie far apart.
+  private static final int[] LAYOUT = {
+    7, 15, 3, 22, 21, 1, 19, 9,
+    13, 5, 20, 24, 8, 16, 2, 12,
+    18, 10, 4, 14, 11, 6, 23, 17
+  };
   private static final InstanceState<State> STATES = new InstanceState<>();
   private static final InstanceState<List<UIComponent>> OPEN = new InstanceState<>();
 
@@ -307,11 +311,8 @@ public final class AdventCalendarPrefab extends Prefab {
             KitaCanvasNodes.Style.ADVENT,
             "Fridolin hat 24 Türchen gebastelt. Klick eins an!",
             "Hinter manchen Türchen liegt mehr als Schokolade ..."));
-    // Real calendars mix the numbers; a fixed seed keeps every door in its place.
-    List<Integer> slots = new ArrayList<>(IntStream.range(0, DOORS).boxed().toList());
-    Collections.shuffle(slots, new Random(LAYOUT_SEED));
-    for (int number = 1; number <= DOORS; number++) {
-      int slot = slots.get(number - 1);
+    for (int slot = 0; slot < DOORS; slot++) {
+      int number = LAYOUT[slot];
       String image = "";
       String text = TEXTS.get(number - 1);
       int reward = rewardAt(instance, number);

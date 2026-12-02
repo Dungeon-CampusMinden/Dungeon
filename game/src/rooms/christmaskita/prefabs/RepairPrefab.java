@@ -18,21 +18,28 @@ import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
+import rooms.christmaskita.canvas.KitaGameNodes.HanoiNode;
+import rooms.christmaskita.canvas.KitaGameNodes.SlideNode;
+import rooms.christmaskita.canvas.KitaGameNodes.SpotNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
 
 /**
  * Server-side consequence of a wrong answer that fits the situation: Fridolin breaks something, and
- * the player puts it right again in a laying minigame before going on, e.g. the torn sketch of the
- * Lego scene. The minigame can not be closed.
+ * the player puts it right again in a minigame before going on, e.g. the torn sketch of the Lego
+ * scene. The minigame can not be closed.
  *
- * <p>Link a wrong answer to {@link #START} and {@link #DONE} back to what continues, e.g. Ask Again
- * of the same scene.
+ * <p>A repair has up to {@link #MAX_STAGES} stages, each with its own minigame and texts. Every
+ * start of a player takes the next stage, the last one repeats; so later mistakes in a scene can
+ * lead to other, e.g. easier, minigames. Link a wrong answer to {@link #START} and {@link #DONE}
+ * back to what continues, e.g. Ask Again of the same scene.
  */
 public final class RepairPrefab extends Prefab {
 
@@ -43,6 +50,12 @@ public final class RepairPrefab extends Prefab {
   static final String TOWER = "Zapfenturm";
   static final String TRACK = "Rundkurs";
   static final String DEN = "Höhle";
+  static final String POSTER = "Plakat";
+  static final String CAPE = "Umhang suchen";
+
+  /** Highest number of stages. */
+  public static final int MAX_STAGES = 3;
+
   private static final float PIECE_W = 170f;
   private static final float PIECE_H = 66f;
   private static final float SLOT_W = 180f;
@@ -53,21 +66,29 @@ public final class RepairPrefab extends Prefab {
     {25f, 200f}, {665f, 200f}, {25f, 110f}, {665f, 110f}
   };
   private static final InstanceState<Set<Integer>> RUNNING = new InstanceState<>();
+  // How often every player started the repair; picks the stage.
+  private static final InstanceState<Map<Integer, Integer>> STARTS = new InstanceState<>();
 
-  /** Which repair the player does. */
-  public static final PrefabProperty<String> MODE =
-      PrefabProperty.selection(
-          "mode", "Wiedergutmachung", SKETCH, List.of(SKETCH, INVITATION, TOWER, TRACK, DEN));
+  /** Number of stages. */
+  public static final PrefabProperty<Integer> STAGES =
+      PrefabProperty.integer("stages", "Anzahl Stufen", 1, 1, MAX_STAGES);
 
-  /** What Fridolin did, shown before the minigame. */
-  public static final PrefabProperty<String> INTRO =
-      PrefabProperty.string(
-          "intro", "Text davor", "Fridolin hat etwas kaputt gemacht!", v -> !v.isBlank());
+  /** Minigame of every stage. */
+  public static final List<PrefabProperty<String>> MODES = modes();
 
-  /** Text after the repair. */
-  public static final PrefabProperty<String> DONE_TEXT =
-      PrefabProperty.string(
-          "done-text", "Text danach", "Wieder heil. Versuch es noch einmal!", v -> !v.isBlank());
+  /** What Fridolin did, shown before the minigame of every stage. */
+  public static final List<PrefabProperty<String>> INTROS =
+      KitaPrefabs.texts(
+          STAGES, MAX_STAGES, "intro", "Text davor", i -> "Fridolin hat etwas kaputt gemacht!");
+
+  /** Text after the minigame of every stage. */
+  public static final List<PrefabProperty<String>> DONE_TEXTS =
+      KitaPrefabs.texts(
+          STAGES,
+          MAX_STAGES,
+          "done-text",
+          "Text danach",
+          i -> "Wieder heil. Versuch es noch einmal!");
 
   /** Raised when a player finished the repair. */
   public static final PrefabEvent<Entity> DONE = PrefabEvent.withPlayer("done", "Erledigt");
@@ -76,7 +97,7 @@ public final class RepairPrefab extends Prefab {
   public static final PrefabAction START =
       PrefabAction.of("start", "Wiedergutmachung starten", RepairPrefab::start);
 
-  private static final List<PrefabProperty<?>> PROPERTIES = List.of(MODE, INTRO, DONE_TEXT);
+  private static final List<PrefabProperty<?>> PROPERTIES = propertyList();
 
   /** Creates the repair definition. */
   public RepairPrefab() {
@@ -96,8 +117,8 @@ public final class RepairPrefab extends Prefab {
   @Override
   public String description() {
     return "Wiedergutmachung nach einer falschen Antwort: Fridolin macht etwas kaputt, das zur"
-        + " Situation passt, und man setzt es in einem Legespiel wieder zusammen, z. B. die"
-        + " zerrissene Fahrzeugskizze.";
+        + " Situation passt, und man bringt es in einem Minigame wieder in Ordnung, z. B. die"
+        + " zerrissene Fahrzeugskizze. Mit mehreren Stufen kommt bei jedem Start die nächste.";
   }
 
   @Override
@@ -118,25 +139,30 @@ public final class RepairPrefab extends Prefab {
   @Override
   public List<Entity> create(PrefabCreationContext context, PrefabInstance instance) {
     RUNNING.start(context.level(), instance.name(), new HashSet<>());
+    STARTS.start(context.level(), instance.name(), new HashMap<>());
     return List.of();
   }
 
   @Override
   public void onDespawn(PrefabCreationContext context, PrefabInstance instance) {
     RUNNING.end(context.level(), instance.name());
+    STARTS.end(context.level(), instance.name());
   }
 
   private static void start(ActionContext context) {
     PrefabInstance instance = context.instance();
     Set<Integer> running = RUNNING.get(context.level(), instance.name()).orElse(null);
-    if (running == null) return;
+    Map<Integer, Integer> starts = STARTS.get(context.level(), instance.name()).orElse(null);
+    if (running == null || starts == null) return;
     for (Entity player : context.players()) {
       if (!running.add(player.id())) continue;
+      int stage = Math.min(starts.merge(player.id(), 1, Integer::sum), instance.get(STAGES)) - 1;
       DialogFactory.showDialogDialog(
-          instance.get(INTRO),
+          instance.get(INTROS.get(stage)),
           () -> {
             UIComponent ui =
-                KitaCanvases.open(KitaCanvases.REPAIR, nodes(instance.get(MODE)), player);
+                KitaCanvases.open(
+                    KitaCanvases.REPAIR, nodes(instance.get(MODES.get(stage))), player);
             ui.registerCallback(CanvasUI.EVENT_CLOSE, payload -> {});
             ui.registerCallback(
                 KitaCanvasNodes.EVENT_DONE,
@@ -144,7 +170,7 @@ public final class RepairPrefab extends Prefab {
                   if (!running.remove(player.id())) return;
                   UIUtils.closeDialog(ui, true);
                   DialogFactory.showDialogDialog(
-                      instance.get(DONE_TEXT),
+                      instance.get(DONE_TEXTS.get(stage)),
                       () -> fire(context.creationContext(), instance, DONE, player),
                       player.id());
                 });
@@ -175,7 +201,7 @@ public final class RepairPrefab extends Prefab {
     switch (mode) {
       case INVITATION -> {
         help =
-            "Fridolin hat Miras Umhang versteckt! Schreib ihr eine Einladung: oben die Frage, "
+            "Mira traut sich nicht zu fragen. Schreib ihr eine Einladung der drei: oben die Frage, "
                 + "in der Mitte das Kostüm, unten die Namen.";
         slots =
             List.of(
@@ -197,40 +223,46 @@ public final class RepairPrefab extends Prefab {
                     "So fühlt sich Mira nicht eingeladen."));
       }
       case TOWER -> {
-        help =
-            "Fridolin hat den Zapfenturm umgestoßen! Bau ihn stabil wieder auf: Schweres "
-                + "nach unten, die Spitze nach oben.";
-        slots =
-            List.of(
-                new Slot(340, 360, "top", "oben", wood),
-                new Slot(340, 270, "middle", "Mitte", wood),
-                new Slot(340, 180, "bottom", "unten", wood));
-        pieces =
-            List.of(
-                new Piece(
-                    "bottom",
-                    "festes Brett",
-                    "items/rpg/item_stick.png",
-                    wood,
-                    "Das trägt hier nicht. Was ist schwer und flach?"),
-                new Piece(
-                    "middle",
-                    "breiter Zapfen",
-                    "items/rpg/item_root.png",
-                    wood,
-                    "Das wackelt hier."),
-                new Piece(
-                    "top",
-                    "Sternspitze",
-                    "items/rpg/item_gem_amber.png",
-                    wood,
-                    "Die Spitze gehört ganz nach oben."),
-                new Piece(
-                    "none",
-                    "dünner Zweig",
-                    "items/rpg/item_leaf.png",
-                    wood,
-                    "Zu wackelig, der Turm würde wieder kippen."));
+        return List.of(
+            KitaCanvasNodes.BoardNode.of(
+                style,
+                "Fridolin hat den Zapfenturm umgestoßen! Bau ihn am ruhigen Tisch rechts wieder "
+                    + "auf: immer nur ein Teil, nie ein großes auf ein kleineres.",
+                "Klick einen Tisch an, um sein oberstes Teil hochzunehmen."),
+            HanoiNode.of(4).position(70f, 110f));
+      }
+      case POSTER -> {
+        return List.of(
+            KitaCanvasNodes.BoardNode.of(
+                style,
+                "Fridolin hat das Plakat der Zauberschule zerschnitten und vertauscht! Schieb die "
+                    + "Teile, bis wieder ZAUBEREI dasteht.",
+                "Klick ein Teil neben der Lücke, um es hineinzuschieben."),
+            SlideNode.of("ZAUBEREI", "IAUE RZEB").position(274f, 104f));
+      }
+      case CAPE -> {
+        String[][] places = {
+          {"Vorhang", "items/rpg/item_paper_map.png", "Nur Staub und ein Pappstern."},
+          {"Kostümkiste", "items/rpg/item_sack.png", "Hüte, ein Bart, eine Krone. Kein Umhang."},
+          {"Requisitenkorb", "items/rpg/item_stick_wizardly.png", "Zauberstäbe, aber kein Umhang."},
+          {"Unter der Bühne", "items/rpg/item_torch.png", "Da glitzert etwas! Miras Umhang!"},
+          {"Spiegel", "items/rpg/item_mirror.png", "Du siehst nur dich selbst."},
+          {"Hutschachtel", "items/rpg/armor_helmet_crusty.png", "Ein Zylinder. Sonst nichts."}
+        };
+        List<CanvasNode> nodes = new ArrayList<>();
+        nodes.add(
+            KitaCanvasNodes.BoardNode.of(
+                style,
+                "Fridolin hat Miras Umhang im Theater versteckt. Such ihn, damit Mira "
+                    + "mitspielen kann!",
+                "Klick die Verstecke an."));
+        for (int i = 0; i < places.length; i++) {
+          nodes.add(
+              SpotNode.of(i, places[i][0], places[i][1], places[i][2], i == 3)
+                  .found("items/rpg/armor_chest_gold.png")
+                  .position(105f + (i % 3) * 230f, 300f - (i / 3) * 180f));
+        }
+        return nodes;
       }
       case TRACK -> {
         help =
@@ -330,5 +362,27 @@ public final class RepairPrefab extends Prefab {
               .position(place[0], place[1]));
     }
     return nodes;
+  }
+
+  private static List<PrefabProperty<String>> modes() {
+    List<String> choices = List.of(SKETCH, INVITATION, TOWER, TRACK, DEN, POSTER, CAPE);
+    List<PrefabProperty<String>> modes = new ArrayList<>(MAX_STAGES);
+    for (int index = 0; index < MAX_STAGES; index++) {
+      int number = index + 1;
+      modes.add(
+          PrefabProperty.selection("mode-" + number, "Minigame " + number, SKETCH, choices)
+              .visibleWhen(values -> STAGES.get(values) >= number));
+    }
+    return List.copyOf(modes);
+  }
+
+  private static List<PrefabProperty<?>> propertyList() {
+    List<PrefabProperty<?>> properties = new ArrayList<>(List.of(STAGES));
+    for (int index = 0; index < MAX_STAGES; index++) {
+      properties.add(MODES.get(index));
+      properties.add(INTROS.get(index));
+      properties.add(DONE_TEXTS.get(index));
+    }
+    return List.copyOf(properties);
   }
 }

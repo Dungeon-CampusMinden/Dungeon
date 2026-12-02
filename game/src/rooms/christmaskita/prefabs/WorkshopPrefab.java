@@ -13,7 +13,6 @@ import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogFactory;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
-import feature.prefabs.GameFlags;
 import feature.prefabs.Prefab;
 import feature.prefabs.PrefabCreationContext;
 import feature.prefabs.PrefabEditorFeedback;
@@ -65,13 +64,11 @@ public final class WorkshopPrefab extends Prefab {
       PrefabProperty.selection("mode", "Werkstatt", MARBLE, List.of(MARBLE, BRIDGE));
 
   /** Game flag that opens the workshop; empty opens it right away. */
-  public static final PrefabProperty<String> REQUIRED_FLAG =
-      PrefabProperty.string("required-flag", "Benötigtes Flag", "", value -> true);
+  public static final PrefabProperty<String> REQUIRED_FLAG = KitaPrefabs.requiredFlag();
 
   /** Text while the workshop is closed. */
   public static final PrefabProperty<String> LOCKED_TEXT =
-      PrefabProperty.string(
-          "locked-text", "Text solange geschlossen", "Hier fehlt noch etwas.", v -> true);
+      KitaPrefabs.lockedText("Hier fehlt noch etwas.");
 
   /** Text after the last round. */
   public static final PrefabProperty<String> DONE_TEXT =
@@ -131,11 +128,11 @@ public final class WorkshopPrefab extends Prefab {
         new InteractionComponent(
             new Interaction(
                 (self, who) -> {
-                  String flag = value(instance, REQUIRED_FLAG);
-                  if (!flag.isBlank() && !GameFlags.isSet(flag)) {
-                    DialogFactory.showDialogDialog(
-                        value(instance, LOCKED_TEXT), () -> {}, who.id());
-                  } else if (done[0]) {
+                  if (KitaPrefabs.locked(
+                      value(instance, REQUIRED_FLAG), value(instance, LOCKED_TEXT), who)) {
+                    return;
+                  }
+                  if (done[0]) {
                     DialogFactory.showDialogDialog(value(instance, DONE_TEXT), () -> {}, who.id());
                   } else {
                     round(context, instance, done, who, 1);

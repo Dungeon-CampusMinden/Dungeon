@@ -5,8 +5,10 @@ import engine.components.PositionComponent;
 import feature.components.InventoryComponent;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
+import feature.hud.dialogs.DialogFactory;
 import feature.inventory.Item;
 import feature.inventory.items.HintItem;
+import feature.prefabs.GameFlags;
 import feature.prefabs.ItemArtifact;
 import feature.prefabs.PrefabCreationContext;
 import feature.prefabs.PrefabInstance;
@@ -75,6 +77,39 @@ public final class KitaPrefabs {
               .visibleWhen(values -> count.get(values) >= number));
     }
     return List.copyOf(entries);
+  }
+
+  /**
+   * Creates the property of a game flag that unlocks a minigame; empty unlocks it right away.
+   *
+   * @return the property
+   */
+  static PrefabProperty<String> requiredFlag() {
+    return PrefabProperty.string("required-flag", "Benötigtes Flag", "", value -> true);
+  }
+
+  /**
+   * Creates the property of the text shown while the flag of {@link #requiredFlag()} is missing.
+   *
+   * @param fallback default text
+   * @return the property
+   */
+  static PrefabProperty<String> lockedText(String fallback) {
+    return PrefabProperty.string("locked-text", "Text solange gesperrt", fallback, value -> true);
+  }
+
+  /**
+   * Checks whether a minigame is still locked and tells the player so.
+   *
+   * @param flag required flag, empty for none
+   * @param text text shown while locked
+   * @param who interacting player
+   * @return true if the flag is missing and the text was shown
+   */
+  static boolean locked(String flag, String text, Entity who) {
+    if (flag.isBlank() || GameFlags.isSet(flag)) return false;
+    DialogFactory.showDialogDialog(text, () -> {}, who.id());
+    return true;
   }
 
   /**
