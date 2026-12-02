@@ -52,6 +52,10 @@ import java.util.function.Consumer;
  * nothing and sends those nodes as it shows them again. The server frees the node when the player
  * drops it, closes the dialog or loses the connection.
  *
+ * <p>A node another player moved glides to where it is now, see {@link Glide}: the canvas has it
+ * there at once, only draws it behind, and so sends nothing back. With all nodes at once, as when
+ * the dialog opens or the client reconnects, the nodes show where they are at once.
+ *
  * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
  *
  * <p>What the canvas shares comes from its dialog, see {@link #sharing(DialogContext)}; the server
@@ -463,11 +467,15 @@ public final class CanvasSync {
     // A canvas that shares props only may build a node from the props of another one: the state of
     // such a node is taken once the others made it.
     List<NodeState> built = new ArrayList<>();
+    // A node glides only from where it was before this change: one that another node of the same
+    // change gives out, like a node taken out of a socket, shows where it is at once.
+    Set<String> shown = new HashSet<>();
+    if (!full) area.nodes().forEach(node -> shown.add(node.id()));
     for (NodeState state : states) {
       if (!geometry && area.nodeById(state.id()).isEmpty()) built.add(state);
-      else area.applyRemote(state, geometry);
+      else area.applyRemote(state, geometry, shown.contains(state.id()));
     }
-    built.forEach(state -> area.applyRemote(state, false));
+    built.forEach(state -> area.applyRemote(state, false, false));
     // A node that keeps its own state, like one the player holds, differs from what the server has
     // now: the next look sends it, so all players end with the same node.
     for (NodeState state : states) {
@@ -486,7 +494,7 @@ public final class CanvasSync {
     // A refused node the server has no state of is as the canvas started with it.
     for (String id : refused) {
       NodeState start = initial.get(id);
-      if (!received.contains(id) && start != null) area.applyRemote(start, geometry);
+      if (!received.contains(id) && start != null) area.applyRemote(start, geometry, !full);
     }
     if (full) {
       // What the server does not have was lost on the way to it and goes out again.

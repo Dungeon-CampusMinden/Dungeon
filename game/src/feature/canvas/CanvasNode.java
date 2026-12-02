@@ -70,6 +70,8 @@ public class CanvasNode extends Group {
   private float lastLayoutWidth = Float.NaN;
   private float lastLayoutHeight = Float.NaN;
   private Label defaultLabel;
+  // Where the node is drawn while a move another player made glides, see CanvasArea#applyRemote.
+  private final Glide glide = new Glide();
 
   /**
    * Creates a node with the given id and a default size of 120x60 world units.
@@ -599,8 +601,26 @@ public class CanvasNode extends Group {
     // A node another player drags shows faded.
     float alpha =
         canvas != null && canvas.heldByOthers(this) ? parentAlpha * HELD_ALPHA : parentAlpha;
-    drawBackground(batch, alpha);
-    super.draw(batch, alpha);
+    // A gliding node is drawn where the glide is, with its content; it is back at its position
+    // exactly, to the bit, before anything else reads it.
+    float x = getX();
+    float y = getY();
+    setPosition(x + glide.x(), y + glide.y());
+    try {
+      drawBackground(batch, alpha);
+      super.draw(batch, alpha);
+    } finally {
+      setPosition(x, y);
+    }
+  }
+
+  /**
+   * Returns how this node is drawn behind a move another player made; called by the canvas only.
+   *
+   * @return the glide of this node
+   */
+  Glide glide() {
+    return glide;
   }
 
   /**
@@ -812,6 +832,8 @@ public class CanvasNode extends Group {
    * @param area the owning canvas, or null when removed
    */
   void attach(CanvasArea area) {
+    // A node that comes or goes shows where it is.
+    glide.stop();
     this.canvas = area;
     onCanvasChanged(area);
   }

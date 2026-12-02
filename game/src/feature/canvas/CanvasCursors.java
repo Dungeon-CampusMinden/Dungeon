@@ -40,6 +40,9 @@ import org.lwjgl.glfw.GLFW;
  * cursor of each of them only to tell a player who opens the puzzle where the others point, and to
  * hide the cursor of a player who leaves it. A cursor disappears when its pointer leaves the canvas
  * or the window, and when its player closes the dialog or loses the connection.
+ *
+ * <p>A cursor that moves glides there like the nodes, see {@link Glide}, so a hand moves with the
+ * node it drags; which cursor the player sees changes at once.
  */
 public final class CanvasCursors {
 
@@ -71,7 +74,7 @@ public final class CanvasCursors {
   private final CanvasArea area;
   private final Consumer<CanvasCursor> send;
   // The cursors of the other players, by viewer.
-  private final Map<String, CanvasCursor> others = new LinkedHashMap<>();
+  private final Map<String, Other> others = new LinkedHashMap<>();
   // The cursor the server has of this player; null when the next look must send it in any case.
   private CanvasCursor sent;
 
@@ -216,9 +219,24 @@ public final class CanvasCursors {
     for (String name : values.names()) {
       if (!name.startsWith(PREFIX) || name.equals(ALL_NAME)) continue;
       CanvasCursor cursor = values.require(Attributes.Key.of(name, CanvasCursor.class));
-      if (cursor.shown()) others.put(name, cursor);
-      else others.remove(name);
+      if (!cursor.shown()) {
+        others.remove(name);
+        continue;
+      }
+      // A cursor that appears shows where it is: it glides by nothing.
+      Other before = others.getOrDefault(name, new Other(cursor, new Glide()));
+      before.glide().by(before.cursor().x() - cursor.x(), before.cursor().y() - cursor.y());
+      others.put(name, new Other(cursor, before.glide()));
     }
+  }
+
+  /**
+   * Lets the cursors of the other players glide on; called by the canvas every frame.
+   *
+   * @param delta the seconds since the last frame
+   */
+  void act(float delta) {
+    others.values().forEach(other -> other.glide().act(delta));
   }
 
   /**
@@ -230,11 +248,12 @@ public final class CanvasCursors {
    */
   void draw(Batch batch, float parentAlpha) {
     Color previous = batch.getColor().cpy();
-    for (CanvasCursor cursor : others.values()) {
+    for (Other other : others.values()) {
+      CanvasCursor cursor = other.cursor();
       Texture texture = TextureMap.instance().textureAt(new SimpleIPath(cursor.cursor().path()));
       if (texture == null) continue;
       Color colour = COLOURS[Math.floorMod(cursor.player(), COLOURS.length)];
-      Vector2 at = area.worldToArea(cursor.x(), cursor.y());
+      Vector2 at = area.worldToArea(cursor.x() + other.glide().x(), cursor.y() + other.glide().y());
       batch.setColor(colour.r, colour.g, colour.b, parentAlpha);
       batch.draw(
           texture,
@@ -243,4 +262,7 @@ public final class CanvasCursors {
     }
     batch.setColor(previous);
   }
+
+  // The cursor of another player and where it is drawn.
+  private record Other(CanvasCursor cursor, Glide glide) {}
 }
