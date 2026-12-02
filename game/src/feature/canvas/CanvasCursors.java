@@ -115,7 +115,7 @@ public final class CanvasCursors {
       UIComponent dialog, Viewer viewer, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasCursor cursor)) return;
     if (!shown(dialog.dialogContext())) {
-      LOGGER.warn("Dropped a canvas cursor of client {}", viewer.clientId());
+      LOGGER.debug("Dropped a canvas cursor of client {}", viewer.clientId());
       return;
     }
     String puzzle = DialogState.keyOf(dialog.dialogContext());

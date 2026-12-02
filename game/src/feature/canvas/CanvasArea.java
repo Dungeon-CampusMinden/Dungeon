@@ -209,14 +209,14 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
         dialogId == null || sharing == CanvasSharing.NONE
             ? null
             : new CanvasSync(this, sharing, this::sendEdit);
+    // The cursor does not go through fireServerEvent: that sends the changed nodes first, whose
+    // edit takes the cursor along again, see sendEdit.
     this.cursors =
         sync == null || !CanvasCursors.shown(context)
             ? null
             : new CanvasCursors(
                 this,
-                cursor ->
-                    DialogCallbackResolver.createButtonCallback(dialogId, CanvasCursors.KEY)
-                        .accept(cursor));
+                DialogCallbackResolver.createButtonCallback(dialogId, CanvasCursors.KEY)::accept);
   }
 
   // The cursor goes along with every edit, also with one between two ticks, so the others see a
