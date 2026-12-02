@@ -24,8 +24,9 @@ ist, wer dahintersteckt und wie die Feier noch zu retten ist.**
   Adventskalender, Mehl-Fußspuren im Büro zum Schrank, Wunschzettel verraten, was den Kindern
   fehlt, die Inschrift über dem Bilderrahmen ist selbst das Rätsel.
 - **Die Zeit drängt.** Über der Piazza läuft ein Countdown von 60 Minuten. Frau Tannberg schreibt
-  nach 15, 30, 45 und 55 Minuten, wie es bei den wartenden Kindern aussieht. Läuft die Zeit ab,
-  fällt die Feier aus und das Spiel endet verloren. Die Minigames halten die Uhr nicht an.
+  nach 15, 30, 45 und 55 Minuten, wie es bei den wartenden Kindern aussieht. Die Minigames halten
+  die Uhr nicht an. Läuft die Zeit ab, endet das Spiel nicht: Die Eltern sind da, die Feier beginnt
+  verspätet. Man spielt weiter und bekommt am Ende den traurigen Schluss (siehe Spannungsbogen).
 - **Die Kinder geben der Feier ein Gesicht.** Am Weihnachtsbaum hängen ihre Wunschzettel („Dass
   Mira beim Zaubern mitmachen darf“, „Mehr Zeit zum Bauen. Ole“, „Dass ich beim Fangen mitspielen
   darf. Karla“). Genau diesen Kindern begegnet man später in den Spielszenen.
@@ -44,7 +45,7 @@ ist, wer dahintersteckt und wie die Feier noch zu retten ist.**
 | Die Kinder | Vier Spielszenen (Rätsel 4), Tagebuchseiten | Mitgefühl, Fridolin verstehen |
 | Der Baum leuchtet | Lichterkette, Fridolin ruft dich zum Sofa | Finale kündigt sich an |
 | Konfrontation | Fridolin zeigt sich, erzählt sein Motiv, stellt vier Fragen (Rätsel 3) | Showdown |
-| 16:00 | Gewonnen: Feier und Mail von Frau Tannberg. Verloren: Die Kinder gehen nach Hause. | Erleichterung oder Niederlage |
+| Ende | Rechtzeitig: Feier und Mail von Frau Tannberg. Zu spät: Die Feier beginnt verspätet, die Kinder sind traurig, und du versprichst Fridolin, es nächstes Jahr besser zu machen. | Erleichterung oder Wehmut |
 
 ## Raumplan
 
@@ -164,153 +165,140 @@ ihr falsch geantwortet hat. So kann ein einziger Streich alle Fragen bedienen.
 
 ## Ausbau: Gameplay-Ideen aus dem Monster-Konzept
 
-> Status: **geplant, noch nicht umgesetzt.** Grundlage ist das frühere Konzept „Weihnachten im
-> Monsterkindergarten – Reimsuche und Wiedergutmachung“. Es behandelt dieselben vier Fachinhalte,
-> macht sie aber deutlich spielerischer. Die Ideen sind hier an Fridolin, die Kita-Figuren und das
-> 60-Minuten-Limit angepasst.
+> Status: **umgesetzt**, bis auf den Festplan (siehe 5). Grundlage ist das frühere Konzept
+> „Weihnachten im Monsterkindergarten – Reimsuche und Wiedergutmachung“. Es behandelt dieselben
+> vier Fachinhalte, macht sie aber deutlich spielerischer. Die Ideen sind an Fridolin, die
+> Kita-Figuren und den Countdown angepasst.
 
 ### Was das Monster-Konzept anders macht
 
-| Prinzip | Monster-Konzept | Unser Stand | Übertragung |
-| --- | --- | --- | --- |
-| Beobachten statt lesen | Szenen öffnen erst nach drei Beobachtungen (Kind A, Gegenstand, Kind B) die Antworten | Szene ist ein Text, danach direkt vier Antworten | übernehmen |
-| Folgen zeigen | Jede Antwort hat eine sichtbare Folge im Spiel, nicht nur ein Feedback | Feedbacktext | übernehmen |
-| Wiedergutmachung statt Strafe | Fehler führen zu einer passenden Reparatur: zerrissene Skizze kleben, Turm neu bauen, Laufkurs legen | allgemeiner Wichtelstreich (Chaos oder Fangen) | Fridolins Streiche werden thematisch |
-| Herleiten statt ablesen | „Lernen mit Freude“ aus drei Kinderzeugnissen mit je zwei Wortstempeln erschließen | Passwort steht im uralten Buch | übernehmen |
-| Selbst tun | Falsches Foto: erst selbst ein Tuch über Äste spannen; Spielformen: danach die Murmelbahn wirklich bauen | Ablage nimmt Gegenstand an | übernehmen |
-| Sammeln über die ganze Karte | acht Reimzeilen an Spielsachen versteckt, im Reimbuch zu Paaren gelegt | vier fertige Reime auf dem Sofa | übernehmen |
-| Synthese im Finale | Festplan: fünf Spielbereiche mit Abstandsregeln aus den Szenen auslegen | Reime, dann Ende | als letzte Forderung Fridolins übernehmen |
-| Hilfe auf Wunsch | Festpost mit Brief und ausklappbarem Tipp | keine Hilfe | als Hilfe mit Zeitkosten übernehmen |
-
-### Neuer Ablauf (Zielwerte für 60 Minuten)
-
-| Minute | Phase | Neues Gameplay |
+| Prinzip | Monster-Konzept | Übertragung |
 | --- | --- | --- |
-| 0–4 | Ankunft, Spurensuche | Intro, Frau Tannberg, Wichteltür, Glitzerspur |
-| 4–15 | Drei Türen | Fotowand mit Selbstbau-Fehlerweg, Mosaik am Garten, Wortschloss aus Kinderzeugnissen |
-| 15–20 | Spielsachen | Geschenke, Memory, Kartons, Ablagen |
-| 20–30 | Werkstätten | Murmelbahn auf den Podesten, Kartonbrücke in der Bauecke |
-| 30–42 | Die Kinder | Vier Beobachtungsszenen mit Folgen und Wiedergutmachung |
-| 42–52 | Fridolins Reime | Acht Zeilen sammeln, im Reimbuch paaren und deuten |
-| 52–58 | Fridolins letzte Forderung | Festplan auslegen |
-| 58–60 | Puffer | Fehler, Hilfe, Umwege |
+| Beobachten statt lesen | Szenen öffnen erst nach drei Beobachtungen (Kind A, Gegenstand, Kind B) die Antworten | umgesetzt |
+| Folgen zeigen | Jede Antwort hat eine sichtbare Folge im Spiel, nicht nur ein Feedback | umgesetzt, als Folgetext vor dem Feedback |
+| Wiedergutmachung statt Strafe | Fehler führen zu einer passenden Reparatur | umgesetzt für Fotowand und Szenen |
+| Herleiten statt ablesen | „Lernen mit Freude“ aus drei Kinderzeugnissen mit je zwei Wortstempeln erschließen | umgesetzt |
+| Selbst tun | Spielformen danach wirklich spielen | umgesetzt: Murmelbahn, Kartonbrücke |
+| Sammeln über die ganze Karte | acht Reimzeilen, im Reimbuch zu Paaren gelegt | umgesetzt |
+| Synthese im Finale | Festplan: Spielbereiche nach Regeln aus den Szenen auslegen | weggelassen |
+| Hilfe auf Wunsch | Festpost mit Brief und ausklappbarem Tipp | umgesetzt als Kita-Telefon |
+
+### Ablauf und Spieldauer
+
+Geschätzte Dauer für eine Gruppe, die den Raum nicht kennt. Gemessen ist nur, wie lange die
+einzelnen Minigames im Playtest gebraucht haben. Lesen, Suchen und Laufen sind geschätzt.
+
+| Phase | Inhalt | Dauer |
+| --- | --- | --- |
+| Ankunft, Spurensuche | Intro, Frau Tannberg, Wichteltür, Glitzerspur, Wunschzettel | 4–6 min |
+| Gruppenraum I | Adventskalender (drei Fotos), Fotowand, Höhle bei falschem Foto | 5–8 min |
+| Außengelände | Geschenke, Memory, vier Puzzleteile, Pinnwand | 6–9 min |
+| Gruppenraum II | drei Wortstempel, Türcomputer | 4–6 min |
+| Spielsachen | vier Ablagen | 3–5 min |
+| Werkstätten | Murmelbahn und Kartonbrücke, je drei Runden | 7–10 min |
+| Die Kinder | vier Beobachtungsszenen, Wiedergutmachungen bei Fehlern | 10–14 min |
+| Lichterkette | Kabel-Minigame | 2–3 min |
+| Fridolins Reime | sechs offene Zeilen finden, Reimbuch, vier Deutungen am Sofa | 8–12 min |
+| Fehler und Streiche | Wichtelstreiche, Wiedergutmachungen | 2–6 min |
+| **Summe** | | **etwa 50–80 min** |
+
+Die 60 Minuten sind für eine erste Runde knapp. Das ist gewollt: Wer länger braucht, erlebt den
+traurigen Schluss, aber spielt zu Ende. Soll eine typische Gruppe rechtzeitig fertig werden, ist
+die einfachste Stellschraube die Dauer des `countdown` (z. B. 75 Minuten).
 
 ### 1. Drei Türen mit mehr Tiefe
 
-**Fotowand (Gruppenraum I).** Die drei Fotos aus dem Adventskalender zeigen erst in der Nahansicht,
-was die Kinder tun. Wer ein falsches Foto in den Rahmen legt, bekommt einen passenden Streich:
-Fridolin hat das Bastelmaterial der Kuschelecke in einen Korb gestopft. Die Spielenden bauen daraus
-selbst eine Höhle (Canvas: Tuch, zwei Äste, Klammern frei anordnen, kein Richtig oder Falsch,
-nur „fertig“). Danach sieht man die Fotos mit anderen Augen und darf erneut wählen.
+**Fotowand (Gruppenraum I).** Wer ein falsches Foto in den Rahmen legt, muss erst selbst eine Höhle
+bauen (`repair`, Modus *Höhle*): Tuch, zwei Äste und ein Kissen an ihren Platz legen, die
+Bastelvorlage passt nirgends („Die Kinder haben ganz ohne Anleitung gebaut“). Danach darf man
+erneut wählen.
 
-**Mosaik am Gartentor (Außengelände).** Bleibt im Kern das Bildpuzzle. Neu: Die Pinnwand zeigt einen
-Umriss, an dem die Außenkanten erkennbar sind, und zwei Stücke liegen offen auf der Piazza, statt
-alle in Minigames zu stecken. So entsteht schneller ein erster Erfolg.
+**Mosaik am Gartentor (Außengelände).** Bleibt das Bildpuzzle. Zwei Stücke liegen offen auf der
+Piazza, nur zwei stecken in Minigames. Der Adventskalender gibt nur noch die drei Fotos.
 
 **Wortschloss (Gruppenraum II).** Über der Tür stand „Lernen mit Freude“. Fridolin hat die Wörter
-abgekratzt, übrig ist „_____ ___ ______“. Statt im uralten Buch steht die Lösung in drei
-**Kinderzeugnissen** (Bild mit zwei Wortstempeln, nur einer passt):
+abgekratzt, übrig ist „_____ ___ ______“. Die Lösung steckt in drei **Kinderzeugnissen** mit je
+zwei Wortstempeln, nur einer passt:
 
 | Fundort | Zeugnis | Stempel | Passend |
 | --- | --- | --- | --- |
 | Tafel auf der Piazza | Die erste Mauer fiel um, beim zweiten Versuch legen die Kinder breite Steine unten. | LERNEN / KOPIEREN | LERNEN |
-| Brief am Bücherregal | Karla hält das Dach, Finn baut die Stützen. „Finn baut das Dach ___ Karla.“ | MIT / FÜR | MIT |
-| Kritzelei im Flur | Nuri erfindet einen Tanz und lacht, als die anderen mitmachen. | FREUDE / PFLICHT | FREUDE |
+| Pinnwand im Büro | Karla hält das Dach, Finn baut die Stützen. „Finn baut das Dach ___ Karla.“ | MIT / FÜR | MIT |
+| Kritzelei im Flur | Nuri erfindet einen Tanz, und die anderen machen lachend mit. | FREUDE / PFLICHT | FREUDE |
 
-Eine falsche Eingabe lässt die Stempel aus der Halterung springen („Fridolin kichert hinter der
-Tür“). Das uralte Buch bleibt als Fachtext, der erklärt, warum die drei Wörter zusammengehören.
+Ein falscher Stempel löst einen Wichtelstreich aus, danach darf man neu wählen. Eine falsche Eingabe
+am Türcomputer quittiert ein Piepen und Kichern hinter der Tür. Das uralte Buch verrät das Passwort
+nicht mehr.
 
 ### 2. Werkstätten: Spielformen selbst spielen
 
-Liegen alle vier Spielsachen richtig, werden zwei Spielbereiche bespielbar. Sie zeigen die
-Spielformen durch Tun, und jede Werkstatt gibt Reimzeilen frei (siehe 4).
+Liegen alle vier Spielsachen richtig (Flag `spielformen`), öffnen zwei Werkstätten
+(`workshop`). Jede hat drei Runden und gibt am Ende eine versteckte Reimzeile frei.
 
-- **Murmelbahn auf den Podesten (Funktionsspiel).** Canvas-Raster mit Rinnenstücken, ein Klick dreht
-  ein Stück um 90°. „Murmel loslassen“ zeigt die Fahrt, stoppt sie, sieht man wo. Drei Bahnen mit
-  steigender Schwierigkeit, die dritte mit einem goldenen Glöckchen, das die Murmel unterwegs
-  anstoßen muss. Ausprobieren, scheitern, ändern: genau das ist Funktionsspiel.
-- **Kartonbrücke in der Bauecke (Konstruktionsspiel).** Leere Kartons als Bretter und Stützen über
-  einen „Fluss“ aus blauen Tüchern. Jedes Teil hat Länge und Tragkraft. Drei Fahrten mit
-  wachsender Last (Kuscheltier, Bausteinkiste, Geschenkschlitten). Ein Teil, das nachgibt, bricht
-  sichtbar ein. Nur dieses Teil tauschen und neu testen.
-
-Fridolin ist darüber sichtlich verärgert: Bei einer erfolgreichen Fahrt hört man ihn schimpfen.
+- **Murmelbahn auf den Podesten (Funktionsspiel).** Raster mit Rinnen, ein Klick dreht eine Rinne um
+  90°. „Murmel loslassen“ zeigt die Fahrt. Bleibt die Murmel hängen, sagt das Brett, wo. Drei Bahnen
+  mit steigender Größe (5×3, 7×5, 8×5).
+- **Kartonbrücke in der Bauecke (Konstruktionsspiel).** Kartons mit Länge und Tragkraft über einen
+  Fluss aus blauen Tüchern legen. Drei Fahrten mit wachsender Last (Kuscheltier, Bausteinkiste,
+  Geschenkschlitten). Ein zu schwacher Karton bricht sichtbar ein; nur ihn tauschen und neu testen.
 
 ### 3. Spielszenen als Beobachtung mit Folgen
 
-Statt eines Textblocks öffnet jede Szene ein **Szenenbild** (Canvas) mit drei anklickbaren Stellen,
-z. B. bei der Lego-Szene: Ole, die Bausteinkiste, Finn. Jede Stelle zeigt eine Beobachtung. Erst
-nach allen drei erscheint die Frage mit vier Antworten. Jede Antwort zeigt ihre **Folge** im
-Szenenbild (z. B. bei „Stein wegnehmen“: Die Kiste ist zu, beide Fahrzeuge bleiben unfertig), bevor
-das Feedback kommt.
+Jede Szene öffnet ein **Szenenbild** (Canvas) mit drei anklickbaren Karten, z. B. Ole, die
+Bausteinkiste, Finn. Erst nach allen Beobachtungen erscheint „Eingreifen“ und die Frage mit vier
+Antworten. Jede Antwort erzählt zuerst ihre **Folge**, dann kommt das Feedback.
 
-Bei einer falschen Antwort sabotiert Fridolin genau diese Situation, und die Spielenden machen sie
-in einem kleinen Minigame wieder gut. Danach dürfen sie neu entscheiden:
+Bei einer falschen Antwort sabotiert Fridolin genau diese Situation. Die Spielenden machen sie in
+einem kleinen Minigame wieder gut (`repair`) und dürfen dann neu entscheiden:
 
-| Szene | Fridolins Streich | Wiedergutmachung (Canvas) |
+| Szene | Fridolins Streich | Wiedergutmachung |
 | --- | --- | --- |
-| Der Lego-Stein | zerreißt die gemeinsame Fahrzeugskizze | sechs Papierstücke zur Skizze legen (Fahrerhaus links, Ladefläche rechts, Räder unten) |
-| Die Zauberschule | versteckt Miras Umhang und den Sternstab | Einladungskarte für Mira gestalten: Frage oben, Kostüm in der Mitte, drei Unterschriften unten |
-| Remmidemmi | stößt den Zapfenturm um | Turm neu stapeln: festes Brett unten, breiter Zapfen Mitte, Stern oben; Rütteltest |
-| Fangenspielen | verwischt die Laufbahn im Schnee | Rundkurs um den Sandkasten aus Platten legen, mit Ruhebank; Karla läuft ihn ab |
+| Der Lego-Stein | zerreißt die gemeinsame Fahrzeugskizze | Skizze legen: Fahrerhaus links, Ladefläche rechts, Ladung oben, Räder unten |
+| Die Zauberschule | versteckt Miras Umhang | Einladung für Mira: Frage oben, Sternstab und Umhang in der Mitte, Unterschriften unten |
+| Remmidemmi | stößt den Zapfenturm um | Turm neu stapeln: festes Brett unten, breiter Zapfen Mitte, Sternspitze oben |
+| Fangenspielen | verwischt die Laufbahn im Schnee | Rundkurs um den Sandkasten mit Ecken, Geraden und Ruhebank für Karla |
 
-Die allgemeinen Streiche (Chaos, Fangen) bleiben für die Ablagen und die Pinnwand.
+Jede Wiedergutmachung hat ein Ablenkteil, das nirgends passt. Die allgemeinen Streiche (Chaos,
+Fangen) bleiben für Ablagen, Pinnwand, Wortstempel und Reime.
 
-### 4. Fridolins Reime: Zeilen sammeln statt Text eintippen
+### 4. Fridolins Reime: Zeilen sammeln
 
-Fridolin hat seine vier Reime zerschnitten. Die **acht Zeilen** hängen an Spielsachen und Orten in der
-ganzen Kita, zwei davon in den Werkstätten. Wer eine findet, trägt sie in **Fridolins Reimbuch**
-ein (Inventargegenstand, öffnet einen Canvas). Im Reimbuch legt man zusammengehörige Zeilen zu
-Paaren und deutet den fertigen Reim (Freitext wie bisher, mit Toleranzliste).
+Fridolin hat seine vier Reime zerrissen. Die **acht Zeilen** (`rhyme-line`) liegen in der ganzen
+Kita, zwei davon geben die Werkstätten frei. Gefundene Zeilen sind Flags, sie bleiben also beim
+Speichern erhalten. Im **Reimbuch** auf der Piazza (`rhyme-book`) legt man je zwei Zeilen, die sich
+reimen, auf eine Seite. Sind alle vier Seiten voll, ruft Fridolin zum Sofa. Dort deutet man die
+Reime wie bisher im Freitext.
 
 | Reim | Zeile 1 (Fundort) | Zeile 2 (Fundort) | Lösung |
 | --- | --- | --- | --- |
-| Freude | Kuschelecke | Murmelbahn | Freude |
-| Freiwilligkeit | Wunschbaum | Gartenhütte | Freiwilligkeit |
-| Fantasie | Kleiderstange | Kapitänsmütze auf der Piazza | Fantasie |
-| Prozess | Bauecke, Holzvorrat | Kartonbrücke | Prozess |
+| Freude | Kuschelecke, Gruppenraum I | Murmelbahn | Freude |
+| Freiwilligkeit | Wunschbaum, Piazza | Baumstamm im Garten | Freiwilligkeit |
+| Fantasie | Kleiderstange, Theater | Spieletisch, Piazza | Fantasie |
+| Prozess | Holzvorrat, Bauecke | Kartonbrücke | Prozess |
 
-Nach einer falschen Deutung bleibt dieser Reim gesperrt, bis man den Fundort seiner zweiten Zeile
-erneut untersucht hat („Lies genauer, wo du das gefunden hast“). Die anderen Reime bleiben offen.
-Das Sofa bleibt der Ort der Begegnung: Fridolin will die gedeuteten Reime persönlich hören.
+### 5. Festplan: weggelassen
 
-### 5. Fridolins letzte Forderung: der Festplan
+Geplant war, dass Fridolin nach den Reimen noch einen Festplan verlangt. Das passt nicht zur Story:
+Am Sofa zeigt er sich, erzählt sein Motiv und lässt sich von den Reimen überzeugen. Das ist der
+Höhepunkt. Eine weitere Forderung danach wirkt wie ein angehängter Arbeitsauftrag, verlängert das
+Spiel um etwa sechs Minuten und wiederholt nur die Regeln der Szenen. Das Finale endet deshalb mit
+den Reimen.
 
-Nach den Reimen gibt Fridolin die Feier noch nicht frei: *„Schöne Worte. Aber zeig mir, dass ihr es
-wirklich anders macht.“* Auf dem Planungstisch der Piazza liegt ein Raster mit fünf Feldern. Die
-Spielenden legen Brettspieltisch, Bauteppich, Baumaterialregal, Kostümständer und Kuschelecke so aus,
-dass die Regeln aus den Szenen gelten:
+### 6. Hilfe auf Wunsch: das Kita-Telefon
 
-- Der laute Brettspieltisch grenzt weder an den Bauteppich noch an die Kuschelecke (Remmidemmi).
-- Das Baumaterialregal steht direkt neben dem Bauteppich (Lego-Stein: genug Material für alle).
-- Der Kostümständer steht am Rand, damit neue Mitspielende dazukommen können (Zauberschule).
+Auf der Piazza steht ein Telefon (`hint-phone`). Es fragt zuerst: *„Möchtest du wirklich einen
+Hinweis? Oder knobelst du lieber selbst weiter?“* Erst bei „Ja“ gibt Frau Tannberg einen Tipp zum
+ersten offenen Schritt, auf Wunsch einen genaueren. Hinweise kosten keine Zeit. Die Schritte sind
+Flags in Spielreihenfolge: `gr1-offen`, `gr2-offen`, `spielformen`, `garten-offen`,
+`lichterkette`, `murmelbahn`, `kartonbruecke`, `szenen`, `reime-komplett`, `fertig`.
 
-„Plan prüfen“ nennt die erste verletzte Regel. Jede Anordnung, die alle Regeln erfüllt, gilt.
-Dann gibt Fridolin auf, der Weihnachtsbaum leuchtet und die Feier beginnt. Frau Tannbergs Mail
-greift den Plan auf: „Ihr Raumplan bleibt auch nach den Feiertagen.“
+### 7. Zeit abgelaufen: der traurige Schluss
 
-### 6. Hilfe mit Preis: Frau Tannbergs Handy
-
-Statt der Festpost des Monster-Konzepts kann man Frau Tannberg jederzeit anschreiben (Handy im
-Inventar). Sie schickt einen Hinweis zum nächsten offenen Schritt, auf Wunsch einen konkreteren.
-Jeder Hinweis kostet zwei Minuten auf dem Countdown („Ich musste die Kinder kurz allein lassen“).
-Das hält die Spannung und lässt niemanden stecken bleiben.
-
-### Umsetzung
-
-| Baustein | Umsetzung | Aufwand |
-| --- | --- | --- |
-| Beobachtungsszenen mit Folgen | `play-scene` um Beobachtungen und Folgetexte erweitern, Szenenbild als Canvas | mittel |
-| Vier Wiedergutmachungen | Canvas-Minigames: Skizze (Bildpuzzle oder Stückelegen), Einladung, Turm, Rundkurs | hoch |
-| Wortschloss aus Zeugnissen | neues Prefab `word-stamps` (Bild, zwei Stempel), Text-Keypad bleibt | niedrig |
-| Selbstbau-Höhle | Canvas mit freien Teilen | niedrig |
-| Murmelbahn, Kartonbrücke | zwei Canvas-Minigames mit Leveln | hoch |
-| Reimzeilen und Reimbuch | Prefab `rhyme-line`, Reimbuch-Item mit Canvas, `rhyme-riddle` liest das Reimbuch | mittel |
-| Festplan | Canvas-Raster mit Regeln als Prefab-Eigenschaften | mittel |
-| Hinweise mit Zeitkosten | Aktion „Zeit abziehen“ am `timer`, Hinweis-Prefab | niedrig |
-
-Empfohlene Reihenfolge nach Wirkung pro Aufwand: Wortschloss, Beobachtungsszenen, Festplan,
-Reimzeilen, Hinweise, Wiedergutmachungen, Werkstätten.
+Läuft der Countdown ab, schreibt Frau Tannberg, dass die Eltern da sind und die Feier später
+beginnt (Flag `zu-spaet`). Das Spiel geht weiter. Nach dem letzten Reim wählt `ende-check` den
+Schluss: rechtzeitig die Feier, zu spät der Schluss `abschluss-spaet`. Die Kinder haben zu lange
+gewartet, für ihr großes Spiel bleibt kaum Zeit, und du versprichst Fridolin, es nächstes Jahr
+besser zu machen. Beide Schlüsse beenden das Spiel als gelöst.
 
 ## Minigames (Canvas)
 
@@ -325,6 +313,11 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | Bücherregal | `bookshelf` | Buchrücken anklicken, im alten Buch steht der Code | 1–2 min |
 | Wichtel-Chaos | `wichtel-prank` | Streich: Spielsachen in Bücher-, Verkleide- und Bastelkiste sortieren | 30–60 s |
 | Fang den Wichtel | `wichtel-prank` | Streich: Fridolin anklicken, wenn er aus einem Schneehügel schaut | 20–40 s |
+| Wiedergutmachung | `repair` | Teile an ihren Platz ziehen: Höhle, Fahrzeugskizze, Einladung, Zapfenturm, Rundkurs | je 30–60 s |
+| Murmelbahn | `workshop` | Rinnen drehen, Murmel loslassen, drei Bahnen | 3–5 min |
+| Kartonbrücke | `workshop` | Kartons nach Länge und Tragkraft legen, drei Fahrten | 3–5 min |
+| Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann eingreifen | je 30 s |
+| Reimbuch | `rhyme-book` | gefundene Zeilen paarweise auf vier Seiten legen | 1–2 min |
 
 **Optik:** Die Minigames folgen dem Look der vorhandenen Dungeon-Minigames (z. B. Kabel):
 Papier-Paneele mit Schlagschatten, dunkle Tinten-Schrift, das Spiel scheint dahinter durch. Jedes
@@ -349,9 +342,14 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `gift` | Geschenk zum Auspacken mit Anhänger-Text | Slot *Inhalt*, Event *Ausgepackt* |
 | `memory` | Memory mit 2–8 Paaren aus frei wählbaren Bildern | Slot *Preis*, Event *Gelöst* |
 | `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
-| `play-scene` (Spielszene) | Szene, 2–4 Antworten, richtige Antwort, Feedback je Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
+| `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `wichtel-prank` (Wichtelstreich) | Strafminigame nach falscher Antwort, abwechselnd oder fest, wird mit jedem Streich länger | Aktion *Streich spielen*, Event *Erledigt* |
+| `repair` (Wiedergutmachung) | Teile-Minigame in fünf Varianten, nicht schließbar | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
+| `workshop` (Werkstatt) | Murmelbahn oder Kartonbrücke mit drei Runden, öffnet ab einem Flag | Event *Fertig* |
+| `rhyme-line` (Reimzeile) | Zeile eines Reims, sichtbar im Level oder versteckt | Aktion *Finden*, Event *Gefunden* |
+| `rhyme-book` (Reimbuch) | paart die gefundenen Zeilen, setzt ein Flag | Event *Vollständig* |
+| `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
 
 Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
 und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.

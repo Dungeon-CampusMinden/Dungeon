@@ -3,6 +3,9 @@ package rooms.christmaskita.prefabs;
 import engine.Entity;
 import engine.level.elements.ILevel;
 import engine.network.messages.c2s.DialogResponseMessage;
+import feature.canvas.CanvasNode;
+import feature.components.UIComponent;
+import feature.hud.UIUtils;
 import feature.hud.dialogs.ChoiceOption;
 import feature.hud.dialogs.DialogFactory;
 import feature.prefabs.ActionContext;
@@ -20,6 +23,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import rooms.christmaskita.canvas.KitaCanvasNodes;
+import rooms.christmaskita.canvas.KitaCanvases;
+import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
+import rooms.christmaskita.canvas.KitaPuzzleNodes.ObservationNode;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
@@ -73,6 +80,52 @@ public final class PlayScenePrefab extends Prefab {
   /** Number of the right answer. */
   public static final PrefabProperty<Integer> CORRECT =
       PrefabProperty.integer("correct", "Richtige Antwort", 1, 1, MAX_OPTIONS);
+
+  /** Highest number of observations. */
+  public static final int MAX_OBSERVATIONS = KitaCanvases.OBSERVATIONS;
+
+  /**
+   * Number of observations. With observations the scene opens a picture with cards to click, and
+   * the answers only appear once every card was looked at.
+   */
+  public static final PrefabProperty<Integer> OBSERVATION_COUNT =
+      PrefabProperty.integer("observation-count", "Anzahl Beobachtungen", 0, 0, MAX_OBSERVATIONS);
+
+  /** Task shown above the observation cards. */
+  public static final PrefabProperty<String> OBSERVATION_TASK =
+      PrefabProperty.string(
+              "observation-task",
+              "Beobachtungsauftrag",
+              "Was passiert hier? Schau genau hin.",
+              v -> true)
+          .visibleWhen(values -> OBSERVATION_COUNT.get(values) > 0);
+
+  /** Title of every observation card, e.g. the name of a child. */
+  public static final List<PrefabProperty<String>> OBSERVATION_TITLES =
+      KitaPrefabs.texts(
+          OBSERVATION_COUNT,
+          MAX_OBSERVATIONS,
+          "observation-title",
+          "Beobachtung: Titel",
+          i -> "Kind");
+
+  /** What one sees on every observation card. */
+  public static final List<PrefabProperty<String>> OBSERVATION_TEXTS =
+      KitaPrefabs.texts(
+          OBSERVATION_COUNT, MAX_OBSERVATIONS, "observation-text", "Beobachtung: Text", i -> "…");
+
+  /** Picture of every observation card. */
+  public static final List<PrefabProperty<String>> OBSERVATION_ICONS =
+      KitaPrefabs.texts(
+          OBSERVATION_COUNT,
+          MAX_OBSERVATIONS,
+          "observation-icon",
+          "Beobachtung: Bild",
+          i -> "items/rpg/item_magnifying_glass.png");
+
+  /** What happens in the scene after every answer, shown before its feedback. */
+  public static final List<PrefabProperty<String>> OUTCOMES =
+      KitaPrefabs.texts(OPTION_COUNT, MAX_OPTIONS, "outcome", "Folge von Antwort", i -> "");
 
   /** Text shown when the scene is shown again after it was solved. */
   public static final PrefabProperty<String> SOLVED_TEXT =
@@ -187,10 +240,46 @@ public final class PlayScenePrefab extends Prefab {
     for (Entity player : context.players()) {
       if (solved[0]) {
         DialogFactory.showDialogDialog(instance.get(SOLVED_TEXT), () -> {}, player.id());
+      } else if (instance.get(OBSERVATION_COUNT) > 0) {
+        observe(context, solved, player);
       } else {
         ask(context, solved, player, instance.get(SCENE) + "[p]" + instance.get(QUESTION));
       }
     }
+  }
+
+  // Shows the scene as cards to observe; the question follows once every card was looked at.
+  private static void observe(ActionContext context, boolean[] solved, Entity player) {
+    PrefabInstance instance = context.instance();
+    int count = instance.get(OBSERVATION_COUNT);
+    List<CanvasNode> nodes = new ArrayList<>();
+    nodes.add(
+        KitaCanvasNodes.BoardNode.of(
+            KitaCanvasNodes.Style.ROOM,
+            instance.get(OBSERVATION_TASK),
+            "Klick die Karten an, um genauer hinzusehen."));
+    float width = 230f;
+    float gap = 30f;
+    float left = (KitaCanvasNodes.BOARD_WIDTH - count * width - (count - 1) * gap) / 2f;
+    for (int i = 0; i < count; i++) {
+      nodes.add(
+          ObservationNode.of(
+                  i,
+                  instance.get(OBSERVATION_TITLES.get(i)),
+                  instance.get(OBSERVATION_TEXTS.get(i)),
+                  instance.get(OBSERVATION_ICONS.get(i)))
+              .position(left + i * (width + gap), 190f));
+    }
+    nodes.add(
+        ButtonNode.of(ButtonNode.MODE_OBSERVED, "Eingreifen", 0)
+            .position((KitaCanvasNodes.BOARD_WIDTH - 220f) / 2f, 100f));
+    UIComponent ui = KitaCanvases.open(KitaCanvases.SCENE, nodes, player);
+    ui.registerCallback(
+        KitaCanvasNodes.EVENT_DONE,
+        payload -> {
+          UIUtils.closeDialog(ui, true);
+          ask(context, solved, player, instance.get(QUESTION));
+        });
   }
 
   private static void ask(ActionContext context, boolean[] solved, Entity player, String script) {
@@ -208,7 +297,9 @@ public final class PlayScenePrefab extends Prefab {
         payload -> {
           if (!(payload instanceof DialogResponseMessage.StringValue(String value))) return;
           int chosen = Integer.parseInt(value);
-          String feedback = instance.get(FEEDBACK.get(chosen));
+          String outcome = instance.get(OUTCOMES.get(chosen));
+          String feedback =
+              (outcome.isBlank() ? "" : outcome + "[p]") + instance.get(FEEDBACK.get(chosen));
           if (chosen + 1 == instance.get(CORRECT)) {
             DialogFactory.showDialogDialog(
                 feedback,
@@ -254,8 +345,16 @@ public final class PlayScenePrefab extends Prefab {
     for (int index = 0; index < MAX_OPTIONS; index++) {
       properties.add(OPTIONS.get(index));
       properties.add(FEEDBACK.get(index));
+      properties.add(OUTCOMES.get(index));
     }
     properties.add(SOLVED_TEXT);
+    properties.add(OBSERVATION_COUNT);
+    properties.add(OBSERVATION_TASK);
+    for (int index = 0; index < MAX_OBSERVATIONS; index++) {
+      properties.add(OBSERVATION_TITLES.get(index));
+      properties.add(OBSERVATION_TEXTS.get(index));
+      properties.add(OBSERVATION_ICONS.get(index));
+    }
     return List.copyOf(properties);
   }
 }

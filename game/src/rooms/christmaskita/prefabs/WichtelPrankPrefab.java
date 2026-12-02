@@ -202,7 +202,7 @@ public final class WichtelPrankPrefab extends Prefab {
             // The close button of the canvas does nothing: the prank has to be finished.
             ui.registerCallback(CanvasUI.EVENT_CLOSE, payload -> {});
             ui.registerCallback(
-                KitaCanvasNodes.EVENT_PRANK_DONE,
+                KitaCanvasNodes.EVENT_DONE,
                 payload -> {
                   if (!running.remove(player.id())) return;
                   UIUtils.closeDialog(ui, true);
