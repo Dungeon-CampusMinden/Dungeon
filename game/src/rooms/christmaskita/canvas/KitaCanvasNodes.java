@@ -68,8 +68,8 @@ public final class KitaCanvasNodes {
   /** Server event of a book, with the book index as {@link DialogResponseMessage.IntValue}. */
   public static final String EVENT_BOOK = "kita-book";
 
-  /** Server event raised when a prank minigame was finished. */
-  public static final String EVENT_PRANK_DONE = "kita-prank-done";
+  /** Server event raised when a minigame was finished, e.g. a prank or a repair. */
+  public static final String EVENT_DONE = "kita-done";
 
   private KitaCanvasNodes() {}
 
@@ -86,6 +86,7 @@ public final class KitaCanvasNodes {
     CanvasNodeType.register(ToyNode.TYPE, state -> new ToyNode(state.id()));
     CanvasNodeType.register(CrateNode.TYPE, state -> new CrateNode(state.id()));
     CanvasNodeType.register(FieldNode.TYPE, state -> new FieldNode(state.id()));
+    KitaPuzzleNodes.register();
   }
 
   /**
@@ -115,7 +116,7 @@ public final class KitaCanvasNodes {
         .replace("…", "...");
   }
 
-  private static void say(CanvasNode node, String text, Mood mood) {
+  static void say(CanvasNode node, String text, Mood mood) {
     CanvasArea area = node.canvas();
     if (area == null) return;
     area.nodeById(BOARD_ID)
@@ -124,7 +125,7 @@ public final class KitaCanvasNodes {
         .ifPresent(board -> board.feedback(text, mood));
   }
 
-  private static <N extends CanvasNode> List<N> all(CanvasNode node, Class<N> type) {
+  static <N extends CanvasNode> List<N> all(CanvasNode node, Class<N> type) {
     if (node.canvas() == null) return List.of();
     return node.canvas().nodes().stream().filter(type::isInstance).map(type::cast).toList();
   }
@@ -149,7 +150,9 @@ public final class KitaCanvasNodes {
     /** Fridolin's mess on the Kita floor. */
     CHAOS,
     /** A snowy garden Fridolin hides in. */
-    SNOWFIELD
+    SNOWFIELD,
+    /** The Kita floor, e.g. behind a play scene or a repair. */
+    ROOM
   }
 
   /**
@@ -241,7 +244,8 @@ public final class KitaCanvasNodes {
         case MEMORY -> drawFelt(batch, alpha, x, y, w, h);
         case SHELF -> drawShelf(batch, alpha, x, y, w, h);
         case SNOWFIELD -> drawSnowfield(batch, alpha, x, y, w, h);
-        case CHAOS -> drawChaos(batch, alpha, x, y, w, h);
+        case CHAOS -> drawChaos(batch, alpha, x, y, w, h, true);
+        case ROOM -> drawChaos(batch, alpha, x, y, w, h, false);
         default -> drawTable(batch, alpha, x, y, w, h);
       }
       if (style != Style.SHELF) drawMessageNote(batch, alpha, x, y, w);
@@ -332,7 +336,8 @@ public final class KitaCanvasNodes {
       KitaArt.holly(batch, alpha, x + w - 34f, y + h - 30f);
     }
 
-    private void drawChaos(Batch batch, float alpha, float x, float y, float w, float h) {
+    private void drawChaos(
+        Batch batch, float alpha, float x, float y, float w, float h, boolean wichtel) {
       KitaArt.panel(batch, PANEL, alpha, x, y, w, h);
       for (int row = 0; row * 48f < h - 4f; row++) {
         for (int column = 0; column * 48f < w - 4f; column++) {
@@ -349,7 +354,7 @@ public final class KitaCanvasNodes {
               tileHeight);
         }
       }
-      KitaArt.sprite(batch, KitaArt.WICHTEL, alpha, x + w - 76f, y + h - 104f, 4f);
+      if (wichtel) KitaArt.sprite(batch, KitaArt.WICHTEL, alpha, x + w - 76f, y + h - 104f, 4f);
     }
 
     private void drawSnowfield(Batch batch, float alpha, float x, float y, float w, float h) {
@@ -1160,7 +1165,7 @@ public final class KitaCanvasNodes {
       crate.stored++;
       boolean done = all(this, ToyNode.class).stream().allMatch(toy -> toy.stored);
       say(this, done ? "Alles aufgeräumt!" : "Richtig, ab in die " + crate.label + "!", Mood.GOOD);
-      if (done) canvas().fireServerEvent(EVENT_PRANK_DONE);
+      if (done) canvas().fireServerEvent(EVENT_DONE);
     }
 
     @Override
@@ -1391,7 +1396,7 @@ public final class KitaCanvasNodes {
       stay = Math.min(stay, 0.25f);
       if (caught >= needed) {
         say(this, "Erwischt! Fridolin gibt auf.", Mood.GOOD);
-        canvas().fireServerEvent(EVENT_PRANK_DONE);
+        canvas().fireServerEvent(EVENT_DONE);
       } else {
         say(this, "Erwischt! " + caught + " von " + needed + ".", Mood.GOOD);
       }
