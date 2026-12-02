@@ -433,7 +433,9 @@ public final class CanvasSync {
       // A change from the server is one edit, so a deletion in it belongs to the same move; the
       // full state mixes the edits of all players.
       if (geometry && !full)
-        area.nodeById(state.id()).ifPresent(node -> keptOut.addAll(node.ownedIds(state)));
+        area.nodeById(state.id())
+            .filter(node -> node.typeId().equals(state.typeId()))
+            .ifPresent(node -> keptOut.addAll(node.ownedIds(state)));
     }
     // Another player put a node into one this canvas changed itself, like a chip into a socket,
     // and the server then took the own change. The node is not gone but kept out: it stays where
