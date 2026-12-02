@@ -44,6 +44,23 @@ public class CanvasNodeTypeTest {
     assertFalse(CanvasNodeType.valid(socket.withPosition(Float.NaN, 0)));
   }
 
+  /**
+   * The server checks a state against the type it names, so a node of another type ignores it: a
+   * socket count passes as a prop of a plain node but never reaches a socket.
+   */
+  @Test
+  public void nodeIgnoresAStateOfAnotherType() {
+    SocketNode socket = new SocketNode("socket", "socket", 2);
+    NodeState forged =
+        new CanvasNode("socket")
+            .toState()
+            .withProps(Map.of(SocketNode.PROP_SOCKET_COUNT, String.valueOf(Integer.MAX_VALUE)));
+
+    assertTrue(CanvasNodeType.valid(forged));
+    socket.applyState(forged);
+    assertEquals(2, socket.toState().intProp(SocketNode.PROP_SOCKET_COUNT, -1));
+  }
+
   /** A dialog takes edits for its canvas only if its layout or its type says the canvas shares. */
   @Test
   public void dialogSharesWhatItsTypeDeclares() {

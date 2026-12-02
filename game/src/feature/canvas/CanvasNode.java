@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
 import engine.utils.Scene2dElementFactory;
+import engine.utils.logging.DungeonLogger;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -43,6 +44,8 @@ import java.util.function.Consumer;
  * #readProps(NodeState)}, and register a factory with {@link CanvasNodeType}.
  */
 public class CanvasNode extends Group {
+
+  private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasNode.class);
 
   /** Type id used by plain, non specialized nodes. */
   public static final String TYPE_ID = "canvas.node";
@@ -681,6 +684,12 @@ public class CanvasNode extends Group {
   public final void applyState(NodeState state, Map<String, CanvasNode> prototypesById) {
     Objects.requireNonNull(state, "state");
     Objects.requireNonNull(prototypesById, "prototypesById");
+    // A node keeps its type; the server checked a state against the type it names.
+    if (!typeId().equals(state.typeId())) {
+      LOGGER.warn(
+          "Node '{}' of type '{}' ignores a state of type '{}'", id(), typeId(), state.typeId());
+      return;
+    }
     setPosition(state.x(), state.y());
     setSize(state.width(), state.height());
     this.z = state.z();
