@@ -223,10 +223,13 @@ public final class CanvasCursors {
         others.remove(name);
         continue;
       }
-      // A cursor that appears shows where it is: it glides by nothing.
-      Other before = others.getOrDefault(name, new Other(cursor, new Glide()));
-      before.glide().by(before.cursor().x() - cursor.x(), before.cursor().y() - cursor.y());
-      others.put(name, new Other(cursor, before.glide()));
+      Other before = others.get(name);
+      // A cursor that appears shows where it is.
+      Glide glide = before == null ? new Glide() : before.glide();
+      if (before != null) {
+        glide.by(before.cursor().x() - cursor.x(), before.cursor().y() - cursor.y());
+      }
+      others.put(name, new Other(cursor, glide));
     }
   }
 

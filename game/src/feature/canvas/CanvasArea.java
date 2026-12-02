@@ -1351,6 +1351,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
         }
         draggedNode = hit;
         draggedGroup = selection.contains(hit) ? List.copyOf(selection) : List.of(hit);
+        // A node another player just let go of follows the pointer, not its glide.
+        draggedGroup.forEach(node -> node.glide().stop());
         dragMode = DragMode.NODE;
         GameInput.startDrag();
         bringToFront(hit);

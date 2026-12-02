@@ -494,7 +494,7 @@ public final class CanvasSync {
     // A refused node the server has no state of is as the canvas started with it.
     for (String id : refused) {
       NodeState start = initial.get(id);
-      if (!received.contains(id) && start != null) area.applyRemote(start, geometry, !full);
+      if (!received.contains(id) && start != null) area.applyRemote(start, geometry, false);
     }
     if (full) {
       // What the server does not have was lost on the way to it and goes out again.
