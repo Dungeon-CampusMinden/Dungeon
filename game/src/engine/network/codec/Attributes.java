@@ -176,15 +176,6 @@ public final class Attributes {
       return new Key<>(name, List.class, Integer.class);
     }
 
-    /**
-     * Returns the name the value travels under.
-     *
-     * @return name of the value
-     */
-    public String name() {
-      return name;
-    }
-
     @SuppressWarnings("unchecked")
     private T cast(Object value) {
       boolean fits =
