@@ -8,6 +8,7 @@ import engine.network.codec.Attributes;
 import feature.canvas.nodes.LabelNode;
 import feature.canvas.nodes.SocketNode;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -190,6 +191,46 @@ public class CanvasSyncTest {
     assertEquals(300, second.nodeById("label").orElseThrow().x());
     secondSync.sendChanges();
     assertTrue(fromSecond.isEmpty());
+  }
+
+  /**
+   * Two players drop a node into the same socket at once and the server takes the second drop last.
+   * The node of the first drop lies on the second player's canvas again and goes out, so a player
+   * who opens the canvas later has both nodes.
+   */
+  @Test
+  public void nodeOfALostDropIsNotLost() {
+    SocketNode socket = first.addNode(new SocketNode("socket", "socket", 1));
+    SocketNode other = second.addNode(new SocketNode("socket", "socket", 1));
+    LabelNode a = first.addNode(new LabelNode("a", "a"));
+    second.addNode(new LabelNode("a", "a"));
+    first.addNode(new LabelNode("b", "b"));
+    LabelNode b = second.addNode(new LabelNode("b", "b"));
+    start();
+    Map<String, NodeState> server = new LinkedHashMap<>();
+
+    assertTrue(socket.trySocket(0, a));
+    assertTrue(other.trySocket(0, b));
+    firstSync.sendChanges();
+    secondSync.sendChanges();
+    fromFirst.getLast().nodes().forEach(node -> server.put(node.id(), node));
+    fromSecond.getLast().nodes().forEach(node -> server.put(node.id(), node));
+    secondSync.receive(changes(fromFirst.getLast()), false);
+    secondSync.sendChanges();
+    fromSecond.getLast().nodes().forEach(node -> server.put(node.id(), node));
+
+    CanvasArea late = canvas();
+    late.addNode(new SocketNode("socket", "socket", 1));
+    late.addNode(new LabelNode("a", "a"));
+    late.addNode(new LabelNode("b", "b"));
+    CanvasSync lateSync = new CanvasSync(late, edit -> {});
+    lateSync.sendChanges();
+    Attributes.Builder full = Attributes.builder();
+    server.values().forEach(node -> full.put(CanvasSync.key(node.id()), node));
+    lateSync.receive(full.build(), true);
+
+    assertTrue(late.holds("a"));
+    assertTrue(late.holds("b"));
   }
 
   // Both canvases take the nodes they start with as what the server has.

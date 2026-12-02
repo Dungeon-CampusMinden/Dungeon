@@ -10,6 +10,7 @@ import engine.utils.Scene2dElementFactory;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -748,6 +749,17 @@ public class CanvasNode extends Group {
    * @param area the new canvas context, or null when fully detached
    */
   protected void onCanvasChanged(CanvasArea area) {}
+
+  /**
+   * Returns the ids of the nodes this node owns in a state of it, like the nodes in its sockets. A
+   * shared canvas sees by it which nodes another player put into this node.
+   *
+   * @param state a state of this node
+   * @return the ids of the owned nodes; empty for ordinary nodes
+   */
+  protected Set<String> ownedIds(NodeState state) {
+    return Set.of();
+  }
 
   /**
    * Visits nodes owned by this node.

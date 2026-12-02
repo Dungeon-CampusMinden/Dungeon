@@ -29,7 +29,8 @@ import java.util.function.Consumer;
  * the server answers in order. So two players who change the same node end with the state of the
  * edit the server took last. A node that does not take a state from the server, like one the player
  * holds, is sent again as it is, and so is a node whose edit was still on its way when the server
- * sent all its nodes.
+ * sent all its nodes. A node another player put into a node, like a chip into a socket, whose own
+ * change the server took later stays out of it and is sent again too.
  *
  * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
  */
@@ -157,13 +158,30 @@ public final class CanvasSync {
 
     Set<String> received = new HashSet<>();
     List<NodeState> states = new ArrayList<>();
+    Set<String> keptOut = new HashSet<>();
     for (String name : values.names()) {
       if (!name.startsWith(NODE)) continue;
       NodeState state = values.require(Attributes.Key.of(name, NodeState.class));
       received.add(state.id());
+      boolean own = unconfirmed.contains(state.id()) || pending.containsKey(state.id());
+      if (!own) {
+        states.add(state);
+        continue;
+      }
       if (unconfirmed.contains(state.id())) known.put(state.id(), shared(state));
-      else if (!pending.containsKey(state.id())) states.add(state);
+      if (geometry)
+        area.nodeById(state.id()).ifPresent(node -> keptOut.addAll(node.ownedIds(state)));
     }
+    // Another player put a node into one this canvas changed itself, like a chip into a socket,
+    // and the server then took the own change. The node is not gone but kept out: it stays where
+    // it is here and goes out again, so it is not lost to the players.
+    states.removeIf(state -> {
+      if (!state.deleted() || !keptOut.contains(state.id()) || !area.holds(state.id())) {
+        return false;
+      }
+      known.put(state.id(), state);
+      return true;
+    });
     // A canvas that shares props only may build a node from the props of another one: the state of
     // such a node is taken once the others made it.
     List<NodeState> built = new ArrayList<>();

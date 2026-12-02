@@ -18,10 +18,12 @@ import feature.hud.dialogs.DialogDesign;
 import feature.hud.elements.RichLabel;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -564,6 +566,25 @@ public class SocketNode extends CanvasNode {
     if (area != null) {
       socketsChanged(previous, area);
     }
+  }
+
+  @Override
+  protected Set<String> ownedIds(NodeState state) {
+    Set<String> ids = new HashSet<>();
+    int count = Math.clamp(state.intProp(PROP_SOCKET_COUNT, socketCount), 0, MAX_SOCKETS);
+    for (int i = 0; i < count; i++) {
+      String encoded = state.prop(PROP_SOCKET_PREFIX + i, null);
+      if (encoded == null) continue;
+      try {
+        SNAPSHOT_CODEC
+            .decode(Base64.getDecoder().decode(encoded))
+            .nodes()
+            .forEach(node -> ids.add(node.id()));
+      } catch (IllegalArgumentException | IllegalStateException exception) {
+        // readProps reports a socket it cannot read.
+      }
+    }
+    return ids;
   }
 
   private static CanvasNode socketed(SocketEntry[] entries, String nodeId) {
