@@ -22,11 +22,11 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
-import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.canvas.NodeOrigin;
 import feature.hud.UIUtils;
+import feature.hud.dialogs.DialogContext;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -85,7 +85,7 @@ final class SoulweaverMethodsUI extends CanvasUI implements CursorUtil.CursorOve
   private record Edit(
       Operation operation, Function<State, String> value, Consumer<State> acknowledged) {}
 
-  SoulweaverMethodsUI(String dialogId, State initial, int viewer) {
+  SoulweaverMethodsUI(DialogContext context, State initial, int viewer) {
     super(
         SoulweaverMethods.CANVAS_ID,
         new CanvasLayout(
@@ -93,7 +93,6 @@ final class SoulweaverMethodsUI extends CanvasUI implements CursorUtil.CursorOve
             1,
             1,
             new CanvasOptions()
-                .sharing(CanvasSharing.NONE)
                 .backgroundColor(SoulweaverUI.INK)
                 .grid(32, true)
                 .gridColor(com.badlogic.gdx.graphics.Color.valueOf("242c2e"))
@@ -104,7 +103,7 @@ final class SoulweaverMethodsUI extends CanvasUI implements CursorUtil.CursorOve
                 .keyboardShortcutsEnabled(false),
             false),
         snapshot(),
-        dialogId,
+        context,
         nodes());
     this.viewer = viewer;
     state = initial;

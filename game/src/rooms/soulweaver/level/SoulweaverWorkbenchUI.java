@@ -12,11 +12,11 @@ import engine.utils.Cursors;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
-import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.canvas.NodeOrigin;
 import feature.hud.UIUtils;
+import feature.hud.dialogs.DialogContext;
 import java.util.List;
 import rooms.soulweaver.util.SoulweaverText;
 
@@ -37,7 +37,7 @@ abstract class SoulweaverWorkbenchUI extends CanvasUI {
   private boolean referenceOpen;
 
   SoulweaverWorkbenchUI(
-      String id, String dialogId, String title, String goal, List<CanvasNode> nodes) {
+      String id, DialogContext context, String title, String goal, List<CanvasNode> nodes) {
     super(
         id,
         new CanvasLayout(
@@ -45,7 +45,6 @@ abstract class SoulweaverWorkbenchUI extends CanvasUI {
             1,
             1,
             new CanvasOptions()
-                .sharing(CanvasSharing.NONE)
                 .backgroundColor(SoulweaverUI.INK)
                 .grid(32, false)
                 .selectionEnabled(false)
@@ -60,7 +59,7 @@ abstract class SoulweaverWorkbenchUI extends CanvasUI {
                 .map(CanvasNode::toState)
                 .map(s -> s.withOrigin(NodeOrigin.DEFAULT))
                 .toList()),
-        dialogId,
+        context,
         nodes);
     clearChildren();
     setUserObject(Cursors.DEFAULT);

@@ -22,7 +22,6 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
-import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.hud.dialogs.DialogContext;
@@ -72,7 +71,6 @@ public final class CablesUI extends CanvasUI
             WIDTH,
             600,
             new CanvasOptions()
-                .sharing(CanvasSharing.PROPS)
                 .grid(32, false)
                 .selectionEnabled(false)
                 .multiSelectEnabled(false)
@@ -82,7 +80,7 @@ public final class CablesUI extends CanvasUI
                 .zoom(1, 1),
             false),
         CanvasSnapshot.empty(),
-        context.dialogId(),
+        context,
         List.of());
     plugging = new CablePlugging(context, this::plugged);
     int count = plugging.count();

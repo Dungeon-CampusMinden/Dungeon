@@ -51,9 +51,9 @@ import java.util.function.Consumer;
  *
  * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
  *
- * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}; the server reads it from the
- * dialog, see {@link #sharing(DialogContext)}. It takes an edit only for a dialog whose canvas
- * shares, and only with node states their types can take, see {@link CanvasNodeType#valid}.
+ * <p>What the canvas shares comes from its dialog, see {@link #sharing(DialogContext)}; the server
+ * and the client read it alike. The server takes an edit only for a dialog whose canvas shares, and
+ * only with node states their types can take, see {@link CanvasNodeType#valid}.
  */
 public final class CanvasSync {
 
@@ -109,11 +109,12 @@ public final class CanvasSync {
    * Creates the sharing of a canvas.
    *
    * @param area the canvas
+   * @param sharing what the canvas shares; not {@link CanvasSharing#NONE}
    * @param send sends an edit to the server
    */
-  CanvasSync(CanvasArea area, Consumer<CanvasEdit> send) {
+  CanvasSync(CanvasArea area, CanvasSharing sharing, Consumer<CanvasEdit> send) {
     this.area = area;
-    this.geometry = area.options().sharing() == CanvasSharing.NODES;
+    this.geometry = sharing == CanvasSharing.NODES;
     this.send = send;
   }
 

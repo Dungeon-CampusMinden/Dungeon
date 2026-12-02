@@ -54,7 +54,7 @@ public final class SoulweaverTerminal {
           context.find(SoulweaverHelp.ID, String.class).ifPresent(SoulweaverHelp::receive);
           if (Game.isHeadless()) return new HeadlessDialogGroup();
           TerminalState initial = decode(context.require(STATE, String.class));
-          return new SoulweaverTerminalUI(context.dialogId(), initial);
+          return new SoulweaverTerminalUI(context, initial);
         });
     SoulweaverObservation.register();
   }

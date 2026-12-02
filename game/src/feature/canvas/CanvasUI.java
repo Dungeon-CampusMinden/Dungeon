@@ -17,6 +17,7 @@ import engine.utils.BaseContainerUI;
 import engine.utils.Scene2dElementFactory;
 import engine.utils.logging.DungeonLogger;
 import feature.hud.UIUtils;
+import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogDesign;
 import feature.hud.elements.RichLabel;
 import java.util.Collections;
@@ -65,25 +66,26 @@ public class CanvasUI extends Group {
    * @param canvasId the canvas id; used for overlay persistence
    * @param layout the visual canvas configuration
    * @param defaults the server provided default nodes; must not be null
-   * @param dialogId the dialog id used for server events and closing
+   * @param context the context of the dialog; it routes server events and closing and says what the
+   *     canvas shares, see {@link CanvasSync#sharing(DialogContext)}
    * @param prototypes fresh local nodes carrying runtime callbacks
    */
   public CanvasUI(
       String canvasId,
       CanvasLayout layout,
       CanvasSnapshot defaults,
-      String dialogId,
+      DialogContext context,
       List<CanvasNode> prototypes) {
     Objects.requireNonNull(canvasId, "canvasId");
     Objects.requireNonNull(layout, "layout");
     this.options = layout.options();
     this.defaults = Objects.requireNonNull(defaults, "defaults");
-    this.dialogId = dialogId;
+    this.dialogId = context.dialogId();
 
     setSize(Game.windowWidth(), Game.windowHeight());
 
     this.area = new CanvasArea(canvasId, layout.areaWidth(), layout.areaHeight(), options);
-    this.area.dialogId(dialogId);
+    this.area.dialog(context);
 
     this.loadedChanges = local() ? CanvasStore.load(canvasId) : CanvasSnapshot.empty();
     Map<String, CanvasNode> prototypesById = new LinkedHashMap<>();
@@ -213,7 +215,7 @@ public class CanvasUI extends Group {
 
   // Whether the nodes are the player's own and kept in the canvas store.
   private boolean local() {
-    return options.sharing() == CanvasSharing.NONE;
+    return !area.shared();
   }
 
   /**

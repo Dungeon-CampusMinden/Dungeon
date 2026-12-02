@@ -73,4 +73,17 @@ public class CanvasNodeTypeTest {
         CanvasSharing.NONE,
         CanvasSync.sharing(DialogContext.builder().type(() -> "test.plainCanvas").build()));
   }
+
+  /**
+   * A canvas in a dialog of an undeclared type shares nothing, even with options that would share:
+   * the server would not take its edits.
+   */
+  @Test
+  public void canvasSharesWhatItsDialogDeclares() {
+    CanvasArea area = new CanvasArea("canvas", 100, 100, new CanvasOptions());
+
+    area.dialog(DialogContext.builder().type(() -> "test.ownCanvas").build());
+
+    assertFalse(area.shared());
+  }
 }

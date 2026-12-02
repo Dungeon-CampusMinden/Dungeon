@@ -21,8 +21,9 @@ public class CanvasSyncTest {
   private final List<CanvasEdit> fromSecond = new ArrayList<>();
   private final CanvasArea first = canvas();
   private final CanvasArea second = canvas();
-  private final CanvasSync firstSync = new CanvasSync(first, fromFirst::add);
-  private final CanvasSync secondSync = new CanvasSync(second, fromSecond::add);
+  private final CanvasSync firstSync = new CanvasSync(first, CanvasSharing.NODES, fromFirst::add);
+  private final CanvasSync secondSync =
+      new CanvasSync(second, CanvasSharing.NODES, fromSecond::add);
 
   /** A canvas sends what the player changed, and what it takes from the server it sends nowhere. */
   @Test
@@ -74,11 +75,11 @@ public class CanvasSyncTest {
    */
   @Test
   public void propsAreSharedWithoutTheLayout() {
-    CanvasArea placed = new CanvasArea("canvas", 100, 100, sharedProps());
-    CanvasArea other = new CanvasArea("canvas", 100, 100, sharedProps());
+    CanvasArea placed = new CanvasArea("canvas", 100, 100, new CanvasOptions());
+    CanvasArea other = new CanvasArea("canvas", 100, 100, new CanvasOptions());
     List<CanvasEdit> fromPlaced = new ArrayList<>();
-    CanvasSync placedSync = new CanvasSync(placed, fromPlaced::add);
-    CanvasSync otherSync = new CanvasSync(other, edit -> {});
+    CanvasSync placedSync = new CanvasSync(placed, CanvasSharing.PROPS, fromPlaced::add);
+    CanvasSync otherSync = new CanvasSync(other, CanvasSharing.PROPS, edit -> {});
     CanvasNode node = placed.addNode(new CanvasNode("node"));
     other.addNode(new CanvasNode("node")).position(7, 7);
     placedSync.sendChanges();
@@ -104,8 +105,8 @@ public class CanvasSyncTest {
    */
   @Test
   public void stateOfANodeBuiltFromPropsIsTaken() {
-    CanvasArea area = new CanvasArea("canvas", 100, 100, sharedProps());
-    CanvasSync sync = new CanvasSync(area, edit -> {});
+    CanvasArea area = new CanvasArea("canvas", 100, 100, new CanvasOptions());
+    CanvasSync sync = new CanvasSync(area, CanvasSharing.PROPS, edit -> {});
     area.addNode(
         new CanvasNode("maker") {
           @Override
@@ -133,9 +134,9 @@ public class CanvasSyncTest {
    */
   @Test
   public void nodeBuiltFromTheStateIsNotSent() {
-    CanvasArea area = new CanvasArea("canvas", 100, 100, sharedProps());
+    CanvasArea area = new CanvasArea("canvas", 100, 100, new CanvasOptions());
     List<CanvasEdit> sent = new ArrayList<>();
-    CanvasSync sync = new CanvasSync(area, sent::add);
+    CanvasSync sync = new CanvasSync(area, CanvasSharing.PROPS, sent::add);
     sync.sendChanges();
 
     sync.beforeReceive(false);
@@ -152,9 +153,9 @@ public class CanvasSyncTest {
    */
   @Test
   public void nodeThatKeepsItsStateIsSentAgain() {
-    CanvasArea area = new CanvasArea("canvas", 100, 100, sharedProps());
+    CanvasArea area = new CanvasArea("canvas", 100, 100, new CanvasOptions());
     List<CanvasEdit> sent = new ArrayList<>();
-    CanvasSync sync = new CanvasSync(area, sent::add);
+    CanvasSync sync = new CanvasSync(area, CanvasSharing.PROPS, sent::add);
     area.addNode(
         new CanvasNode("held") {
           @Override
@@ -248,7 +249,7 @@ public class CanvasSyncTest {
     late.addNode(new SocketNode("socket", "socket", 1));
     late.addNode(new LabelNode("a", "a"));
     late.addNode(new LabelNode("b", "b"));
-    CanvasSync lateSync = new CanvasSync(late, edit -> {});
+    CanvasSync lateSync = new CanvasSync(late, CanvasSharing.NODES, edit -> {});
     lateSync.sendChanges();
     Attributes.Builder full = Attributes.builder();
     server.values().forEach(node -> full.put(CanvasSync.key(node.id()), node));
@@ -346,10 +347,6 @@ public class CanvasSyncTest {
     area.addNode(new CanvasNode("node"));
     area.addNode(new CanvasNode("other"));
     return area;
-  }
-
-  private static CanvasOptions sharedProps() {
-    return new CanvasOptions().sharing(CanvasSharing.PROPS);
   }
 
   // What the server passes on to the other players for an edit.

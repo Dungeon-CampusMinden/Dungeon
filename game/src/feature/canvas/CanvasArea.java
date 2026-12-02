@@ -20,6 +20,7 @@ import engine.utils.CursorUtil;
 import engine.utils.Cursors;
 import engine.utils.logging.DungeonLogger;
 import feature.hud.dialogs.DialogCallbackResolver;
+import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogInput;
 import feature.hud.dialogs.DialogStateReceiver;
 import java.util.ArrayList;
@@ -191,16 +192,28 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   }
 
   /**
-   * Sets the dialog id used to route server events.
+   * Connects the canvas with its dialog: server events go to the dialog, and the canvas shares its
+   * nodes as the dialog says, see {@link CanvasSync#sharing(DialogContext)}. The server reads the
+   * same, so both sides agree on what is shared.
    *
-   * @param value the dialog id of the surrounding dialog
+   * @param context the context of the surrounding dialog
    */
-  public void dialogId(String value) {
-    this.dialogId = value;
+  public void dialog(DialogContext context) {
+    this.dialogId = context.dialogId();
+    CanvasSharing sharing = CanvasSync.sharing(context);
     this.sync =
-        value == null || options.sharing() == CanvasSharing.NONE
+        dialogId == null || sharing == CanvasSharing.NONE
             ? null
-            : new CanvasSync(this, edit -> fireServerEvent(CanvasSync.EDIT, edit));
+            : new CanvasSync(this, sharing, edit -> fireServerEvent(CanvasSync.EDIT, edit));
+  }
+
+  /**
+   * Returns whether the canvas shares its nodes with the other players at its dialog.
+   *
+   * @return true if the server has the changes of the nodes
+   */
+  boolean shared() {
+    return sync != null;
   }
 
   /**

@@ -28,7 +28,6 @@ import engine.utils.Cursors;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasOptions;
 import feature.canvas.CanvasSnapshot;
-import feature.canvas.CanvasSync;
 import feature.canvas.CanvasUI;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
@@ -94,7 +93,6 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
             1,
             1,
             new CanvasOptions()
-                .sharing(CanvasSync.sharing(context))
                 .backgroundColor(MorphCoUI.FLOOR)
                 .grid(24, true)
                 .gridColor(MorphCoUI.GROOVE)
@@ -106,7 +104,7 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
                 .zoom(1, 1),
             false),
         CanvasSnapshot.empty(),
-        context.dialogId(),
+        context,
         List.of());
     clearChildren();
     setUserObject(Cursors.DEFAULT);

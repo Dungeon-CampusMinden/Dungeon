@@ -68,6 +68,6 @@ public final class CanvasDialog {
       LOGGER.warn(
           "No CanvasDefinition available for id '{}'; callbacks will be unavailable", canvasId);
     }
-    return new CanvasUI(canvasId, layout, defaults, ctx.dialogId(), prototypes);
+    return new CanvasUI(canvasId, layout, defaults, ctx, prototypes);
   }
 }
