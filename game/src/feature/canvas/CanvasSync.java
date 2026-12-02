@@ -9,6 +9,7 @@ import feature.components.UIComponent;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogState;
 import feature.hud.dialogs.DialogType;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -17,9 +18,9 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
-import java.util.stream.Stream;
 
 /**
  * Shares the nodes of a canvas between the players who have its puzzle open.
@@ -240,7 +241,7 @@ public final class CanvasSync {
   // Server: whether a player at the dialog can make the edit. The canvas of the dialog shares,
   // every node takes its state, a canvas that shares props keeps its nodes, all players together
   // hold no more than there are and the puzzle stays within what a canvas has, in nodes and in
-  // bytes: the held nodes then fit into the message beside them.
+  // bytes: its nodes with their keys and who holds what, all of which go out in one message.
   private static boolean accepts(UIComponent dialog, String holder, CanvasEdit edit) {
     CanvasSharing sharing = sharing(dialog.dialogContext());
     if (sharing == CanvasSharing.NONE) return false;
@@ -249,25 +250,36 @@ public final class CanvasSync {
       if (node.deleted() && sharing == CanvasSharing.PROPS) return false;
     }
     if (!edit.held().stream().allMatch(CanvasNodeType::name)) return false;
-    long heldByOthers =
-        DialogState.find(DialogState.keyOf(dialog.dialogContext()))
-            .map(state -> holders(state).values().stream().filter(other -> !other.equals(holder)))
-            .map(Stream::count)
-            .orElse(0L);
-    if (heldByOthers + edit.held().size() > MAX_NODES) return false;
-    // Per node the size of its state on the wire, with the edit.
+    Optional<DialogState> state = DialogState.find(DialogState.keyOf(dialog.dialogContext()));
+    // Per held node its holder, with the nodes the player holds after the edit.
+    Map<String, String> holders = new HashMap<>();
+    state.map(CanvasSync::holders).ifPresent(holders::putAll);
+    holders.values().removeIf(holder::equals);
+    edit.held().forEach(id -> holders.putIfAbsent(id, holder));
+    if (holders.size() > MAX_NODES) return false;
+    // Per node its key and state on the wire, with the edit.
     Map<String, Integer> sizes = new HashMap<>();
-    DialogState.find(DialogState.keyOf(dialog.dialogContext()))
+    state
         .map(DialogState::values)
         .ifPresent(values ->
             values.names().stream()
                 .filter(name -> name.startsWith(NODE))
                 .forEach(name ->
                     sizes.put(
-                        name, size(values.require(Attributes.Key.of(name, NodeState.class))))));
-    edit.nodes().forEach(node -> sizes.put(NODE + node.id(), size(node)));
+                        name,
+                        bytes(name)
+                            + size(values.require(Attributes.Key.of(name, NodeState.class))))));
+    edit.nodes().forEach(node -> sizes.put(NODE + node.id(), bytes(NODE + node.id()) + size(node)));
+    int held =
+        holders.entrySet().stream()
+            .mapToInt(entry -> bytes(entry.getKey()) + bytes(entry.getValue()))
+            .sum();
     return sizes.size() <= MAX_NODES
-        && sizes.values().stream().mapToInt(Integer::intValue).sum() <= MAX_BYTES;
+        && sizes.values().stream().mapToInt(Integer::intValue).sum() + held <= MAX_BYTES;
+  }
+
+  private static int bytes(String text) {
+    return text.getBytes(StandardCharsets.UTF_8).length;
   }
 
   private static int size(NodeState state) {
