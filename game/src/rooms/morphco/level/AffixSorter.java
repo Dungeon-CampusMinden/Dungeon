@@ -281,7 +281,6 @@ final class AffixSorter {
           }
           UIUtils.closeDialogs(MorphCoDialogs.AFFIXES, context -> true);
           if (!level.complete(MorphCoMilestone.AFFIXES_SORTED)) return;
-          UIUtils.closeDialogs(MorphCoDialogs.AFFIX_SORTER, context -> true);
           Game.audio().playGlobal(SoundSpec.builder("retro_event_correct"));
           MorphCoTracking.solved(MorphCoTracking.Puzzle.AFFIXES);
           MorphCoTracking.started(MorphCoTracking.Puzzle.SHAFTS);
@@ -310,7 +309,6 @@ final class AffixSorter {
           UIUtils.closeDialogs(MorphCoDialogs.SHAFTS, context -> true);
           if (!level.observe(MorphCoState.SHAFTS_FILLED)) return;
           level.save();
-          UIUtils.closeDialogs(MorphCoDialogs.AFFIX_SORTER, context -> true);
           Game.audio().playGlobal(SoundSpec.builder("retro_event_correct"));
           MorphCoTracking.solved(MorphCoTracking.Puzzle.SHAFTS);
           if (!state.leverStuck()) MorphCoTracking.started(MorphCoTracking.Puzzle.LEVER);
