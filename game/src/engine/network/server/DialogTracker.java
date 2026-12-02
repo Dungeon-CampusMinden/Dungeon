@@ -235,12 +235,16 @@ public final class DialogTracker {
     }
   }
 
-  // A dialog for all players that shows shared state also takes the players who joined later.
+  // A dialog for all players that shows shared state also takes the players who joined later: it
+  // names its puzzle, or the puzzle has state already.
   private List<DialogInfo> admitToSharedDialogs(short clientId) {
     List<DialogInfo> admitted = new ArrayList<>();
     dialogs.forEach((dialogId, info) -> {
+      boolean shared =
+          info.uiComponent().dialogContext().find(DialogContextKeys.STATE, String.class).isPresent()
+              || DialogState.find(info.stateKey()).isPresent();
       if (info.uiComponent().targetEntityIds().length != 0
-          || DialogState.find(info.stateKey()).isEmpty()
+          || !shared
           || !info.authorizedClientIds().add(clientId)) {
         return;
       }

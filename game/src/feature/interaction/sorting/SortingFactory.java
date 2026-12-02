@@ -76,7 +76,7 @@ public final class SortingFactory {
   }
 
   /**
-   * Checks a placement on the server and tells the player's dialog how many terms are wrong. A
+   * Checks a placement on the server and tells everyone at the board how many terms are wrong. A
    * right placement solves the task and closes the dialogs of the board shortly after.
    *
    * @param board the sorting board

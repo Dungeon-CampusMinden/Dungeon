@@ -1,11 +1,12 @@
 package feature.hud.dialogs;
 
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Game;
 import engine.network.codec.Attributes;
 import engine.network.messages.s2c.DialogStateMessage;
 import feature.components.UIComponent;
-import feature.hud.UIUtils;
+import java.util.Arrays;
 import java.util.stream.Stream;
 
 /**
@@ -41,10 +42,19 @@ public interface DialogStateReceiver {
         .forEach(receiver -> receiver.applyState(state.values(), state.full()));
   }
 
-  private static Stream<DialogStateReceiver> receivers(Group dialog) {
+  /**
+   * Returns the receivers in a dialog: the actor itself and everything in it, a receiver before the
+   * receivers it contains.
+   *
+   * @param actor the dialog or a part of it
+   * @return its receivers
+   */
+  static Stream<DialogStateReceiver> receivers(Actor actor) {
     Stream<DialogStateReceiver> nested =
-        UIUtils.findAllTypesInGroup(dialog, DialogStateReceiver.class);
-    return dialog instanceof DialogStateReceiver receiver
+        actor instanceof Group group
+            ? Arrays.stream(group.getChildren().toArray()).flatMap(DialogStateReceiver::receivers)
+            : Stream.empty();
+    return actor instanceof DialogStateReceiver receiver
         ? Stream.concat(Stream.of(receiver), nested)
         : nested;
   }
