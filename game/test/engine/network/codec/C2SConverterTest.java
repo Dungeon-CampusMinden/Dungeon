@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.protobuf.ByteString;
 import engine.network.codec.converters.c2s.ConnectRequestConverter;
 import engine.network.codec.converters.c2s.DebugPingConverter;
 import engine.network.codec.converters.c2s.DebugTelemetryRequestConverter;
@@ -27,8 +28,11 @@ import engine.network.messages.c2s.RegisterUdp;
 import engine.network.messages.c2s.RequestEntitySpawn;
 import engine.network.messages.c2s.SnapshotAck;
 import engine.network.messages.c2s.SoundFinishedMessage;
+import engine.network.proto.common.CustomValue;
+import engine.network.proto.common.Value;
 import engine.utils.Point;
 import engine.utils.Vector2;
+import feature.canvas.CanvasSnapshotCodec;
 import feature.entities.CharacterClass;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
@@ -553,37 +557,26 @@ public class C2SConverterTest {
     assertEquals(99, value.count());
   }
 
-  /** A custom type whose codec does not allow clients to send it is rejected undecoded. */
+  /** A custom type clients may not send, like a canvas snapshot, is rejected before decoding. */
   @Test
   public void testDialogResponseRejectsCustomTypeClientsMayNotSend() {
+    CanvasSnapshotCodec codec = new CanvasSnapshotCodec();
     CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
-    if (registry.byTypeId("C2SConverterTestServerOnly").isEmpty()) {
-      registry.register(
-          new CustomValueCodec<ServerOnly>() {
-            @Override
-            public String typeId() {
-              return "C2SConverterTestServerOnly";
-            }
-
-            @Override
-            public Class<ServerOnly> type() {
-              return ServerOnly.class;
-            }
-
-            @Override
-            public byte[] encode(ServerOnly value) {
-              return new byte[0];
-            }
-
-            @Override
-            public ServerOnly decode(byte[] data) {
-              throw new AssertionError("decoded a type clients may not send");
-            }
-          });
-    }
+    if (registry.byTypeId(codec.typeId()).isEmpty()) registry.register(codec);
+    // No snapshot: decoding these bytes would fail with an IllegalStateException.
+    Value payload =
+        Value.newBuilder()
+            .setCustomValue(
+                CustomValue.newBuilder()
+                    .setTypeId(codec.typeId())
+                    .setData(ByteString.copyFrom(new byte[] {0})))
+            .build();
     engine.network.proto.c2s.DialogResponseMessage proto =
-        DIALOG_RESPONSE_CONVERTER.toProto(
-            new DialogResponseMessage("dialog-1", "onConfirm", new ServerOnly()));
+        engine.network.proto.c2s.DialogResponseMessage.newBuilder()
+            .setDialogId("dialog-1")
+            .setCallbackKey("onConfirm")
+            .setPayload(payload)
+            .build();
 
     assertThrows(IllegalArgumentException.class, () -> DIALOG_RESPONSE_CONVERTER.fromProto(proto));
   }
@@ -709,6 +702,4 @@ public class C2SConverterTest {
   private record TestPayload(String label, int count) implements DialogResponseMessage.Payload {}
 
   private record TestData(String label, int count) implements Serializable {}
-
-  private record ServerOnly() implements DialogResponseMessage.Payload {}
 }
