@@ -1,6 +1,7 @@
 package feature.hud.elements.richlabel;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
@@ -19,6 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -695,6 +697,14 @@ public class RichLabelLayout {
     return applyOverrides(tr, fontSpec).withColor(color);
   }
 
+  // Whether a path names a font file the game has; any other file leaves the label with its own
+  // font, since building a font from it would fail.
+  private static boolean font(String path) {
+    String name = path.toLowerCase(Locale.ROOT);
+    FileHandle file = Gdx.files.internal(path);
+    return (name.endsWith(".ttf") || name.endsWith(".otf")) && file.exists() && !file.isDirectory();
+  }
+
   /**
    * Applies the size and font-path overrides from the given {@link TextRun} to the supplied base
    * {@link FontSpec}, leaving color untouched.
@@ -705,8 +715,7 @@ public class RichLabelLayout {
    */
   private static FontSpec applyOverrides(TextRun tr, FontSpec fontSpec) {
     FontSpec spec = fontSpec;
-    // A font the game does not have leaves the label with its own.
-    if (tr.fontPathOverride() != null && Gdx.files.internal(tr.fontPathOverride()).exists()) {
+    if (tr.fontPathOverride() != null && font(tr.fontPathOverride())) {
       spec = spec.withPath(tr.fontPathOverride());
     }
     if (tr.sizeOverride() > 0) {
