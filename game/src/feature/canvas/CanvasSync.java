@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 /**
  * Shares the nodes of a canvas between the players who have its puzzle open.
@@ -143,7 +144,7 @@ public final class CanvasSync {
   private static void store(
       UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasEdit edit)) return;
-    if (!accepts(dialog, edit)) {
+    if (!accepts(dialog, holder(editor), edit)) {
       LOGGER.warn(
           "Dropped a canvas edit of client {} that its dialog cannot take", editor.clientId());
       DialogTracker.instance()
@@ -237,17 +238,23 @@ public final class CanvasSync {
   }
 
   // Server: whether a player at the dialog can make the edit. The canvas of the dialog shares,
-  // every node takes its state, a canvas that shares props keeps its nodes, the player holds no
-  // more than there are and the puzzle stays within what a canvas has, in nodes and in bytes.
-  private static boolean accepts(UIComponent dialog, CanvasEdit edit) {
+  // every node takes its state, a canvas that shares props keeps its nodes, all players together
+  // hold no more than there are and the puzzle stays within what a canvas has, in nodes and in
+  // bytes: the held nodes then fit into the message beside them.
+  private static boolean accepts(UIComponent dialog, String holder, CanvasEdit edit) {
     CanvasSharing sharing = sharing(dialog.dialogContext());
     if (sharing == CanvasSharing.NONE) return false;
     for (NodeState node : edit.nodes()) {
       if (!CanvasNodeType.valid(node)) return false;
       if (node.deleted() && sharing == CanvasSharing.PROPS) return false;
     }
-    if (edit.held().size() > MAX_NODES) return false;
     if (!edit.held().stream().allMatch(CanvasNodeType::name)) return false;
+    long heldByOthers =
+        DialogState.find(DialogState.keyOf(dialog.dialogContext()))
+            .map(state -> holders(state).values().stream().filter(other -> !other.equals(holder)))
+            .map(Stream::count)
+            .orElse(0L);
+    if (heldByOthers + edit.held().size() > MAX_NODES) return false;
     // Per node the size of its state on the wire, with the edit.
     Map<String, Integer> sizes = new HashMap<>();
     DialogState.find(DialogState.keyOf(dialog.dialogContext()))
