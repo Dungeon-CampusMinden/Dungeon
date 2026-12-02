@@ -7,8 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import feature.canvas.nodes.ImageNode;
 import feature.canvas.nodes.LabelNode;
 import feature.canvas.nodes.SocketNode;
-import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogType;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -59,31 +57,5 @@ public class CanvasNodeTypeTest {
     assertTrue(CanvasNodeType.valid(forged));
     socket.applyState(forged);
     assertEquals(2, socket.toState().intProp(SocketNode.PROP_SOCKET_COUNT, -1));
-  }
-
-  /** A dialog takes edits for its canvas only if its layout or its type says the canvas shares. */
-  @Test
-  public void dialogSharesWhatItsTypeDeclares() {
-    DialogType declared = () -> "test.sharedCanvas";
-    CanvasSync.share(declared, CanvasSharing.PROPS);
-
-    assertEquals(
-        CanvasSharing.PROPS, CanvasSync.sharing(DialogContext.builder().type(declared).build()));
-    assertEquals(
-        CanvasSharing.NONE,
-        CanvasSync.sharing(DialogContext.builder().type(() -> "test.plainCanvas").build()));
-  }
-
-  /**
-   * A canvas in a dialog of an undeclared type shares nothing, even with options that would share:
-   * the server would not take its edits.
-   */
-  @Test
-  public void canvasSharesWhatItsDialogDeclares() {
-    CanvasArea area = new CanvasArea("canvas", 100, 100, new CanvasOptions());
-
-    area.dialog(DialogContext.builder().type(() -> "test.ownCanvas").build());
-
-    assertFalse(area.shared());
   }
 }

@@ -1,12 +1,15 @@
 package feature.canvas;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.badlogic.gdx.graphics.Color;
 import engine.network.codec.Attributes;
 import feature.canvas.nodes.LabelNode;
 import feature.canvas.nodes.SocketNode;
+import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogType;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -333,6 +336,32 @@ public class CanvasSyncTest {
         false);
     firstSync.sendChanges();
     assertEquals(90, fromFirst.getLast().nodes().getFirst().x());
+  }
+
+  /** A dialog takes edits for its canvas only if its layout or its type says the canvas shares. */
+  @Test
+  public void dialogSharesWhatItsTypeDeclares() {
+    DialogType declared = () -> "test.sharedCanvas";
+    CanvasSync.share(declared, CanvasSharing.PROPS);
+
+    assertEquals(
+        CanvasSharing.PROPS, CanvasSync.sharing(DialogContext.builder().type(declared).build()));
+    assertEquals(
+        CanvasSharing.NONE,
+        CanvasSync.sharing(DialogContext.builder().type(() -> "test.plainCanvas").build()));
+  }
+
+  /**
+   * A canvas in a dialog of an undeclared type shares nothing, even with options that would share:
+   * the server would not take its edits.
+   */
+  @Test
+  public void canvasSharesWhatItsDialogDeclares() {
+    CanvasArea area = new CanvasArea("canvas", 100, 100, new CanvasOptions());
+
+    area.dialog(DialogContext.builder().type(() -> "test.ownCanvas").build());
+
+    assertFalse(area.shared());
   }
 
   // Both canvases take the nodes they start with as what the server has.
