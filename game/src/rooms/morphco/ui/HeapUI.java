@@ -99,6 +99,7 @@ abstract class HeapUI extends MorphCoConsoleUI {
   private static final String PROP_Y = "heapY";
   private static final String PROP_SPIN = "heapSpin";
   private static final String PROP_TOSSES = "heapTosses";
+  private static final String PROP_Z = "heapZ";
 
   private final RandomXS128 random;
   private final CanvasNode bed;
@@ -253,9 +254,9 @@ abstract class HeapUI extends MorphCoConsoleUI {
   /**
    * A loose piece of the heap that can be tossed off the bed or pulled aside.
    *
-   * <p>Its props are where it lies, relative to the bed, its turn there and how often it was
-   * tossed; they change at once when a player moves the piece, while the piece itself may still be
-   * on its way.
+   * <p>Its props are where it lies, relative to the bed, its turn there, how often it was tossed
+   * and its place in the stack; they change at once when a player moves the piece, while the piece
+   * itself may still be on its way.
    */
   abstract class TossNode extends CanvasNode {
     private final TextureRegion picture;
@@ -476,27 +477,30 @@ abstract class HeapUI extends MorphCoConsoleUI {
       fly();
     }
 
-    // Flies to where the piece lies now and turns on the way.
+    // Flies to where the piece lies now and turns on the way. It ends exactly there, so every
+    // player sees the same heap whatever way the piece took.
     private void fly() {
       clearActions();
       zoom = 1;
       float from = spin;
       float turn = restSpin - from;
       addAction(
-          Actions.parallel(
-              Actions.moveBy(
-                  bed.x() + restX - x(),
-                  bed.y() + restY - y(),
-                  TOSS_SECONDS,
-                  Interpolation.pow2Out),
-              new TemporalAction(TOSS_SECONDS) {
-                @Override
-                protected void update(float percent) {
-                  spin = from + turn * Interpolation.pow2Out.apply(percent);
-                  // Up through the air and down again: the piece grows and shrinks on the way.
-                  zoom = 1 + .35f * MathUtils.sin(percent * MathUtils.PI);
-                }
-              }));
+          Actions.sequence(
+              Actions.parallel(
+                  Actions.moveBy(
+                      bed.x() + restX - x(),
+                      bed.y() + restY - y(),
+                      TOSS_SECONDS,
+                      Interpolation.pow2Out),
+                  new TemporalAction(TOSS_SECONDS) {
+                    @Override
+                    protected void update(float percent) {
+                      spin = from + turn * Interpolation.pow2Out.apply(percent);
+                      // Up through the air and down again: the piece grows and shrinks on the way.
+                      zoom = 1 + .35f * MathUtils.sin(percent * MathUtils.PI);
+                    }
+                  }),
+              Actions.run(this::settle)));
     }
 
     @Override
@@ -505,6 +509,8 @@ abstract class HeapUI extends MorphCoConsoleUI {
       props.put(PROP_Y, restY);
       props.put(PROP_SPIN, restSpin);
       props.put(PROP_TOSSES, tosses);
+      // A piece a player touched lies on top, for everyone.
+      props.put(PROP_Z, z());
     }
 
     // Another player moved the piece: it flies off if they tossed it, otherwise it slides along.
@@ -518,6 +524,7 @@ abstract class HeapUI extends MorphCoConsoleUI {
       restY = state.floatProp(PROP_Y, restY);
       restSpin = state.floatProp(PROP_SPIN, restSpin);
       tosses = newTosses;
+      z(state.intProp(PROP_Z, z()));
       if (tosses > 0) gone = true;
       if (!drawn) {
         settle();
@@ -525,9 +532,14 @@ abstract class HeapUI extends MorphCoConsoleUI {
         Sounds.playUi(MorphCoSounds.RUSTLE, MathUtils.random(.9f, 1.15f));
         fly();
       } else {
+        // The piece may be in the air from this player's own toss of it.
         clearActions();
         spin = restSpin;
-        addAction(Actions.moveBy(bed.x() + restX - x(), bed.y() + restY - y(), SLIDE_SECONDS));
+        zoom = 1;
+        addAction(
+            Actions.sequence(
+                Actions.moveBy(bed.x() + restX - x(), bed.y() + restY - y(), SLIDE_SECONDS),
+                Actions.run(this::settle)));
       }
     }
   }
