@@ -160,10 +160,9 @@ public final class CanvasSync {
    * @return the ids of the refused nodes; empty if the server takes the edit
    */
   static List<String> refused(Map<String, String> holders, String holder, CanvasEdit edit) {
-    Map<String, String> next = hold(holders, holder, edit.held());
     Set<String> named = new LinkedHashSet<>(edit.held());
     edit.nodes().forEach(node -> named.add(node.id()));
-    return named.stream().allMatch(id -> holder.equals(next.getOrDefault(id, holder)))
+    return named.stream().allMatch(id -> holder.equals(holders.getOrDefault(id, holder)))
         ? List.of()
         : List.copyOf(named);
   }

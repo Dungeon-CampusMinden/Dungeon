@@ -15,7 +15,6 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFeedbackReceiver;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +34,7 @@ import rooms.morphco.util.MorphCoText;
  * of junk or an uncovered part, space or enter uses it, and the pad's A tosses the junk under the
  * cursor at once.
  */
-final class PileUI extends HeapUI implements DialogFeedbackReceiver, DialogStateReceiver {
+final class PileUI extends HeapUI implements DialogFeedbackReceiver {
 
   // Junk from the item art; drawn large, every picture shows up more than once.
   private static final List<String> JUNK =

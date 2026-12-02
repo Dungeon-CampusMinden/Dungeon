@@ -463,14 +463,8 @@ public class HudSystemTest {
     Mockito.when(network.isServer()).thenReturn(true);
     Mockito.when(network.serverRuntime()).thenReturn(Optional.of(runtime));
     Mockito.when(runtime.transport()).thenReturn(Optional.of(transport));
-    Map<Short, Session> sessions = new HashMap<>();
-    for (ClientState state : states) {
-      Session session = Mockito.mock(Session.class);
-      Mockito.when(session.clientState()).thenReturn(Optional.of(state));
-      Mockito.when(session.clientId()).thenReturn(state.clientId());
-      sessions.put(state.clientId(), session);
-    }
-    Mockito.when(transport.clientIdToSessionMap()).thenReturn(sessions);
+    Mockito.when(transport.clientIdToSessionMap()).thenReturn(new HashMap<>());
+    for (ClientState state : states) connect(network, state);
     MockNetworkHandler.useNetworkHandler(network);
     return network;
   }

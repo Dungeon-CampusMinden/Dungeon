@@ -25,7 +25,6 @@ import feature.canvas.CanvasNode;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFeedbackReceiver;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,8 +42,7 @@ import rooms.morphco.util.MorphCoText;
  * presses it. The first button is picked from the start, so the first press already pushes it. The
  * mouse picks the button it rests on.
  */
-final class AlarmConsoleUI extends MorphCoConsoleUI
-    implements DialogFeedbackReceiver, DialogStateReceiver {
+final class AlarmConsoleUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
 
   /** Picks the next button without a mouse. */
   private static final ActionId NEXT = new ActionId("morphco", "console_next", key(Keys.TAB));

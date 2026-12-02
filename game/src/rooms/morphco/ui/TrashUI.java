@@ -16,7 +16,6 @@ import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
-import feature.hud.dialogs.DialogStateReceiver;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -38,7 +37,7 @@ import rooms.morphco.util.MorphCoText;
  * left and right arrow keys pick a slip or the uncovered sheet, and space or enter tosses or
  * unfolds it. With the pad, A tosses the slip under the cursor at once.
  */
-final class TrashUI extends HeapUI implements DialogStateReceiver {
+final class TrashUI extends HeapUI {
 
   /** Rejects on the slips; German in every language, like the words on the conveyor belt. */
   private static final List<String> REJECTS = List.of("verunter", "größsts", "am vermutlichsten");
