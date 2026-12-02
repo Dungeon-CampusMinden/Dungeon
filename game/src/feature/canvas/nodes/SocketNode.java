@@ -114,7 +114,7 @@ public class SocketNode extends CanvasNode {
     this(
         state.id(),
         state.prop(PROP_CONTENT, state.id()),
-        Math.max(0, state.intProp(PROP_SOCKET_COUNT, 0)));
+        Math.clamp(state.intProp(PROP_SOCKET_COUNT, 0), 0, MAX_SOCKETS));
   }
 
   /** Registers this node type with the {@link CanvasNodeType} registry. */
