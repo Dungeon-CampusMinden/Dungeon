@@ -199,12 +199,13 @@ final class AffixSorterUI extends MorphCoConsoleUI implements DialogStateReceive
     return new AffixSorterUI(context);
   }
 
-  // The close-up redraws only when the progress moves on; a step this player took is shown already.
+  // The close-up redraws only when the progress moves on. The plant only ever moves forward, and a
+  // step this player took is shown already, also before the server reports it.
   @Override
   public void applyState(Attributes values, boolean full) {
     plant = full ? values : Attributes.builder().putAll(plant).putAll(values).build();
     Progress next = progressOf(plant);
-    if (next == progress) return;
+    if (next.compareTo(progress) <= 0) return;
     progress = next;
     if (progress != Progress.LOCKED) openLock();
     showProgress();
