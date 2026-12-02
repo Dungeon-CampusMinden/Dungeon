@@ -2654,14 +2654,31 @@
       "inputs": {
         "show": [
           {
-            "source": "sofa-check",
-            "port": "flag-2"
+            "source": "reim-fortschritt",
+            "port": "no-flag"
           }
         ],
         "ask-again": [
           {
             "source": "fridolins-streich",
             "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-1-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "reim-1-geloest",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-1",
+            "port": "solved"
           }
         ]
       }
@@ -2684,12 +2701,33 @@
           {
             "source": "reim-1",
             "port": "solved"
+          },
+          {
+            "source": "reim-fortschritt",
+            "port": "flag-3"
           }
         ],
         "ask-again": [
           {
             "source": "fridolins-streich",
             "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-2-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "reim-2-geloest",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-2",
+            "port": "solved"
           }
         ]
       }
@@ -2712,12 +2750,33 @@
           {
             "source": "reim-2",
             "port": "solved"
+          },
+          {
+            "source": "reim-fortschritt",
+            "port": "flag-2"
           }
         ],
         "ask-again": [
           {
             "source": "fridolins-streich",
             "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-3-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "reim-3-geloest",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-3",
+            "port": "solved"
           }
         ]
       }
@@ -2740,12 +2799,35 @@
           {
             "source": "reim-3",
             "port": "solved"
+          },
+          {
+            "source": "reim-fortschritt",
+            "port": "flag-1"
           }
         ],
         "ask-again": [
           {
             "source": "fridolins-streich",
             "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-fortschritt",
+      "type": "flag-switch",
+      "group": "finale",
+      "properties": {
+        "flag-count": 3,
+        "flag-1": "reim-3-geloest",
+        "flag-2": "reim-2-geloest",
+        "flag-3": "reim-1-geloest"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "sofa-check",
+            "port": "flag-2"
           }
         ]
       }
