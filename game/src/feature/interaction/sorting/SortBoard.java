@@ -740,8 +740,10 @@ public class SortBoard {
         item = slot.item;
       }
       if (dragged instanceof Chip chip) chip.release();
+      // A chip dropped on its own bin goes to its place there, also when another player just put
+      // it into this bin while it was dragged.
       if (!id().equals(chips.get(item).bin)) place(item, id());
-      else if (dragged instanceof Chip chip) chip.returnToStart();
+      else arrange();
       return true;
     }
   }
