@@ -28,7 +28,8 @@ import java.util.function.Consumer;
  * the nodes in that edit and skips what the server sends for them: that is older than the edit, and
  * the server answers in order. So two players who change the same node end with the state of the
  * edit the server took last. A node that does not take a state from the server, like one the player
- * holds, is sent again as it is.
+ * holds, is sent again as it is, and so is a node whose edit was still on its way when the server
+ * sent all its nodes.
  *
  * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
  */
@@ -145,7 +146,10 @@ public final class CanvasSync {
   void receive(Attributes values, boolean full) {
     values.find(CONFIRMED).ifPresent(number -> confirmed = Math.max(confirmed, number));
     pending.values().removeIf(number -> number <= confirmed);
-    // Whatever the server answers to an earlier edit no longer arrives after its full state.
+    // The full state lacks the edits that were still on their way to the server, and an edit sent
+    // over a lost connection never gets its confirmation: the canvas keeps those nodes as they are
+    // and takes the full state as what the server has, so the next look sends them again.
+    Set<String> unconfirmed = full ? new HashSet<>(pending.keySet()) : Set.of();
     if (full) pending.clear();
     // What changed here since the last look is newer than what the server sends: it goes out
     // first and then counts as pending.
@@ -157,7 +161,8 @@ public final class CanvasSync {
       if (!name.startsWith(NODE)) continue;
       NodeState state = values.require(Attributes.Key.of(name, NodeState.class));
       received.add(state.id());
-      if (!pending.containsKey(state.id())) states.add(state);
+      if (unconfirmed.contains(state.id())) known.put(state.id(), shared(state));
+      else if (!pending.containsKey(state.id())) states.add(state);
     }
     // A canvas that shares props only may build a node from the props of another one: the state of
     // such a node is taken once the others made it.

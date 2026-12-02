@@ -147,6 +147,25 @@ public class CanvasSyncTest {
   }
 
   /**
+   * The full state of the server lacks an edit that was still on its way: the canvas keeps the node
+   * as the player left it and sends it again.
+   */
+  @Test
+  public void editOnItsWayStaysWhenTheFullStateArrives() {
+    start();
+    NodeState before = first.nodeById("node").orElseThrow().toState();
+    first.nodeById("node").orElseThrow().position(40, 0);
+    firstSync.sendChanges();
+
+    firstSync.receive(Attributes.builder().put(CanvasSync.key("node"), before).build(), true);
+    firstSync.sendChanges();
+
+    assertEquals(40, first.nodeById("node").orElseThrow().x());
+    assertEquals(2, fromFirst.getLast().number());
+    assertEquals(40, fromFirst.getLast().nodes().getFirst().x());
+  }
+
+  /**
    * A socket another player filled takes the node from the canvas, and a node another player took
    * out of it lies on the canvas again: the node is never there twice or lost.
    */
