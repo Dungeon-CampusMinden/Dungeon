@@ -585,8 +585,8 @@ public class SocketNode extends CanvasNode {
     return ids;
   }
 
-  // A state from a client: as many sockets as a socket node can have, and in each one node that can
-  // take its state.
+  // A state from a client: as many sockets as a socket node can have, and in each one node that is
+  // there and can take its state.
   private static boolean takes(NodeState state) {
     int count = state.intProp(PROP_SOCKET_COUNT, 0);
     if (count < 0 || count > MAX_SOCKETS) return false;
@@ -595,9 +595,8 @@ public class SocketNode extends CanvasNode {
       if (encoded == null) continue;
       try {
         CanvasSnapshot snapshot = SNAPSHOT_CODEC.decode(Base64.getDecoder().decode(encoded));
-        if (snapshot.size() != 1 || !CanvasNodeType.valid(snapshot.nodes().getFirst())) {
-          return false;
-        }
+        NodeState node = snapshot.size() == 1 ? snapshot.nodes().getFirst() : null;
+        if (node == null || node.deleted() || !CanvasNodeType.valid(node)) return false;
       } catch (IllegalArgumentException | IllegalStateException exception) {
         return false;
       }

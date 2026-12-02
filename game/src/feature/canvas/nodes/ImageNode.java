@@ -305,7 +305,16 @@ public class ImageNode extends CanvasNode {
 
   // A state from a client names an image among the assets of the game, no file elsewhere.
   private static boolean takes(NodeState state) {
-    String path = state.prop(PROP_PATH, state.prop("imagePath", null));
+    return assetPath(state.prop(PROP_PATH, state.prop("imagePath", null)));
+  }
+
+  /**
+   * Returns whether a path from a client names an asset of the game, no file elsewhere.
+   *
+   * @param path the path
+   * @return true if the path stays among the assets
+   */
+  static boolean assetPath(String path) {
     return path != null
         && !path.isBlank()
         && !path.startsWith("/")

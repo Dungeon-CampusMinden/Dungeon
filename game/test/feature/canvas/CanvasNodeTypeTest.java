@@ -40,6 +40,8 @@ public class CanvasNodeTypeTest {
         CanvasNodeType.valid(socket.withProps(Map.of(SocketNode.PROP_SOCKET_COUNT, "999"))));
     assertFalse(CanvasNodeType.valid(image.withProps(Map.of(ImageNode.PROP_PATH, "../key.png"))));
     assertFalse(CanvasNodeType.valid(socket.withPosition(Float.NaN, 0)));
+    assertFalse(CanvasNodeType.valid(NodeState.deletion("socket").withProps(socket.props())));
+    assertFalse(CanvasNodeType.valid(new LabelNode("label", "[img=/home/key.png]").toState()));
   }
 
   /**

@@ -101,7 +101,8 @@ public final class CanvasNodeType {
    */
   public static boolean valid(NodeState state) {
     if (!name(state.id())) return false;
-    if (state.deleted()) return true;
+    // A removed node is its id, nothing more: no node reads the rest.
+    if (state.deleted()) return state.props().isEmpty();
     if (!name(state.typeId())) return false;
     if (!coordinate(state.x()) || !coordinate(state.y())) return false;
     if (!size(state.width()) || !size(state.height())) return false;

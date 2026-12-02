@@ -10,6 +10,7 @@ import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
 import feature.hud.dialogs.DialogDesign;
 import feature.hud.elements.RichLabel;
+import java.util.regex.Pattern;
 
 /**
  * A simple node that renders a piece of text inside a colored box.
@@ -25,6 +26,9 @@ public class LabelNode extends CanvasNode {
   public static final String TYPE = "canvas.label";
 
   private static final float CONTENT_PADDING = 20f;
+  private static final int MAX_FONT_SIZE = 128;
+  // A file the markup of the text names: an image, an image block or a font.
+  private static final Pattern MARKUP_FILE = Pattern.compile("(?:img|path|font)=\"?([^\"\\s\\]]*)");
 
   /** Prop key holding the displayed text. */
   public static final String PROP_TEXT = "text";
@@ -42,7 +46,6 @@ public class LabelNode extends CanvasNode {
 
   private String text;
   private float maxWidth;
-  private static final int MAX_FONT_SIZE = 128;
   private int fontSize = 18;
   private RichLabel label;
 
@@ -263,10 +266,16 @@ public class LabelNode extends CanvasNode {
     props.put(PROP_MAX_WIDTH, maxWidth);
   }
 
-  // A state from a client: a font size the game can render, each size is a font of its own.
+  // A state from a client: a font size the game can render, each size is a font of its own, and
+  // only assets of the game in the markup of the text.
   private static boolean takes(NodeState state) {
     int size = state.intProp(PROP_FONT_SIZE, 18);
-    return size > 0 && size <= MAX_FONT_SIZE;
+    return size > 0
+        && size <= MAX_FONT_SIZE
+        && MARKUP_FILE
+            .matcher(state.prop(PROP_TEXT, ""))
+            .results()
+            .allMatch(file -> ImageNode.assetPath(file.group(1)));
   }
 
   @Override
