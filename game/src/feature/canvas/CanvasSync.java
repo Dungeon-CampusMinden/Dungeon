@@ -63,6 +63,8 @@ public final class CanvasSync {
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasSync.class);
   // What the server keeps of one canvas at most: a client that sends more is not playing it.
   private static final int MAX_NODES = 1024;
+  // The full state goes to a player in one message, which must stay below its size limit.
+  private static final int MAX_BYTES = 512 * 1024;
   // Per dialog type what its canvas shares, see share().
   private static final Map<String, CanvasSharing> SHARING = new ConcurrentHashMap<>();
 
@@ -252,7 +254,7 @@ public final class CanvasSync {
 
   // Server: whether a player at the dialog can make the edit. The canvas of the dialog shares,
   // every node takes its state, a canvas that shares props keeps its nodes, the player holds no
-  // more than there are and the puzzle stays within what a canvas has.
+  // more than there are and the puzzle stays within what a canvas has, in nodes and in bytes.
   private static boolean accepts(UIComponent dialog, CanvasEdit edit) {
     CanvasSharing sharing = sharing(dialog.dialogContext());
     if (sharing == CanvasSharing.NONE) return false;
@@ -262,12 +264,23 @@ public final class CanvasSync {
     }
     if (edit.held().size() > MAX_NODES) return false;
     if (!edit.held().stream().allMatch(CanvasNodeType::name)) return false;
-    Set<String> names = new HashSet<>();
+    // Per node the size of its state on the wire, with the edit.
+    Map<String, Integer> sizes = new HashMap<>();
     DialogState.find(DialogState.keyOf(dialog.dialogContext()))
-        .ifPresent(state -> names.addAll(state.values().names()));
-    names.removeIf(name -> !name.startsWith(NODE));
-    edit.nodes().forEach(node -> names.add(NODE + node.id()));
-    return names.size() <= MAX_NODES;
+        .map(DialogState::values)
+        .ifPresent(values ->
+            values.names().stream()
+                .filter(name -> name.startsWith(NODE))
+                .forEach(name ->
+                    sizes.put(
+                        name, size(values.require(Attributes.Key.of(name, NodeState.class))))));
+    edit.nodes().forEach(node -> sizes.put(NODE + node.id(), size(node)));
+    return sizes.size() <= MAX_NODES
+        && sizes.values().stream().mapToInt(Integer::intValue).sum() <= MAX_BYTES;
+  }
+
+  private static int size(NodeState state) {
+    return CanvasSnapshotCodec.toProto(state).getSerializedSize();
   }
 
   static Attributes.Key<NodeState> key(String nodeId) {
