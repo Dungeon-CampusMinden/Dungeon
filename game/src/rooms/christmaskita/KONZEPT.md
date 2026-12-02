@@ -1,38 +1,50 @@
 # Spiel der Spiele – Weihnachten in der Kita
 
 Konzept für den Escape Room `christmaskita`. Es setzt die Vorlage „Spiel der Spiele“ (Rätsel 1–4,
-Raumplan, vier Spielszenen) in ein Spiel von etwa 35–45 Minuten um.
+Raumplan, vier Spielszenen) in einen Escape Room mit 60 Minuten Zeitlimit um.
 
 ## Story
 
-**Kita Sternschnuppe, 23. Dezember, 15 Uhr.** Am Abend ist die Weihnachtsfeier für Eltern und
-Kinder. Die Kita-Leiterin Frau Tannberg hat dich als **Spielexpertin** eingeladen. Du sollst vor
-der Feier schauen, welche Spielgelegenheiten die Kita bietet und wo sie vielfältiger werden kann.
+**Kita Sternschnuppe, 23. Dezember, 15:00 Uhr. In einer Stunde beginnt die Weihnachtsfeier.**
+Seit Wochen haben die Kinder gebastelt, geprobt und ihre Spielbereiche geschmückt, um sie ihren
+Eltern zu zeigen. Frau Tannberg, die Kita-Leiterin, hat dich als **Spielexpertin** eingeladen.
+Doch als du ankommst, ist die Kita still: Türen zu, Schlüssel weg, der Baum dunkel, überall
+Glitzer. Um 16 Uhr stehen 42 Kinder vor der Tür.
 
-Als du ankommst, ist alles verriegelt. **Wichtel Fridolin** war schneller. Er wohnt seit dem
-1. Dezember hinter der kleinen Wichteltür auf der Piazza, wie das in vielen Kitas Tradition ist.
-Er hat Türen abgesperrt, Geschenke versteckt und das Sofa auf der Piazza mit Geschenkpapier
-zugeschüttet:
+Niemand erklärt den Spielenden, was zu tun ist. Sie müssen selbst herausfinden, **was passiert
+ist, wer dahintersteckt und wie die Feier noch zu retten ist.**
 
-> „In letzter Zeit reden die Großen hier nur noch über Förderpläne und Lernziele. Habt ihr
-> vergessen, *warum* Kinder spielen? Die Weihnachtsfeier gibt's erst zurück, wenn mir jemand
-> zeigt, dass er das Spiel wirklich versteht. – Fridolin“
+### Grundsätze
 
-Durch den ganzen Raum ziehen sich **Fridolins Wichtelbriefe**. Sie sind Wegweiser und verteilen
-die Fachinhalte in kleinen, frechen Portionen, statt sie in einer Textwand zu bündeln. Am Ende
-sitzt die Spielexpertin auf Fridolins Sofa und löst seine vier Reime. Fridolin gibt die Feier
-frei, und Frau Tannberg schreibt eine Dankes-Mail (Abschluss aus der Vorlage).
+- **Fridolin ist Gegenspieler, kein Helfer.** Er erklärt nichts und gibt keine Wege vor. Man
+  hört ihn kichern, findet seinen Glitzer, seine Krümel und seine Fußspuren. Er meldet sich nur,
+  um zu sticheln: bei Streichen und wenn er grummelnd zugeben muss, dass etwas geklappt hat.
+  Zu sehen ist er erst ganz am Ende.
+- **Hinweise sind Spuren, keine Anweisungen.** Die Glitzerspur an der Fotowand führt zum
+  Adventskalender, Mehl-Fußspuren im Büro zum Schrank, Wunschzettel verraten, was den Kindern
+  fehlt, die Inschrift über dem Bilderrahmen ist selbst das Rätsel.
+- **Die Zeit drängt.** Über der Piazza läuft ein Countdown von 60 Minuten. Frau Tannberg schreibt
+  nach 15, 30, 45 und 55 Minuten, wie es bei den wartenden Kindern aussieht. Läuft die Zeit ab,
+  fällt die Feier aus und das Spiel endet verloren. Die Minigames halten die Uhr nicht an.
+- **Die Kinder geben der Feier ein Gesicht.** Am Weihnachtsbaum hängen ihre Wunschzettel („Dass
+  Mira beim Zaubern mitmachen darf“, „Mehr Zeit zum Bauen. Ole“, „Dass ich beim Fangen mitspielen
+  darf. Karla“). Genau diesen Kindern begegnet man später in den Spielszenen.
+- **Der Gegenspieler hat ein Motiv.** Vier Seiten aus **Fridolins Tagebuch** liegen versteckt in
+  Gruppenraum I, Archiv, Bauraum und Außengelände. Sie erzählen, warum er das tut: Seit 30 Jahren
+  wohnt er in der Kita, und er erlebt, wie freies Spiel Förderplänen und Lernzielen weichen muss.
+  Wer sie liest, versteht ihn, bevor er sich zeigt.
 
-**Dramaturgie**
+### Spannungsbogen
 
 | Akt | Inhalt | Gefühl |
 | --- | --- | --- |
-| Ankunft | Eingang, Frau Tannberg, erster Wichtelbrief | Neugier, klarer Auftrag |
-| Die Piazza erkunden | Adventskalender, Geschenke, Spieletisch, Fotowand | Viel zu entdecken, freie Reihenfolge |
-| Räume erspielen | Gruppenraum I, Gruppenraum II, Außengelände (Rätsel 1) | Fortschritt, „Aha“ |
-| Die Kinder | Vier Spielszenen (Rätsel 4), Gegenstände verteilen (Rätsel 2) | Fachwissen anwenden |
-| Lichterkette | Baum anschließen, Türchen 24 öffnet sich | Finale kündigt sich an |
-| Fridolins Sofa | Vier Reime (Rätsel 3), Mail der Leitung | Abschluss |
+| Ankunft (15:00) | Intro, Frau Tannberg in Panik, „Noch 60 Minuten“ | Schock, Dringlichkeit |
+| Spurensuche | Wichteltür mit spöttischem Zettel, Glitzerspur, leere Fotowand, Wunschzettel | Neugier, Wer war das? |
+| Räume zurückerobern | Gruppenraum I, Gruppenraum II, Außengelände (Rätsel 1), Spielsachen (Rätsel 2) | Fortschritt, Aha |
+| Die Kinder | Vier Spielszenen (Rätsel 4), Tagebuchseiten | Mitgefühl, Fridolin verstehen |
+| Der Baum leuchtet | Lichterkette, Fridolin ruft dich zum Sofa | Finale kündigt sich an |
+| Konfrontation | Fridolin zeigt sich, erzählt sein Motiv, stellt vier Fragen (Rätsel 3) | Showdown |
+| 16:00 | Gewonnen: Feier und Mail von Frau Tannberg. Verloren: Die Kinder gehen nach Hause. | Erleichterung oder Niederlage |
 
 ## Raumplan
 
@@ -111,10 +123,11 @@ leuchten die Lichter am Weihnachtsbaum.
 
 ### Rätsel 3 – Merkmale des Spiels (Finale)
 
-Wenn Rätsel 1, 2 und 4 gelöst sind und die Lichterkette leuchtet, öffnet sich **Türchen 24** im
-Adventskalender: *„Das Sofa ist frei. Setz dich!“*. Erst dann ist das Sofa „sitzbereit“.
-Davor erklärt Fridolin, was noch fehlt. Auf dem Sofa folgen die vier Reime wie in der Vorlage
-(Prefab *Reimrätsel*):
+Wenn Rätsel 1, 2 und 4 gelöst sind und die Lichterkette leuchtet, klingelt ein Glöckchen und
+Fridolin ruft dich zum Sofa. Türchen 24 lässt sich jetzt öffnen. Vorher steckt auf dem Sofa nur ein
+Pappschild: *„Thron des Wichtelkönigs. Betreten verboten, bis die Kita wieder spielt.“* Beim ersten
+Besuch zeigt sich Fridolin und erzählt sein Motiv. Dann folgen die vier Reime wie in der Vorlage
+(Prefab *Reimrätsel*). Nach „Später“ setzt das Sofa beim ersten ungelösten Reim fort:
 
 1. Freitext mit Toleranzliste. Groß-/Kleinschreibung, Umlaute und Satzzeichen sind egal.
 2. Nach dem ersten Fehlversuch kommt der inhaltliche Hinweis.
@@ -125,10 +138,11 @@ aufgreift.
 
 ## Konsequenzen: Fridolins Wichtelstreiche
 
-Raten soll sich nicht lohnen. Fridolin kündigt im ersten Brief eine **Wichtelregel** an: *„Wer
-falsch rät, dem spiel ich einen Streich!“*. Nach einer falschen Antwort folgt erst das Feedback,
+Raten soll sich nicht lohnen. Beim ersten Fehler verkündet Fridolin die **Wichtelregel**: *„Wer
+falsch rät, dem spiel ich einen Streich!“* Nach einer falschen Antwort folgt erst das Feedback,
 dann taucht Fridolin auf und spielt einen Streich. Dieser ist ein kurzes Minigame, das man lösen
-muss, bevor es weitergeht. Das Minigame lässt sich nicht schließen.
+muss, bevor es weitergeht. Das Minigame lässt sich nicht schließen, und die Uhr läuft weiter:
+Raten kostet Zeit.
 
 | Streich | Minigame | Story |
 | --- | --- | --- |
@@ -206,7 +220,7 @@ Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Ge
 | --- | --- | --- |
 | Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | Kindergartenkinder, Winterkleidung für draußen |
 | Frau Tannberg (NPC) | `Wizard` | Kita-Leiterin |
-| Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | Für `[speaker img=…]` in den Briefen |
+| Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | Für `[speaker img=…]` bei Streichen und im Finale |
 | Porträt Frau Tannberg, 1:1 | `rooms/ki/quinlan_portrait.png` | |
 | Neuer NPC-Typ „Kind“ im `npc`-Prefab | – | Erweiterung von `NpcPrefab.Appearance` |
 
