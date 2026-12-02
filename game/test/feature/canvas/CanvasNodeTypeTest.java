@@ -18,20 +18,8 @@ public class CanvasNodeTypeTest {
   public void statesBeyondTheRulesOfTheirTypeAreInvalid() {
     NodeState socket = new SocketNode("socket", "socket", 2).toState();
     NodeState image =
-        new NodeState(
-            ImageNode.TYPE,
-            "image",
-            NodeOrigin.LOCAL,
-            0,
-            0,
-            0,
-            10,
-            10,
-            true,
-            true,
-            false,
-            false,
-            Map.of(ImageNode.PROP_PATH, "items/key.png"));
+        NodeState.of(ImageNode.TYPE, "image", NodeOrigin.LOCAL, 0, 0, 10, 10)
+            .withProps(Map.of(ImageNode.PROP_PATH, "items/key.png"));
 
     assertTrue(CanvasNodeType.valid(socket));
     assertTrue(CanvasNodeType.valid(image));
