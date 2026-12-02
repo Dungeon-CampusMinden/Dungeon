@@ -67,7 +67,8 @@ import java.util.stream.Stream;
  * example) already handled a touch, the canvas does not start a drag.
  *
  * <p>Inside a dialog the canvas shares its nodes with the players who have the same puzzle open,
- * unless its options say otherwise, see {@link CanvasSync}.
+ * unless its options say otherwise, see {@link CanvasSync}, and may show their cursors, see {@link
+ * CanvasCursors}.
  */
 public class CanvasArea extends Group implements CursorUtil.CursorOverride, DialogStateReceiver {
 
@@ -86,6 +87,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
 
   private String dialogId;
   private CanvasSync sync;
+  private CanvasCursors cursors;
   private Map<String, CanvasNode> prototypes = Map.of();
   private Set<String> defaults = Set.of();
   private boolean drawn;
@@ -193,8 +195,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
 
   /**
    * Connects the canvas with its dialog: server events go to the dialog, and the canvas shares its
-   * nodes as the dialog says, see {@link CanvasSync#sharing(DialogContext)}. The server reads the
-   * same, so both sides agree on what is shared.
+   * nodes as the dialog says, see {@link CanvasSync#sharing(DialogContext)}, and shows the cursors
+   * of the other players if the dialog asks for it, see {@link CanvasCursors#shown(DialogContext)}.
+   * The server reads the same, so both sides agree on what is shared.
    *
    * @param context the context of the surrounding dialog
    */
@@ -205,6 +208,14 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
         dialogId == null || sharing == CanvasSharing.NONE
             ? null
             : new CanvasSync(this, sharing, edit -> fireServerEvent(CanvasSync.EDIT, edit));
+    this.cursors =
+        sync == null || !CanvasCursors.shown(context)
+            ? null
+            : new CanvasCursors(
+                this,
+                cursor ->
+                    DialogCallbackResolver.createButtonCallback(dialogId, CanvasCursors.KEY)
+                        .accept(cursor));
   }
 
   /**
@@ -239,16 +250,18 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   public void act(float delta) {
     super.act(delta);
     if (sync != null && drawn) sync.act(delta);
+    if (cursors != null && drawn) cursors.act(delta);
   }
 
   @Override
-  public void beforeState(boolean full) {
-    if (sync != null) sync.beforeReceive(full);
+  public void beforeState(Attributes values, boolean full) {
+    if (sync != null) sync.beforeReceive(values, full);
   }
 
   @Override
   public void applyState(Attributes values, boolean full) {
     if (sync != null) sync.receive(values, full);
+    if (cursors != null) cursors.receive(values, full);
   }
 
   /**
@@ -974,6 +987,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       drawGrid(batch, parentAlpha);
       super.draw(batch, parentAlpha);
       drawOverlays(batch, parentAlpha);
+      if (cursors != null) cursors.draw(batch, parentAlpha);
     } finally {
       batch.flush();
       clipEnd();

@@ -80,7 +80,8 @@ public class CanvasCodecTest {
             .keyboardShortcutsEnabled(false)
             .nudgeStep(4f)
             .pruneStaleOverrides(false)
-            .pruneStaleTombstones(true);
+            .pruneStaleTombstones(true)
+            .cursors(true);
 
     CanvasLayout decoded =
         codec.decode(codec.encode(new CanvasLayout("t", 300f, 200f, options, false)));
@@ -108,5 +109,6 @@ public class CanvasCodecTest {
     assertEquals(4f, actual.nudgeStep());
     assertEquals(false, actual.pruneStaleOverrides());
     assertEquals(true, actual.pruneStaleTombstones());
+    assertEquals(true, actual.cursors());
   }
 }

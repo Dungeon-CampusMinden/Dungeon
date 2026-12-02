@@ -73,8 +73,8 @@ public final class CanvasSync {
   private static final Map<NodeState, Integer> SIZES =
       Collections.synchronizedMap(new WeakHashMap<>());
 
-  // Changes of a node that is being dragged go out this often.
-  private static final float INTERVAL = 1 / 15f;
+  // Changes of a node that is being dragged go out this often, and so do the cursors.
+  static final float INTERVAL = 1 / 15f;
   private static final String NODE = "canvasNode:";
   static final Attributes.Key<Integer> CONFIRMED =
       Attributes.Key.of("canvasEditConfirmed", Integer.class);
@@ -218,7 +218,9 @@ public final class CanvasSync {
 
   // Server: a player who leaves the puzzle drops what it holds.
   private static void leave(UIComponent dialog, Viewer viewer) {
-    DialogState state = DialogState.of(dialog);
+    Optional<DialogState> found = DialogState.find(DialogState.keyOf(dialog.dialogContext()));
+    if (found.isEmpty()) return;
+    DialogState state = found.get();
     Map<String, String> holders = holders(state);
     if (!holders.values().removeIf(holder(viewer)::equals)) return;
     Attributes.Builder change = Attributes.builder();
@@ -367,23 +369,26 @@ public final class CanvasSync {
   /**
    * Takes a look before the dialog applies shared state from the server: what changed here since
    * the last look is newer than what the server sends, so it goes out first and then counts as
-   * pending.
+   * pending. The cursors of the other players change no node: the canvas takes no look for them.
    *
+   * @param values the state values that follow
    * @param full whether the state that follows is all nodes anyone changed so far
    */
-  void beforeReceive(boolean full) {
-    if (!full && started) sendChanges();
+  void beforeReceive(Attributes values, boolean full) {
+    if (!full && started && !CanvasCursors.only(values)) sendChanges();
   }
 
   /**
    * Takes shared state from the server: the confirmation of an edit and the nodes others changed.
    * The dialog may have built nodes from the same state before, like the parts on a tray: those are
-   * what the server has.
+   * what the server has. The cursors of the other players come without such a look before them, so
+   * the canvas skips them: a node the player added since the last look still goes out.
    *
    * @param values the state values
    * @param full whether these are all nodes anyone changed so far
    */
   void receive(Attributes values, boolean full) {
+    if (CanvasCursors.only(values)) return;
     applyConfirmation(values, full);
     List<String> refused = values.find(REFUSED).orElse(List.of());
     if (!refused.isEmpty()) applyRefusal(refused);

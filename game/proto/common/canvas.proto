@@ -66,6 +66,23 @@ message CanvasEdit {
   repeated string held = 3;
 }
 
+// Where a player points on a shared canvas.
+// Maps to: feature.canvas.CanvasCursor
+message CanvasCursor {
+  // Picks the colour; the server sets it.
+  int32 player = 1;
+
+  // Whether the pointer is over the canvas; without, the other fields carry nothing.
+  bool shown = 2;
+
+  // The point in world coordinates of the canvas.
+  float x = 3;
+  float y = 4;
+
+  // The cursor the player sees, as named by engine.utils.Cursors.
+  string cursor = 5;
+}
+
 // What of its nodes a canvas shares between the players who have it open.
 // Maps to: feature.canvas.CanvasSharing
 enum CanvasSharing {
@@ -100,6 +117,9 @@ message CanvasOptions {
   bool prune_stale_overrides = 17;
   bool prune_stale_tombstones = 18;
   CanvasSharing sharing = 19;
+
+  // Whether the players at a shared canvas see each other's mouse cursors.
+  bool cursors = 20;
 }
 
 // Visual configuration needed to render a canvas without its local definition.

@@ -235,6 +235,12 @@ public enum MorphCoDialogs implements DialogType {
     return sharing;
   }
 
+  // The players see each other's cursors at every canvas of the room that shares.
+  @Override
+  public boolean canvasCursors() {
+    return true;
+  }
+
   /**
    * Registers all dialogs, the page turning of the books, the help key of the close-ups, closing
    * shown images with the interact action and the room's look of the engine's card reader at the

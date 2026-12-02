@@ -162,6 +162,19 @@ public final class CharacterSelection {
   }
 
   /**
+   * Returns the number of a player: the place of its reservation, counted from 0 in the order the
+   * players first joined the run. It stays the same while the player reconnects, so the clients can
+   * tell the players apart by it, for example by colour.
+   *
+   * @param playerName player identity
+   * @return the number, or empty if the name has no reservation
+   */
+  public static synchronized Optional<Integer> number(String playerName) {
+    int number = List.copyOf(ASSIGNMENTS.keySet()).indexOf(playerName);
+    return number < 0 ? Optional.empty() : Optional.of(number);
+  }
+
+  /**
    * Counts distinct named identities occupying player slots.
    *
    * @return retained and live player count

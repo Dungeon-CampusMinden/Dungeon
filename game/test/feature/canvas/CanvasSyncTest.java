@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.badlogic.gdx.graphics.Color;
 import engine.network.codec.Attributes;
+import engine.network.server.DialogTracker;
+import engine.utils.Cursors;
 import feature.canvas.nodes.LabelNode;
 import feature.canvas.nodes.SocketNode;
 import feature.hud.dialogs.DialogContext;
@@ -143,7 +145,7 @@ public class CanvasSyncTest {
     CanvasSync sync = new CanvasSync(area, CanvasSharing.PROPS, sent::add);
     sync.sendChanges();
 
-    sync.beforeReceive(false);
+    sync.beforeReceive(Attributes.EMPTY, false);
     area.addNode(new CanvasNode("part"));
     sync.receive(Attributes.EMPTY, false);
     sync.sendChanges();
@@ -400,6 +402,30 @@ public class CanvasSyncTest {
     assertFalse(
         CanvasSync.accepts(
             props, "1/dialog", new CanvasEdit(1, List.of(), List.of("n".repeat(129)))));
+  }
+
+  /**
+   * The cursors of the other players change no node: they take no look, so the player's changes go
+   * out at the sharing interval however often the others move their mouse, and a node the player
+   * added before them is still sent.
+   */
+  @Test
+  public void cursorsOfOthersLeaveTheNodesAlone() {
+    start();
+    first.addNode(new CanvasNode("added"));
+    Attributes cursor =
+        Attributes.builder()
+            .put(
+                CanvasCursors.key(new DialogTracker.Viewer((short) 2, "dialog")),
+                new CanvasCursor(1, true, 5, 5, Cursors.GRAB))
+            .build();
+
+    firstSync.beforeReceive(cursor, false);
+    firstSync.receive(cursor, false);
+    assertTrue(fromFirst.isEmpty());
+    firstSync.sendChanges();
+
+    assertEquals("added", fromFirst.getLast().nodes().getFirst().id());
   }
 
   // Both canvases take the nodes they start with as what the server has.

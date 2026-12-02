@@ -174,8 +174,8 @@ public final class DialogTracker {
   }
 
   /**
-   * Registers what a viewer leaves behind in the shared state of a puzzle when it closes the dialog
-   * or loses the connection.
+   * Registers what a viewer leaves behind at a puzzle when it closes the dialog or loses the
+   * connection. It is called for every dialog, also for one whose puzzle has no shared state.
    *
    * @param leave applies the leave to the state, given the dialog the viewer had open and the
    *     viewer
@@ -199,7 +199,6 @@ public final class DialogTracker {
   }
 
   private void left(DialogInfo info, Viewer viewer) {
-    if (DialogState.find(info.stateKey()).isEmpty()) return;
     leaves.forEach(leave -> leave.accept(info.uiComponent(), viewer));
   }
 

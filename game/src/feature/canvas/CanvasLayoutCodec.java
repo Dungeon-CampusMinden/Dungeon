@@ -52,7 +52,8 @@ public final class CanvasLayoutCodec implements CustomValueCodec<CanvasLayout> {
                       case NODES -> engine.network.proto.common.CanvasSharing.CANVAS_SHARING_NODES;
                       case PROPS -> engine.network.proto.common.CanvasSharing.CANVAS_SHARING_PROPS;
                       case NONE -> engine.network.proto.common.CanvasSharing.CANVAS_SHARING_NONE;
-                    }))
+                    })
+                .setCursors(options.cursors()))
         .setShowResetViewButton(value.showResetViewButton())
         .build()
         .toByteArray();
@@ -92,7 +93,8 @@ public final class CanvasLayoutCodec implements CustomValueCodec<CanvasLayout> {
                     case CANVAS_SHARING_NONE -> CanvasSharing.NONE;
                     case CANVAS_SHARING_UNSPECIFIED, UNRECOGNIZED ->
                         throw new IllegalArgumentException("Canvas layout without sharing");
-                  }),
+                  })
+              .cursors(options.getCursors()),
           proto.getShowResetViewButton());
     } catch (InvalidProtocolBufferException | IllegalArgumentException e) {
       throw new IllegalStateException("Could not decode CanvasLayout", e);

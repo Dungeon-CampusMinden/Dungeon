@@ -54,6 +54,7 @@ public final class CanvasOptions {
   private boolean pruneStaleOverrides = true;
   private boolean pruneStaleTombstones = false;
   private CanvasSharing sharing = CanvasSharing.NODES;
+  private boolean cursors = false;
 
   /** Creates a new options instance with all defaults applied. */
   public CanvasOptions() {}
@@ -446,6 +447,31 @@ public final class CanvasOptions {
    */
   public CanvasSharing sharing() {
     return sharing;
+  }
+
+  /**
+   * Sets whether the players at a canvas dialog of the engine, see {@link CanvasDefinition}, see
+   * each other's mouse cursors. It takes effect only if the canvas shares, see {@link
+   * #sharing(CanvasSharing)}. A dialog of its own type declares it with {@link
+   * feature.hud.dialogs.DialogType#canvasCursors()} instead.
+   *
+   * <p>Defaults to false.
+   *
+   * @param value whether the cursors are shown
+   * @return this instance for chaining
+   */
+  public CanvasOptions cursors(boolean value) {
+    this.cursors = value;
+    return this;
+  }
+
+  /**
+   * Returns whether the players at the canvas see each other's mouse cursors.
+   *
+   * @return true if the cursors are shown
+   */
+  public boolean cursors() {
+    return cursors;
   }
 
   /**
