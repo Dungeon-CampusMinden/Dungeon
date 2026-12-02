@@ -481,6 +481,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
     }
     nodesById.remove(node.id());
     groupOf(node).removeActor(node);
+    // Only nodes on the canvas glide, see act: one that leaves it, also into a socket, shows where
+    // it is.
+    node.glide().stop();
     if (selection.remove(node)) {
       node.setSelectedInternal(false);
       fireSelectionChanged();

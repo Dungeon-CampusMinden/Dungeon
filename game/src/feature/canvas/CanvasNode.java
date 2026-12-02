@@ -832,8 +832,6 @@ public class CanvasNode extends Group {
    * @param area the owning canvas, or null when removed
    */
   void attach(CanvasArea area) {
-    // A node that comes or goes shows where it is.
-    glide.stop();
     this.canvas = area;
     onCanvasChanged(area);
   }
