@@ -10,7 +10,8 @@ public enum CanvasSharing {
 
   /**
    * The props only. For a canvas that places its nodes itself, e.g. for the size of the window:
-   * each player keeps their own layout, and the nodes carry what the players do in their props.
+   * each player keeps their own layout and which nodes can be moved, and the nodes carry what the
+   * players do in their props. A canvas whose nodes have no props shares who drags which node.
    */
   PROPS,
 

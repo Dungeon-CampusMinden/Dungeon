@@ -410,9 +410,10 @@ public final class CablePlugging {
       super.onMove(dx, dy);
     }
 
+    // Another player holds the plug: it goes back to where it is for everyone.
     @Override
     public void onDragCancel() {
-      dragging = false;
+      settle();
     }
 
     // Let go anywhere but on a socket, the plug drops back to where it hangs.

@@ -72,7 +72,7 @@ public final class CablesUI extends CanvasUI
             WIDTH,
             600,
             new CanvasOptions()
-                .sharing(CanvasSharing.NONE)
+                .sharing(CanvasSharing.PROPS)
                 .grid(32, false)
                 .selectionEnabled(false)
                 .multiSelectEnabled(false)

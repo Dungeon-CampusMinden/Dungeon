@@ -67,7 +67,10 @@ public class CanvasSyncTest {
     assertEquals(90, second.nodeById("node").orElseThrow().x());
   }
 
-  /** A canvas that places its nodes itself shares their props and keeps its own layout. */
+  /**
+   * A canvas that places its nodes itself shares their props and keeps its own layout and which of
+   * its nodes move.
+   */
   @Test
   public void propsAreSharedWithoutTheLayout() {
     CanvasArea placed = new CanvasArea("canvas", 100, 100, sharedProps());
@@ -81,6 +84,7 @@ public class CanvasSyncTest {
     otherSync.sendChanges();
 
     node.position(40, 20);
+    node.movable(false);
     placedSync.sendChanges();
     assertTrue(fromPlaced.isEmpty());
     node.color(Color.RED);
@@ -90,6 +94,7 @@ public class CanvasSyncTest {
     CanvasNode shown = other.nodeById("node").orElseThrow();
     assertEquals(Color.RED, shown.color());
     assertEquals(7, shown.x());
+    assertTrue(shown.movable());
   }
 
   /**

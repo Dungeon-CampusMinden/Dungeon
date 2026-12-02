@@ -251,11 +251,20 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
     if (!geometry) {
       if (node == null || state.deleted()) return;
       node.applyState(
-          state
-              .withPosition(node.x(), node.y())
-              .withSize(node.width(), node.height())
-              .withZ(node.z())
-              .withSticky(node.sticky()),
+          new NodeState(
+              state.typeId(),
+              state.id(),
+              state.origin(),
+              node.x(),
+              node.y(),
+              node.z(),
+              node.width(),
+              node.height(),
+              node.movable(),
+              node.deletable(),
+              node.sticky(),
+              false,
+              state.props()),
           prototypes);
       onNodeStateChanged(node);
       return;

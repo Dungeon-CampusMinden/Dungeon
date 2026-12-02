@@ -10,6 +10,7 @@ import engine.Game;
 import engine.network.codec.Attributes;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
+import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFeedbackReceiver;
 import feature.hud.dialogs.DialogStateReceiver;
@@ -53,7 +54,12 @@ final class FuseBoxUI extends MorphCoConsoleUI
   private final List<Socket> sockets = new ArrayList<>();
 
   private FuseBoxUI(DialogContext context) {
-    super(context, CablePlugging.title(context), "", CablePlugging.help(context));
+    super(
+        context,
+        CablePlugging.title(context),
+        "",
+        CablePlugging.help(context),
+        CanvasSharing.PROPS);
     // Sockets, lamps and sounds say whether a plug fits; the box shows no text for it.
     plugging = new CablePlugging(context, result -> {});
     // A cable puzzle without the hint has plain jacks.

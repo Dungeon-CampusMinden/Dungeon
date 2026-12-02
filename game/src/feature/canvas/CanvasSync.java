@@ -398,8 +398,10 @@ public final class CanvasSync {
     return shared(node.toState());
   }
 
-  // The part of a state the canvas shares.
+  // The part of a state the canvas shares: all of it, or its props, see CanvasSharing.
   private NodeState shared(NodeState state) {
-    return geometry ? state : state.withPosition(0, 0).withSize(0, 0).withZ(0).withSticky(false);
+    if (geometry || state.deleted()) return state;
+    return NodeState.of(state.typeId(), state.id(), state.origin(), 0, 0, 0, 0)
+        .withProps(state.props());
   }
 }
