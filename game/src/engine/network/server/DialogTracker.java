@@ -151,7 +151,10 @@ public final class DialogTracker {
           .filter(readyClients::contains)
           .forEach(clientId -> sendDialogToClient(info, clientId));
     } else if (!PreRunConfiguration.multiplayerEnabled()) {
-      sendFullState(info, LOCAL_CLIENT);
+      // The dialog is on the stage already: it shows the state from its first frame on.
+      DialogState.find(info.stateKey())
+          .ifPresent(
+              state -> DialogStateReceiver.apply(uiComponent.dialog(), state.values(), true));
     }
   }
 
