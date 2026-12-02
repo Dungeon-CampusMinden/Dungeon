@@ -29,7 +29,7 @@ Produktionslinie reparieren und neu starten.
 Nach einem Intro (Schwarzblende) brüllt die Schichtleitung gegen den Alarm an. Mehr als
 „ZU LAUT. ALARM!“ ist nicht zu verstehen. Erst muss der Lärm aufhören. Eine Stunde nach dem
 Produktionsstopp greift der automatische Totalstopp, dann bricht die Kommunikation zusammen.
-Ein Countdown oben links und die Schichtuhr im Flur zeigen die verbleibende Zeit; der PC meldet
+Die Schichtuhr im Flur zeigt die verbleibende Zeit; der PC meldet
 „Automatischer Produktionsstopp um 13:37 Uhr - Totalstopp 60 Minuten später“. Läuft die Zeit ab,
 endet die Schicht mit „Schicht gescheitert“, danach folgen Abspann und Umfrage.
 

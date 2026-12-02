@@ -98,7 +98,7 @@ Neue Rätsellogik gehört in den Controller ihres Bereichs; Meilensteine werden 
 Das Zeitlimit von `MorphCo.TIME_LIMIT_SECONDS` (eine Stunde) misst der Server auf der aktiven
 Spielzeit (`Game.playClock()`). Die Schichtuhr im Flur trägt den Countdown als
 `WorldTimerComponent`; `WorldTimerSync` der Engine überträgt ihn mit Start und Länge, und
-`ShiftCountdownHud` zeigt ihn auf jedem Client oben links. Ist die Stunde um, beendet
+`WorldTimerSystem` zeigt ihn auf jedem Client als rote Anzeige der Uhr. Ist die Stunde um, beendet
 `MorphCoLevel` den Lauf mit `FAILURE`, löscht den Spielstand und zeigt „Schicht gescheitert“,
 danach Abspann und Umfrage wie beim normalen Ende. Ein Spielstand, dessen Stunde abgelaufen ist,
 wird nicht als Fortsetzung angeboten.
