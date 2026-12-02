@@ -1,6 +1,6 @@
-- Quelle: Eigenes Morph-&-Co.-Asset (spielbare Technikerin, Stehen/Gehen in vier Richtungen und Umfallen, Chibi-Proportionen wie char03, Normal-Stil, Draufsicht schräg von oben), per KI-Bildgenerierung erzeugt (Pixellab, im Auftrag von amatutat) und nachbearbeitet
+- Quelle: Eigenes Morph-&-Co.-Asset (spielbare Technikerin, Stehen/Gehen in vier Richtungen und Umfallen, Chibi-Proportionen wie char03, Draufsicht schräg von oben), am 2026-12-01 per KI-Bildgenerierung neu erzeugt (PixelLab, Figur mit vier Richtungen und Skelett-Animationen für Gehen und Umfallen, im Auftrag von amatutat) und nachbearbeitet
 - Author: amatutat
-- Modified by: amatutat (Einzelbilder zu einem Bogen mit 128x288 Pixeln zusammengesetzt)
+- Modified by: amatutat (Farben aller Einzelbilder auf die Palette der vier Grundansichten vereinheitlicht, Stehen als ruhige Atembewegung aus den Grundansichten abgeleitet, Einzelbilder auf gleiche Fußlinie und Kopfachse ausgerichtet und zu einem Bogen mit 128x288 Pixeln zusammengesetzt)
 - License: CC0 1.0
 - Hinweis: KI-generiertes bzw. KI-unterstützt bearbeitetes Asset.
 

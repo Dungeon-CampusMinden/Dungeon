@@ -148,7 +148,7 @@ public class WorldTimerSystem extends System {
    * @return remaining minutes and seconds of a countdown, elapsed minutes and seconds of a
    *     stopwatch
    */
-  static String text(WorldTimerComponent timer) {
+  public static String text(WorldTimerComponent timer) {
     int seconds =
         timer.countsUp()
             ? (int) (timer.elapsedMs() / 1000)

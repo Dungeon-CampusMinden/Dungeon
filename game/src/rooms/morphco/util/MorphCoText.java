@@ -103,6 +103,7 @@ public final class MorphCoText {
             switch (characterClass) {
               case TECHNICIAN -> "rooms/morphCo/technician_portrait.png";
               case THE_LAST_HOUR_ROGUE -> "rooms/morphCo/rogue_portrait.png";
+              case HAMSTER -> "rooms/morphCo/hamster_portrait.png";
               default -> PLAYER_IMAGE;
             })
         .orElse(PLAYER_IMAGE);
@@ -172,6 +173,18 @@ public final class MorphCoText {
         Tuple.of(key("ending.brrr"), 30),
         Tuple.of(key("ending.final"), 30),
         Tuple.of(key("ending.thanks"), 64));
+  }
+
+  /**
+   * Returns the closing pages after the hour of the shift has run out.
+   *
+   * @return keyed pages and their font sizes
+   */
+  public static List<Tuple<String, Integer>> failurePages() {
+    return List.of(
+        Tuple.of(key("failure.stop"), 30),
+        Tuple.of(key("failure.final"), 30),
+        Tuple.of(key("failure.title"), 64));
   }
 
   private static String encode(String value) {

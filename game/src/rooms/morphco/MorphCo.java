@@ -47,6 +47,7 @@ import rooms.morphco.petrinet.MorphCoMilestone;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 import rooms.morphco.save.MorphCoSave;
 import rooms.morphco.ui.MorphCoDialogs;
+import rooms.morphco.ui.ShiftCountdownHud;
 import rooms.morphco.util.MorphCoAchievements;
 import rooms.morphco.util.MorphCoText;
 import rooms.morphco.util.MorphCoTranslator;
@@ -56,7 +57,8 @@ import rooms.morphco.util.MorphCoTranslator;
  *
  * <p>A morphology room for one or two players: the word factory of Morph & Co. KG has stopped its
  * production. Players switch off the alarm, read the production control system, repair the affix
- * sorter A-12 and the inflection line F-04 in any order and restart the production.
+ * sorter A-12 and the inflection line F-04 in any order and restart the production. They have one
+ * hour of active play time before the automatic total stop ends the shift.
  */
 public final class MorphCo {
 
@@ -65,6 +67,15 @@ public final class MorphCo {
 
   /** Room ID of the optional credits file {@code credits/morph-co.json}. */
   public static final String CREDITS_ROOM_ID = ROOM_ID;
+
+  /**
+   * Active play time of a shift in seconds. After one hour the automatic total stop of the factory
+   * ends the run as failed.
+   */
+  public static final int TIME_LIMIT_SECONDS = 60 * 60;
+
+  /** {@link #TIME_LIMIT_SECONDS} in milliseconds, the unit of the play clock. */
+  public static final long TIME_LIMIT_MS = TIME_LIMIT_SECONDS * 1000L;
 
   private static final String LEVEL_KEY = "morphco";
   private static final String MENU_BACKGROUND_IMAGE = "rooms/morphCo/art/menu_background.png";
@@ -77,7 +88,8 @@ public final class MorphCo {
   private static final CharacterClass[] CHARACTER_CLASSES = {
     CharacterClass.TECHNICIAN,
     CharacterClass.THE_LAST_HOUR_ROGUE,
-    CharacterClass.THE_LAST_HOUR_CHAR03
+    CharacterClass.THE_LAST_HOUR_CHAR03,
+    CharacterClass.HAMSTER
   };
 
   private static boolean debugMode;
@@ -151,6 +163,7 @@ public final class MorphCo {
             .serverArguments(ServerProcess.SERVER_ARGUMENT, NEW_GAME_ARGUMENT)
             .continueGame(MorphCoSave::exists, ServerProcess.SERVER_ARGUMENT, LOAD_SAVE_ARGUMENT)
             .creditsRoomId(CREDITS_ROOM_ID)
+            .showCharacterNames(false)
             .startupConsent(TRACKING_CONSENT::startupPrompt)
             .trackingSettings(TRACKING_CONSENT::settings)
             .build();
@@ -264,6 +277,7 @@ public final class MorphCo {
     Game.add(new ControlsDialogSystem(MorphCoText::controls));
     if (!Game.isHeadless()) {
       Game.add(new WorldTimerSystem());
+      Game.add(new ShiftCountdownHud());
       Game.add(new MorphCoMusic());
     }
     if (debugMode) addDebugSystems();

@@ -48,6 +48,7 @@ public final class GameStarter {
   private final Map<Language, String> localizedTitles;
   private final boolean showJoinButton;
   private final boolean askPlayerName;
+  private final boolean showCharacterNames;
   private final Runnable beforeLevelEditorStart;
   private final String saveGameId;
 
@@ -70,6 +71,7 @@ public final class GameStarter {
     this.localizedTitles = Map.copyOf(builder.localizedTitles);
     this.showJoinButton = builder.showJoinButton;
     this.askPlayerName = builder.askPlayerName;
+    this.showCharacterNames = builder.showCharacterNames;
     this.beforeLevelEditorStart = builder.beforeLevelEditorStart;
     this.saveGameId = builder.saveGameId;
   }
@@ -224,6 +226,13 @@ public final class GameStarter {
     return askPlayerName;
   }
 
+  /**
+   * @return whether the character selection shows the name of each character
+   */
+  public boolean showCharacterNames() {
+    return showCharacterNames;
+  }
+
   /** Runs the project hook before the level editor starts creating the level. */
   public void beforeLevelEditorStart() {
     beforeLevelEditorStart.run();
@@ -363,6 +372,7 @@ public final class GameStarter {
     private final Map<Language, String> localizedTitles = new EnumMap<>(Language.class);
     private boolean showJoinButton = true;
     private boolean askPlayerName = true;
+    private boolean showCharacterNames = true;
     private Runnable beforeLevelEditorStart = () -> {};
 
     private Builder(String title, Class<?> serverMainClass) {
@@ -567,6 +577,18 @@ public final class GameStarter {
      */
     public Builder askPlayerName(boolean askPlayerName) {
       this.askPlayerName = askPlayerName;
+      return this;
+    }
+
+    /**
+     * Configures whether the character selection shows the name of each character (default: {@code
+     * true}). Without names, it shows only the characters themselves.
+     *
+     * @param showCharacterNames whether to show the character names
+     * @return this builder instance
+     */
+    public Builder showCharacterNames(boolean showCharacterNames) {
+      this.showCharacterNames = showCharacterNames;
       return this;
     }
 

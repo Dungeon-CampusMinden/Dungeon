@@ -32,6 +32,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import rooms.morphco.MorphCo;
 import rooms.morphco.puzzles.WordClassPuzzle;
 
 /**
@@ -559,14 +560,14 @@ final class MorphCoObjects {
     return entities;
   }
 
-  // The shift clock on the wall: an invisible spot on which the clients draw the active play time
-  // as a red LED display. The spot is as large as the display, so that server and clients measure
-  // the reach of its interaction from the same centre.
-  private static List<Entity> shiftClock(String name, Point position, int number) {
+  // The shift clock on the wall: an invisible spot on which the clients draw the time left until
+  // the automatic total stop as a red LED display. The spot is as large as the display, so that
+  // server and clients measure the reach of its interaction from the same centre.
+  static List<Entity> shiftClock(String name, Point position, int number) {
     Entity clock =
         MorphCoProps.buildTexture(
             name, position, ART + "hotspot.png", WorldTimerSystem.displaySize(), null);
-    clock.add(WorldTimerComponent.stopwatch(0));
+    clock.add(new WorldTimerComponent(0, MorphCo.TIME_LIMIT_SECONDS));
     return List.of(clock);
   }
 

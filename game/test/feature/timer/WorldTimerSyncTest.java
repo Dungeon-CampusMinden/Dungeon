@@ -26,4 +26,22 @@ class WorldTimerSyncTest {
         WorldTimerComponent.stopwatch(1_234),
         clientClock.fetch(WorldTimerComponent.class).orElseThrow());
   }
+
+  /** A countdown reaches the client with its start and length. */
+  @Test
+  void countdownReachesTheClientWithItsLength() {
+    WorldTimerSync sync = new WorldTimerSync();
+    Entity serverClock = new Entity("shift-clock");
+    serverClock.add(new WorldTimerComponent(1_234, 3600));
+    Attributes.Builder state = Attributes.builder();
+    sync.write(serverClock, state);
+    Entity clientClock = new Entity("shift-clock");
+    clientClock.add(WorldTimerComponent.stopwatch(0));
+
+    sync.apply(clientClock, state.build());
+
+    assertEquals(
+        new WorldTimerComponent(1_234, 3600),
+        clientClock.fetch(WorldTimerComponent.class).orElseThrow());
+  }
 }

@@ -11,8 +11,9 @@ For centuries, the word factory of Morph & Co. KG has produced every German word
 the machines went haywire: prefixes end up on the wrong words, inflections get mixed up, and
 quality control has stopped the production. When you arrive, the alarm is so loud that the shift
 supervisor can only shout "ZU LAUT. ALARM!" at you. Silence the alarm, find out what is broken,
-repair the affix sorting unit and the inflection line and restart the production before
-communication collapses. Play alone or with a partner.
+repair the affix sorting unit and the inflection line and restart the production. You have one
+hour: then the automatic total stop kicks in and communication collapses. Play alone or with a
+partner.
 
 ## For educators
 
@@ -21,7 +22,7 @@ communication collapses. Play alone or with a partner.
 | Subject | German linguistics (Germanistische Linguistik), morphology |
 | Contents | inflectable word classes, prefixes, suffixes and circumfixes, word formation vs. inflection, free morphemes, morpheme analysis |
 | Players | 1 or 2, alone or in multiplayer |
-| Duration | Planned for 30 to 45 minutes; not yet confirmed in playtests |
+| Duration | 60 minutes limit; after one hour of play the automatic total stop ends the shift |
 
 Players take their security card from the locker, switch off the alarm in the control room and plug
 the cables of the fuse box back in so the door to the corridor has power. The production control
@@ -93,6 +94,14 @@ der Sicherungsbox und die Leitungen des Telefons in `ControlRoom`.
 
 Neue Rätsellogik gehört in den Controller ihres Bereichs; Meilensteine werden nur über
 `MorphCoLevel.complete(...)` abgeschlossen, damit Questlog und Speicherstand mitlaufen.
+
+Das Zeitlimit von `MorphCo.TIME_LIMIT_SECONDS` (eine Stunde) misst der Server auf der aktiven
+Spielzeit (`Game.playClock()`). Die Schichtuhr im Flur trägt den Countdown als
+`WorldTimerComponent`; `WorldTimerSync` der Engine überträgt ihn mit Start und Länge, und
+`ShiftCountdownHud` zeigt ihn auf jedem Client oben links. Ist die Stunde um, beendet
+`MorphCoLevel` den Lauf mit `FAILURE`, löscht den Spielstand und zeigt „Schicht gescheitert“,
+danach Abspann und Umfrage wie beim normalen Ende. Ein Spielstand, dessen Stunde abgelaufen ist,
+wird nicht als Fortsetzung angeboten.
 
 Info-Texte zu Plakaten, Möbeln, Schildern und Fundstücken zeigt `MorphCoProps.note(...)` ohne Titel
 und damit ohne blaue Kopfzeile; Rätsel und Maschinen behalten mit `popup(...)` ihren Titel.

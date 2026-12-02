@@ -4,7 +4,8 @@ Die Wörterfabrik der Morph & Co. KG steht still. Die Spielenden holen ihre Sich
 Spind, schalten den Alarm aus, lesen am Computer die Fehlermeldungen, verkabeln die Sicherungsbox,
 reparieren die Affix-Sortieranlage A-12 und die Flexionsstraße F-04 und starten danach die
 Produktion neu. Der Raum ist für ein bis zwei Personen gedacht (Fach: Germanistische Linguistik,
-Morphologie).
+Morphologie). Für die Reparatur bleibt eine Stunde: Danach greift der automatische Totalstopp, und
+die Schicht ist gescheitert. Die verbleibende Zeit steht oben links und auf der Schichtuhr im Flur.
 
 Dieser Walkthrough beschreibt den kompletten Lösungsweg in der Reihenfolge, in der das Spiel ihn
 freigibt, und danach alle optionalen Teile. F-04 und A-12 können in beliebiger Reihenfolge

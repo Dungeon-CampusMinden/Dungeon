@@ -14,7 +14,7 @@ Den kompletten Lösungsweg mit Screenshots, Bedienung, Hilfesystem und Achieveme
 | Fach | Germanistische Linguistik, Morphologie |
 | Inhalte | flektierbare Wortarten, Affixtypen (Präfix, Suffix, Zirkumfix), Wortbildung vs. Flexion, freie Morpheme, Morphemanalyse |
 | Spieler | 1 bis 2, allein oder im Multiplayer |
-| Dauer | Zielwert 30 bis 45 Minuten, im Playtest zu prüfen |
+| Dauer | Zeitlimit 60 Minuten aktive Spielzeit |
 | Setting | Wörterfabrik der Morph & Co. KG, Kontrollraum und zwei Produktionshallen |
 | Start | `rooms.morphco.MorphCo`, Tracking-Raum `morph-co` |
 | Gradle | `runMorphCo`, `runMorphCoLevelEditor`, `runMorphCoServer`, `runMorphCoAutoplay`, `buildMorphCoJar`, `jpackageImageMorphCo` |
@@ -27,9 +27,14 @@ vertauscht. Die Qualitätskontrolle hat die Produktion gestoppt. Die Spieler sol
 Produktionslinie reparieren und neu starten.
 
 Nach einem Intro (Schwarzblende) brüllt die Schichtleitung gegen den Alarm an. Mehr als
-„ZU LAUT. ALARM!“ ist nicht zu verstehen. Erst muss der Lärm aufhören. Das Ende bleibt offen:
-War es Sabotage, ein Materialfehler oder Zufall? „Das muss bis zum nächsten Abenteuer offen
-bleiben …“
+„ZU LAUT. ALARM!“ ist nicht zu verstehen. Erst muss der Lärm aufhören. Eine Stunde nach dem
+Produktionsstopp greift der automatische Totalstopp, dann bricht die Kommunikation zusammen.
+Ein Countdown oben links und die Schichtuhr im Flur zeigen die verbleibende Zeit; der PC meldet
+„Automatischer Produktionsstopp um 13:37 Uhr - Totalstopp 60 Minuten später“. Läuft die Zeit ab,
+endet die Schicht mit „Schicht gescheitert“, danach folgen Abspann und Umfrage.
+
+Das Ende bleibt offen: War es Sabotage, ein Materialfehler oder Zufall? „Das muss bis zum
+nächsten Abenteuer offen bleiben …“
 
 # 3. Räume
 
@@ -98,8 +103,11 @@ per Drag & Drop oder Klick in Fächer gelegt. Stämme bleiben liegen.
 
 ## Gemeinsame Regeln
 
-- Falsche Eingaben kosten nichts. Die Sortier-UIs zeigen sofort, wie viele Wörter noch falsch
-  liegen; der Server prüft jede Eingabe erneut und trackt sie.
+- Die Schicht dauert höchstens 60 Minuten aktive Spielzeit. Der Server misst sie; ein
+  fortgesetzter Spielstand läuft mit der verbleibenden Zeit weiter. Ein gescheiterter Lauf wird
+  nicht als Fortsetzung angeboten.
+- Falsche Eingaben kosten nichts außer Zeit. Die Sortier-UIs zeigen sofort, wie viele Wörter noch
+  falsch liegen; der Server prüft jede Eingabe erneut und trackt sie.
 - Die Schichtleitung gibt jederzeit einen Hinweis zum ersten offenen Schritt. Ein begonnener
   Zweig (A-12 oder F-04) wird dabei zuerst zu Ende geführt.
 - Die Technik-Hotline am Telefon ist das Hilfesystem des Raums. Sie gibt zum selben Schritt

@@ -8,8 +8,8 @@
     "intro": {
       "page1": "For centuries, the famous word factory of Morph & Co. KG has been producing every single German word. Normally everything runs automatically: morphemes are delivered, word-formation affixes are attached, inflectional endings are mounted at the very end, and compounds are assembled.",
       "page2": "This morning, however, something went wrong: some of the machines have gone haywire and are producing nonsense or have stopped working altogether. Prefixes end up on the wrong words, and inflectional endings get mixed up beyond recognition.",
-      "page3": "Quality control stopped production immediately, but without new words and word forms, communication chaos is just around the corner! If the company wants to deliver its orders on time, the production line has to be repaired as quickly as possible.",
-      "page4": "Help get production running again!"
+      "page3": "Quality control stopped production immediately, but without new words and word forms, communication chaos is just around the corner! And the clock is ticking: one hour after the stop, the automatic total stop kicks in. After that, nothing works anymore and communication collapses for good.",
+      "page4": "You have one hour. Help get production running again!"
     },
     "story": {
       "shift-lead": "Shift supervisor",
@@ -20,7 +20,7 @@
       "arrival-card": "First the noise, then the questions.",
       "hint-card": "\"CARD! LOCKER!\" That's all you can make out. She points to the lockers next to the card reader.",
       "hint-alarm": "\"TOO LOUD! ALARM! CONTROL ROOM!\" That's all you can make out. She points to the door with the card reader.",
-      "hint-pc": "\"Thank you! Finally you can hear yourself think again. Please check the computer in the control room. The production control system knows what is broken.\"",
+      "hint-pc": "\"Thank you! Finally you can hear yourself think again. Please check the computer in the control room. The production control system knows what is broken. And hurry, the total stop is coming!\"",
       "hint-fuse-box": "\"The computer is only running on backup power, and the door to the corridor has none at all. Someone has pulled every cable in the fuse box in the control room. Plug them back in, each into the socket with the same label.\"",
       "hint-repair": "\"F-04 and A-12 are on strike. It doesn't matter in which order you repair them. The door opposite the entrance leads from the control room to the corridor. There are shelves with manuals in the halls. And if you get stuck: you can call the technical hotline from the phone in the control room, extension 42.\"",
       "hint-handbook": "\"I wouldn't touch the inflection machine without the manual. Have a look at the bookshelf in F-04.\"",
@@ -179,7 +179,7 @@
         "phone-nose": "A recorded announcement: \"Welcome to 555-NASE! All our noses are busy right now. Please hold, the next available nose will be right with you.\" Then hold music."
       },
       "corridor": {
-        "clock": "Production has been at a standstill since 1:37 pm, but the clock keeps ticking."
+        "clock": "Production has been at a standstill since 1:37 pm. The clock counts down to the automatic total stop."
       },
       "snack": {
         "machine": "Slot B4: your favorite chocolate bar. You pat your pockets. No money. According to the sticker, the machine only takes bills anyway.",
@@ -525,7 +525,7 @@
       "screensaver-note": "Screensaver active. Click to exit.",
       "header": "MORPH & CO. KG - PRODUCTION CONTROL SYSTEM",
       "error": "CRITICAL SYSTEM ERROR: MULTIPLE FAILURES",
-      "stop": "Automatic production stop at 1:37 pm",
+      "stop": "Automatic production stop at 1:37 pm - total stop 60 minutes later",
       "ok-header": "ALL UNITS READY - RESTART POSSIBLE",
       "tab-status": "[UNIT STATUS]",
       "tab-log": "[ERROR LOG]",
@@ -563,6 +563,14 @@
       "final": "Done! Production at Morph & Co. KG can carry on. But how did the incident actually happen? Was it sabotage? A material defect? An unfortunate series of coincidences? That will have to remain open until the next adventure ...",
       "thanks": "Thanks for playing!"
     },
+    "failure": {
+      "stop": "A long beep sounds through the hall. The display reads: AUTOMATIC TOTAL STOP. One machine after another falls silent.",
+      "final": "Without new words, communication collapses. Nobody understands anybody anymore, and the orders of Morph & Co. KG stay where they are. Maybe the next shift will be luckier ...",
+      "title": "Shift failed"
+    },
+    "hud": {
+      "countdown": "Total stop in $1"
+    },
     "items": {
       "fragment-name": "Circumfix piece $1",
       "fragment-description": "A broken circumfix piece. Its boundary hyphen has broken off.",
@@ -591,9 +599,9 @@
         "fuse-box-done": "Fuse box rewired: the door to the corridor has power again.",
         "repair-a12": "Repair A-12.",
         "repair-f04": "Repair F-04.",
-        "restart": "Restart production: go back to the computer in the control room.",
+        "restart": "Restart production before the total stop: go back to the computer in the control room.",
         "restart-done": "Production restarted. All systems nominal.",
-        "restart-open": "Restart the production - at the computer in the control room, once F-04 and A-12 run again."
+        "restart-open": "Restart the production before the total stop - at the computer in the control room, once F-04 and A-12 run again."
       }
     },
     "f04": {

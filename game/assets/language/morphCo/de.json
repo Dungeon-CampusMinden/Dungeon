@@ -8,8 +8,8 @@
     "intro": {
       "page1": "Die berühmte Wörterfabrik der Firma Morph & Co. KG stellt seit Jahrhunderten alle deutschen Wörter her. Normalerweise läuft alles automatisch: Morpheme werden angeliefert. Wortbildungsaffixe werden angebaut. Flexive werden am Ende montiert. Komposita werden zusammengesetzt.",
       "page2": "Heute Morgen ist jedoch etwas schiefgelaufen: Ein Teil der Maschinen spielt verrückt und produziert Unsinn oder verweigert sogar total den Dienst. Präfixe landen an den falschen Wörtern und Flexive werden bis zur Unkenntlichkeit vertauscht.",
-      "page3": "Die Qualitätskontrolle hat die Produktion sofort gestoppt, aber ohne neue Wörter und Wortformen droht schnell ein Kommunikationschaos! Will die Firma ihre Aufträge noch irgendwie fristgerecht abliefern, muss die Produktionslinie schnellstmöglich repariert werden.",
-      "page4": "Hilf mit, die Produktion wieder zu starten!"
+      "page3": "Die Qualitätskontrolle hat die Produktion sofort gestoppt, aber ohne neue Wörter und Wortformen droht schnell ein Kommunikationschaos! Und die Zeit läuft: Eine Stunde nach dem Stopp greift der automatische Totalstopp. Danach geht nichts mehr und die Kommunikation bricht endgültig zusammen.",
+      "page4": "Du hast eine Stunde. Hilf mit, die Produktion wieder zu starten!"
     },
     "story": {
       "shift-lead": "Schichtleitung",
@@ -20,7 +20,7 @@
       "arrival-card": "Erst der Lärm, dann die Fragen.",
       "hint-card": "\"KARTE! SPIND!\" Mehr verstehst du nicht. Sie zeigt auf die Spinde neben dem Lesegerät.",
       "hint-alarm": "\"ZU LAUT! ALARM! KONTROLLRAUM!\" Mehr verstehst du nicht. Sie zeigt auf die Tür mit dem Lesegerät.",
-      "hint-pc": "\"Danke! Endlich versteht man wieder sein eigenes Wort. Schau bitte auf den Computer im Kontrollraum. Das Produktionsleitsystem weiß, was kaputt ist.\"",
+      "hint-pc": "\"Danke! Endlich versteht man wieder sein eigenes Wort. Schau bitte auf den Computer im Kontrollraum. Das Produktionsleitsystem weiß, was kaputt ist. Und beeil dich, der Totalstopp kommt!\"",
       "hint-fuse-box": "\"Der Computer läuft nur auf Notstrom, und die Tür zum Flur hat gar keinen. Irgendwer hat in der Sicherungsbox im Kontrollraum alle Kabel gezogen. Steck sie wieder ein, jedes in die Buchse mit derselben Beschriftung.\"",
       "hint-repair": "\"F-04 und A-12 streiken. In welcher Reihenfolge du sie reparierst, ist egal. Die Tür gegenüber vom Eingang führt vom Kontrollraum in den Flur. In den Hallen stehen Regale mit Handbüchern. Und wenn du nicht weiterkommst: Am Telefon im Kontrollraum erreichst du die Technik-Hotline, Durchwahl 42.\"",
       "hint-handbook": "\"Ohne Handbuch würde ich die Flexionsmaschine nicht anfassen. Schau mal ins Bücherregal in F-04.\"",
@@ -179,7 +179,7 @@
         "phone-nose": "Eine Bandansage: \"Willkommen bei der 555-NASE! Leider sind alle Nasen im Gespräch. Bitte bleiben Sie dran, die nächste freie Nase ist gleich für Sie da.\" Dann Warteschleifenmusik."
       },
       "corridor": {
-        "clock": "Die Produktion steht seit 13:37 Uhr still, die Uhr läuft trotzdem weiter."
+        "clock": "Die Produktion steht seit 13:37 Uhr still. Die Uhr zählt bis zum automatischen Totalstopp herunter."
       },
       "snack": {
         "machine": "Fach B4: dein Lieblingsschokoriegel. Du klopfst deine Taschen ab. Kein Geld. Laut Aufkleber nimmt der Automat ohnehin nur Scheine.",
@@ -525,7 +525,7 @@
       "screensaver-note": "Bildschirmschoner aktiv. Klicke, um ihn zu beenden.",
       "header": "MORPH & CO. KG - PRODUKTIONSLEITSYSTEM",
       "error": "KRITISCHER SYSTEMFEHLER: MEHRFACHSTÖRUNG",
-      "stop": "Automatischer Produktionsstopp um 13:37 Uhr",
+      "stop": "Automatischer Produktionsstopp um 13:37 Uhr - Totalstopp 60 Minuten später",
       "ok-header": "ALLE ANLAGEN BEREIT - NEUSTART MÖGLICH",
       "tab-status": "[ANLAGENSTATUS]",
       "tab-log": "[FEHLERPROTOKOLL]",
@@ -563,6 +563,14 @@
       "final": "Geschafft! Die Produktion der Morph & Co. KG kann weiterlaufen. Doch wie kam es eigentlich zu dem Vorfall? War es Sabotage? Ein Materialfehler? Unglückliche Zufälle? Das muss bis zum nächsten Abenteuer offen bleiben ...",
       "thanks": "Danke fürs Spielen!"
     },
+    "failure": {
+      "stop": "Ein langer Piepton hallt durch die Halle. Auf der Anzeige steht: AUTOMATISCHER TOTALSTOPP. Eine Maschine nach der anderen verstummt.",
+      "final": "Ohne neue Wörter bricht die Kommunikation zusammen. Niemand versteht mehr irgendwen, und die Aufträge der Morph & Co. KG bleiben liegen. Vielleicht hat die nächste Schicht mehr Glück ...",
+      "title": "Schicht gescheitert"
+    },
+    "hud": {
+      "countdown": "Totalstopp in $1"
+    },
     "items": {
       "fragment-name": "Zirkumfix-Teil $1",
       "fragment-description": "Ein zerbrochenes Zirkumfix-Teil. Die Markierung der Gebundenheit ist abgebrochen.",
@@ -591,9 +599,9 @@
         "fuse-box-done": "Sicherungsbox verkabelt: Die Tür zum Flur hat wieder Strom.",
         "repair-a12": "A-12 reparieren.",
         "repair-f04": "F-04 reparieren.",
-        "restart": "Produktion neu starten: Gehe zurück in den Kontrollraum an den Computer.",
+        "restart": "Produktion vor dem Totalstopp neu starten: Gehe zurück in den Kontrollraum an den Computer.",
         "restart-done": "Produktion neu gestartet. All systems nominal.",
-        "restart-open": "Produktion neu starten - am Computer im Kontrollraum, sobald F-04 und A-12 wieder laufen."
+        "restart-open": "Produktion vor dem Totalstopp neu starten - am Computer im Kontrollraum, sobald F-04 und A-12 wieder laufen."
       }
     },
     "f04": {
