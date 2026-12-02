@@ -6,17 +6,21 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import engine.input.GameInput;
+import engine.input.UiActions;
 import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.CursorUtil;
 import engine.utils.Cursors;
 import engine.utils.logging.DungeonLogger;
 import feature.hud.dialogs.DialogCallbackResolver;
+import feature.hud.dialogs.DialogInput;
 import feature.hud.dialogs.DialogStateReceiver;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -82,7 +86,21 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   private String dialogId;
   private CanvasSync sync;
   private Map<String, CanvasNode> prototypes = Map.of();
+  private Set<String> defaults = Set.of();
   private boolean drawn;
+  // The close shortcut asks the server to close the dialog without passing the canvas. The server
+  // gets the nodes as the player sees them before that, like with every other event.
+  private final EventListener beforeClose =
+      event -> {
+        if (event instanceof DialogInput.UiActionEvent action
+            && action.action().equals(UiActions.CLOSE)
+            && isDescendantOf(event.getTarget())
+            && sync != null
+            && drawn) {
+          sync.sendChanges();
+        }
+        return false;
+      };
 
   private float panX;
   private float panY;
@@ -188,9 +206,18 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
    * adds or brings back takes its instance from here, if there is a free one for its id.
    *
    * @param value callback-bearing prototypes indexed by node id
+   * @param defaultIds the ids of the default nodes the canvas was opened with
    */
-  void prototypes(Map<String, CanvasNode> value) {
+  void prototypes(Map<String, CanvasNode> value, Set<String> defaultIds) {
     this.prototypes = Objects.requireNonNull(value, "prototypes");
+    this.defaults = Set.copyOf(defaultIds);
+  }
+
+  @Override
+  protected void setStage(Stage stage) {
+    if (getStage() != null) getStage().removeCaptureListener(beforeClose);
+    super.setStage(stage);
+    if (stage != null) stage.addCaptureListener(beforeClose);
   }
 
   @Override
@@ -235,6 +262,10 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       CanvasNode owned =
           ownerOf(state.id()).flatMap(owner -> owner.releaseOwnedNode(state.id())).orElse(null);
       CanvasNode prototype = prototypes.get(state.id());
+      // A default the canvas was opened without is gone, however the players left it.
+      if (owned == null && state.origin() == NodeOrigin.DEFAULT && !defaults.contains(state.id())) {
+        return;
+      }
       if (owned != null) {
         owned.applyState(state, prototypes);
         addNode(owned);

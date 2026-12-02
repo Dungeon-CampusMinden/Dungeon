@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * The dialog shell around a {@link CanvasArea}.
@@ -109,7 +110,8 @@ public class CanvasUI extends Group {
         area.addNode(prototype);
       }
     }
-    area.prototypes(prototypesById);
+    area.prototypes(
+        prototypesById, defaults.nodes().stream().map(NodeState::id).collect(Collectors.toSet()));
     area.resetView();
 
     BaseContainerUI container = new BaseContainerUI(null, true, true);

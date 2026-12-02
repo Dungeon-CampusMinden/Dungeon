@@ -58,6 +58,8 @@ public class SocketNode extends CanvasNode {
       NO_SOCKET_CHANGED_CALLBACK = (socket, index, node, added) -> {};
   private static final CanvasSnapshotCodec SNAPSHOT_CODEC = new CanvasSnapshotCodec();
 
+  // More sockets than a canvas shows; a state from another client gets no more either.
+  private static final int MAX_SOCKETS = 64;
   private static final float BOX_WIDTH = 160f;
   private static final float BOX_HEIGHT = 64f;
   private static final float BOX_SPACING = 12f;
@@ -86,12 +88,12 @@ public class SocketNode extends CanvasNode {
    *
    * @param id unique node id within a canvas
    * @param content the rich-label content displayed by this node
-   * @param socketCount the number of sockets; must not be negative
+   * @param socketCount the number of sockets; between 0 and 64
    */
   public SocketNode(String id, String content, int socketCount) {
     super(id, preferredWidth(socketCount), BOX_HEIGHT + GROUP_LINE_TOP);
-    if (socketCount < 0) {
-      throw new IllegalArgumentException("socketCount must not be negative");
+    if (socketCount < 0 || socketCount > MAX_SOCKETS) {
+      throw new IllegalArgumentException("socketCount must be between 0 and " + MAX_SOCKETS);
     }
     this.content = content == null ? id : content;
     this.socketCount = socketCount;
@@ -506,7 +508,8 @@ public class SocketNode extends CanvasNode {
     }
     CanvasArea area = canvas();
     SocketEntry[] previous = sockets;
-    socketCount = Math.max(0, state.intProp(PROP_SOCKET_COUNT, socketCount));
+    // The count may come from another client.
+    socketCount = Math.clamp(state.intProp(PROP_SOCKET_COUNT, socketCount), 0, MAX_SOCKETS);
     placeSelfBefore =
         Math.max(0, Math.min(state.intProp(PROP_PLACE_SELF_BEFORE, placeSelfBefore), socketCount));
     SocketEntry[] next = new SocketEntry[socketCount];

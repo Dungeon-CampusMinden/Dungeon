@@ -27,7 +27,8 @@ import java.util.function.Consumer;
  * per kind of change. The server confirms the number. Until then the canvas keeps its own state of
  * the nodes in that edit and skips what the server sends for them: that is older than the edit, and
  * the server answers in order. So two players who change the same node end with the state of the
- * edit the server took last.
+ * edit the server took last. A node that does not take a state from the server, like one the player
+ * holds, is sent again as it is.
  *
  * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
  */
@@ -166,10 +167,11 @@ public final class CanvasSync {
       else area.applyRemote(state, geometry);
     }
     built.forEach(state -> area.applyRemote(state, false));
+    // A node that keeps its own state, like one the player holds, differs from what the server has
+    // now: the next look sends it, so all players end with the same node.
     for (NodeState state : states) {
-      known.put(
-          state.id(),
-          area.nodeById(state.id()).map(this::stateOf).orElse(NodeState.deletion(state.id())));
+      boolean there = area.nodeById(state.id()).isPresent();
+      known.put(state.id(), there ? shared(state) : NodeState.deletion(state.id()));
       settling.add(state.id());
     }
     if (full) {
@@ -195,9 +197,12 @@ public final class CanvasSync {
     return now.withSize(before.width(), before.height()).equals(before);
   }
 
-  // The state of a node as it is shared.
   private NodeState stateOf(CanvasNode node) {
-    NodeState state = node.toState();
+    return shared(node.toState());
+  }
+
+  // The part of a state the canvas shares.
+  private NodeState shared(NodeState state) {
     return geometry ? state : state.withPosition(0, 0).withSize(0, 0).withZ(0).withSticky(false);
   }
 }

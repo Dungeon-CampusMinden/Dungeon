@@ -9,6 +9,7 @@ import feature.canvas.nodes.LabelNode;
 import feature.canvas.nodes.SocketNode;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 /** Tests for {@link CanvasSync}: two canvases of one puzzle, the test plays the server. */
@@ -117,6 +118,32 @@ public class CanvasSyncTest {
     sync.receive(change, false);
 
     assertEquals(Color.RED, area.nodeById("made").orElseThrow().color());
+  }
+
+  /**
+   * A node that keeps its own state when the server sends another one, like a piece the player
+   * holds, goes out again: the server never keeps a state that a canvas does not show.
+   */
+  @Test
+  public void nodeThatKeepsItsStateIsSentAgain() {
+    CanvasArea area = new CanvasArea("canvas", 100, 100, sharedProps());
+    List<CanvasEdit> sent = new ArrayList<>();
+    CanvasSync sync = new CanvasSync(area, sent::add);
+    area.addNode(
+        new CanvasNode("held") {
+          @Override
+          protected void writeProps(NodeState.Props props) {
+            props.put("place", "hand");
+          }
+        });
+    sync.sendChanges();
+
+    NodeState tossed =
+        area.nodeById("held").orElseThrow().toState().withProps(Map.of("place", "floor"));
+    sync.receive(Attributes.builder().put(CanvasSync.key("held"), tossed).build(), false);
+    sync.sendChanges();
+
+    assertEquals("hand", sent.getLast().nodes().getFirst().prop("place", ""));
   }
 
   /**
