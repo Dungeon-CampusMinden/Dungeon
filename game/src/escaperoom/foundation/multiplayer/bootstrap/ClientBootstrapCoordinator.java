@@ -12,8 +12,8 @@ import java.util.function.Consumer;
 /**
  * Buffers ordinary initial entity spawns until one room-identity marker arrives.
  *
- * <p>All non-marker spawn events retain their ordinary order across batch boundaries. The normal
- * Dungeon initial-world completion and readiness handlers remain untouched.
+ * <p>All spawn events, the marker included, retain their ordinary order across batch boundaries.
+ * The normal Dungeon initial-world completion and readiness handlers remain untouched.
  */
 public final class ClientBootstrapCoordinator {
   private final MessageDispatcher dispatcher;
@@ -82,7 +82,7 @@ public final class ClientBootstrapCoordinator {
       } else if (events.stream().anyMatch(BootstrapMarker::isMarker)) {
         throw new IllegalArgumentException("duplicate Foundation bootstrap marker");
       } else {
-        redispatch(session, events);
+        events.forEach(event -> dispatcher.dispatch(session, event));
       }
     } catch (RuntimeException exception) {
       fail(boundedMessage(exception));
@@ -102,7 +102,8 @@ public final class ClientBootstrapCoordinator {
     List<BufferedSpawn> pendingSpawns = List.copyOf(bufferedSpawns);
     bufferedSpawns.clear();
     pendingSpawns.forEach(spawn -> dispatcher.dispatch(spawn.session(), spawn.event()));
-    redispatch(session, currentEvents);
+    // The host replicates the marker entity, so the client builds it like any other.
+    currentEvents.forEach(event -> dispatcher.dispatch(session, event));
   }
 
   private static String marker(final List<EntitySpawnEvent> events) {
@@ -117,12 +118,6 @@ public final class ClientBootstrapCoordinator {
       roomInputSha256 = BootstrapMarker.decode(event);
     }
     return roomInputSha256;
-  }
-
-  private void redispatch(final Session session, final List<EntitySpawnEvent> events) {
-    events.stream()
-        .filter(event -> !BootstrapMarker.isMarker(event))
-        .forEach(event -> dispatcher.dispatch(session, event));
   }
 
   private void fail(final String reason) {

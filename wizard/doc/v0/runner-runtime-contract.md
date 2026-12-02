@@ -146,10 +146,13 @@ bindet der Client ausschließlich die lokal validierten Custom-Assets.
 Gebündelte Assetpfade übernimmt die Präsentation unverändert und lädt sie über
 den normalen Dungeon-Assetloader.
 
-Der Identitätsmarker wird genau einmal im initialen Entity-Stream übertragen.
-Der Client puffert gewöhnliche initiale Spawns bis zur erfolgreichen Prüfung
-und Assetbindung und gibt sie danach in ursprünglicher Reihenfolge frei. Bei
-einem Reconnect muss dieselbe Projektidentität verwendet werden. Der Server
+Der Identitätsmarker ist eine Datenentität des Hosts, die ein eigener
+Entity-State-Sync repliziert; ihr Spawn-Ereignis kommt genau einmal im initialen
+Entity-Stream, danach steht sie wie jede replizierte Entität in den Snapshots.
+Der Client puffert die initialen Spawns bis zur erfolgreichen Prüfung und
+Assetbindung und gibt sie danach, den Marker eingeschlossen, in ursprünglicher
+Reihenfolge frei. Bei einem Reconnect muss dieselbe Projektidentität verwendet
+werden. Der Server
 sendet die `trackingRoomId` erneut, und der Client ermittelt
 `roomPlayedBefore` erneut aus seiner lokalen Historie. Beide Tracking-Felder
 beziehen sich auf einen Raum, nicht auf eine sitzungsübergreifende

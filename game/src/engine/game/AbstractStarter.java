@@ -7,8 +7,6 @@ import engine.network.EntityStateSync;
 import engine.network.EntityStateSyncs;
 import engine.network.codec.CustomValueCodecRegistry;
 import engine.network.codec.codecs.TransitionSpeedCodec;
-import engine.network.config.EntitySpawnStrategy;
-import engine.network.config.NetworkConfig;
 import engine.utils.IVoidFunction;
 import engine.utils.Tuple;
 import feature.canvas.CanvasLayoutCodec;
@@ -21,11 +19,11 @@ import java.util.Objects;
 /**
  * Base configuration shared by the multiplayer {@link ClientStarter} and {@link ServerStarter}.
  *
- * <p>It captures the pre-run configuration that is identical for client and server (levels, config
- * file, audio, frame rate, entity spawn strategy, entity state syncs, registration and setup
- * callbacks) and applies it in {@link #applyShared()}, which also registers the custom value codecs
- * of the engine's features. Concrete subclasses add their role-specific configuration in {@link
- * #apply()} (which the {@link MainMenu} invokes before {@link Game#run()}).
+ * <p>It captures the pre-run configuration that is identical for client and server (levels, audio,
+ * entity state syncs, registration and setup callbacks) and applies it in {@link #applyShared()},
+ * which also registers the custom value codecs of the engine's features. Concrete subclasses add
+ * their role-specific configuration in {@link #apply()} (which the {@link MainMenu} invokes before
+ * {@link Game#run()}).
  *
  * <p>Instances are immutable and created through the role-specific builders, which extend the
  * self-referential {@link Builder} so all shared options are defined exactly once.
@@ -39,7 +37,6 @@ public abstract class AbstractStarter {
   private final IVoidFunction onConfigure;
   private final IVoidFunction onSetup;
   private final boolean disableAudio;
-  private final EntitySpawnStrategy entitySpawnStrategy;
   private final List<EntityStateSync> stateSyncs;
 
   /**
@@ -53,7 +50,6 @@ public abstract class AbstractStarter {
     this.onConfigure = builder.onConfigure;
     this.onSetup = builder.onSetup;
     this.disableAudio = builder.disableAudio;
-    this.entitySpawnStrategy = builder.entitySpawnStrategy;
     this.stateSyncs = List.copyOf(builder.stateSyncs);
   }
 
@@ -78,9 +74,6 @@ public abstract class AbstractStarter {
     onConfigure.execute();
     levels.forEach(DungeonLoader::addLevel);
     Game.disableAudio(disableAudio);
-    if (entitySpawnStrategy != null) {
-      NetworkConfig.ENTITY_SPAWN_STRATEGY = entitySpawnStrategy;
-    }
     EntityStateSyncs.use(stateSyncs);
     Game.userOnSetup(onSetup);
   }
@@ -105,7 +98,6 @@ public abstract class AbstractStarter {
     private int port = PreRunConfiguration.networkPort();
     private IVoidFunction onConfigure = () -> {};
     private boolean disableAudio = false;
-    private EntitySpawnStrategy entitySpawnStrategy;
     private List<EntityStateSync> stateSyncs = List.of();
 
     /**
@@ -123,15 +115,14 @@ public abstract class AbstractStarter {
     protected abstract T self();
 
     /**
-     * Copies the configuration that is identical for all roles of one project (config file, entity
-     * spawn strategy and entity state syncs) from an already created starter.
+     * Copies the configuration that is identical for all roles of one project, its entity state
+     * syncs, from an already created starter.
      *
      * @param starter the starter to inherit the shared configuration from
      * @return this builder
      */
     final T inheritSharedFrom(AbstractStarter starter) {
       Objects.requireNonNull(starter, "starter");
-      this.entitySpawnStrategy = starter.entitySpawnStrategy;
       this.stateSyncs = starter.stateSyncs;
       return self();
     }
@@ -181,17 +172,6 @@ public abstract class AbstractStarter {
      */
     public T disableAudio(boolean disableAudio) {
       this.disableAudio = disableAudio;
-      return self();
-    }
-
-    /**
-     * Sets the {@link EntitySpawnStrategy} used by {@link NetworkConfig}.
-     *
-     * @param entitySpawnStrategy the entity spawn strategy
-     * @return this builder
-     */
-    public T entitySpawnStrategy(EntitySpawnStrategy entitySpawnStrategy) {
-      this.entitySpawnStrategy = Objects.requireNonNull(entitySpawnStrategy, "entitySpawnStrategy");
       return self();
     }
 

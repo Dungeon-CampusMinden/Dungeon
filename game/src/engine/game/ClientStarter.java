@@ -21,8 +21,8 @@ public final class ClientStarter extends AbstractStarter {
   }
 
   /**
-   * Creates a client starter builder that inherits the project-wide configuration (config file,
-   * entity spawn strategy and entity state syncs) from the already created {@link ServerStarter}.
+   * Creates a client starter builder that inherits the project-wide configuration, its entity state
+   * syncs, from the already created {@link ServerStarter}.
    *
    * <p>This is the preferred way to create the client of a project: the server is configured first
    * and the client only adds what actually differs (client levels, localization, settings, ...).

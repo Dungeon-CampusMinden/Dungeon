@@ -8,7 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Entity;
 import engine.Game;
+import engine.components.PositionComponent;
 import engine.level.utils.Coordinate;
+import engine.network.DefaultSnapshotTranslator;
 import engine.network.MessageDispatcher;
 import engine.network.NetworkTelemetry;
 import engine.network.SnapshotTranslator;
@@ -18,6 +20,7 @@ import engine.network.messages.s2c.DialogCloseMessage;
 import engine.network.messages.s2c.DialogShowMessage;
 import engine.network.messages.s2c.DoorTileState;
 import engine.network.messages.s2c.EntityDelta;
+import engine.network.messages.s2c.EntitySpawnEvent;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.LevelState;
 import engine.network.messages.s2c.SnapshotMessage;
@@ -228,6 +231,36 @@ public class GameLoopNetworkReconciliationTest {
 
     assertEquals(11, state.latestAppliedSnapshotTick());
     assertTrue(Game.findEntityById(spawnedLater.id()).isPresent());
+  }
+
+  /** A spawn that arrives after a snapshot naming the entity takes its state from that snapshot. */
+  @Test
+  public void spawnTakesTheStateOfTheLastAppliedSnapshot() throws Exception {
+    MockNetworkHandler.useLocalNetworkHandler();
+    Game.network().snapshotTranslator(new DefaultSnapshotTranslator());
+    setupGameLoopMessageHandlers();
+    Session session = testSession();
+    Point snapshotPosition = new Point(5, 6);
+    Game.network()
+        .messageDispatcher()
+        .dispatch(
+            session,
+            new SnapshotMessage(
+                10,
+                List.of(EntityState.builder().entityId(7).position(snapshotPosition).build()),
+                new LevelState(Set.of())));
+
+    Game.network()
+        .messageDispatcher()
+        .dispatch(
+            session,
+            EntitySpawnEvent.builder()
+                .entityId(7)
+                .positionComponent(new PositionComponent(new Point(1, 1)))
+                .build());
+
+    Entity spawned = Game.findEntityById(7).orElseThrow();
+    assertEquals(snapshotPosition, spawned.fetch(PositionComponent.class).orElseThrow().position());
   }
 
   /** Verifies client snapshot handlers update telemetry for accepted and stale snapshots. */

@@ -15,6 +15,7 @@ import engine.Entity;
 import engine.Game;
 import engine.components.PlayerComponent;
 import engine.game.PreRunConfiguration;
+import engine.network.EntityStateSyncs;
 import engine.network.FullSnapshotSendReason;
 import engine.network.MessageDispatcher;
 import engine.network.NetworkTelemetry;
@@ -1156,14 +1157,12 @@ public final class ServerTransport {
       return;
     }
     Entity entity = optEntity.get();
-    buildSpawnEvent(entity)
-        .ifPresentOrElse(
-            event -> session.sendMessage(event, true),
-            () ->
-                LOGGER.warn(
-                    "Entity id='{}' not eligible for spawn (entity was: '{}')",
-                    entityId,
-                    entity.name()));
+    if (!EntityStateSyncs.replicates(entity)) {
+      LOGGER.warn(
+          "Entity id='{}' not eligible for spawn (entity was: '{}')", entityId, entity.name());
+      return;
+    }
+    session.sendMessage(EntityStateSyncs.spawnEvent(entity), true);
   }
 
   private void onInitialWorldReady(Session session, InitialWorldReady msg) {
@@ -1334,7 +1333,10 @@ public final class ServerTransport {
 
   private void sendInitialEntitySpawns(Session session, int clientId) {
     List<EntitySpawnEvent> spawnEvents =
-        Game.levelEntities().flatMap(entity -> buildSpawnEvent(entity).stream()).toList();
+        Game.levelEntities()
+            .filter(EntityStateSyncs::replicates)
+            .map(EntityStateSyncs::spawnEvent)
+            .toList();
     if (spawnEvents.isEmpty()) {
       LOGGER.info("No initial entity spawns to send to clientId={}", clientId);
       return;
@@ -1405,12 +1407,6 @@ public final class ServerTransport {
 
   CharacterClass selectedCharacterClass(ConnectRequest request) {
     return request.characterClass().orElseGet(this::nextFallbackCharacterClass);
-  }
-
-  private Optional<EntitySpawnEvent> buildSpawnEvent(Entity entity) {
-    return Objects.requireNonNull(
-        NetworkConfig.ENTITY_SPAWN_STRATEGY.buildSpawnEvent(entity),
-        "EntitySpawnStrategy.buildSpawnEvent(...) must not return null.");
   }
 
   CharacterClass nextFallbackCharacterClass() {

@@ -620,6 +620,25 @@ public final class GameLoop extends ScreenAdapter {
     EntityStateSyncs.apply(entity, event.attributes());
     Game.add(entity);
     trackNetworkEntity(ctx, entity.id());
+    applyLastSnapshotState(ctx, entity);
+  }
+
+  // A snapshot applied before the spawn arrived may already name the entity; the next deltas
+  // apply only what differs from that snapshot, so the entity takes its state from there.
+  private static void applyLastSnapshotState(Session ctx, Entity entity) {
+    Optional<SnapshotMessage> applied =
+        clientState(ctx).flatMap(ClientState::latestAppliedSnapshot);
+    if (applied.isEmpty()) return;
+    SnapshotMessage snapshot = applied.orElseThrow();
+    snapshot.entities().stream()
+        .filter(state -> state.entityId() == entity.id())
+        .findFirst()
+        .map(state ->
+            new SnapshotMessage(snapshot.serverTick(), List.of(state), new LevelState(Set.of())))
+        .ifPresent(entityState ->
+            Game.network()
+                .snapshotTranslator()
+                .applySnapshot(entityState, Game.network().messageDispatcher()));
   }
 
   private static Optional<ClientState> clientState(Session ctx) {
