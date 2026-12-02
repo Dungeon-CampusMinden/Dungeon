@@ -1387,10 +1387,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
             select(released);
             bringToFront(released);
           }
-          // The first move holds the nodes, see CanvasSync.
-          if (!dragApplied && sync != null) {
-            sync.hold(draggedGroup.stream().map(CanvasNode::id).toList());
-          }
+          boolean first = !dragApplied;
           Vector2 current = areaToWorld(x, y);
           float worldDx = current.x - lastPointerWorld.x;
           float worldDy = current.y - lastPointerWorld.y;
@@ -1405,6 +1402,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
           lastPointerWorld.set(current);
           lastPointerArea.set(x, y);
           updateDragTargets(x, y);
+          // The first move holds the nodes, see CanvasSync. The edit carries them where the move
+          // put them, so the cursor that goes along stays on them.
+          if (first && sync != null) sync.hold(draggedGroup.stream().map(CanvasNode::id).toList());
         }
         case RUBBER_BAND -> {
           rubberEnd.set(areaToWorld(x, y));
