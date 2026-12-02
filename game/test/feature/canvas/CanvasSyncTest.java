@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 /** Tests for {@link CanvasSync}: two canvases of one puzzle, the test plays the server. */
@@ -352,6 +353,29 @@ public class CanvasSyncTest {
     area.dialog(DialogContext.builder().type(() -> "test.ownCanvas").build());
 
     assertFalse(area.shared());
+  }
+
+  /**
+   * The server takes an edit only for a canvas that shares, keeps the nodes of a canvas that shares
+   * props, and takes no more nodes than a canvas has.
+   */
+  @Test
+  public void serverTakesOnlyWhatTheCanvasOfTheDialogCanHave() {
+    DialogContext props = DialogContext.builder().type(DialogType.DefaultTypes.SORTING).build();
+    CanvasEdit move = new CanvasEdit(1, List.of(new CanvasNode("node").toState()), List.of());
+    List<NodeState> tooMany =
+        IntStream.rangeClosed(0, CanvasSync.MAX_NODES)
+            .mapToObj(i -> new CanvasNode("node" + i).toState())
+            .toList();
+
+    assertTrue(CanvasSync.accepts(props, "1/dialog", move));
+    assertFalse(
+        CanvasSync.accepts(
+            DialogContext.builder().type(() -> "test.ownCanvas").build(), "1/dialog", move));
+    assertFalse(
+        CanvasSync.accepts(
+            props, "1/dialog", new CanvasEdit(1, List.of(NodeState.deletion("node")), List.of())));
+    assertFalse(CanvasSync.accepts(props, "1/dialog", new CanvasEdit(1, tooMany, List.of())));
   }
 
   // Both canvases take the nodes they start with as what the server has.

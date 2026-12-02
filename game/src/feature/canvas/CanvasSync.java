@@ -12,6 +12,7 @@ import feature.hud.dialogs.DialogType;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 /**
@@ -63,9 +65,13 @@ public final class CanvasSync {
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasSync.class);
   // What the server keeps of one canvas at most: a client that sends more is not playing it.
-  private static final int MAX_NODES = 1024;
+  static final int MAX_NODES = 1024;
   // The full state goes to a player in one message, which must stay below its size limit.
   private static final int MAX_BYTES = 512 * 1024;
+  // Server: the size of a stored node on the wire, so that a check does not encode every node of
+  // the canvas again. An entry goes with the last state equal to its node.
+  private static final Map<NodeState, Integer> SIZES =
+      Collections.synchronizedMap(new WeakHashMap<>());
 
   // Changes of a node that is being dragged go out this often.
   private static final float INTERVAL = 1 / 15f;
@@ -145,7 +151,7 @@ public final class CanvasSync {
   private static void store(
       UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasEdit edit)) return;
-    if (!accepts(dialog, holder(editor), edit)) {
+    if (!accepts(dialog.dialogContext(), holder(editor), edit)) {
       LOGGER.warn(
           "Dropped a canvas edit of client {} that its dialog cannot take", editor.clientId());
       DialogTracker.instance()
@@ -242,15 +248,15 @@ public final class CanvasSync {
   // every node takes its state, a canvas that shares props keeps its nodes, all players together
   // hold no more than there are and the puzzle stays within what a canvas has, in nodes and in
   // bytes: its nodes with their keys and who holds what, all of which go out in one message.
-  private static boolean accepts(UIComponent dialog, String holder, CanvasEdit edit) {
-    CanvasSharing sharing = sharing(dialog.dialogContext());
+  static boolean accepts(DialogContext context, String holder, CanvasEdit edit) {
+    CanvasSharing sharing = sharing(context);
     if (sharing == CanvasSharing.NONE) return false;
     for (NodeState node : edit.nodes()) {
       if (!CanvasNodeType.valid(node)) return false;
       if (node.deleted() && sharing == CanvasSharing.PROPS) return false;
     }
     if (!edit.held().stream().allMatch(CanvasNodeType::name)) return false;
-    Optional<DialogState> state = DialogState.find(DialogState.keyOf(dialog.dialogContext()));
+    Optional<DialogState> state = DialogState.find(DialogState.keyOf(context));
     // Per held node its holder, with the nodes the player holds after the edit.
     Map<String, String> holders = state.map(CanvasSync::holders).orElseGet(LinkedHashMap::new);
     holders.values().removeIf(holder::equals);
@@ -282,7 +288,8 @@ public final class CanvasSync {
   }
 
   private static int size(NodeState state) {
-    return CanvasSnapshotCodec.toProto(state).getSerializedSize();
+    return SIZES.computeIfAbsent(
+        state, node -> CanvasSnapshotCodec.toProto(node).getSerializedSize());
   }
 
   static Attributes.Key<NodeState> key(String nodeId) {
