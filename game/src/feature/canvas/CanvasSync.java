@@ -4,6 +4,7 @@ import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.network.server.DialogTracker;
 import engine.network.server.DialogTracker.Viewer;
+import engine.utils.logging.DungeonLogger;
 import feature.components.UIComponent;
 import feature.hud.dialogs.DialogState;
 import java.util.ArrayList;
@@ -38,6 +39,11 @@ public final class CanvasSync {
 
   /** Callback key under which a canvas sends a {@link CanvasEdit} to the server. */
   public static final String EDIT = "canvasEdit";
+
+  private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasSync.class);
+  // What the server keeps of one canvas at most: a client that sends more is not playing it.
+  private static final int MAX_ID_LENGTH = 128;
+  private static final int MAX_NODES = 1024;
 
   // Changes of a node that is being dragged go out this often.
   private static final float INTERVAL = 1 / 15f;
@@ -82,11 +88,26 @@ public final class CanvasSync {
   private static void store(
       UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasEdit edit)) return;
-    Attributes.Builder change = Attributes.builder();
-    edit.nodes().forEach(node -> change.put(key(node.id()), node));
-    DialogState.of(dialog).put(change.build(), editor);
+    if (fits(dialog, edit)) {
+      Attributes.Builder change = Attributes.builder();
+      edit.nodes().forEach(node -> change.put(key(node.id()), node));
+      DialogState.of(dialog).put(change.build(), editor);
+    } else {
+      LOGGER.warn("Dropped a canvas edit of client {} that exceeds the limits", editor.clientId());
+    }
     DialogTracker.instance()
         .sendState(editor, Attributes.builder().put(CONFIRMED, edit.number()).build(), false);
+  }
+
+  // Server: whether the state of the puzzle stays within what a canvas can have with the edit.
+  private static boolean fits(UIComponent dialog, CanvasEdit edit) {
+    if (edit.nodes().stream().anyMatch(node -> node.id().length() > MAX_ID_LENGTH)) return false;
+    Set<String> names = new HashSet<>();
+    DialogState.find(DialogState.keyOf(dialog.dialogContext()))
+        .ifPresent(state -> names.addAll(state.values().names()));
+    names.removeIf(name -> !name.startsWith(NODE));
+    edit.nodes().forEach(node -> names.add(NODE + node.id()));
+    return names.size() <= MAX_NODES;
   }
 
   static Attributes.Key<NodeState> key(String nodeId) {
