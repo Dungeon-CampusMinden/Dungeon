@@ -514,11 +514,16 @@ abstract class HeapUI extends MorphCoConsoleUI {
     }
 
     // Another player moved the piece: it flies off if they tossed it, otherwise it slides along.
-    // While this player drags it, the drag counts; the canvas sends it after this.
+    // While this player drags it, the drag counts for where it is; the canvas sends it after this.
     @Override
     protected void readProps(NodeState state) {
-      if (dragging) return;
       int newTosses = state.intProp(PROP_TOSSES, tosses);
+      if (dragging) {
+        // A toss of another player still took the piece out of the heap.
+        tosses = Math.max(tosses, newTosses);
+        if (tosses > 0) gone = true;
+        return;
+      }
       boolean tossed = newTosses > tosses;
       restX = state.floatProp(PROP_X, restX);
       restY = state.floatProp(PROP_Y, restY);
