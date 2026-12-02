@@ -2,7 +2,6 @@ package rooms.morphco.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Game;
-import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
@@ -36,8 +35,7 @@ final class ShaftUI extends MorphCoConsoleUI {
         context,
         MorphCoText.text("ui.affixes.shafts-title"),
         MorphCoText.text("ui.affixes.shafts-instruction"),
-        MorphCoText.text("ui.affixes.shafts-help"),
-        CanvasSharing.PROPS);
+        MorphCoText.text("ui.affixes.shafts-help"));
     housing.z(-1);
     for (AffixPuzzle.FreedAffix affix : AffixPuzzle.affixes()) {
       slots.add(board.addItem(affix.id(), affix.label(), 21));

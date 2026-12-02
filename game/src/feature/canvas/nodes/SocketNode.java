@@ -119,7 +119,7 @@ public class SocketNode extends CanvasNode {
 
   /** Registers this node type with the {@link CanvasNodeType} registry. */
   public static void registerType() {
-    CanvasNodeType.register(TYPE, SocketNode::new);
+    CanvasNodeType.register(TYPE, SocketNode::new, SocketNode::takes);
   }
 
   /**
@@ -510,8 +510,7 @@ public class SocketNode extends CanvasNode {
     }
     CanvasArea area = canvas();
     SocketEntry[] previous = sockets;
-    // The count may come from another client.
-    socketCount = Math.clamp(state.intProp(PROP_SOCKET_COUNT, socketCount), 0, MAX_SOCKETS);
+    socketCount = state.intProp(PROP_SOCKET_COUNT, socketCount);
     placeSelfBefore =
         Math.max(0, Math.min(state.intProp(PROP_PLACE_SELF_BEFORE, placeSelfBefore), socketCount));
     SocketEntry[] next = new SocketEntry[socketCount];
@@ -571,8 +570,7 @@ public class SocketNode extends CanvasNode {
   @Override
   protected Set<String> ownedIds(NodeState state) {
     Set<String> ids = new HashSet<>();
-    int count = Math.clamp(state.intProp(PROP_SOCKET_COUNT, socketCount), 0, MAX_SOCKETS);
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < state.intProp(PROP_SOCKET_COUNT, socketCount); i++) {
       String encoded = state.prop(PROP_SOCKET_PREFIX + i, null);
       if (encoded == null) continue;
       try {
@@ -585,6 +583,26 @@ public class SocketNode extends CanvasNode {
       }
     }
     return ids;
+  }
+
+  // A state from a client: as many sockets as a socket node can have, and in each one node that can
+  // take its state.
+  private static boolean takes(NodeState state) {
+    int count = state.intProp(PROP_SOCKET_COUNT, 0);
+    if (count < 0 || count > MAX_SOCKETS) return false;
+    for (int i = 0; i < count; i++) {
+      String encoded = state.prop(PROP_SOCKET_PREFIX + i, null);
+      if (encoded == null) continue;
+      try {
+        CanvasSnapshot snapshot = SNAPSHOT_CODEC.decode(Base64.getDecoder().decode(encoded));
+        if (snapshot.size() != 1 || !CanvasNodeType.valid(snapshot.nodes().getFirst())) {
+          return false;
+        }
+      } catch (IllegalArgumentException | IllegalStateException exception) {
+        return false;
+      }
+    }
+    return true;
   }
 
   private static CanvasNode socketed(SocketEntry[] entries, String nodeId) {

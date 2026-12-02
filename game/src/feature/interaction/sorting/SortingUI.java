@@ -27,7 +27,7 @@ import engine.utils.Scene2dElementFactory;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
-import feature.canvas.CanvasSharing;
+import feature.canvas.CanvasSync;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogStateReceiver;
@@ -77,7 +77,7 @@ public final class SortingUI extends Table implements DialogStateReceiver {
             MAX_WIDTH,
             BIN_HEIGHT,
             new CanvasOptions()
-                .sharing(CanvasSharing.PROPS)
+                .sharing(CanvasSync.sharing(context))
                 .backgroundColor(PANEL)
                 .grid(24, false)
                 .selectionEnabled(false)

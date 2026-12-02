@@ -91,7 +91,7 @@ public class ImageNode extends CanvasNode {
 
   /** Registers this node type with the {@link CanvasNodeType} registry. */
   public static void registerType() {
-    CanvasNodeType.register(TYPE, ImageNode::new);
+    CanvasNodeType.register(TYPE, ImageNode::new, ImageNode::takes);
   }
 
   /**
@@ -301,6 +301,17 @@ public class ImageNode extends CanvasNode {
 
     discoverImageDimensions();
     updateNodeSize();
+  }
+
+  // A state from a client names an image among the assets of the game, no file elsewhere.
+  private static boolean takes(NodeState state) {
+    String path = state.prop(PROP_PATH, state.prop("imagePath", null));
+    return path != null
+        && !path.isBlank()
+        && !path.startsWith("/")
+        && !path.contains("..")
+        && !path.contains(":")
+        && !path.contains("\\");
   }
 
   private static String pathFrom(NodeState state) {

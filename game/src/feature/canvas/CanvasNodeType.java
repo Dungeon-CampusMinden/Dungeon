@@ -10,6 +10,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 /**
  * Registry that maps a stable node type id to a factory able to rebuild a {@link CanvasNode} from a
@@ -33,6 +34,13 @@ public final class CanvasNodeType {
 
   private static final Map<String, Function<NodeState, CanvasNode>> FACTORIES =
       new ConcurrentHashMap<>();
+  private static final Map<String, Predicate<NodeState>> CHECKS = new ConcurrentHashMap<>();
+
+  // What a node state from a client holds at most.
+  private static final int MAX_NAME_LENGTH = 128;
+  private static final int MAX_PROPS = 64;
+  private static final int MAX_PROP_LENGTH = 8192;
+  private static final float MAX_COORDINATE = 100_000f;
 
   static {
     register(CanvasNode.TYPE_ID, state -> new CanvasNode(state.id()));
@@ -65,6 +73,57 @@ public final class CanvasNodeType {
     if (existing != null && existing != factory) {
       throw new IllegalStateException("Duplicate CanvasNodeType registration for '" + typeId + "'");
     }
+  }
+
+  /**
+   * Registers a node type whose states a client may send only within further rules, see {@link
+   * #valid(NodeState)}.
+   *
+   * @param typeId the stable type identifier; must not be null or blank
+   * @param factory creates a node from a state; must not be null
+   * @param check whether a node of the type can take a state a client sent, beyond the rules for
+   *     every node
+   * @throws IllegalStateException if a different factory is already registered for the type id
+   */
+  public static void register(
+      String typeId, Function<NodeState, CanvasNode> factory, Predicate<NodeState> check) {
+    register(typeId, factory);
+    CHECKS.put(typeId, Objects.requireNonNull(check, "check"));
+  }
+
+  /**
+   * Checks a node state a client sent for a shared canvas. The server keeps only states that every
+   * player's canvas can take: names and props of bounded length, finite coordinates within the
+   * canvas range, and what the rules of the node type demand.
+   *
+   * @param state the state from the client
+   * @return true if the state may go to the other players
+   */
+  public static boolean valid(NodeState state) {
+    if (!name(state.id())) return false;
+    if (state.deleted()) return true;
+    if (!name(state.typeId())) return false;
+    if (!coordinate(state.x()) || !coordinate(state.y())) return false;
+    if (!size(state.width()) || !size(state.height())) return false;
+    if (state.props().size() > MAX_PROPS) return false;
+    for (Map.Entry<String, String> prop : state.props().entrySet()) {
+      if (!name(prop.getKey()) || prop.getValue() == null) return false;
+      if (prop.getValue().length() > MAX_PROP_LENGTH) return false;
+    }
+    return CHECKS.getOrDefault(state.typeId(), any -> true).test(state);
+  }
+
+  // Whether a node id or a prop name is one a canvas can have; the server also checks held ids.
+  static boolean name(String value) {
+    return value != null && !value.isBlank() && value.length() <= MAX_NAME_LENGTH;
+  }
+
+  private static boolean coordinate(float value) {
+    return Float.isFinite(value) && Math.abs(value) <= MAX_COORDINATE;
+  }
+
+  private static boolean size(float value) {
+    return coordinate(value) && value >= 0;
   }
 
   /**

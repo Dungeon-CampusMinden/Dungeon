@@ -14,7 +14,6 @@ import com.badlogic.gdx.utils.Align;
 import engine.Game;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
-import feature.canvas.CanvasSharing;
 import feature.canvas.NodeState;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.HeadlessDialogGroup;
@@ -60,8 +59,7 @@ final class AffixUI extends MorphCoConsoleUI {
         context,
         MorphCoText.text("ui.affixes.title"),
         "",
-        MorphCoText.text("ui.affixes.instruction") + "\n\n" + MorphCoText.text("ui.affixes.help"),
-        CanvasSharing.PROPS);
+        MorphCoText.text("ui.affixes.instruction") + "\n\n" + MorphCoText.text("ui.affixes.help"));
     for (AffixPuzzle.Word word : AffixPuzzle.words()) {
       cuts.put(word.id(), new TreeSet<>());
       PanelNode bench = area().addNode(new Bench(word));

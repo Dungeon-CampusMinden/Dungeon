@@ -6,7 +6,9 @@ import engine.network.server.DialogTracker;
 import engine.network.server.DialogTracker.Viewer;
 import engine.utils.logging.DungeonLogger;
 import feature.components.UIComponent;
+import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogState;
+import feature.hud.dialogs.DialogType;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -16,6 +18,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 /**
@@ -48,7 +51,9 @@ import java.util.function.Consumer;
  *
  * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
  *
- * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
+ * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}; the server reads it from the
+ * dialog, see {@link #sharing(DialogContext)}. It takes an edit only for a dialog whose canvas
+ * shares, and only with node states their types can take, see {@link CanvasNodeType#valid}.
  */
 public final class CanvasSync {
 
@@ -57,8 +62,9 @@ public final class CanvasSync {
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasSync.class);
   // What the server keeps of one canvas at most: a client that sends more is not playing it.
-  private static final int MAX_ID_LENGTH = 128;
   private static final int MAX_NODES = 1024;
+  // Per dialog type what its canvas shares, see share().
+  private static final Map<String, CanvasSharing> SHARING = new ConcurrentHashMap<>();
 
   // Changes of a node that is being dragged go out this often.
   private static final float INTERVAL = 1 / 15f;
@@ -117,14 +123,42 @@ public final class CanvasSync {
     DialogTracker.instance().registerLeave(CanvasSync::leave);
   }
 
+  /**
+   * Declares what the canvas in the dialogs of a type shares. Called where the type is registered,
+   * on the server and on the clients: the server takes edits only for a dialog whose canvas shares,
+   * and the dialog builds its canvas with {@link #sharing(DialogContext)}. A canvas dialog of the
+   * engine says it in its layout instead, see {@link CanvasDialog#KEY_LAYOUT}.
+   *
+   * @param type the dialog type
+   * @param sharing what its canvas shares
+   */
+  public static void share(DialogType type, CanvasSharing sharing) {
+    SHARING.put(type.type(), sharing);
+  }
+
+  /**
+   * Returns what the canvas of a dialog shares: what its layout says, otherwise what its type
+   * declares, otherwise nothing.
+   *
+   * @param context the context of the dialog
+   * @return what the canvas shares
+   */
+  public static CanvasSharing sharing(DialogContext context) {
+    return context
+        .find(CanvasDialog.KEY_LAYOUT, CanvasLayout.class)
+        .map(layout -> layout.options().sharing())
+        .orElseGet(() -> SHARING.getOrDefault(context.dialogType().type(), CanvasSharing.NONE));
+  }
+
   // Server: the last edit of a node counts; the others get it, the editor the confirmation. A node
   // goes to the first player who holds it; an edit that names a node someone else holds is
   // refused as a whole, and the editor gets the full state with the confirmation.
   private static void store(
       UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasEdit edit)) return;
-    if (!fits(dialog, edit)) {
-      LOGGER.warn("Dropped a canvas edit of client {} that exceeds the limits", editor.clientId());
+    if (!accepts(dialog, edit)) {
+      LOGGER.warn(
+          "Dropped a canvas edit of client {} that its dialog cannot take", editor.clientId());
       DialogTracker.instance()
           .sendState(editor, Attributes.builder().put(CONFIRMED, edit.number()).build(), false);
       return;
@@ -215,11 +249,18 @@ public final class CanvasSync {
     return viewer.clientId() + "/" + viewer.dialogId();
   }
 
-  // Server: whether the state of the puzzle stays within what a canvas can have with the edit.
-  private static boolean fits(UIComponent dialog, CanvasEdit edit) {
-    if (edit.nodes().stream().anyMatch(node -> node.id().length() > MAX_ID_LENGTH)) return false;
+  // Server: whether a player at the dialog can make the edit. The canvas of the dialog shares,
+  // every node takes its state, a canvas that shares props keeps its nodes, the player holds no
+  // more than there are and the puzzle stays within what a canvas has.
+  private static boolean accepts(UIComponent dialog, CanvasEdit edit) {
+    CanvasSharing sharing = sharing(dialog.dialogContext());
+    if (sharing == CanvasSharing.NONE) return false;
+    for (NodeState node : edit.nodes()) {
+      if (!CanvasNodeType.valid(node)) return false;
+      if (node.deleted() && sharing == CanvasSharing.PROPS) return false;
+    }
     if (edit.held().size() > MAX_NODES) return false;
-    if (edit.held().stream().anyMatch(id -> id.length() > MAX_ID_LENGTH)) return false;
+    if (!edit.held().stream().allMatch(CanvasNodeType::name)) return false;
     Set<String> names = new HashSet<>();
     DialogState.find(DialogState.keyOf(dialog.dialogContext()))
         .ifPresent(state -> names.addAll(state.values().names()));

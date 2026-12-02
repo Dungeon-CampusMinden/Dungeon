@@ -42,6 +42,7 @@ public class LabelNode extends CanvasNode {
 
   private String text;
   private float maxWidth;
+  private static final int MAX_FONT_SIZE = 128;
   private int fontSize = 18;
   private RichLabel label;
 
@@ -68,7 +69,7 @@ public class LabelNode extends CanvasNode {
 
   /** Registers this node type with the {@link CanvasNodeType} registry. */
   public static void registerType() {
-    CanvasNodeType.register(TYPE, LabelNode::new);
+    CanvasNodeType.register(TYPE, LabelNode::new, LabelNode::takes);
   }
 
   /**
@@ -260,6 +261,12 @@ public class LabelNode extends CanvasNode {
     props.put(PROP_TEXT, text);
     props.put(PROP_FONT_SIZE, fontSize);
     props.put(PROP_MAX_WIDTH, maxWidth);
+  }
+
+  // A state from a client: a font size the game can render, each size is a font of its own.
+  private static boolean takes(NodeState state) {
+    int size = state.intProp(PROP_FONT_SIZE, 18);
+    return size > 0 && size <= MAX_FONT_SIZE;
   }
 
   @Override
