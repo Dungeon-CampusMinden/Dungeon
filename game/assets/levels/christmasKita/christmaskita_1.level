@@ -93,13 +93,6 @@
       }
     },
     {
-      "type": "Clock",
-      "position": {
-        "x": 20.0,
-        "y": 21.2
-      }
-    },
-    {
       "type": "BookShelf",
       "position": {
         "x": 54.0,
@@ -281,10 +274,12 @@
       "type": "intro-text",
       "group": "spiel",
       "properties": {
-        "page-count": 3,
-        "page-1": "Kita Sternschnuppe, 23. Dezember.\nHeute Abend ist die große Weihnachtsfeier.",
-        "page-2": "Du bist Spielexpertin. Frau Tannberg, die Kita-Leiterin, hat dich eingeladen: Du sollst dir die Spielbereiche der Kita ansehen und Ideen mitbringen, wie sie noch vielfältiger werden.",
-        "page-3": "Doch jemand war schneller als du ...",
+        "page-count": 5,
+        "page-1": "Kita Sternschnuppe.\n23. Dezember, 15:00 Uhr.",
+        "page-2": "In einer Stunde beginnt die Weihnachtsfeier. Seit Wochen haben die Kinder dafür gebastelt, geprobt und ihre Spielbereiche geschmückt. Heute wollen sie sie ihren Eltern zeigen.",
+        "page-3": "Frau Tannberg, die Kita-Leiterin, hat dich als Spielexpertin eingeladen. Du sollst dir vor der Feier die Spielbereiche ansehen.",
+        "page-4": "Doch als du die Tür öffnest, ist es still in der Kita. Viel zu still.",
+        "page-5": "Noch 60 Minuten bis zur Feier.",
         "font-size": 32
       }
     },
@@ -339,9 +334,9 @@
         "face-interactor": true,
         "translate": false,
         "dialog-count": 3,
-        "dialog-1": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Wie gut, dass Sie da sind! Hier ist alles verrammelt: die Gruppenräume, der Garten - und das Sofa auf der Piazza ist voller Geschenkpapier![p]Das war bestimmt Fridolin, unser Kita-Wichtel. An seiner Wichteltür auf der Piazza hängt ein Brief.",
-        "dialog-2": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Fridolin versteckt gern Dinge: im Adventskalender, unter dem Baum, in Schränken ... Schauen Sie überall nach!",
-        "dialog-3": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Ich backe im Büro Plätzchen für heute Abend. Viel Erfolg!"
+        "dialog-1": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier stehen 42 Kinder und ihre Eltern vor dieser Tür. Die Kinder haben wochenlang auf heute hingefiebert ...",
+        "dialog-2": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Irgendjemand will nicht, dass diese Feier stattfindet. Ich verstehe nur nicht, wer. Und warum.[p]Bitte sehen Sie sich um. Sie kennen sich mit Spielbereichen besser aus als jeder andere hier.",
+        "dialog-3": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Ich halte die Kinder im Turnraum hin, so lange es geht. Sie haben bis vier Uhr. Ich schreibe Ihnen, wenn es eng wird!"
       }
     },
     {
@@ -365,7 +360,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hallo, Spielexpertin! Ich bin Fridolin, der Kita-Wichtel.[p]Die Großen hier reden nur noch über Förderpläne und Lernziele. Ich glaube, sie haben vergessen, WARUM Kinder spielen![p]Darum habe ich alles abgesperrt. Die Weihnachtsfeier gibt es erst zurück, wenn du mir zeigst, dass du das Spiel wirklich verstehst.[p]Drei Räume sind verschlossen, jeder steht für eine Funktion des Spiels. Vier Sachen habe ich versteckt, die gehören in die richtigen Spielbereiche. Und die Kinder brauchen dich auch![p]Und es gilt die Wichtelregel: Wer falsch rät, dem spiel ich einen Streich! Hihi![p]Wenn alles geschafft ist und der Baum leuchtet, darfst du auf mein Sofa. Dort warten meine Reime. Hihi!",
+        "text": "Eine winzige Holztür in der Wand, kaum größer als deine Hand. Davor liegen Glitzer, Kekskrümel und ein Zettel in winziger, krakeliger Schrift:[p]\"Ihr Großen wollt eure Feier? Dann holt sie euch doch. Ich habe sie gut versteckt. Viel Glück. Ihr werdet es brauchen. - F.\"[p]Hinter der Tür kichert etwas. Dann ist es still.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -399,7 +394,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Die Ausstellungsfläche vor Gruppenraum I. Neben der Tür hängt ein leerer Bilderrahmen. Darüber steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Die Fotos hab ich mir ausgeliehen. Wo sie sind? Hinter ein paar kleinen Türchen!",
+        "text": "Die Ausstellungsfläche vor Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Neben der Tür hängt ein leerer Bilderrahmen. Darüber steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p]Auf dem Boden glitzert eine dünne Spur. Sie führt quer über die Piazza zur Wand mit dem Adventskalender.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -407,6 +402,40 @@
         "show-dialog": [
           {
             "source": "fotowand",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschbaum",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 25.0,
+          "y": 18.0
+        },
+        "deco": "Stickies",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschbaum-text",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "Am Weihnachtsbaum hängen die Wunschzettel der Kinder, in krakeliger Schrift:[p]\"Dass Mira beim Zaubern mitmachen darf.\" - \"Mehr Zeit zum Bauen. Ole\" - \"Dass ich beim Fangen mitspielen darf. Karla\"[p]Ganz unten, mit vielen Ausrufezeichen: \"Dass die Feier schön wird!!!\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschbaum",
             "port": "interacted"
           }
         ]
@@ -539,8 +568,8 @@
         "reward-5-door": 21,
         "reward-text-5": "Noch ein Bildstück!",
         "last-locked": true,
-        "last-locked-text": "Türchen 24 klemmt. Fridolin hat \"Erst ganz am Schluss!\" draufgekritzelt.",
-        "last-text": "Ein goldener Schlüssel und ein Zettel: \"Mein Sofa ist frei. Setz dich! - F.\""
+        "last-locked-text": "Türchen 24 klemmt. Jemand hat mit Glitzerstift \"Nö.\" draufgekritzelt.",
+        "last-text": "Ein winziger Zettel: \"Na gut. Du hast es bis hierher geschafft. Mein Thron wartet. - F.\""
       },
       "inputs": {
         "reward-1": [
@@ -837,7 +866,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Das Sofa ist unter Bergen von Geschenkpapier begraben.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Nix da! Erst wenn alle drei Räume offen sind, die vier Spielsachen an ihrem Platz liegen, die Kinder zufrieden spielen und der Baum leuchtet!",
+        "text": "Das Sofa ist unter Bergen von Geschenkpapier begraben. Obendrauf steckt ein Schild aus Pappe: \"Thron des Wichtelkönigs. Betreten verboten, bis die Kita wieder spielt.\"[p]Unter dem Papier raschelt es. Als du hinsiehst, ist alles still.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -989,19 +1018,35 @@
       }
     },
     {
-      "name": "altes-buch-hinweis",
+      "name": "tagebuch-1",
+      "type": "deco-interaction",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 11.0,
+          "y": 12.0
+        },
+        "deco": "SheetBlank",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "tagebuch-1-text",
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Psst! Ein Satz über einer Tür ... Irgendwo will ein Computer genau so ein Passwort haben.",
+        "text": "Unter dem Brettspieltisch klebt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
       "inputs": {
         "show-dialog": [
           {
-            "source": "buecherregal",
-            "port": "read-4"
+            "source": "tagebuch-1",
+            "port": "interacted"
           }
         ]
       }
@@ -1741,6 +1786,40 @@
       }
     },
     {
+      "name": "tagebuch-3",
+      "type": "deco-interaction",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 56.0,
+          "y": 2.0
+        },
+        "deco": "SheetBlank",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "tagebuch-3-text",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "Hinter einer Kiste mit Tannenzapfen liegt ein winziges Blatt:[p]\"Wichteltagebuch, 15. Dezember. Heute haben sie Ole von der Bauecke weggeholt. Er sollte erst sein Arbeitsblatt fertig machen. Sein Turm steht immer noch halb da.\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tagebuch-3",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
       "name": "kind-lego-1",
       "type": "npc",
       "group": "bauraum",
@@ -1846,7 +1925,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Auch Wichtel müssen mal. Bitte nicht stören!",
+        "text": "Neben dem Handtuch hängt ein zweites, winziges Handtuch. Kaum größer als eine Briefmarke. Es ist noch feucht.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1880,7 +1959,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Ein Waschbecken auf Kinderhöhe. Daneben ein Zettel: \"Hände waschen nicht vergessen! - Fridolin, der Wichtel mit den saubersten Händen\"",
+        "text": "Ein Waschbecken auf Kinderhöhe. Im Becken liegt Glitzer. Viel Glitzer.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1914,7 +1993,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Frau Tannbergs Schreibtisch. Ein Stapel Förderpläne, darauf ein Zettel:[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]In deinem Schrank hab ich was Hübsches gefunden. Das gehört eigentlich nach draußen.",
+        "text": "Frau Tannbergs Schreibtisch. Ein Stapel Förderpläne, darauf eine Liste in ihrer Handschrift: \"Für die Feier: Foto vom Hüttenbau an die Gartentür hängen (liegt im Schrank).\"[p]Über die Liste läuft eine Spur winziger Fußabdrücke aus Mehl. Sie endet am Schrank.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1970,7 +2049,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Ordner voller Lernziel-Tabellen. Fridolin hat die Hälfte davon in den Papierkorb geworfen.",
+        "text": "Ordner voller Lernziel-Tabellen: \"Förderplan Bauecke\", \"Lernziel Rollenspiel\". Die Hälfte fehlt. Auf einem Ordnerrücken sind winzige, glitzernde Fingerabdrücke.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1978,6 +2057,40 @@
         "show-dialog": [
           {
             "source": "archiv-regal",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tagebuch-2",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 33.0,
+          "y": 8.0
+        },
+        "deco": "SheetBlank",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "tagebuch-2-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "Zwischen zwei Ordnern steckt ein winziges Blatt:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tagebuch-2",
             "port": "interacted"
           }
         ]
@@ -2173,6 +2286,40 @@
         "show-dialog": [
           {
             "source": "sandkasten",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tagebuch-4",
+      "type": "deco-interaction",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 52.0,
+          "y": 24.0
+        },
+        "deco": "SheetBlank",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "tagebuch-4-text",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "Im Schnee unter dem großen Baum steckt ein nasses, winziges Blatt:[p]\"Wichteltagebuch, 22. Dezember. Morgen ist die Feier. Alle reden von Programmpunkten und Vorführungen. Keiner fragt die Kinder, was sie spielen wollen.[p]Wenn die Großen vergessen haben, warum Kinder spielen, dann erinnere ich sie eben. Auf meine Art.\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tagebuch-4",
             "port": "interacted"
           }
         ]
@@ -2513,7 +2660,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Murmeln, Hüte, Würfel und Kartons - alles am richtigen Platz! Funktionsspiel, Rollenspiel, Regelspiel, Konstruktionsspiel. Nicht schlecht!",
+        "text": "Irgendwo hinter den Wänden scheppert es, als würde jemand vor Wut gegen eine Kiste treten.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Murmeln, Hüte, Würfel, Kartons ... alles wieder da, wo es hingehört. Hmpf. Glück gehabt.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2561,7 +2708,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Alle Kinder spielen wieder zufrieden. Du lässt ihnen ihr Spiel und hilfst nur, wo es hakt. So mag ich das!",
+        "text": "Überall in der Kita wird wieder gelacht, gebaut und getobt.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Pff. Die Kinder spielen wieder, als wäre nichts gewesen. Na und? Die Feier gehört trotzdem noch mir!",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2625,7 +2772,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Klingeling! Irgendwo auf der Piazza klemmt jetzt nichts mehr ...[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Du hast alles geschafft! Schau mal in Türchen 24. Und dann: ab aufs Sofa!",
+        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Das Geschenkpapier auf dem Sofa raschelt, und eine kleine, beleidigte Stimme ruft:[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
         "translate": false,
         "audience": "Everyone"
       },
@@ -2654,8 +2801,12 @@
       "inputs": {
         "show": [
           {
+            "source": "begegnung",
+            "port": "dialog-finished"
+          },
+          {
             "source": "reim-fortschritt",
-            "port": "no-flag"
+            "port": "flag-4"
           }
         ],
         "ask-again": [
@@ -2818,16 +2969,52 @@
       "type": "flag-switch",
       "group": "finale",
       "properties": {
-        "flag-count": 3,
+        "flag-count": 4,
         "flag-1": "reim-3-geloest",
         "flag-2": "reim-2-geloest",
-        "flag-3": "reim-1-geloest"
+        "flag-3": "reim-1-geloest",
+        "flag-4": "fridolin-getroffen"
       },
       "inputs": {
         "check": [
           {
             "source": "sofa-check",
             "port": "flag-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "begegnung",
+      "type": "dialog",
+      "group": "finale",
+      "properties": {
+        "text": "Du ziehst das Geschenkpapier vom Sofa. Darunter sitzt ein Wichtel, nicht größer als eine Kaffeetasse, und verschränkt die Arme.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Heute wolltet ihr den Eltern zeigen, was die Kinder alles \"gelernt\" haben. Keiner hat gefragt, was die Kinder SPIELEN wollen.[p]Du hast meine Räume aufgeschlossen. Aber verstehst du auch, was Spiel IST? Vier Fragen. Beantworte sie, und ihr bekommt eure Feier zurück.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "reim-fortschritt",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "begegnung-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "fridolin-getroffen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "begegnung",
+            "port": "dialog-finished"
           }
         ]
       }
@@ -2889,17 +3076,246 @@
       }
     },
     {
+      "name": "countdown",
+      "type": "timer",
+      "group": "spiel",
+      "properties": {
+        "position": {
+          "x": 20.0,
+          "y": 21.2
+        },
+        "count-up": false,
+        "duration": 3600,
+        "start-counting": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "stop": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-15",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 900000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-15",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen noch eine Geschichte vor. Wie weit sind Sie?\"",
+        "translate": false,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-15",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-30",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 1800000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-30",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Halbzeit! Die ersten Eltern rufen an. Ole weint, weil er seinen Turm zeigen wollte.\"",
+        "translate": false,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-30",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-45",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 2700000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-45",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die ersten Autos parken vor der Tür! Noch 15 Minuten!\"",
+        "translate": false,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-45",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-55",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 3300000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-55",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Fünf Minuten! Ich höre die Kinder im Flur schon singen ...\"",
+        "translate": false,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-55",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zu-spaet",
+      "type": "outro-text",
+      "group": "spiel",
+      "properties": {
+        "page-count": 3,
+        "page-1": "16:00 Uhr.\nDie Türen bleiben zu. Der Baum bleibt dunkel.",
+        "page-2": "Vor der Kita stehen 42 Kinder in ihren schönsten Pullovern und warten. Frau Tannberg schickt sie mit ihren Eltern nach Hause.",
+        "page-3": "Aus der kleinen Wichteltür kichert es leise: \"Vielleicht nächstes Jahr.\"",
+        "font-size": 28,
+        "end-on-black": true
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "countdown",
+            "port": "expired"
+          }
+        ]
+      }
+    },
+    {
+      "name": "verloren",
+      "type": "quit-game",
+      "group": "spiel",
+      "properties": {
+        "result": "Failed"
+      },
+      "inputs": {
+        "quit": [
+          {
+            "source": "zu-spaet",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
       "name": "fridolins-streich",
       "type": "wichtel-prank",
       "group": "logik",
       "properties": {
         "mode": "Abwechselnd",
-        "chaos-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch geraten! Hihi! Zur Strafe hab ich die Spielkisten ausgekippt.[p]Räum erst mal auf, dann darfst du es noch einmal versuchen!",
+        "chaos-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch geraten! Hihi! Wer falsch rät, dem spiel ich einen Streich. Zur Strafe hab ich die Spielkisten ausgekippt.[p]Räum erst mal auf, dann darfst du es noch einmal versuchen!",
         "catch-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Daneben! Die richtige Antwort hab ich mir geschnappt.[p]Fang mich doch, wenn du kannst!",
         "toys": 6,
         "catches": 3,
         "growth": 1,
-        "done-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na gut, na gut. Denk nochmal nach und versuch es erneut!"
+        "done-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Pah. Na gut, versuch es halt nochmal. Aber diesmal richtig!"
       },
       "inputs": {
         "start": [

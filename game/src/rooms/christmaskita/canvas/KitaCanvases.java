@@ -97,6 +97,8 @@ public final class KitaCanvases {
                 .areaSize(KitaCanvasNodes.BOARD_WIDTH, KitaCanvasNodes.BOARD_HEIGHT)
                 .showResetViewButton(false)
                 .closable(closable)
+                // The countdown to the party keeps running while a minigame is open.
+                .pauseGame(false)
                 .options(options ->
                     options
                         .zoom(1f, 1f)
