@@ -509,6 +509,11 @@ public class SortBoard {
       setUserObject(Cursors.GRAB);
     }
 
+    @Override
+    public void onDragCancel() {
+      release();
+    }
+
     // A chip whose item stays where it was goes back to where the drag started.
     private void returnToStart() {
       release();
@@ -623,6 +628,11 @@ public class SortBoard {
         homeY = y();
       }
       super.onMove(dx, dy);
+    }
+
+    @Override
+    public void onDragCancel() {
+      returnHome();
     }
 
     // The canvas raised the slot on the press; it goes back below the chips.

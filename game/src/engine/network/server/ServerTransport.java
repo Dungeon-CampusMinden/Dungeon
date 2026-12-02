@@ -472,6 +472,7 @@ public final class ServerTransport {
                         disconnectEvents.add(() -> {
                           if (clientIdToSession.get(clientId) != session) return;
                           TrackingRuntime.participantLeft(clientId);
+                          DialogTracker.instance().clientLeft(clientId);
                           state
                               .playerEntity()
                               .ifPresent(player -> {

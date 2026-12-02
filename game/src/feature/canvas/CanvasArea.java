@@ -121,6 +121,10 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   private final Set<CanvasNode> dragTargets = new LinkedHashSet<>();
   private boolean dragMoved;
   private boolean dragApplied;
+  // Whether the server knows the dragged nodes as held by this player, see CanvasSync.
+  private boolean dragHeld;
+  // The node under the pointer, or null.
+  private CanvasNode hovered;
   private final Vector2 pressArea = new Vector2();
 
   /** Pointer movement in pixels below which a press is still treated as a click, not a drag. */
@@ -1149,7 +1153,40 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
 
   @Override
   public Optional<Cursors> cursorOverride() {
-    return dragMode == DragMode.NODE ? Optional.of(Cursors.GRABBING) : Optional.empty();
+    if (dragMode == DragMode.NODE) return Optional.of(Cursors.GRABBING);
+    if (hovered != null && heldByOthers(hovered)) return Optional.of(Cursors.DISABLED);
+    return Optional.empty();
+  }
+
+  /**
+   * Returns whether another player drags a node of this canvas, so that this player cannot.
+   *
+   * @param node the node
+   * @return true if someone else holds the node
+   */
+  boolean heldByOthers(CanvasNode node) {
+    return sync != null && sync.heldByOthers(node.id());
+  }
+
+  /**
+   * Ends the drag of the player without a drop if it moves one of the nodes; called by {@link
+   * CanvasSync} when another player holds them.
+   *
+   * @param nodeIds the ids of the nodes
+   */
+  void cancelDrag(Collection<String> nodeIds) {
+    if (dragMode != DragMode.NODE
+        || draggedGroup.stream().noneMatch(node -> nodeIds.contains(node.id()))) {
+      return;
+    }
+    clearDragTargets(lastPointerArea.x, lastPointerArea.y);
+    draggedGroup.forEach(CanvasNode::onDragCancel);
+    dragMode = DragMode.NONE;
+    dragPointerButton = -1;
+    draggedNode = null;
+    draggedGroup = List.of();
+    draggedNodeOwner = null;
+    dragHeld = false;
   }
 
   /** Routes pointer and keyboard input to view manipulation and node interactions. */
@@ -1160,6 +1197,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       if (event.getStage() != null) {
         event.getStage().setScrollFocus(CanvasArea.this);
       }
+      NodeHit hit = nodeHitOf(event.getTarget());
+      hovered = hit == null ? null : hit.node();
       return false;
     }
 
@@ -1175,6 +1214,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       if (toActor != null && toActor.isDescendantOf(CanvasArea.this)) {
         return;
       }
+      hovered = null;
       if (event.getStage() != null && event.getStage().getScrollFocus() == CanvasArea.this) {
         event.getStage().setScrollFocus(null);
       }
@@ -1220,6 +1260,15 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       NodeHit nodeHit = nodeHitOf(event.getTarget());
       if (nodeHit != null) {
         CanvasNode hit = nodeHit.node();
+        // Another player drags the node, or one of the selection it would move with.
+        List<CanvasNode> moving =
+            nodeHit.owner() == null && selection.contains(hit)
+                ? List.copyOf(selection)
+                : List.of(hit);
+        if (moving.stream().anyMatch(CanvasArea.this::heldByOthers)) {
+          dragPointerButton = -1;
+          return true;
+        }
         draggedNodeOwner = nodeHit.owner();
         if (draggedNodeOwner != null) {
           draggedNode = hit;
@@ -1289,6 +1338,10 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
             select(released);
             bringToFront(released);
           }
+          if (!dragHeld && sync != null) {
+            dragHeld = true;
+            sync.hold(draggedGroup.stream().map(CanvasNode::id).toList());
+          }
           Vector2 current = areaToWorld(x, y);
           float worldDx = current.x - lastPointerWorld.x;
           float worldDy = current.y - lastPointerWorld.y;
@@ -1352,6 +1405,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
           draggedNode = null;
           draggedGroup = List.of();
           draggedNodeOwner = null;
+          // The drop goes out with the release, so no one grabs the node before it lies there.
+          if (dragHeld && sync != null) sync.hold(List.of());
+          dragHeld = false;
         }
         case RUBBER_BAND -> {
           rubberEnd.set(worldPos);

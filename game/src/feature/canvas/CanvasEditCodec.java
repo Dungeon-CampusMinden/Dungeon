@@ -24,6 +24,7 @@ public final class CanvasEditCodec implements CustomValueCodec<CanvasEdit> {
     engine.network.proto.common.CanvasEdit.Builder proto =
         engine.network.proto.common.CanvasEdit.newBuilder().setNumber(value.number());
     value.nodes().forEach(state -> proto.addNodes(CanvasSnapshotCodec.toProto(state)));
+    proto.addAllHeld(value.held());
     return CanvasSnapshotCodec.bytes(proto.build());
   }
 
@@ -34,7 +35,8 @@ public final class CanvasEditCodec implements CustomValueCodec<CanvasEdit> {
           engine.network.proto.common.CanvasEdit.parseFrom(data);
       return new CanvasEdit(
           proto.getNumber(),
-          proto.getNodesList().stream().map(CanvasSnapshotCodec::fromProto).toList());
+          proto.getNodesList().stream().map(CanvasSnapshotCodec::fromProto).toList(),
+          proto.getHeldList());
     } catch (InvalidProtocolBufferException | IllegalStateException e) {
       throw new IllegalArgumentException("Could not decode CanvasEdit", e);
     }

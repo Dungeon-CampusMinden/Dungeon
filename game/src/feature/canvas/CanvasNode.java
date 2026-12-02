@@ -465,6 +465,15 @@ public class CanvasNode extends Group {
   public void onDragExit(CanvasDragContext context) {}
 
   /**
+   * Called when the drag of this node ends without a drop, because another player holds the node or
+   * one dragged with it, see {@link CanvasSync}. The node takes the state the server has right
+   * after.
+   *
+   * <p>Default implementation does nothing; a node that looks different while dragged resets that.
+   */
+  public void onDragCancel() {}
+
+  /**
    * Gives this node the opportunity to consume a node dropped onto it.
    *
    * <p>Default implementation rejects the drop. An accepting implementation is responsible for
@@ -573,6 +582,7 @@ public class CanvasNode extends Group {
   }
 
   private static final Color BORDER = new Color(0f, 0f, 0f, 1f);
+  private static final float HELD_ALPHA = 0.5f;
 
   @Override
   public void draw(Batch batch, float parentAlpha) {
@@ -583,8 +593,11 @@ public class CanvasNode extends Group {
       lastLayoutHeight = getHeight();
       layoutContent();
     }
-    drawBackground(batch, parentAlpha);
-    super.draw(batch, parentAlpha);
+    // A node another player drags shows faded.
+    float alpha =
+        canvas != null && canvas.heldByOthers(this) ? parentAlpha * HELD_ALPHA : parentAlpha;
+    drawBackground(batch, alpha);
+    super.draw(batch, alpha);
   }
 
   /**

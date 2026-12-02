@@ -252,6 +252,39 @@ public class CanvasSyncTest {
     assertTrue(late.holds("b"));
   }
 
+  /** A node goes to the first player who holds it; a second one is refused the whole grab. */
+  @Test
+  public void nodeGoesToTheFirstPlayerWhoHoldsIt() {
+    Map<String, String> first = CanvasSync.hold(Map.of(), "a", List.of("node"));
+    Map<String, String> second = CanvasSync.hold(first, "b", List.of("node", "other"));
+
+    assertEquals(Map.of("node", "a"), second);
+    assertEquals(Map.of(), CanvasSync.hold(second, "a", List.of()));
+  }
+
+  /** A player whose grab the server refused takes the state of the player who holds the node. */
+  @Test
+  public void refusedGrabTakesTheStateOfTheHolder() {
+    start();
+    firstSync.hold(List.of("node"));
+    first.nodeById("node").orElseThrow().position(40, 0);
+    firstSync.sendChanges();
+    NodeState held = new CanvasNode("node").position(90, 0).toState();
+
+    firstSync.receive(
+        Attributes.builder()
+            .put(CanvasSync.key("node"), held)
+            .put(CanvasSync.REFUSED, List.of("node"))
+            .put(CanvasSync.CONFIRMED, fromFirst.getLast().number())
+            .build(),
+        true);
+    fromFirst.clear();
+    firstSync.sendChanges();
+
+    assertEquals(90, first.nodeById("node").orElseThrow().x());
+    assertTrue(fromFirst.isEmpty());
+  }
+
   // Both canvases take the nodes they start with as what the server has.
   private void start() {
     firstSync.sendChanges();

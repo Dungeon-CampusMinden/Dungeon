@@ -61,6 +61,9 @@ message CanvasEdit {
 
   // The changed nodes; a removed one has `deleted` set.
   repeated CanvasNodeState nodes = 2;
+
+  // The nodes the player holds now, for no one else to drag.
+  repeated string held = 3;
 }
 
 // What of its nodes a canvas shares between the players who have it open.

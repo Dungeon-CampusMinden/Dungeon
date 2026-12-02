@@ -410,6 +410,11 @@ public final class CablePlugging {
       super.onMove(dx, dy);
     }
 
+    @Override
+    public void onDragCancel() {
+      dragging = false;
+    }
+
     // Let go anywhere but on a socket, the plug drops back to where it hangs.
     @Override
     public void onDrop(float worldX, float worldY) {

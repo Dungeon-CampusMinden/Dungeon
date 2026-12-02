@@ -22,6 +22,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -77,6 +78,19 @@ public final class DialogTracker {
     void apply(UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload);
   }
 
+  /** Applies what a viewer leaving a puzzle leaves behind in its shared state. */
+  @FunctionalInterface
+  public interface StateLeave {
+
+    /**
+     * Applies the leave.
+     *
+     * @param dialog the dialog the viewer had open; it names the puzzle
+     * @param viewer the viewer who closed the dialog or lost the connection
+     */
+    void left(UIComponent dialog, Viewer viewer);
+  }
+
   /**
    * Internal data structure for tracking a dialog.
    *
@@ -94,6 +108,7 @@ public final class DialogTracker {
   private final Map<String, DialogInfo> dialogs = new ConcurrentHashMap<>();
   private final Map<Short, Set<String>> clientDialogs = new ConcurrentHashMap<>();
   private final Map<String, StateEdit> edits = new ConcurrentHashMap<>();
+  private final List<StateLeave> leaves = new CopyOnWriteArrayList<>();
 
   private DialogTracker() {}
 
@@ -168,6 +183,35 @@ public final class DialogTracker {
    */
   public void registerEdit(String callbackKey, StateEdit edit) {
     edits.put(Objects.requireNonNull(callbackKey), Objects.requireNonNull(edit));
+  }
+
+  /**
+   * Registers what a viewer leaves behind in the shared state of a puzzle when it closes the dialog
+   * or loses the connection.
+   *
+   * @param leave applies the leave to the state
+   */
+  public void registerLeave(StateLeave leave) {
+    leaves.add(Objects.requireNonNull(leave));
+  }
+
+  /**
+   * The client lost the connection: it leaves every puzzle it had open, see {@link #registerLeave}.
+   *
+   * @param clientId the client
+   */
+  public void clientLeft(short clientId) {
+    Set<String> dialogIds = clientDialogs.get(clientId);
+    if (dialogIds == null) return;
+    for (String dialogId : dialogIds) {
+      DialogInfo info = dialogs.get(dialogId);
+      if (info != null) left(info, new Viewer(clientId, dialogId));
+    }
+  }
+
+  private void left(DialogInfo info, Viewer viewer) {
+    if (DialogState.find(info.stateKey()).isEmpty()) return;
+    leaves.forEach(leave -> leave.left(info.uiComponent(), viewer));
   }
 
   /**
@@ -389,6 +433,8 @@ public final class DialogTracker {
       LOGGER.debug("Attempted to close non-existent dialog: {}", dialogId);
       return;
     }
+    if (!PreRunConfiguration.multiplayerEnabled()) left(info, new Viewer(LOCAL_CLIENT, dialogId));
+    else info.authorizedClientIds().forEach(clientId -> left(info, new Viewer(clientId, dialogId)));
 
     if (notifyClients && PreRunConfiguration.isNetworkServer()) {
       // Send close message to all target clients

@@ -460,6 +460,11 @@ abstract class HeapUI extends MorphCoConsoleUI {
       zoom = 1;
     }
 
+    @Override
+    public void onDragCancel() {
+      onDrop(x(), y());
+    }
+
     /** Tossed to the nearer side of the bed, the piece lands on the floor next to it. */
     final void toss() {
       gone = true;

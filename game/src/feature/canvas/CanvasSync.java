@@ -8,8 +8,10 @@ import engine.utils.logging.DungeonLogger;
 import feature.components.UIComponent;
 import feature.hud.dialogs.DialogState;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -34,6 +36,12 @@ import java.util.function.Consumer;
  * change the server took later stays out of it and is sent again too, as long as one of the two
  * players has the canvas open when the other's change arrives.
  *
+ * <p>A node a player drags is held: the canvas names it in its edits from the first move until the
+ * drop, and the server gives it to the first player who names it. No one else can grab it then, and
+ * the server takes no edit of it from anyone else. A player who grabbed it at the same time is
+ * refused: the drag ends and the node takes the state the server has. The server frees the node
+ * when the player drops it, closes the dialog or loses the connection.
+ *
  * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
  *
  * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
@@ -53,6 +61,12 @@ public final class CanvasSync {
   private static final String NODE = "canvasNode:";
   static final Attributes.Key<Integer> CONFIRMED =
       Attributes.Key.of("canvasEditConfirmed", Integer.class);
+  // The nodes players hold, and at the same index the viewer who holds each.
+  static final Attributes.Key<List<String>> HELD = Attributes.Key.strings("canvasHeld");
+  private static final Attributes.Key<List<String>> HOLDERS =
+      Attributes.Key.strings("canvasHolders");
+  // Sent with the full state to a player whose grab the server refused: the nodes of the grab.
+  static final Attributes.Key<List<String>> REFUSED = Attributes.Key.strings("canvasHoldRefused");
 
   private final CanvasArea area;
   private final boolean geometry;
@@ -65,6 +79,11 @@ public final class CanvasSync {
   private final Map<String, Integer> pending = new HashMap<>();
   // Nodes that just took a state from the server and may still fit their size to it.
   private final Set<String> settling = new HashSet<>();
+  // The nodes the player drags, and as the server last got them.
+  private final Set<String> holding = new HashSet<>();
+  private Set<String> holdingSent = Set.of();
+  // The nodes other players hold.
+  private final Set<String> heldByOthers = new HashSet<>();
   private int sent;
   private int confirmed;
   private float sinceCheck;
@@ -85,26 +104,91 @@ public final class CanvasSync {
   /** Registers how the server takes the edits of shared canvases; called by the starter. */
   public static void register() {
     DialogTracker.instance().registerEdit(EDIT, CanvasSync::store);
+    DialogTracker.instance().registerLeave(CanvasSync::leave);
   }
 
-  // Server: the last edit of a node counts; the others get it, the editor the confirmation.
+  // Server: the last edit of a node counts; the others get it, the editor the confirmation. A node
+  // goes to the first player who holds it; a player who names a node someone else holds is
+  // refused and gets the full state with the confirmation.
   private static void store(
       UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasEdit edit)) return;
-    if (fits(dialog, edit)) {
-      Attributes.Builder change = Attributes.builder();
-      edit.nodes().forEach(node -> change.put(key(node.id()), node));
-      DialogState.of(dialog).put(change.build(), editor);
-    } else {
+    if (!fits(dialog, edit)) {
       LOGGER.warn("Dropped a canvas edit of client {} that exceeds the limits", editor.clientId());
+      DialogTracker.instance()
+          .sendState(editor, Attributes.builder().put(CONFIRMED, edit.number()).build(), false);
+      return;
     }
-    DialogTracker.instance()
-        .sendState(editor, Attributes.builder().put(CONFIRMED, edit.number()).build(), false);
+    DialogState state = DialogState.of(dialog);
+    Map<String, String> holders = holders(state);
+    String me = holder(editor);
+    Map<String, String> next = hold(holders, me, edit.held());
+    boolean refused = !edit.held().stream().allMatch(id -> me.equals(next.get(id)));
+    Attributes.Builder change = Attributes.builder();
+    edit.nodes().stream()
+        .filter(node -> next.getOrDefault(node.id(), me).equals(me))
+        .forEach(node -> change.put(key(node.id()), node));
+    if (!next.equals(holders)) held(change, next);
+    Attributes values = change.build();
+    if (!values.isEmpty()) state.put(values, editor);
+    Attributes.Builder reply = Attributes.builder();
+    if (refused) reply.putAll(state.values()).put(REFUSED, edit.held());
+    reply.put(CONFIRMED, edit.number());
+    DialogTracker.instance().sendState(editor, reply.build(), refused);
+  }
+
+  /**
+   * Returns who holds which node once a player names the nodes it holds now. The player gets them
+   * if no one else holds one of them, and otherwise holds nothing.
+   *
+   * @param holders per held node its holder
+   * @param holder the player
+   * @param nodeIds the nodes the player holds now
+   * @return per held node its holder
+   */
+  static Map<String, String> hold(
+      Map<String, String> holders, String holder, Collection<String> nodeIds) {
+    Map<String, String> next = new LinkedHashMap<>(holders);
+    next.values().removeIf(holder::equals);
+    if (nodeIds.stream().allMatch(id -> holder.equals(holders.getOrDefault(id, holder)))) {
+      nodeIds.forEach(id -> next.put(id, holder));
+    }
+    return next;
+  }
+
+  // Server: a player who leaves the puzzle drops what it holds.
+  private static void leave(UIComponent dialog, Viewer viewer) {
+    DialogState state = DialogState.of(dialog);
+    Map<String, String> holders = holders(state);
+    if (!holders.values().removeIf(holder(viewer)::equals)) return;
+    Attributes.Builder change = Attributes.builder();
+    held(change, holders);
+    state.put(change.build(), viewer);
+  }
+
+  private static Map<String, String> holders(DialogState state) {
+    List<String> held = state.find(HELD).orElse(List.of());
+    List<String> holders = state.find(HOLDERS).orElse(List.of());
+    Map<String, String> byNode = new LinkedHashMap<>();
+    for (int i = 0; i < Math.min(held.size(), holders.size()); i++) {
+      byNode.put(held.get(i), holders.get(i));
+    }
+    return byNode;
+  }
+
+  private static void held(Attributes.Builder change, Map<String, String> holders) {
+    change.put(HELD, List.copyOf(holders.keySet())).put(HOLDERS, List.copyOf(holders.values()));
+  }
+
+  private static String holder(Viewer viewer) {
+    return viewer.clientId() + "/" + viewer.dialogId();
   }
 
   // Server: whether the state of the puzzle stays within what a canvas can have with the edit.
   private static boolean fits(UIComponent dialog, CanvasEdit edit) {
     if (edit.nodes().stream().anyMatch(node -> node.id().length() > MAX_ID_LENGTH)) return false;
+    if (edit.held().size() > MAX_NODES) return false;
+    if (edit.held().stream().anyMatch(id -> id.length() > MAX_ID_LENGTH)) return false;
     Set<String> names = new HashSet<>();
     DialogState.find(DialogState.keyOf(dialog.dialogContext()))
         .ifPresent(state -> names.addAll(state.values().names()));
@@ -153,13 +237,35 @@ public final class CanvasSync {
     }
     started = true;
     settling.clear();
-    if (changed.isEmpty()) return;
+    if (changed.isEmpty() && holding.equals(holdingSent)) return;
     sent++;
     for (NodeState state : changed) {
       if (state.deleted()) known.put(state.id(), state);
       pending.put(state.id(), sent);
     }
-    send.accept(new CanvasEdit(sent, changed));
+    holdingSent = Set.copyOf(holding);
+    send.accept(new CanvasEdit(sent, changed, List.copyOf(holding)));
+  }
+
+  /**
+   * Holds the nodes the player drags, or lets them go, and tells the server at once.
+   *
+   * @param nodeIds the ids of the nodes the player drags now; empty after the drop
+   */
+  void hold(Collection<String> nodeIds) {
+    holding.clear();
+    holding.addAll(nodeIds);
+    sendChanges();
+  }
+
+  /**
+   * Returns whether another player holds a node, so that this player cannot drag it.
+   *
+   * @param nodeId the id of the node
+   * @return true if the node is held by someone else
+   */
+  boolean heldByOthers(String nodeId) {
+    return heldByOthers.contains(nodeId) && !holding.contains(nodeId);
   }
 
   /**
@@ -184,6 +290,22 @@ public final class CanvasSync {
   void receive(Attributes values, boolean full) {
     values.find(CONFIRMED).ifPresent(number -> confirmed = Math.max(confirmed, number));
     pending.values().removeIf(number -> number <= confirmed);
+    if (full) heldByOthers.clear();
+    values
+        .find(HELD)
+        .ifPresent(held -> {
+          heldByOthers.clear();
+          heldByOthers.addAll(held);
+        });
+    // Another player holds what this one grabbed: the drag ends, and the nodes take what the server
+    // has, which comes with the refusal as the full state.
+    List<String> refused = values.find(REFUSED).orElse(List.of());
+    if (!refused.isEmpty()) {
+      area.cancelDrag(refused);
+      holding.removeAll(refused);
+      holdingSent = Set.of();
+      refused.forEach(pending::remove);
+    }
     // The full state lacks the edits that were still on their way to the server, and an edit sent
     // over a lost connection never gets its confirmation: the canvas keeps those nodes as they are
     // and takes the full state as what the server has, so the next look sends them again.
@@ -240,6 +362,11 @@ public final class CanvasSync {
       known.put(node.id(), state);
       initial.put(node.id(), state);
       settling.add(node.id());
+    }
+    // A refused node the server has no state of is as the canvas started with it.
+    for (String id : refused) {
+      NodeState start = initial.get(id);
+      if (!received.contains(id) && start != null) area.applyRemote(start, geometry);
     }
     if (full) {
       // What the server does not have was lost on the way to it and goes out again.
