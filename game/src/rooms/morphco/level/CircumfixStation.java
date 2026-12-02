@@ -112,6 +112,7 @@ final class CircumfixStation {
       return;
     }
     DialogState.of(pile).put(MorphCoDialogs.PILE_SLOTS, slots & ~(1 << slot));
+    DialogState.find(MorphCoDialogs.STATION.type()).ifPresent(this::publish);
     Sounds.playFor(MorphCoSounds.TAKE, player);
     boolean first = level.observe(MorphCoState.PILE_TAKEN);
     if (first) MorphCoTracking.started(MorphCoTracking.Puzzle.CIRCUMFIX);
@@ -230,7 +231,7 @@ final class CircumfixStation {
             .put(DialogContextKeys.STATE, MorphCoDialogs.STATION.type())
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
-    publish(ui);
+    publish(DialogState.of(ui));
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
@@ -242,16 +243,15 @@ final class CircumfixStation {
 
   // Tells every open station which parts the players carry and which circumfixes are assembled. A
   // station shows nothing else, so each one that opens renews this for all of them.
-  private void publish(UIComponent station) {
-    DialogState.of(station)
-        .put(
-            Attributes.builder()
-                .put(
-                    MorphCoDialogs.FRAGMENTS,
-                    parts(Game.allPlayers()).stream().map(part -> part.fragment().name()).toList())
-                .put(MorphCoDialogs.ASSEMBLED, state.assembled().stream().map(Enum::name).toList())
-                .build(),
-            null);
+  private void publish(DialogState station) {
+    station.put(
+        Attributes.builder()
+            .put(
+                MorphCoDialogs.FRAGMENTS,
+                parts(Game.allPlayers()).stream().map(part -> part.fragment().name()).toList())
+            .put(MorphCoDialogs.ASSEMBLED, state.assembled().stream().map(Enum::name).toList())
+            .build(),
+        null);
   }
 
   private static List<CircumfixFragmentItem> parts(Stream<Entity> players) {
@@ -289,7 +289,7 @@ final class CircumfixStation {
     }
     if (!consume(Game.allPlayers().toList(), left.get(), right.get())) return;
     if (!level.assemble(circumfix.get())) return;
-    publish(station);
+    publish(DialogState.of(station));
     Sounds.play(MorphCoSounds.ASSEMBLED);
     if (state.allAssembled()) {
       MorphCoProps.emote(player, Emote.STARS);
