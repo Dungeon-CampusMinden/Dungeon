@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** Tests for {@link CanvasSync}: two canvases of one puzzle, the test plays the server. */
@@ -265,6 +266,33 @@ public class CanvasSyncTest {
 
     assertEquals(Map.of("node", "a"), second);
     assertEquals(Map.of(), CanvasSync.hold(second, "a", List.of()));
+  }
+
+  /**
+   * A player drops a node into a socket another player holds. The server refuses the whole edit, so
+   * the dropped node is not gone for the others, and the canvas takes back what the server has.
+   */
+  @Test
+  public void dropIntoAHeldNodeIsRefusedWhole() {
+    SocketNode socket = first.addNode(new SocketNode("socket", "socket", 1));
+    LabelNode label = first.addNode(new LabelNode("label", "label"));
+    start();
+    assertTrue(socket.trySocket(0, label));
+    firstSync.sendChanges();
+    CanvasEdit drop = fromFirst.getLast();
+
+    List<String> refused = CanvasSync.refused(Map.of("socket", "b"), "a", drop);
+    assertEquals(Set.of("socket", "label"), Set.copyOf(refused));
+    firstSync.receive(
+        Attributes.builder()
+            .put(CanvasSync.REFUSED, refused)
+            .put(CanvasSync.CONFIRMED, drop.number())
+            .build(),
+        true);
+
+    assertTrue(socket.socket(0).isEmpty());
+    assertTrue(first.nodeById("label").isPresent());
+    assertTrue(CanvasSync.refused(Map.of("other", "b"), "a", drop).isEmpty());
   }
 
   /** A player whose grab the server refused takes the state of the player who holds the node. */

@@ -12,6 +12,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -38,9 +39,10 @@ import java.util.function.Consumer;
  *
  * <p>A node a player drags is held: the canvas names it in its edits from the first move until the
  * drop, and the server gives it to the first player who names it. No one else can grab it then, and
- * the server takes no edit of it from anyone else. A player who grabbed it at the same time is
- * refused: the drag ends and the node takes the state the server has. The server frees the node
- * when the player drops it, closes the dialog or loses the connection.
+ * the server takes no edit that names it from anyone else. A player who grabbed it at the same
+ * time, or changed it otherwise, like with a node dropped into it, is refused: the drag ends and
+ * the nodes of the edit take the state the server has. The server frees the node when the player
+ * drops it, closes the dialog or loses the connection.
  *
  * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
  *
@@ -108,8 +110,8 @@ public final class CanvasSync {
   }
 
   // Server: the last edit of a node counts; the others get it, the editor the confirmation. A node
-  // goes to the first player who holds it; a player who names a node someone else holds is
-  // refused and gets the full state with the confirmation.
+  // goes to the first player who holds it; an edit that names a node someone else holds is
+  // refused as a whole, and the editor gets the full state with the confirmation.
   private static void store(
       UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasEdit edit)) return;
@@ -123,21 +125,37 @@ public final class CanvasSync {
     Map<String, String> holders = holders(state);
     String me = holder(editor);
     Map<String, String> next = hold(holders, me, edit.held());
-    boolean refused = !edit.held().stream().allMatch(id -> me.equals(next.get(id)));
+    List<String> refused = refused(next, me, edit);
     Attributes.Builder change = Attributes.builder();
-    edit.nodes().stream()
-        .filter(node -> next.getOrDefault(node.id(), me).equals(me))
-        .forEach(node -> change.put(key(node.id()), node));
+    if (refused.isEmpty()) edit.nodes().forEach(node -> change.put(key(node.id()), node));
     if (!next.equals(holders)) held(change, next);
     Attributes values = change.build();
     if (!values.isEmpty()) state.put(values, editor);
     Attributes.Builder reply = Attributes.builder();
-    if (refused) reply.putAll(state.values()).put(REFUSED, edit.held());
+    if (!refused.isEmpty()) reply.putAll(state.values()).put(REFUSED, refused);
     // The others get who holds what with the change; the editor needs it too, or a node it let go
     // stays held for it by the list it last got.
     else if (!next.equals(holders)) held(reply, next);
     reply.put(CONFIRMED, edit.number());
-    DialogTracker.instance().sendState(editor, reply.build(), refused);
+    DialogTracker.instance().sendState(editor, reply.build(), !refused.isEmpty());
+  }
+
+  /**
+   * Returns the nodes of an edit the server refuses: none, or all the edit names once another
+   * player holds one of them. An edit is one move of the player, like a node dropped into a socket
+   * and gone from the canvas, so the server takes all of it or nothing.
+   *
+   * @param holders per held node its holder, with the nodes the player holds now
+   * @param holder the player
+   * @param edit the edit of the player
+   * @return the ids of the refused nodes; empty if the server takes the edit
+   */
+  static List<String> refused(Map<String, String> holders, String holder, CanvasEdit edit) {
+    Set<String> named = new LinkedHashSet<>(edit.held());
+    edit.nodes().forEach(node -> named.add(node.id()));
+    return named.stream().allMatch(id -> holder.equals(holders.getOrDefault(id, holder)))
+        ? List.of()
+        : List.copyOf(named);
   }
 
   /**
@@ -300,8 +318,8 @@ public final class CanvasSync {
           heldByOthers.clear();
           heldByOthers.addAll(held);
         });
-    // Another player holds what this one grabbed: the drag ends, and the nodes take what the server
-    // has, which comes with the refusal as the full state.
+    // Another player holds what this one grabbed or changed: the drag ends, and the nodes take what
+    // the server has, which comes with the refusal as the full state.
     List<String> refused = values.find(REFUSED).orElse(List.of());
     if (!refused.isEmpty()) {
       area.cancelDrag(refused);
