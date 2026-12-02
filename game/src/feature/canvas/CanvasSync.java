@@ -31,7 +31,8 @@ import java.util.function.Consumer;
  * edit the server took last. A node that does not take a state from the server, like one the player
  * holds, is sent again as it is, and so is a node whose edit was still on its way when the server
  * sent all its nodes. A node another player put into a node, like a chip into a socket, whose own
- * change the server took later stays out of it and is sent again too.
+ * change the server took later stays out of it and is sent again too, as long as one of the two
+ * players has the canvas open when the other's change arrives.
  *
  * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
  */
@@ -190,7 +191,9 @@ public final class CanvasSync {
         continue;
       }
       if (unconfirmed.contains(state.id())) known.put(state.id(), shared(state));
-      if (geometry)
+      // A change from the server is one edit, so a deletion in it belongs to the same move; the
+      // full state mixes the edits of all players.
+      if (geometry && !full)
         area.nodeById(state.id()).ifPresent(node -> keptOut.addAll(node.ownedIds(state)));
     }
     // Another player put a node into one this canvas changed itself, like a chip into a socket,
