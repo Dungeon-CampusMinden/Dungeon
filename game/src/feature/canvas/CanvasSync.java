@@ -34,6 +34,8 @@ import java.util.function.Consumer;
  * change the server took later stays out of it and is sent again too, as long as one of the two
  * players has the canvas open when the other's change arrives.
  *
+ * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
+ *
  * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
  */
 public final class CanvasSync {

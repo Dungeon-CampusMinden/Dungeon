@@ -23,20 +23,21 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 /**
  * Server-side tracker for active networked dialogs.
  *
  * <p>Maintains a registry of dialogs sent to clients, storing their callbacks and tracking which
- * clients are authorized to respond. Provides validation and first-responder logic for shared
- * dialogs.
+ * clients are authorized to respond. Provides validation and first-responder logic for dialogs
+ * shown to several players.
  *
  * <p>Key responsibilities:
  *
  * <ul>
  *   <li>Register dialogs with their callbacks and target clients
  *   <li>Validate that responding clients were authorized
- *   <li>Ensure only the first responder's callback executes (for shared dialogs)
+ *   <li>Ensure only the first responder's callback executes (for dialogs shown to several players)
  *   <li>Support dialog resync on client reconnect
  *   <li>Allow server-initiated dialog closure
  *   <li>Tell who has a puzzle with shared state open, send them the state and take their edits
@@ -229,17 +230,17 @@ public final class DialogTracker {
   public void stateCreated(String stateKey) {
     if (!PreRunConfiguration.multiplayerEnabled() || !PreRunConfiguration.isNetworkServer()) return;
     for (short clientId : NetworkUtils.readyClientIds()) {
-      admitToSharedDialogs(clientId).stream()
-          .filter(info -> info.stateKey().equals(stateKey))
+      admitToSharedDialogs(clientId, info -> info.stateKey().equals(stateKey))
           .forEach(info -> sendDialogToClient(info, clientId));
     }
   }
 
   // A dialog for all players that shows shared state also takes the players who joined later: it
-  // names its puzzle, or the puzzle has state already.
-  private List<DialogInfo> admitToSharedDialogs(short clientId) {
+  // names its puzzle, or the puzzle has state already. Admits the client to those of the dialogs.
+  private List<DialogInfo> admitToSharedDialogs(short clientId, Predicate<DialogInfo> dialogs) {
     List<DialogInfo> admitted = new ArrayList<>();
-    dialogs.forEach((dialogId, info) -> {
+    this.dialogs.forEach((dialogId, info) -> {
+      if (!dialogs.test(info)) return;
       boolean shared =
           info.uiComponent().dialogContext().find(DialogContextKeys.STATE, String.class).isPresent()
               || DialogState.find(info.stateKey()).isPresent();
@@ -416,7 +417,7 @@ public final class DialogTracker {
    * @param clientId the world-ready client's ID
    */
   public void resyncDialogsToClient(short clientId) {
-    admitToSharedDialogs(clientId);
+    admitToSharedDialogs(clientId, info -> true);
     Set<String> dialogIds = clientDialogs.get(clientId);
     if (dialogIds == null || dialogIds.isEmpty()) {
       return;

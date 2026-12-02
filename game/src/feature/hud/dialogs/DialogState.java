@@ -33,7 +33,8 @@ public final class DialogState {
 
   /**
    * Names the puzzle a dialog shows: {@link DialogContextKeys#STATE} if the dialog has it,
-   * otherwise its type and its {@link DialogContextKeys#ENTITY}.
+   * otherwise its type and its {@link DialogContextKeys#ENTITY}. Both share one namespace: a dialog
+   * whose {@code STATE} equals the key of another dialog shows the puzzle of that dialog.
    *
    * @param context context of the dialog
    * @return key of the puzzle's state
