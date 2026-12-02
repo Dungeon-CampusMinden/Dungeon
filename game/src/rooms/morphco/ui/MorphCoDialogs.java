@@ -5,7 +5,6 @@ import engine.input.CoreActions;
 import engine.input.UiActions;
 import engine.network.codec.Attributes;
 import feature.canvas.CanvasSharing;
-import feature.canvas.CanvasSync;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogInput;
@@ -231,6 +230,11 @@ public enum MorphCoDialogs implements DialogType {
     return type;
   }
 
+  @Override
+  public CanvasSharing canvasSharing() {
+    return sharing;
+  }
+
   /**
    * Registers all dialogs, the page turning of the books, the help key of the close-ups, closing
    * shown images with the interact action and the room's look of the engine's card reader at the
@@ -239,7 +243,6 @@ public enum MorphCoDialogs implements DialogType {
   public static void register() {
     for (MorphCoDialogs dialog : values()) {
       DialogFactory.register(dialog, dialog.builder);
-      CanvasSync.share(dialog, dialog.sharing);
     }
     DialogInput.register(HAMSTER_BOOK, BookUI.INPUT);
     DialogInput.register(DOCUMENT, BookUI.INPUT);

@@ -12,8 +12,6 @@ import engine.utils.logging.DungeonLogger;
 import feature.achievements.AchievementPopup;
 import feature.canvas.CanvasDefinition;
 import feature.canvas.CanvasDialog;
-import feature.canvas.CanvasSharing;
-import feature.canvas.CanvasSync;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
 import feature.interaction.cables.CablesUI;
@@ -84,9 +82,7 @@ public class DialogFactory {
     register(DialogType.DefaultTypes.COMBINATION_LOCK, CombinationLockUI::build);
     register(DialogType.DefaultTypes.CARD_READER, CardReaderUI::build);
     register(DialogType.DefaultTypes.SORTING, SortingUI::build);
-    CanvasSync.share(DialogType.DefaultTypes.SORTING, CanvasSharing.PROPS);
     register(DialogType.DefaultTypes.CABLES, CablesUI::build);
-    CanvasSync.share(DialogType.DefaultTypes.CABLES, CanvasSharing.PROPS);
     register(DialogType.DefaultTypes.TEXT_CUTSCENE, BlackFadeCutscene::build);
     register(DialogType.DefaultTypes.TRASHCAN, TrashMinigameUI::build);
     LOGGER.debug("Registered built-in dialog types");

@@ -1,5 +1,7 @@
 package feature.hud.dialogs;
 
+import feature.canvas.CanvasSharing;
+
 /**
  * Interface representing a dialog type identifier used by {@link DialogFactory}.
  *
@@ -17,6 +19,18 @@ public interface DialogType {
    * @return The type identifier string
    */
   String type();
+
+  /**
+   * Returns what a canvas in a dialog of this type shares between the players who have it open. The
+   * server and the clients read it alike: the server takes edits only for a dialog whose canvas
+   * shares. A canvas dialog of the engine says it in its layout instead, see {@link
+   * feature.canvas.CanvasOptions#sharing(CanvasSharing)}.
+   *
+   * @return what the canvas shares; {@link CanvasSharing#NONE} unless the type declares otherwise
+   */
+  default CanvasSharing canvasSharing() {
+    return CanvasSharing.NONE;
+  }
 
   /**
    * Enumeration of built-in dialog types provided by the framework.
@@ -85,10 +99,20 @@ public interface DialogType {
     CARD_READER("CARD_READER"),
 
     /** Board on which terms are sorted into labelled bins. */
-    SORTING("SORTING"),
+    SORTING("SORTING") {
+      @Override
+      public CanvasSharing canvasSharing() {
+        return CanvasSharing.PROPS;
+      }
+    },
 
     /** Cable puzzle: loose cables are plugged into their sockets. */
-    CABLES("CABLES"),
+    CABLES("CABLES") {
+      @Override
+      public CanvasSharing canvasSharing() {
+        return CanvasSharing.PROPS;
+      }
+    },
 
     /** Text pages on a black screen that fade in and out, e.g. an intro. */
     TEXT_CUTSCENE("TEXT_CUTSCENE"),

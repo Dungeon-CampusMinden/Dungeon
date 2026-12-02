@@ -18,7 +18,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 /**
@@ -65,8 +64,6 @@ public final class CanvasSync {
   private static final int MAX_NODES = 1024;
   // The full state goes to a player in one message, which must stay below its size limit.
   private static final int MAX_BYTES = 512 * 1024;
-  // Per dialog type what its canvas shares, see share().
-  private static final Map<String, CanvasSharing> SHARING = new ConcurrentHashMap<>();
 
   // Changes of a node that is being dragged go out this often.
   private static final float INTERVAL = 1 / 15f;
@@ -127,21 +124,8 @@ public final class CanvasSync {
   }
 
   /**
-   * Declares what the canvas in the dialogs of a type shares. Called where the type is registered,
-   * on the server and on the clients: the server takes edits only for a dialog whose canvas shares,
-   * and the dialog builds its canvas with {@link #sharing(DialogContext)}. A canvas dialog of the
-   * engine says it in its layout instead, see {@link CanvasDialog#KEY_LAYOUT}.
-   *
-   * @param type the dialog type
-   * @param sharing what its canvas shares
-   */
-  public static void share(DialogType type, CanvasSharing sharing) {
-    SHARING.put(type.type(), sharing);
-  }
-
-  /**
    * Returns what the canvas of a dialog shares: what its layout says, otherwise what its type
-   * declares, otherwise nothing.
+   * declares, see {@link DialogType#canvasSharing()}.
    *
    * @param context the context of the dialog
    * @return what the canvas shares
@@ -150,7 +134,7 @@ public final class CanvasSync {
     return context
         .find(CanvasDialog.KEY_LAYOUT, CanvasLayout.class)
         .map(layout -> layout.options().sharing())
-        .orElseGet(() -> SHARING.getOrDefault(context.dialogType().type(), CanvasSharing.NONE));
+        .orElseGet(() -> context.dialogType().canvasSharing());
   }
 
   // Server: the last edit of a node counts; the others get it, the editor the confirmation. A node
