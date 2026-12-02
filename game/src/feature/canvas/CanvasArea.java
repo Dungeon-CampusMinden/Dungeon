@@ -208,7 +208,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
     this.sync =
         dialogId == null || sharing == CanvasSharing.NONE
             ? null
-            : new CanvasSync(this, sharing, edit -> fireServerEvent(CanvasSync.EDIT, edit));
+            : new CanvasSync(this, sharing, this::sendEdit);
     this.cursors =
         sync == null || !CanvasCursors.shown(context)
             ? null
@@ -217,6 +217,13 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
                 cursor ->
                     DialogCallbackResolver.createButtonCallback(dialogId, CanvasCursors.KEY)
                         .accept(cursor));
+  }
+
+  // The cursor goes along with every edit, also with one between two ticks, so the others see a
+  // dragged node move together with the hand.
+  private void sendEdit(CanvasEdit edit) {
+    fireServerEvent(CanvasSync.EDIT, edit);
+    if (cursors != null) cursors.send();
   }
 
   /**
@@ -250,8 +257,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   @Override
   public void act(float delta) {
     super.act(delta);
-    // Once drawn, the nodes have the size of their content. Nodes and cursor go out in one tick, so
-    // the others see a dragged node move together with the hand.
+    // Once drawn, the nodes have the size of their content. The cursor also goes out when no node
+    // changed, see sendEdit.
     if (sync == null || !drawn) return;
     sinceShare += delta;
     if (sinceShare < CanvasSync.INTERVAL) return;

@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import engine.game.PreRunConfiguration;
 import engine.input.GameInput;
+import engine.input.InputDevice;
 import engine.network.NetworkUtils;
 import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
@@ -35,12 +36,12 @@ import org.lwjgl.glfw.GLFW;
  * Shows the players at a shared canvas each other's mouse cursors, in the colour of each player.
  *
  * <p>A canvas whose dialog asks for it, see {@link #shown(DialogContext)}, sends where the player
- * points, in world coordinates, and which cursor the player sees, in the same tick as the changed
- * nodes, see {@link CanvasArea#act}, and only when that changed. The server names the player and
- * passes the cursor on to the others who have the puzzle open; it keeps the last cursor of each of
- * them only to tell a player who opens the puzzle where the others point, and to hide the cursor of
- * a player who leaves it. A cursor disappears when its pointer leaves the canvas or the window, and
- * when its player closes the dialog or loses the connection.
+ * points, in world coordinates, and which cursor the player sees, at the sharing tick and with
+ * every edit of the nodes, see {@link CanvasArea#act}, and only when that changed. The server names
+ * the player and passes the cursor on to the others who have the puzzle open; it keeps the last
+ * cursor of each of them only to tell a player who opens the puzzle where the others point, and to
+ * hide the cursor of a player who leaves it. A cursor disappears when its pointer leaves the canvas
+ * or the window, and when its player closes the dialog or loses the connection.
  */
 public final class CanvasCursors {
 
@@ -186,7 +187,10 @@ public final class CanvasCursors {
   // Where the player points, if the pointer is over the canvas and nothing covers it there.
   private CanvasCursor current() {
     Stage stage = area.getStage();
-    if (stage == null || !pointerOverWindow()) return CanvasCursor.HIDDEN;
+    if (stage == null) return CanvasCursor.HIDDEN;
+    if (GameInput.device() == InputDevice.KEYBOARD_MOUSE && !mouseOverWindow()) {
+      return CanvasCursor.HIDDEN;
+    }
     Vector2 point =
         stage.screenToStageCoordinates(
             new Vector2(GameInput.pointer().x(), GameInput.pointer().y()));
@@ -202,9 +206,9 @@ public final class CanvasCursors {
     return new CanvasCursor(0, true, world.x, world.y, cursor);
   }
 
-  // The last pointer position stays when the pointer leaves the window or another window covers
-  // it, so the cursor would rest on the canvas.
-  private static boolean pointerOverWindow() {
+  // The last mouse position stays when the mouse leaves the window or another window covers it, so
+  // the cursor would rest on the canvas.
+  private static boolean mouseOverWindow() {
     long window = GLFW.glfwGetCurrentContext();
     return window != 0 && GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_HOVERED) == GLFW.GLFW_TRUE;
   }
