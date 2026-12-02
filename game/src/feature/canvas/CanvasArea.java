@@ -1180,11 +1180,12 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
    * CanvasSync} when another player holds them.
    *
    * @param nodeIds the ids of the nodes
+   * @return true if a drag ended
    */
-  void cancelDrag(Collection<String> nodeIds) {
+  boolean cancelDrag(Collection<String> nodeIds) {
     if (dragMode != DragMode.NODE
         || draggedGroup.stream().noneMatch(node -> nodeIds.contains(node.id()))) {
-      return;
+      return false;
     }
     clearDragTargets(lastPointerArea.x, lastPointerArea.y);
     draggedGroup.forEach(CanvasNode::onDragCancel);
@@ -1193,6 +1194,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
     draggedNode = null;
     draggedGroup = List.of();
     draggedNodeOwner = null;
+    return true;
   }
 
   /** Routes pointer and keyboard input to view manipulation and node interactions. */

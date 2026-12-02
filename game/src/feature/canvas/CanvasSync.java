@@ -41,7 +41,9 @@ import java.util.function.Consumer;
  * drop, and the server gives it to the first player who names it. No one else can grab it then, and
  * the server takes no edit that names it from anyone else. A player who grabbed it at the same
  * time, or changed it otherwise, like with a node dropped into it, is refused: the drag ends and
- * the nodes of the edit take the state the server has. The server frees the node when the player
+ * the nodes of the edit take the state the server has. An edit the player sent before the refusal
+ * reached it may still be taken once the node is free: the canvas then tells the server it holds
+ * nothing and sends those nodes as it shows them again. The server frees the node when the player
  * drops it, closes the dialog or loses the connection.
  *
  * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
@@ -83,7 +85,12 @@ public final class CanvasSync {
   private final Set<String> settling = new HashSet<>();
   // The nodes the player drags, and as the server last got them.
   private final Set<String> holding = new HashSet<>();
+  // What the server knows the player holds; null when the next look must tell it in any case.
   private Set<String> holdingSent = Set.of();
+  // Refused nodes that edits still on their way named, and the edit after which all of those are
+  // confirmed; 0 when none is in doubt.
+  private final Set<String> doubted = new HashSet<>();
+  private int doubtUntil;
   // The nodes other players hold.
   private final Set<String> heldByOthers = new HashSet<>();
   private int sent;
@@ -325,10 +332,14 @@ public final class CanvasSync {
     // the server has, which comes with the refusal as the full state.
     List<String> refused = values.find(REFUSED).orElse(List.of());
     if (!refused.isEmpty()) {
-      area.cancelDrag(refused);
-      holding.removeAll(refused);
-      holdingSent = Set.of();
+      if (area.cancelDrag(refused)) holding.clear();
+      else holding.removeAll(refused);
+      // The next look tells the server what the player holds, so that it frees what an edit still
+      // on its way gave the player after all.
+      holdingSent = null;
+      refused.stream().filter(pending::containsKey).forEach(doubted::add);
       refused.forEach(pending::remove);
+      doubtUntil = sent + 1;
     }
     // The full state lacks the edits that were still on their way to the server, and an edit sent
     // over a lost connection never gets its confirmation: the canvas keeps those nodes as they are
@@ -398,6 +409,16 @@ public final class CanvasSync {
       initial.forEach((id, state) -> {
         if (!received.contains(id)) known.put(id, state);
       });
+    }
+    // The edits that were on their way with a refusal are confirmed. The server took them if their
+    // nodes were free by then, unlike the canvas: it sends what it shows of those nodes again,
+    // unless another player holds them now.
+    if (doubtUntil > 0 && confirmed >= doubtUntil) {
+      doubted.stream()
+          .filter(id -> !heldByOthers.contains(id) && area.nodeById(id).isPresent())
+          .forEach(known::remove);
+      doubted.clear();
+      doubtUntil = 0;
     }
   }
 
