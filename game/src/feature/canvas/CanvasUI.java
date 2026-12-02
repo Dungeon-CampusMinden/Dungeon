@@ -87,7 +87,7 @@ public class CanvasUI extends Group {
     this.area = new CanvasArea(canvasId, layout.areaWidth(), layout.areaHeight(), options);
     this.area.dialog(context);
 
-    this.loadedChanges = local() ? CanvasStore.load(canvasId) : CanvasSnapshot.empty();
+    this.loadedChanges = area.shared() ? CanvasSnapshot.empty() : CanvasStore.load(canvasId);
     Map<String, CanvasNode> prototypesById = new LinkedHashMap<>();
     for (CanvasNode prototype : Objects.requireNonNull(prototypes, "prototypes")) {
       prototypesById.put(prototype.id(), prototype);
@@ -213,17 +213,12 @@ public class CanvasUI extends Group {
     }
   }
 
-  // Whether the nodes are the player's own and kept in the canvas store.
-  private boolean local() {
-    return !area.shared();
-  }
-
   /**
    * Diffs the live nodes against the server defaults and stores the result in the {@link
    * CanvasStore}. A shared canvas has nothing to store; the server has its changes.
    */
   public void flush() {
-    if (!local()) return;
+    if (area.shared()) return;
     List<NodeState> live = area.nodes().stream().map(CanvasNode::toState).toList();
     CanvasStore.save(
         area.canvasId(), CanvasSnapshot.changesOf(defaults, live, loadedChanges, options));

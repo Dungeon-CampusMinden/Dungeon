@@ -252,8 +252,7 @@ public final class CanvasSync {
     if (!edit.held().stream().allMatch(CanvasNodeType::name)) return false;
     Optional<DialogState> state = DialogState.find(DialogState.keyOf(dialog.dialogContext()));
     // Per held node its holder, with the nodes the player holds after the edit.
-    Map<String, String> holders = new HashMap<>();
-    state.map(CanvasSync::holders).ifPresent(holders::putAll);
+    Map<String, String> holders = state.map(CanvasSync::holders).orElseGet(LinkedHashMap::new);
     holders.values().removeIf(holder::equals);
     edit.held().forEach(id -> holders.putIfAbsent(id, holder));
     if (holders.size() > MAX_NODES) return false;

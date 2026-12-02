@@ -109,7 +109,7 @@ public final class CanvasNodeType {
     if (!size(state.width()) || !size(state.height())) return false;
     if (state.props().size() > MAX_PROPS) return false;
     for (Map.Entry<String, String> prop : state.props().entrySet()) {
-      if (!name(prop.getKey()) || prop.getValue() == null) return false;
+      if (!name(prop.getKey())) return false;
       if (prop.getValue().length() > MAX_PROP_LENGTH) return false;
     }
     return CHECKS.getOrDefault(state.typeId(), any -> true).test(state);
@@ -117,7 +117,7 @@ public final class CanvasNodeType {
 
   // Whether a node id or a prop name is one a canvas can have; the server also checks held ids.
   static boolean name(String value) {
-    return value != null && !value.isBlank() && value.length() <= MAX_NAME_LENGTH;
+    return !value.isBlank() && value.length() <= MAX_NAME_LENGTH;
   }
 
   private static boolean coordinate(float value) {

@@ -46,8 +46,8 @@ public class RichLabelParser {
               + "|\\[n]"
               + "|\\[binding((?:\\s+[^]]*))]");
 
-  // Every size is a font of its own, generated on first use, so a text names no larger one.
-  static final int MAX_SIZE = 128;
+  /** The largest font size a text can name; every size is a font of its own, made on first use. */
+  public static final int MAX_SIZE = 128;
 
   private static final Map<String, Color> NAMED_COLORS = new HashMap<>();
 

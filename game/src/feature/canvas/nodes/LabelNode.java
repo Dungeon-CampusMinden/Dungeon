@@ -10,6 +10,7 @@ import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
 import feature.hud.dialogs.DialogDesign;
 import feature.hud.elements.RichLabel;
+import feature.hud.elements.richlabel.RichLabelParser;
 import java.util.regex.Pattern;
 
 /**
@@ -26,7 +27,6 @@ public class LabelNode extends CanvasNode {
   public static final String TYPE = "canvas.label";
 
   private static final float CONTENT_PADDING = 20f;
-  private static final int MAX_FONT_SIZE = 128;
   // A file the markup of the text names: an image, an image block or a font.
   private static final Pattern MARKUP_FILE = Pattern.compile("(?:img|path|font)=\"?([^\"\\s\\]]*)");
 
@@ -271,7 +271,7 @@ public class LabelNode extends CanvasNode {
   private static boolean takes(NodeState state) {
     int size = state.intProp(PROP_FONT_SIZE, 18);
     return size > 0
-        && size <= MAX_FONT_SIZE
+        && size <= RichLabelParser.MAX_SIZE
         && MARKUP_FILE
             .matcher(state.prop(PROP_TEXT, ""))
             .results()
