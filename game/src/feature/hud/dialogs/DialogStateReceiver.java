@@ -7,6 +7,7 @@ import engine.network.codec.Attributes;
 import engine.network.messages.s2c.DialogStateMessage;
 import feature.components.UIComponent;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Stream;
 
 /**
@@ -26,6 +27,14 @@ public interface DialogStateReceiver {
   void applyState(Attributes values, boolean full);
 
   /**
+   * Prepares the receiver for shared state: called on every receiver of the dialog before any of
+   * them applies the state, see {@link #applyState}.
+   *
+   * @param full whether the values are the complete state
+   */
+  default void beforeState(boolean full) {}
+
+  /**
    * Delivers shared state to the receivers of the open dialog with the message's ID.
    *
    * @param state state received by this process
@@ -36,10 +45,20 @@ public interface DialogStateReceiver {
         .filter(ui -> ui.dialogContext().dialogId().equals(state.dialogId()))
         .findFirst()
         .map(UIComponent::dialog)
-        .stream()
-        .flatMap(DialogStateReceiver::receivers)
-        .toList()
-        .forEach(receiver -> receiver.applyState(state.values(), state.full()));
+        .ifPresent(dialog -> apply(dialog, state.values(), state.full()));
+  }
+
+  /**
+   * Applies shared state to the receivers in a dialog.
+   *
+   * @param dialog the dialog
+   * @param values the values, see {@link #applyState}
+   * @param full whether the values are the complete state
+   */
+  static void apply(Actor dialog, Attributes values, boolean full) {
+    List<DialogStateReceiver> receivers = receivers(dialog).toList();
+    receivers.forEach(receiver -> receiver.beforeState(full));
+    receivers.forEach(receiver -> receiver.applyState(values, full));
   }
 
   /**

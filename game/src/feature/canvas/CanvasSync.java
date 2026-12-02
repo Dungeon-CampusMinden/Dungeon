@@ -163,7 +163,20 @@ public final class CanvasSync {
   }
 
   /**
+   * Takes a look before the dialog applies shared state from the server: what changed here since
+   * the last look is newer than what the server sends, so it goes out first and then counts as
+   * pending.
+   *
+   * @param full whether the state that follows is all nodes anyone changed so far
+   */
+  void beforeReceive(boolean full) {
+    if (!full && started) sendChanges();
+  }
+
+  /**
    * Takes shared state from the server: the confirmation of an edit and the nodes others changed.
+   * The dialog may have built nodes from the same state before, like the parts on a tray: those are
+   * what the server has.
    *
    * @param values the state values
    * @param full whether these are all nodes anyone changed so far
@@ -176,9 +189,6 @@ public final class CanvasSync {
     // and takes the full state as what the server has, so the next look sends them again.
     Set<String> unconfirmed = full ? new HashSet<>(pending.keySet()) : Set.of();
     if (full) pending.clear();
-    // What changed here since the last look is newer than what the server sends: it goes out
-    // first and then counts as pending.
-    else if (started) sendChanges();
 
     Set<String> received = new HashSet<>();
     List<NodeState> states = new ArrayList<>();
@@ -222,6 +232,14 @@ public final class CanvasSync {
       boolean there = area.nodeById(state.id()).isPresent();
       known.put(state.id(), there ? shared(state) : NodeState.deletion(state.id()));
       settling.add(state.id());
+    }
+    // A node the dialog built from the state after the look before it is what the server has.
+    for (CanvasNode node : area.nodes()) {
+      if (known.containsKey(node.id())) continue;
+      NodeState state = stateOf(node);
+      known.put(node.id(), state);
+      initial.put(node.id(), state);
+      settling.add(node.id());
     }
     if (full) {
       // What the server does not have was lost on the way to it and goes out again.

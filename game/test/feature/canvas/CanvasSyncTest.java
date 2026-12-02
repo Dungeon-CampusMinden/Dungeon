@@ -122,6 +122,25 @@ public class CanvasSyncTest {
   }
 
   /**
+   * The dialog builds a node from the state before the canvas takes it, like a part on a tray. All
+   * players build it alike, so the canvas does not send it.
+   */
+  @Test
+  public void nodeBuiltFromTheStateIsNotSent() {
+    CanvasArea area = new CanvasArea("canvas", 100, 100, sharedProps());
+    List<CanvasEdit> sent = new ArrayList<>();
+    CanvasSync sync = new CanvasSync(area, sent::add);
+    sync.sendChanges();
+
+    sync.beforeReceive(false);
+    area.addNode(new CanvasNode("part"));
+    sync.receive(Attributes.EMPTY, false);
+    sync.sendChanges();
+
+    assertTrue(sent.isEmpty());
+  }
+
+  /**
    * A node that keeps its own state when the server sends another one, like a piece the player
    * holds, goes out again: the server never keeps a state that a canvas does not show.
    */

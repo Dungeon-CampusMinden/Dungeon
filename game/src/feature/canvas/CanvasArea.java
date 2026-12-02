@@ -227,6 +227,11 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   }
 
   @Override
+  public void beforeState(boolean full) {
+    if (sync != null) sync.beforeReceive(full);
+  }
+
+  @Override
   public void applyState(Attributes values, boolean full) {
     if (sync != null) sync.receive(values, full);
   }
