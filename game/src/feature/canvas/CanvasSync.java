@@ -85,8 +85,9 @@ public final class CanvasSync {
   private final Set<String> settling = new HashSet<>();
   // The nodes the player drags, and as the server last got them.
   private final Set<String> holding = new HashSet<>();
-  // What the server knows the player holds; null when the next look must tell it in any case.
+  // What the server knows the player holds, and whether the next look must tell it in any case.
   private Set<String> holdingSent = Set.of();
+  private boolean holdingDue;
   // Refused nodes that edits still on their way named, and the edit after which all of those are
   // confirmed; 0 when none is in doubt.
   private final Set<String> doubted = new HashSet<>();
@@ -267,13 +268,14 @@ public final class CanvasSync {
     }
     started = true;
     settling.clear();
-    if (changed.isEmpty() && holding.equals(holdingSent)) return;
+    if (changed.isEmpty() && !holdingDue && holding.equals(holdingSent)) return;
     sent++;
     for (NodeState state : changed) {
       if (state.deleted()) known.put(state.id(), state);
       pending.put(state.id(), sent);
     }
     holdingSent = Set.copyOf(holding);
+    holdingDue = false;
     send.accept(new CanvasEdit(sent, changed, List.copyOf(holding)));
   }
 
@@ -318,6 +320,15 @@ public final class CanvasSync {
    * @param full whether these are all nodes anyone changed so far
    */
   void receive(Attributes values, boolean full) {
+    applyConfirmation(values, full);
+    List<String> refused = values.find(REFUSED).orElse(List.of());
+    if (!refused.isEmpty()) applyRefusal(refused);
+    applyNodes(values, full, refused);
+    resolveDoubts();
+  }
+
+  // The confirmed edit is no longer pending, and who holds what comes with a change of it.
+  private void applyConfirmation(Attributes values, boolean full) {
     values.find(CONFIRMED).ifPresent(number -> confirmed = Math.max(confirmed, number));
     pending.values().removeIf(number -> number <= confirmed);
     if (full) heldByOthers.clear();
@@ -327,19 +338,24 @@ public final class CanvasSync {
           heldByOthers.clear();
           heldByOthers.addAll(held);
         });
-    // Another player holds what this one grabbed or changed: the drag ends, and the nodes take what
-    // the server has, which comes with the refusal as the full state.
-    List<String> refused = values.find(REFUSED).orElse(List.of());
-    if (!refused.isEmpty()) {
-      if (area.cancelDrag(refused)) holding.clear();
-      else holding.removeAll(refused);
-      // The next look tells the server what the player holds, so that it frees what an edit still
-      // on its way gave the player after all.
-      holdingSent = null;
-      refused.stream().filter(pending::containsKey).forEach(doubted::add);
-      refused.forEach(pending::remove);
-      doubtUntil = sent + 1;
-    }
+  }
+
+  // Another player holds what this one grabbed or changed: the drag ends, and the nodes take what
+  // the server has, which comes with the refusal as the full state.
+  private void applyRefusal(List<String> refused) {
+    if (area.cancelDrag(refused)) holding.clear();
+    else holding.removeAll(refused);
+    // The next look tells the server what the player holds, so that it frees what an edit still on
+    // its way gave the player after all.
+    holdingDue = true;
+    refused.stream().filter(pending::containsKey).forEach(doubted::add);
+    refused.forEach(pending::remove);
+    doubtUntil = sent + 1;
+  }
+
+  // Applies the nodes others changed, keeping what this canvas changed itself and has not been
+  // confirmed yet.
+  private void applyNodes(Attributes values, boolean full, List<String> refused) {
     // The full state lacks the edits that were still on their way to the server, and an edit sent
     // over a lost connection never gets its confirmation: the canvas keeps those nodes as they are
     // and takes the full state as what the server has, so the next look sends them again.
@@ -409,16 +425,18 @@ public final class CanvasSync {
         if (!received.contains(id)) known.put(id, state);
       });
     }
-    // The edits that were on their way with a refusal are confirmed. The server took them if their
-    // nodes were free by then, unlike the canvas: it sends what it shows of those nodes again,
-    // unless another player holds them now.
-    if (doubtUntil > 0 && confirmed >= doubtUntil) {
-      doubted.stream()
-          .filter(id -> !heldByOthers.contains(id) && area.nodeById(id).isPresent())
-          .forEach(known::remove);
-      doubted.clear();
-      doubtUntil = 0;
-    }
+  }
+
+  // The edits that were on their way with a refusal are confirmed. The server took them if their
+  // nodes were free by then, unlike the canvas: it sends what it shows of those nodes again, unless
+  // another player holds them now.
+  private void resolveDoubts() {
+    if (doubtUntil == 0 || confirmed < doubtUntil) return;
+    doubted.stream()
+        .filter(id -> !heldByOthers.contains(id) && area.nodeById(id).isPresent())
+        .forEach(known::remove);
+    doubted.clear();
+    doubtUntil = 0;
   }
 
   /**
