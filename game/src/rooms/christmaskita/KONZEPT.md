@@ -73,6 +73,20 @@ Die Wände liegen auf den Linien. Flur, WC und Stauraum teilen sich die Spalte x
 Piazza. Das Archiv erreicht man über den Flur. Im Level-Editor lässt sich das alles direkt
 umbauen.
 
+### Ankunft und verschlossene Türen
+
+Nach dem Intro spricht Frau Tannberg dich im Eingang von selbst an (`leaving-npc`). Danach läuft
+sie Richtung Garten los, „die Kinder im Turnraum hinhalten“, und verschwindet, sobald sie nicht
+mehr im Bild ist. Nach dem Laden kommt sie nicht wieder.
+
+- **Büro:** Anfangs abgeschlossen (`door-lock`). Der Büroschlüssel liegt in der Kuschelecke von
+  Gruppenraum I. Das Büro wird also erst nach Gruppenraum I gebraucht: für den Brief an der
+  Pinnwand (Wortschloss) und das Bildstück im Schrank.
+- **Stauraum:** Fridolin hat ein Zahlenschloss angebracht (`keypad`, Code `5914`). Der Zettel
+  daneben sagt, wo der Code steckt: die drei Türchen des Adventskalenders mit den Fotos, die
+  kleinste Zahl zuerst. Wer die Fotos gesucht hat, kennt die Türchen 5, 9 und 14 schon. Sie stehen
+  auch in der Beschreibung der Fotos und bleiben im Kalender offen.
+
 ## Rätsel: von der Vorlage zum Spiel
 
 Die Vorlage ist inhaltlich stark, ihre Rätsel liegen aber offen: Fotos liegen bereit, der Code
@@ -196,6 +210,7 @@ einzelnen Minigames im Playtest gebraucht haben. Lesen, Suchen und Laufen sind g
 | Phase | Inhalt | Dauer |
 | --- | --- | --- |
 | Ankunft, Spurensuche | Intro, Frau Tannberg, Wichteltür, Glitzerspur, Wunschzettel | 4–6 min |
+| Schlösser | Büroschlüssel in der Kuschelecke, Zahlenschloss am Stauraum | 2–3 min |
 | Gruppenraum I | Adventskalender (drei Fotos), Fotowand, Höhle bei falschem Foto | 5–8 min |
 | Außengelände | Geschenk, vier Puzzleteile, Pinnwand | 4–6 min |
 | Gruppenraum II | drei Wortstempel, Türcomputer | 4–6 min |
@@ -219,7 +234,7 @@ Bastelvorlage passt nirgends („Die Kinder haben ganz ohne Anleitung gebaut“)
 erneut wählen.
 
 **Mosaik am Gartentor (Außengelände).** Bleibt das Bildpuzzle. Zwei Stücke liegen offen auf der
-Piazza, nur zwei stecken in Minigames. Der Adventskalender gibt nur noch die drei Fotos.
+Piazza, nur zwei stecken in Minigames. Der Adventskalender gibt die drei Fotos, ihre Türchen sind zugleich der Code des Stauraums.
 
 **Wortschloss (Gruppenraum II).** Über der Tür stand „Lernen mit Freude“. Fridolin hat die Wörter
 abgekratzt, übrig ist „_____ ___ ______“. Die Lösung steckt in drei **Kinderzeugnissen** mit je
@@ -259,12 +274,17 @@ Bei einer falschen Antwort sabotiert Fridolin genau diese Situation. Die Spielen
 einem kleinen Minigame wieder gut (`repair`) und dürfen dann neu entscheiden. Wählt man dieselbe
 falsche Antwort noch einmal, gibt es kein Minigame mehr, nur einen frechen Kommentar von Fridolin.
 
-| Szene | Fridolins Streich | Wiedergutmachung |
-| --- | --- | --- |
-| Der Lego-Stein | zerreißt die gemeinsame Fahrzeugskizze | Skizze legen: Fahrerhaus links, Ladefläche rechts, Ladung oben, Räder unten |
-| Die Zauberschule | reißt das Plakat ab, zerknüllt die Einladung, versteckt Miras Umhang | drei Stufen, leichter werdend: Schiebepuzzle „ZAUBEREI“, Einladung legen, Umhang suchen |
-| Remmidemmi | stößt den Zapfenturm um | Zapfenturm (Türme von Hanoi, 4 Teile): Teil für Teil zum ruhigen Tisch, nie groß auf klein |
-| Fangenspielen | verwischt die Laufbahn im Schnee | Rundkurs um den Sandkasten mit Ecken, Geraden und Ruhebank für Karla |
+Jede Szene hat drei Wiedergutmachungen. Die erste falsche Antwort bringt die schwerste, jede
+weitere eine leichtere, ab der dritten bleibt es bei der leichtesten:
+
+| Szene | 1. schwer | 2. mittel | 3. leicht |
+| --- | --- | --- | --- |
+| Der Lego-Stein | Schiebepuzzle: Kistenetikett „BAUSTEIN“ | Fahrzeugskizze legen | den blauen Stein im Bauraum suchen |
+| Die Zauberschule | Schiebepuzzle: Plakat „ZAUBEREI“ | Einladung für Mira legen | Miras Umhang im Theater suchen |
+| Remmidemmi | Zapfenturm (Türme von Hanoi, 4 Teile, mind. 15 Züge) | Spielbrett: Figuren zurück in ihre Häuser | den weggekickten Würfel suchen |
+| Fangenspielen | Schiebepuzzle: Schild „LAUFBAHN“ | Rundkurs im Schnee legen | Karlas Mütze im Schnee suchen |
+
+Die Schiebepuzzles starten jeweils 20 Züge vom Ziel entfernt.
 
 Die Lege-Spiele haben ein Ablenkteil, das nirgends passt. Gelegte Teile lassen sich wieder
 herausziehen und neu legen. Die allgemeinen Streiche (Chaos,
@@ -298,7 +318,8 @@ den Reimen.
 Auf der Piazza steht ein Telefon (`hint-phone`). Es fragt zuerst: *„Möchtest du wirklich einen
 Hinweis? Oder knobelst du lieber selbst weiter?“* Erst bei „Ja“ gibt Frau Tannberg einen Tipp zum
 ersten offenen Schritt, auf Wunsch einen genaueren. Hinweise kosten keine Zeit. Die Schritte sind
-Flags in Spielreihenfolge: `gr1-offen`, `gr2-offen`, `spielformen`, `garten-offen`,
+Flags in Spielreihenfolge: `gr1-offen`, `stauraum-offen`, `buero-offen`, `gr2-offen`,
+`spielformen`, `garten-offen`,
 `lichterkette`, `murmelbahn`, `kartonbruecke`, `szenen`, `reime-komplett`, `fertig`.
 
 ### 7. Zeit abgelaufen: der traurige Schluss
@@ -322,7 +343,7 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | Bücherregal | `bookshelf` | Buchrücken anklicken, im alten Buch steht der Code | 1–2 min |
 | Wichtel-Chaos | `wichtel-prank` | Streich: Spielsachen in Bücher-, Verkleide- und Bastelkiste sortieren | 30–60 s |
 | Fang den Wichtel | `wichtel-prank` | Streich: Fridolin anklicken, wenn er aus einem Schneehügel schaut | 20–40 s |
-| Wiedergutmachung | `repair` | Teile legen (Höhle, Fahrzeugskizze, Einladung, Rundkurs), Zapfenturm (Hanoi), Plakat (Schiebepuzzle), Umhang suchen | je 30–90 s |
+| Wiedergutmachung | `repair` | Teile legen (Höhle, Fahrzeugskizze, Einladung, Rundkurs, Spielbrett), Zapfenturm (Hanoi), Schiebepuzzles, Suchspiele | je 30–90 s |
 | Murmelbahn | `workshop` | Rinnen drehen, Murmel loslassen, drei Bahnen | 3–5 min |
 | Kartonbrücke | `workshop` | Kartons nach Länge und Tragkraft legen, drei Fahrten | 3–5 min |
 | Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann im selben Bild antworten | je 30 s |
@@ -354,11 +375,12 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback, Kommentare bei wiederholter Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `wichtel-prank` (Wichtelstreich) | Strafminigame nach falscher Antwort, abwechselnd oder fest, wird mit jedem Streich länger | Aktion *Streich spielen*, Event *Erledigt* |
-| `repair` (Wiedergutmachung) | Minigame in sieben Varianten, bis zu drei Stufen pro Start, nicht schließbar | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
+| `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen), bis zu drei Stufen, nicht schließbar | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
 | `workshop` (Werkstatt) | Murmelbahn oder Kartonbrücke mit drei Runden, öffnet ab einem Flag | Event *Fertig* |
 | `rhyme-line` (Reimzeile) | Zeile eines Reims, sichtbar im Level (ohne Kollision, verschwindet beim Aufheben) oder versteckt | Aktion *Finden*, Event *Gefunden* |
 | `rhyme-book` (Reimbuch) | paart die gefundenen Zeilen, setzt ein Flag | Event *Vollständig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
+| `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht | Aktion *Ansprechen*, Event *Gegangen* |
 
 Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
 und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.
@@ -376,7 +398,7 @@ Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Ge
 | Asset | Platzhalter | Hinweis |
 | --- | --- | --- |
 | Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | Kindergartenkinder, Winterkleidung für draußen |
-| Frau Tannberg (NPC) | `Wizard` | Kita-Leiterin |
+| Frau Tannberg (NPC) | `Knight` | Kita-Leiterin, hebt sich von Held und Kindern ab |
 | Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | Für `[speaker img=…]` bei Streichen und im Finale |
 | Porträt Frau Tannberg, 1:1 | `rooms/ki/quinlan_portrait.png` | |
 | Neuer NPC-Typ „Kind“ im `npc`-Prefab | – | Erweiterung von `NpcPrefab.Appearance` |

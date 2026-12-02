@@ -315,22 +315,99 @@
     },
     {
       "name": "tannberg",
-      "type": "npc",
+      "type": "leaving-npc",
       "group": "eingang",
       "properties": {
         "position": {
           "x": 21.0,
           "y": 6.0
         },
-        "character": "Wizard",
-        "mode": "Dialog",
-        "view-direction": "Right",
-        "face-interactor": true,
-        "translate": false,
+        "character": "Knight",
+        "speed": 4,
         "dialog-count": 3,
         "dialog-1": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier stehen 42 Kinder und ihre Eltern vor dieser Tür. Die Kinder haben wochenlang auf heute hingefiebert ...",
-        "dialog-2": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Irgendjemand will nicht, dass diese Feier stattfindet. Ich verstehe nur nicht, wer. Und warum.[p]Bitte sehen Sie sich um. Sie kennen sich mit Spielbereichen besser aus als jeder andere hier.",
-        "dialog-3": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Ich halte die Kinder im Turnraum hin, so lange es geht. Sie haben bis vier Uhr. Ich schreibe Ihnen, wenn es eng wird!"
+        "dialog-2": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Irgendjemand will nicht, dass diese Feier stattfindet. Ich verstehe nur nicht, wer. Und warum. Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg![p]Bitte sehen Sie sich um. Sie kennen sich mit Spielbereichen besser aus als jeder andere hier.",
+        "dialog-3": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Ich halte die Kinder im Turnraum hin, so lange es geht. Sie haben bis vier Uhr. Ich schreibe Ihnen, wenn es eng wird!",
+        "waypoint-count": 4,
+        "waypoint-1": {
+          "x": 22.5,
+          "y": 6.5
+        },
+        "waypoint-2": {
+          "x": 22.5,
+          "y": 12.0
+        },
+        "waypoint-3": {
+          "x": 22.5,
+          "y": 19.0
+        },
+        "waypoint-4": {
+          "x": 24.5,
+          "y": 21.0
+        }
+      },
+      "inputs": {
+        "speak": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bueroschluessel",
+      "type": "kita-item",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 3.6,
+          "y": 11.3
+        },
+        "name": "Büroschlüssel",
+        "description": "Ein Schlüssel mit einem Anhänger: \"Büro P. Tannberg\". Er riecht nach Lebkuchen.",
+        "icon": "items/rpg/key1.png",
+        "image": "items/rpg/key1.png"
+      }
+    },
+    {
+      "name": "buero-schloss",
+      "type": "door-lock",
+      "group": "buero",
+      "properties": {
+        "doorPosition": {
+          "x": 24.0,
+          "y": 4.0
+        },
+        "locked-dialog": "Frau Tannbergs Büro. Abgeschlossen. Am Türknauf klebt Glitzer.",
+        "key-title": "Büro",
+        "key-question": "Möchtest du das Büro mit dem {key} aufschließen?",
+        "consume-key": true
+      },
+      "inputs": {
+        "key": [
+          {
+            "source": "bueroschluessel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buero-flag",
+      "type": "flag-set",
+      "group": "buero",
+      "properties": {
+        "flag": "buero-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "buero-schloss",
+            "port": "unlocked"
+          }
+        ]
       }
     },
     {
@@ -445,7 +522,7 @@
           "y": 0.0
         },
         "name": "Foto: Naturmaterial",
-        "description": "Beschriftung: \"Kinder bauen mit Naturmaterialien ohne vorgegebenes Ziel\"",
+        "description": "Beschriftung: \"Kinder bauen mit Naturmaterialien ohne vorgegebenes Ziel\". Es steckte hinter Türchen 9.",
         "icon": "items/rpg/item_paper.png",
         "image": "images/random_nothing.png"
       }
@@ -460,7 +537,7 @@
           "y": 0.0
         },
         "name": "Foto: Origami-Boot",
-        "description": "Beschriftung: \"Kinder falten nach Bastelvorlage ein Origami-Boot\"",
+        "description": "Beschriftung: \"Kinder falten nach Bastelvorlage ein Origami-Boot\". Es steckte hinter Türchen 5.",
         "icon": "items/rpg/item_paper.png",
         "image": "images/random_nothing.png"
       }
@@ -475,7 +552,7 @@
           "y": 0.0
         },
         "name": "Foto: Brettspiel",
-        "description": "Beschriftung: \"Kinder würfeln reihum bei einem Brettspiel\"",
+        "description": "Beschriftung: \"Kinder würfeln reihum bei einem Brettspiel\". Es steckte hinter Türchen 14.",
         "icon": "items/rpg/item_paper.png",
         "image": "images/random_nothing.png"
       }
@@ -658,6 +735,109 @@
           {
             "source": "huete",
             "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-zahlenschloss",
+      "type": "keypad",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 34.4,
+          "y": 21.2
+        },
+        "code": "5914",
+        "showDigitCount": true,
+        "clearOnWrong": true
+      }
+    },
+    {
+      "name": "tuer-stauraum",
+      "type": "door-control",
+      "group": "stauraum",
+      "properties": {
+        "doorPosition": {
+          "x": 35.0,
+          "y": 20.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "stauraum-zahlenschloss",
+            "port": "correct-code"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-flag",
+      "type": "flag-set",
+      "group": "stauraum",
+      "properties": {
+        "flag": "stauraum-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "stauraum-zahlenschloss",
+            "port": "correct-code"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-zettel",
+      "type": "deco-interaction",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 34.4,
+          "y": 19.4
+        },
+        "deco": "Stickies",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "stauraum-zettel-text",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "Am Zahlenschloss der Stauraumtür klebt ein Glitzerzettel:[p]\"Mein Code? Steckt in meinem Adventskalender! Die drei Türchen mit den Fotos, die kleinste Zahl zuerst. - F.\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "stauraum-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-falsch",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "Piep! Das Schloss bleibt zu. Hinter der Tür kichert jemand.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "stauraum-zahlenschloss",
+            "port": "wrong-code"
           }
         ]
       }
@@ -2733,10 +2913,16 @@
       "type": "repair",
       "group": "bauraum",
       "properties": {
-        "stages": 1,
-        "mode-1": "Fahrzeugskizze",
-        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hihi! Falsch eingegriffen - und schwupps, hab ich die Fahrzeugskizze der beiden zerrissen!",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hmpf. Wieder ganz. Dann überleg nochmal, wie man den beiden hilft."
+        "stages": 3,
+        "mode-1": "Kistenetikett",
+        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hihi! Falsch eingegriffen! Zur Strafe hab ich das Etikett der Bausteinkiste zerschnitten. Viel Spaß beim Schieben!",
+        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]BAUSTEIN. Toll. Ole und Finn streiten trotzdem noch.",
+        "mode-2": "Fahrzeugskizze",
+        "intro-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Schon wieder daneben! Und schwupps, hab ich die Fahrzeugskizze der beiden zerrissen!",
+        "done-text-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hmpf. Wieder ganz. Dann überleg nochmal, wie man den beiden hilft.",
+        "mode-3": "Stein suchen",
+        "intro-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Immer noch falsch! Dann versteck ich den blauen Stein eben ganz. Dann hat ihn keiner!",
+        "done-text-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Gefunden. Pff. Jetzt bleibt ja nicht mehr viel übrig."
       },
       "inputs": {
         "start": [
@@ -2927,10 +3113,16 @@
       "type": "repair",
       "group": "piazza",
       "properties": {
-        "stages": 1,
+        "stages": 3,
         "mode-1": "Zapfenturm",
         "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Rumms! Ich hab den Zapfenturm gleich ganz umgestoßen. Das kommt davon! Am ruhigen Tisch kannst du ihn ja neu bauen. Teil für Teil, hihi.",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Steht wieder. Langweilig. Und jetzt?"
+        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Steht wieder. Langweilig. Und jetzt?",
+        "mode-2": "Spielbrett",
+        "intro-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch, falsch, falsch! Jetzt hab ich auch noch das Spielbrett umgekippt. Alle Figuren liegen durcheinander!",
+        "done-text-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na gut, die Figuren stehen wieder. Laut ist es trotzdem noch.",
+        "mode-3": "Würfel suchen",
+        "intro-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Und nochmal falsch! Den Würfel hab ich weggekickt. Ohne Würfel kein Remmidemmi!",
+        "done-text-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Da war er. Schade. Dann überleg halt nochmal."
       },
       "inputs": {
         "start": [
@@ -3021,10 +3213,16 @@
       "type": "repair",
       "group": "garten",
       "properties": {
-        "stages": 1,
-        "mode-1": "Rundkurs",
-        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Ich hab die Laufbahn im Schnee verwischt. Jetzt kann erst recht keiner mehr mitspielen!",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na gut, die Bahn ist wieder da. Versuch es halt nochmal."
+        "stages": 3,
+        "mode-1": "Laufbahn-Schild",
+        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch! Und das Schild an der Laufbahn hab ich auch gleich verdreht. Jetzt findet keiner mehr hin!",
+        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]LAUFBAHN. Steht wieder. Karla steht aber immer noch am Rand.",
+        "mode-2": "Rundkurs",
+        "intro-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Schon wieder falsch! Ich hab die Laufbahn im Schnee verwischt. Jetzt kann erst recht keiner mehr mitspielen!",
+        "done-text-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na gut, die Bahn ist wieder da. Versuch es halt nochmal.",
+        "mode-3": "Mütze suchen",
+        "intro-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hihi, und nochmal daneben! Jetzt hab ich Karlas Mütze im Schnee versteckt.",
+        "done-text-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Gefunden. Langweilig. Jetzt weißt du ja, was übrig bleibt."
       },
       "inputs": {
         "start": [
@@ -4113,39 +4311,45 @@
           "y": 13.0
         },
         "deco": "Phone",
-        "steps": 10,
+        "steps": 12,
         "question": "Das Kita-Telefon. Du könntest Frau Tannberg anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
         "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
         "flag-1": "gr1-offen",
         "hint-1": "Frau Tannberg: \"Haben Sie sich die Fotowand vor Gruppenraum I angesehen? Die Fotos fehlen. Vielleicht hat der Glitzer etwas damit zu tun?\"",
         "detail-1": "Frau Tannberg: \"Folgen Sie der Glitzerspur zum Adventskalender. Hinter einigen Türchen liegen Fotos. In den Rahmen gehört das Bild, auf dem Kinder ganz ohne Ziel und Vorlage spielen.\"",
-        "flag-2": "gr2-offen",
-        "hint-2": "Frau Tannberg: \"Über der Tür zu Gruppenraum II stand ein Satz aus drei Wörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
-        "detail-2": "Frau Tannberg: \"Suchen Sie die Tafel auf der Piazza, den Brief in meinem Büro und die Kritzelei im Flur. Jeder passende Wortstempel ist ein Wort des Satzes, in dieser Reihenfolge.\"",
-        "flag-3": "spielformen",
-        "hint-3": "Frau Tannberg: \"Den Kindern fehlen ihre Spielsachen. Die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
-        "detail-3": "Frau Tannberg: \"Die Spielsachen liegen in den Lagerräumen: im Stauraum neben der Piazza und im Archiv. Fridolin rückt sie erst heraus, wenn der passende Raum offen ist. Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke.\"",
-        "flag-4": "garten-offen",
-        "hint-4": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
-        "detail-4": "Frau Tannberg: \"Bildstücke liegen auf der Piazza, im blauen Geschenk, in der Kostümkiste im Theater, in meinem Büroschrank und im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
-        "flag-5": "lichterkette",
-        "hint-5": "Frau Tannberg: \"Der Baum ist noch dunkel. Wo bewahren wir wohl die Lichterkette auf?\"",
-        "detail-5": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
-        "flag-6": "murmelbahn",
-        "hint-6": "Frau Tannberg: \"Auf den Podesten in Gruppenraum II steht eine Murmelbahn. Die wollte heute noch keiner ausprobieren.\"",
-        "detail-6": "Frau Tannberg: \"Drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen Sie die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne.\"",
-        "flag-7": "kartonbruecke",
-        "hint-7": "Frau Tannberg: \"In der Bauecke wollten die Kinder eine Brücke aus Kartons bauen.\"",
-        "detail-7": "Frau Tannberg: \"Jede Lücke braucht einen Karton mit genau ihrer Länge. Wenn etwas einbricht, tauschen Sie nur dieses Teil gegen eines mit mehr Tragkraft.\"",
-        "flag-8": "szenen",
-        "hint-8": "Frau Tannberg: \"Die Kinder brauchen Sie! Im Bauraum, im Theater, auf der Piazza und im Garten gibt es gerade Ärger.\"",
-        "detail-8": "Frau Tannberg: \"Schauen Sie erst genau hin. Am besten hilft immer die Reaktion, bei der die Kinder ihr Spiel selbst weiterführen können.\"",
-        "flag-9": "reime-komplett",
-        "hint-9": "Frau Tannberg: \"Kennen Sie Fridolins Reimbuch auf der Piazza? Die Seiten fehlen. Vielleicht liegen sie irgendwo herum.\"",
-        "detail-9": "Frau Tannberg: \"Acht Zettel: Kuschelecke, Wunschbaum, Baumstamm im Garten, Kleiderstange, Würfeltisch, Holzvorrat im Bauraum, und je einer bei Murmelbahn und Kartonbrücke.\"",
-        "flag-10": "fertig",
-        "hint-10": "Frau Tannberg: \"Fridolin wartet auf dem Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
-        "detail-10": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess.\""
+        "flag-2": "stauraum-offen",
+        "hint-2": "Frau Tannberg: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lesen Sie mal den Zettel daneben.\"",
+        "detail-2": "Frau Tannberg: \"Die Fotos lagen hinter den Türchen 5, 9 und 14 des Adventskalenders. Der Code ist 5914.\"",
+        "flag-3": "buero-offen",
+        "hint-3": "Frau Tannberg: \"Mein Büroschlüssel ist weg. Fridolin war bestimmt in Gruppenraum I, da glitzert es am meisten.\"",
+        "detail-3": "Frau Tannberg: \"Schauen Sie in der Kuschelecke von Gruppenraum I nach, zwischen den Kissen.\"",
+        "flag-4": "gr2-offen",
+        "hint-4": "Frau Tannberg: \"Über der Tür zu Gruppenraum II stand ein Satz aus drei Wörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
+        "detail-4": "Frau Tannberg: \"Suchen Sie die Tafel auf der Piazza, den Brief in meinem Büro und die Kritzelei im Flur. Jeder passende Wortstempel ist ein Wort des Satzes, in dieser Reihenfolge.\"",
+        "flag-5": "spielformen",
+        "hint-5": "Frau Tannberg: \"Den Kindern fehlen ihre Spielsachen. Die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
+        "detail-5": "Frau Tannberg: \"Die Spielsachen liegen in den Lagerräumen: im Stauraum neben der Piazza und im Archiv. Fridolin rückt sie erst heraus, wenn der passende Raum offen ist. Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke.\"",
+        "flag-6": "garten-offen",
+        "hint-6": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
+        "detail-6": "Frau Tannberg: \"Bildstücke liegen auf der Piazza, im blauen Geschenk, in der Kostümkiste im Theater, in meinem Büroschrank und im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
+        "flag-7": "lichterkette",
+        "hint-7": "Frau Tannberg: \"Der Baum ist noch dunkel. Wo bewahren wir wohl die Lichterkette auf?\"",
+        "detail-7": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
+        "flag-8": "murmelbahn",
+        "hint-8": "Frau Tannberg: \"Auf den Podesten in Gruppenraum II steht eine Murmelbahn. Die wollte heute noch keiner ausprobieren.\"",
+        "detail-8": "Frau Tannberg: \"Drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen Sie die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne.\"",
+        "flag-9": "kartonbruecke",
+        "hint-9": "Frau Tannberg: \"In der Bauecke wollten die Kinder eine Brücke aus Kartons bauen.\"",
+        "detail-9": "Frau Tannberg: \"Jede Lücke braucht einen Karton mit genau ihrer Länge. Wenn etwas einbricht, tauschen Sie nur dieses Teil gegen eines mit mehr Tragkraft.\"",
+        "flag-10": "szenen",
+        "hint-10": "Frau Tannberg: \"Die Kinder brauchen Sie! Im Bauraum, im Theater, auf der Piazza und im Garten gibt es gerade Ärger.\"",
+        "detail-10": "Frau Tannberg: \"Schauen Sie erst genau hin. Am besten hilft immer die Reaktion, bei der die Kinder ihr Spiel selbst weiterführen können.\"",
+        "flag-11": "reime-komplett",
+        "hint-11": "Frau Tannberg: \"Kennen Sie Fridolins Reimbuch auf der Piazza? Die Seiten fehlen. Vielleicht liegen sie irgendwo herum.\"",
+        "detail-11": "Frau Tannberg: \"Acht Zettel: Kuschelecke, Wunschbaum, Baumstamm im Garten, Kleiderstange, Würfeltisch, Holzvorrat im Bauraum, und je einer bei Murmelbahn und Kartonbrücke.\"",
+        "flag-12": "fertig",
+        "hint-12": "Frau Tannberg: \"Fridolin wartet auf dem Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
+        "detail-12": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess.\""
       }
     }
   ]

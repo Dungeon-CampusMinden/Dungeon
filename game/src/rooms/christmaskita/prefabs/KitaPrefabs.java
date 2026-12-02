@@ -49,6 +49,7 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new RhymeLinePrefab(), RhymeLinePrefab::new);
     PrefabRegistry.register(new RhymeBookPrefab(), RhymeBookPrefab::new);
     PrefabRegistry.register(new HintPhonePrefab(), HintPhonePrefab::new);
+    PrefabRegistry.register(new LeavingNpcPrefab(), LeavingNpcPrefab::new);
   }
 
   /**
