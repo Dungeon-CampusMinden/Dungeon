@@ -365,7 +365,12 @@ public class ImageNode extends CanvasNode {
       return;
     }
     textureLookupAttempted = true;
-    texture = TextureMap.instance().textureAt(new SimpleIPath(imagePath));
+    try {
+      texture = TextureMap.instance().textureAt(new SimpleIPath(imagePath));
+    } catch (GdxRuntimeException e) {
+      // An asset that is no image, named by another player.
+      texture = null;
+    }
     if (texture == null) {
       LOGGER.warn("Could not load image '{}' for canvas node '{}'", imagePath, id());
       return;
