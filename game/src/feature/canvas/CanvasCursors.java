@@ -29,6 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Shows the players at a shared canvas each other's mouse cursors, in the colour of each player.
@@ -38,8 +39,8 @@ import java.util.function.Consumer;
  * nodes, see {@link CanvasArea#act}, and only when that changed. The server names the player and
  * passes the cursor on to the others who have the puzzle open; it keeps the last cursor of each of
  * them only to tell a player who opens the puzzle where the others point, and to hide the cursor of
- * a player who leaves it. A cursor disappears when its pointer leaves the canvas, and when its
- * player closes the dialog or loses the connection.
+ * a player who leaves it. A cursor disappears when its pointer leaves the canvas or the window, and
+ * when its player closes the dialog or loses the connection.
  */
 public final class CanvasCursors {
 
@@ -109,15 +110,13 @@ public final class CanvasCursors {
   }
 
   /**
-   * Returns whether shared state holds nothing but cursors.
+   * Returns whether a value of shared state is a cursor.
    *
-   * @param values the state values
-   * @return true if there are values and all of them are cursors
+   * @param name the name of the value
+   * @return true if the value is a cursor or marks the cursors of all others
    */
-  static boolean only(Attributes values) {
-    return !values.isEmpty()
-        && values.names().stream()
-            .allMatch(name -> name.startsWith(PREFIX) || name.equals(ALL_NAME));
+  static boolean named(String name) {
+    return name.startsWith(PREFIX) || name.equals(ALL_NAME);
   }
 
   // Server: the cursor goes to the others at the puzzle. A viewer who sends its first cursor has
@@ -187,7 +186,7 @@ public final class CanvasCursors {
   // Where the player points, if the pointer is over the canvas and nothing covers it there.
   private CanvasCursor current() {
     Stage stage = area.getStage();
-    if (stage == null) return CanvasCursor.HIDDEN;
+    if (stage == null || !pointerOverWindow()) return CanvasCursor.HIDDEN;
     Vector2 point =
         stage.screenToStageCoordinates(
             new Vector2(GameInput.pointer().x(), GameInput.pointer().y()));
@@ -201,6 +200,13 @@ public final class CanvasCursors {
     Vector2 world = area.areaToWorld(point.x, point.y);
     Cursors cursor = Optional.ofNullable(CursorUtil.getCurrentCursor()).orElse(Cursors.DEFAULT);
     return new CanvasCursor(0, true, world.x, world.y, cursor);
+  }
+
+  // The last pointer position stays when the pointer leaves the window or another window covers
+  // it, so the cursor would rest on the canvas.
+  private static boolean pointerOverWindow() {
+    long window = GLFW.glfwGetCurrentContext();
+    return window != 0 && GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_HOVERED) == GLFW.GLFW_TRUE;
   }
 
   /**

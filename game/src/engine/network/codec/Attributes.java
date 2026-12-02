@@ -134,6 +134,15 @@ public final class Attributes {
     }
 
     /**
+     * Returns the name of the value.
+     *
+     * @return the name
+     */
+    public String name() {
+      return name;
+    }
+
+    /**
      * Creates the key of a single value.
      *
      * @param name name of the value

@@ -84,6 +84,8 @@ public final class CanvasSync {
       Attributes.Key.strings("canvasHolders");
   // Sent with the full state to a player whose edit the server refused: all nodes the edit names.
   static final Attributes.Key<List<String>> REFUSED = Attributes.Key.strings("canvasHoldRefused");
+  // Values that change no node.
+  private static final Set<String> QUIET = Set.of(CONFIRMED.name(), HELD.name(), HOLDERS.name());
 
   private final CanvasArea area;
   private final boolean geometry;
@@ -355,31 +357,41 @@ public final class CanvasSync {
   /**
    * Takes a look before the dialog applies shared state from the server: what changed here since
    * the last look is newer than what the server sends, so it goes out first and then counts as
-   * pending. The cursors of the other players change no node: the canvas takes no look for them.
+   * pending. Values that change no node take no look, see {@link #quiet}.
    *
    * @param values the state values that follow
    * @param full whether the state that follows is all nodes anyone changed so far
    */
   void beforeReceive(Attributes values, boolean full) {
-    if (!full && started && !CanvasCursors.only(values)) sendChanges();
+    if (!full && started && !quiet(values, full)) sendChanges();
   }
 
   /**
    * Takes shared state from the server: the confirmation of an edit and the nodes others changed.
    * The dialog may have built nodes from the same state before, like the parts on a tray: those are
-   * what the server has. The cursors of the other players come without such a look before them, so
-   * the canvas skips them: a node the player added since the last look still goes out.
+   * what the server has.
    *
    * @param values the state values
    * @param full whether these are all nodes anyone changed so far
    */
   void receive(Attributes values, boolean full) {
-    if (CanvasCursors.only(values)) return;
     applyConfirmation(values, full);
-    List<String> refused = values.find(REFUSED).orElse(List.of());
-    if (!refused.isEmpty()) applyRefusal(refused);
-    applyNodes(values, full, refused);
+    if (!quiet(values, full)) {
+      List<String> refused = values.find(REFUSED).orElse(List.of());
+      if (!refused.isEmpty()) applyRefusal(refused);
+      applyNodes(values, full, refused);
+    }
     resolveDoubts();
+  }
+
+  // Whether the values change no node: a confirmation, who holds what, or the cursors of others.
+  // The canvas takes no look for them and leaves its nodes as they are, so a node the player
+  // changed since the last look goes out at the next tick, together with the cursor.
+  private static boolean quiet(Attributes values, boolean full) {
+    return !full
+        && !values.isEmpty()
+        && values.names().stream()
+            .allMatch(name -> QUIET.contains(name) || CanvasCursors.named(name));
   }
 
   // The confirmed edit is no longer pending, and who holds what comes with a change of it.

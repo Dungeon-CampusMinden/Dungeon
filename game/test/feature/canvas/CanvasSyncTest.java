@@ -405,12 +405,12 @@ public class CanvasSyncTest {
   }
 
   /**
-   * The cursors of the other players change no node: they take no look, so the player's changes go
-   * out at the sharing interval however often the others move their mouse, and a node the player
-   * added before them is still sent.
+   * The cursors of the other players and a confirmation change no node: they take no look, so the
+   * player's changes go out at the sharing interval, together with the cursor, and a node the
+   * player added before them is still sent.
    */
   @Test
-  public void cursorsOfOthersLeaveTheNodesAlone() {
+  public void valuesThatChangeNoNodeLeaveTheNodesAlone() {
     start();
     first.addNode(new CanvasNode("added"));
     Attributes cursor =
@@ -419,9 +419,12 @@ public class CanvasSyncTest {
                 CanvasCursors.key(new DialogTracker.Viewer((short) 2, "dialog")),
                 new CanvasCursor(1, true, 5, 5, Cursors.GRAB))
             .build();
+    Attributes confirmation = Attributes.builder().put(CanvasSync.CONFIRMED, 0).build();
 
-    firstSync.beforeReceive(cursor, false);
-    firstSync.receive(cursor, false);
+    for (Attributes values : List.of(cursor, confirmation)) {
+      firstSync.beforeReceive(values, false);
+      firstSync.receive(values, false);
+    }
     assertTrue(fromFirst.isEmpty());
     firstSync.sendChanges();
 
