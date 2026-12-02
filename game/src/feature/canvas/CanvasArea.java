@@ -121,8 +121,6 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   private final Set<CanvasNode> dragTargets = new LinkedHashSet<>();
   private boolean dragMoved;
   private boolean dragApplied;
-  // Whether the server knows the dragged nodes as held by this player, see CanvasSync.
-  private boolean dragHeld;
   // The node under the pointer, or null.
   private CanvasNode hovered;
   private final Vector2 pressArea = new Vector2();
@@ -1186,7 +1184,6 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
     draggedNode = null;
     draggedGroup = List.of();
     draggedNodeOwner = null;
-    dragHeld = false;
   }
 
   /** Routes pointer and keyboard input to view manipulation and node interactions. */
@@ -1338,8 +1335,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
             select(released);
             bringToFront(released);
           }
-          if (!dragHeld && sync != null) {
-            dragHeld = true;
+          // The first move holds the nodes, see CanvasSync.
+          if (!dragApplied && sync != null) {
             sync.hold(draggedGroup.stream().map(CanvasNode::id).toList());
           }
           Vector2 current = areaToWorld(x, y);
@@ -1406,8 +1403,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
           draggedGroup = List.of();
           draggedNodeOwner = null;
           // The drop goes out with the release, so no one grabs the node before it lies there.
-          if (dragHeld && sync != null) sync.hold(List.of());
-          dragHeld = false;
+          if (dragApplied && sync != null) sync.hold(List.of());
         }
         case RUBBER_BAND -> {
           rubberEnd.set(worldPos);
