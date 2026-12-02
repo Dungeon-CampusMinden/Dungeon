@@ -55,6 +55,12 @@ class CircumfixStationTest {
         0b110111,
         CircumfixStation.pileSlots(
             0b110110, List.of(Fragment.BE, Fragment.IG, Fragment.GE, Fragment.E, Fragment.EN)));
+
+    // A GE that stays on place 3 keeps it, though place 0 is free.
+    assertEquals(
+        0b111110,
+        CircumfixStation.pileSlots(
+            0b111110, List.of(Fragment.BE, Fragment.IG, Fragment.GE, Fragment.E, Fragment.EN)));
   }
 
   @Test
