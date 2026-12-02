@@ -30,6 +30,19 @@ public class CanvasNodeTypeTest {
     assertFalse(CanvasNodeType.valid(socket.withPosition(Float.NaN, 0)));
     assertFalse(CanvasNodeType.valid(NodeState.deletion("socket").withProps(socket.props())));
     assertFalse(CanvasNodeType.valid(new LabelNode("label", "[img=/home/key.png]").toState()));
+    assertFalse(CanvasNodeType.valid(new LabelNode("label", "[img=a b/../../key.png]").toState()));
+    assertFalse(CanvasNodeType.valid(new LabelNode("label", "[font=a b/../x.ttf]text").toState()));
+    assertFalse(
+        CanvasNodeType.valid(
+            new LabelNode("label", "label")
+                .toState()
+                .withProps(Map.of(LabelNode.PROP_FONT_SIZE, "129"))));
+    assertFalse(CanvasNodeType.valid(new SocketNode("socket", "[img=/home/key.png]", 1).toState()));
+    assertFalse(
+        CanvasNodeType.valid(
+            new SocketNode("socket", "socket", 1)
+                .socket(0, new LabelNode("child", "[img=/home/key.png]"))
+                .toState()));
     // A node without a count in the state reads its sockets up to the count it has.
     assertFalse(
         CanvasNodeType.valid(

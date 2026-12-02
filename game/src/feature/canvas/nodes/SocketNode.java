@@ -585,12 +585,13 @@ public class SocketNode extends CanvasNode {
     return ids;
   }
 
-  // A state from a client: as many sockets as a socket node can have, and in each one node that is
-  // there and can take its state. A node reads its sockets up to the count it has without one in
-  // the state, so every socket in the state counts.
+  // A state from a client: content that names only assets of the game, as many sockets as a socket
+  // node can have, and in each one node that is there and can take its state. A node reads its
+  // sockets up to the count it has without one in the state, so every socket in the state counts.
   private static boolean takes(NodeState state) {
     int count = state.intProp(PROP_SOCKET_COUNT, 0);
     if (count < 0 || count > MAX_SOCKETS) return false;
+    if (!LabelNode.namesOnlyAssets(state.prop(PROP_CONTENT, ""))) return false;
     for (Map.Entry<String, String> prop : state.props().entrySet()) {
       if (!prop.getKey().startsWith(PROP_SOCKET_PREFIX)) continue;
       String encoded = prop.getValue();
