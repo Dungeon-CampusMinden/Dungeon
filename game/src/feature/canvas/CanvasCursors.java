@@ -188,9 +188,8 @@ public final class CanvasCursors {
   private CanvasCursor current() {
     Stage stage = area.getStage();
     if (stage == null) return CanvasCursor.HIDDEN;
-    if (GameInput.device() == InputDevice.KEYBOARD_MOUSE && !mouseOverWindow()) {
-      return CanvasCursor.HIDDEN;
-    }
+    boolean mouse = GameInput.device() == InputDevice.KEYBOARD_MOUSE;
+    if (!window(mouse ? GLFW.GLFW_HOVERED : GLFW.GLFW_FOCUSED)) return CanvasCursor.HIDDEN;
     Vector2 point =
         stage.screenToStageCoordinates(
             new Vector2(GameInput.pointer().x(), GameInput.pointer().y()));
@@ -202,15 +201,20 @@ public final class CanvasCursors {
       return CanvasCursor.HIDDEN;
     }
     Vector2 world = area.areaToWorld(point.x, point.y);
+    // An edit goes out with the cursor before the frame updates it, as when a drag ends.
+    CursorUtil.update(stage);
     Cursors cursor = Optional.ofNullable(CursorUtil.getCurrentCursor()).orElse(Cursors.DEFAULT);
     return new CanvasCursor(0, true, world.x, world.y, cursor);
   }
 
-  // The last mouse position stays when the mouse leaves the window or another window covers it, so
-  // the cursor would rest on the canvas.
-  private static boolean mouseOverWindow() {
+  // Whether the game window has an attribute. The mouse must be over the window with no other
+  // window
+  // in front, a pad needs the focus: otherwise the last pointer position stays, and the cursor
+  // would
+  // rest on the canvas.
+  private static boolean window(int attribute) {
     long window = GLFW.glfwGetCurrentContext();
-    return window != 0 && GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_HOVERED) == GLFW.GLFW_TRUE;
+    return window != 0 && GLFW.glfwGetWindowAttrib(window, attribute) == GLFW.GLFW_TRUE;
   }
 
   /**
