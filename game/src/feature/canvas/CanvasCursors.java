@@ -207,10 +207,8 @@ public final class CanvasCursors {
     return new CanvasCursor(0, true, world.x, world.y, cursor);
   }
 
-  // Whether the game window has an attribute. The mouse must be over the window with no other
-  // window
-  // in front, a pad needs the focus: otherwise the last pointer position stays, and the cursor
-  // would
+  // Whether the game window has an attribute: the mouse must be over it with no other window in
+  // front, a pad needs the focus. Otherwise the last pointer position stays, and the cursor would
   // rest on the canvas.
   private static boolean window(int attribute) {
     long window = GLFW.glfwGetCurrentContext();
