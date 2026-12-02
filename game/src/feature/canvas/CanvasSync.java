@@ -73,7 +73,7 @@ public final class CanvasSync {
   private static final Map<NodeState, Integer> SIZES =
       Collections.synchronizedMap(new WeakHashMap<>());
 
-  // Changes of a node that is being dragged go out this often, and so do the cursors.
+  // The canvas sends changed nodes and its cursor this often, see CanvasArea#act.
   static final float INTERVAL = 1 / 15f;
   private static final String NODE = "canvasNode:";
   static final Attributes.Key<Integer> CONFIRMED =
@@ -109,7 +109,6 @@ public final class CanvasSync {
   private final Set<String> heldByOthers = new HashSet<>();
   private int sent;
   private int confirmed;
-  private float sinceCheck;
   private boolean started;
 
   /**
@@ -296,19 +295,6 @@ public final class CanvasSync {
 
   static Attributes.Key<NodeState> key(String nodeId) {
     return Attributes.Key.of(NODE + nodeId, NodeState.class);
-  }
-
-  /**
-   * Looks for changed nodes at the sharing interval and sends them. Called with every frame once
-   * the canvas was drawn, so that the nodes have the size of their content.
-   *
-   * @param delta seconds since the last frame
-   */
-  void act(float delta) {
-    sinceCheck += delta;
-    if (sinceCheck < INTERVAL) return;
-    sinceCheck = 0;
-    sendChanges();
   }
 
   /** Sends the nodes that differ from what the server has, without waiting for the interval. */

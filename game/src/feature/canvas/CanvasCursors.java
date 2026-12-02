@@ -34,12 +34,12 @@ import java.util.function.Consumer;
  * Shows the players at a shared canvas each other's mouse cursors, in the colour of each player.
  *
  * <p>A canvas whose dialog asks for it, see {@link #shown(DialogContext)}, sends where the player
- * points, in world coordinates, and which cursor the player sees, at the sharing interval of {@link
- * CanvasSync} and only when that changed. The server names the player and passes the cursor on to
- * the others who have the puzzle open; it keeps the last cursor of each of them only to tell a
- * player who opens the puzzle where the others point, and to hide the cursor of a player who leaves
- * it. A cursor disappears when its pointer leaves the canvas, and when its player closes the dialog
- * or loses the connection.
+ * points, in world coordinates, and which cursor the player sees, in the same tick as the changed
+ * nodes, see {@link CanvasArea#act}, and only when that changed. The server names the player and
+ * passes the cursor on to the others who have the puzzle open; it keeps the last cursor of each of
+ * them only to tell a player who opens the puzzle where the others point, and to hide the cursor of
+ * a player who leaves it. A cursor disappears when its pointer leaves the canvas, and when its
+ * player closes the dialog or loses the connection.
  */
 public final class CanvasCursors {
 
@@ -73,7 +73,6 @@ public final class CanvasCursors {
   private final Map<String, CanvasCursor> others = new LinkedHashMap<>();
   // The cursor the server has of this player; null when the next look must send it in any case.
   private CanvasCursor sent;
-  private float sinceCheck;
 
   /**
    * Creates the cursors of a shared canvas.
@@ -177,15 +176,8 @@ public final class CanvasCursors {
         PREFIX + viewer.clientId() + "/" + viewer.dialogId(), CanvasCursor.class);
   }
 
-  /**
-   * Sends the player's cursor at the sharing interval if it changed. Called with every frame.
-   *
-   * @param delta seconds since the last frame
-   */
-  void act(float delta) {
-    sinceCheck += delta;
-    if (sinceCheck < CanvasSync.INTERVAL) return;
-    sinceCheck = 0;
+  /** Sends the player's cursor if it changed; called by the canvas at the sharing interval. */
+  void send() {
     CanvasCursor now = current();
     if (now.equals(sent)) return;
     sent = now;

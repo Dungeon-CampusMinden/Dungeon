@@ -88,6 +88,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   private String dialogId;
   private CanvasSync sync;
   private CanvasCursors cursors;
+  private float sinceShare;
   private Map<String, CanvasNode> prototypes = Map.of();
   private Set<String> defaults = Set.of();
   private boolean drawn;
@@ -249,8 +250,14 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   @Override
   public void act(float delta) {
     super.act(delta);
-    if (sync != null && drawn) sync.act(delta);
-    if (cursors != null && drawn) cursors.act(delta);
+    // Once drawn, the nodes have the size of their content. Nodes and cursor go out in one tick, so
+    // the others see a dragged node move together with the hand.
+    if (sync == null || !drawn) return;
+    sinceShare += delta;
+    if (sinceShare < CanvasSync.INTERVAL) return;
+    sinceShare = 0;
+    sync.sendChanges();
+    if (cursors != null) cursors.send();
   }
 
   @Override
