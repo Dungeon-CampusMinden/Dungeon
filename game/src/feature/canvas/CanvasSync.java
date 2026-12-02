@@ -67,7 +67,7 @@ public final class CanvasSync {
   static final Attributes.Key<List<String>> HELD = Attributes.Key.strings("canvasHeld");
   private static final Attributes.Key<List<String>> HOLDERS =
       Attributes.Key.strings("canvasHolders");
-  // Sent with the full state to a player whose grab the server refused: the nodes of the grab.
+  // Sent with the full state to a player whose edit the server refused: all nodes the edit names.
   static final Attributes.Key<List<String>> REFUSED = Attributes.Key.strings("canvasHoldRefused");
 
   private final CanvasArea area;
@@ -124,8 +124,9 @@ public final class CanvasSync {
     DialogState state = DialogState.of(dialog);
     Map<String, String> holders = holders(state);
     String me = holder(editor);
-    Map<String, String> next = hold(holders, me, edit.held());
-    List<String> refused = refused(next, me, edit);
+    List<String> refused = refused(holders, me, edit);
+    // A refused player holds nothing, as its canvas lets go of what it grabbed.
+    Map<String, String> next = hold(holders, me, refused.isEmpty() ? edit.held() : List.of());
     Attributes.Builder change = Attributes.builder();
     if (refused.isEmpty()) edit.nodes().forEach(node -> change.put(key(node.id()), node));
     if (!next.equals(holders)) held(change, next);
@@ -142,18 +143,20 @@ public final class CanvasSync {
 
   /**
    * Returns the nodes of an edit the server refuses: none, or all the edit names once another
-   * player holds one of them. An edit is one move of the player, like a node dropped into a socket
-   * and gone from the canvas, so the server takes all of it or nothing.
+   * player holds one of them, also when the player could hold the nodes it grabs. An edit is one
+   * move of the player, like a node dropped into a socket and gone from the canvas, or one taken
+   * out of a socket, so the server takes all of it or nothing.
    *
-   * @param holders per held node its holder, with the nodes the player holds now
+   * @param holders per held node its holder
    * @param holder the player
    * @param edit the edit of the player
    * @return the ids of the refused nodes; empty if the server takes the edit
    */
   static List<String> refused(Map<String, String> holders, String holder, CanvasEdit edit) {
+    Map<String, String> next = hold(holders, holder, edit.held());
     Set<String> named = new LinkedHashSet<>(edit.held());
     edit.nodes().forEach(node -> named.add(node.id()));
-    return named.stream().allMatch(id -> holder.equals(holders.getOrDefault(id, holder)))
+    return named.stream().allMatch(id -> holder.equals(next.getOrDefault(id, holder)))
         ? List.of()
         : List.copyOf(named);
   }
