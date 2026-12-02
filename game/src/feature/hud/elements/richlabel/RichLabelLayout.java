@@ -1,5 +1,6 @@
 package feature.hud.elements.richlabel;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
@@ -704,7 +705,8 @@ public class RichLabelLayout {
    */
   private static FontSpec applyOverrides(TextRun tr, FontSpec fontSpec) {
     FontSpec spec = fontSpec;
-    if (tr.fontPathOverride() != null) {
+    // A font the game does not have leaves the label with its own.
+    if (tr.fontPathOverride() != null && Gdx.files.internal(tr.fontPathOverride()).exists()) {
       spec = spec.withPath(tr.fontPathOverride());
     }
     if (tr.sizeOverride() > 0) {

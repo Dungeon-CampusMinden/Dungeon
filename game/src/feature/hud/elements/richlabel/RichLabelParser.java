@@ -46,6 +46,9 @@ public class RichLabelParser {
               + "|\\[n]"
               + "|\\[binding((?:\\s+[^]]*))]");
 
+  // Every size is a font of its own, generated on first use, so a text names no larger one.
+  static final int MAX_SIZE = 128;
+
   private static final Map<String, Color> NAMED_COLORS = new HashMap<>();
 
   static {
@@ -266,7 +269,7 @@ public class RichLabelParser {
 
   private static int parseSizeValue(String value) {
     try {
-      return Integer.parseInt(value.trim());
+      return Math.min(Integer.parseInt(value.trim()), MAX_SIZE);
     } catch (NumberFormatException e) {
       return -1;
     }

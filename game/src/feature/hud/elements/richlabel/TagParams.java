@@ -39,7 +39,11 @@ public record TagParams(Map<String, String> values, Set<String> booleans) {
         int keyStart = i;
         while (i < n && !Character.isWhitespace(raw.charAt(i)) && raw.charAt(i) != '=') i++;
         String key = raw.substring(keyStart, i).trim();
-        if (key.isEmpty()) continue;
+        // A value without a key ("=x") is skipped, so that the parser always moves on.
+        if (key.isEmpty()) {
+          i++;
+          continue;
+        }
 
         if (i < n && raw.charAt(i) == '=') {
           i++; // consume '='
