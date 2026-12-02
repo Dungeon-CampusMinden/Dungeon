@@ -38,7 +38,8 @@ public final class CanvasNodeType {
 
   // What a node state from a client holds at most.
   private static final int MAX_NAME_LENGTH = 128;
-  private static final int MAX_PROPS = 64;
+  // A socket node with all its 64 sockets writes three props and two per socket.
+  private static final int MAX_PROPS = 160;
   private static final int MAX_PROP_LENGTH = 8192;
   private static final float MAX_COORDINATE = 100_000f;
 

@@ -16,7 +16,7 @@ public class CanvasNodeTypeTest {
   /** A state the canvas of a player wrote passes; one beyond the rules of its type does not. */
   @Test
   public void statesBeyondTheRulesOfTheirTypeAreInvalid() {
-    NodeState socket = new SocketNode("socket", "socket", 2).toState();
+    NodeState socket = new SocketNode("socket", "socket", 64).toState();
     NodeState image =
         NodeState.of(ImageNode.TYPE, "image", NodeOrigin.LOCAL, 0, 0, 10, 10)
             .withProps(Map.of(ImageNode.PROP_PATH, "items/key.png"));
@@ -30,6 +30,11 @@ public class CanvasNodeTypeTest {
     assertFalse(CanvasNodeType.valid(socket.withPosition(Float.NaN, 0)));
     assertFalse(CanvasNodeType.valid(NodeState.deletion("socket").withProps(socket.props())));
     assertFalse(CanvasNodeType.valid(new LabelNode("label", "[img=/home/key.png]").toState()));
+    // A node without a count in the state reads its sockets up to the count it has.
+    assertFalse(
+        CanvasNodeType.valid(
+            NodeState.of(socket.typeId(), "socket", NodeOrigin.LOCAL, 0, 0, 10, 10)
+                .withProps(Map.of("socket.0", "unreadable"))));
   }
 
   /**
