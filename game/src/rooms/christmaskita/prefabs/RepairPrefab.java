@@ -52,6 +52,12 @@ public final class RepairPrefab extends Prefab {
   static final String DEN = "Höhle";
   static final String POSTER = "Plakat";
   static final String CAPE = "Umhang suchen";
+  static final String BRICK_LABEL = "Kistenetikett";
+  static final String BRICK = "Stein suchen";
+  static final String BOARD = "Spielbrett";
+  static final String DICE = "Würfel suchen";
+  static final String SIGN = "Laufbahn-Schild";
+  static final String HAT = "Mütze suchen";
 
   /** Highest number of stages. */
   public static final int MAX_STAGES = 3;
@@ -232,37 +238,129 @@ public final class RepairPrefab extends Prefab {
             HanoiNode.of(4).position(70f, 110f));
       }
       case POSTER -> {
-        return List.of(
-            KitaCanvasNodes.BoardNode.of(
-                style,
-                "Fridolin hat das Plakat der Zauberschule zerschnitten und vertauscht! Schieb die "
-                    + "Teile, bis wieder ZAUBEREI dasteht.",
-                "Klick ein Teil neben der Lücke, um es hineinzuschieben."),
-            SlideNode.of("ZAUBEREI", "IAUE RZEB").position(274f, 104f));
+        return slide(
+            "Fridolin hat das Plakat der Zauberschule zerschnitten und vertauscht! Schieb die "
+                + "Teile, bis wieder ZAUBEREI dasteht.",
+            "ZAUBEREI",
+            "IAUE RZEB",
+            style);
+      }
+      case BRICK_LABEL -> {
+        return slide(
+            "Fridolin hat das Etikett der Bausteinkiste zerschnitten! Schieb die Teile, bis "
+                + "wieder BAUSTEIN dasteht.",
+            "BAUSTEIN",
+            "SATB INUE",
+            style);
+      }
+      case SIGN -> {
+        return slide(
+            "Fridolin hat das Schild an der Laufbahn verdreht! Schieb die Teile, bis wieder "
+                + "LAUFBAHN dasteht.",
+            "LAUFBAHN",
+            "AFLH NUAB",
+            KitaCanvasNodes.Style.SNOWFIELD);
       }
       case CAPE -> {
-        String[][] places = {
-          {"Vorhang", "items/rpg/item_paper_map.png", "Nur Staub und ein Pappstern."},
-          {"Kostümkiste", "items/rpg/item_sack.png", "Hüte, ein Bart, eine Krone. Kein Umhang."},
-          {"Requisitenkorb", "items/rpg/item_stick_wizardly.png", "Zauberstäbe, aber kein Umhang."},
-          {"Unter der Bühne", "items/rpg/item_torch.png", "Da glitzert etwas! Miras Umhang!"},
-          {"Spiegel", "items/rpg/item_mirror.png", "Du siehst nur dich selbst."},
-          {"Hutschachtel", "items/rpg/armor_helmet_crusty.png", "Ein Zylinder. Sonst nichts."}
+        return search(
+            "Fridolin hat Miras Umhang im Theater versteckt. Such ihn, damit Mira mitspielen "
+                + "kann!",
+            style,
+            "items/rpg/armor_chest_gold.png",
+            3,
+            new String[][] {
+              {"Vorhang", "items/rpg/item_paper_map.png", "Nur Staub und ein Pappstern."},
+              {
+                "Kostümkiste", "items/rpg/item_sack.png", "Hüte, ein Bart, eine Krone. Kein Umhang."
+              },
+              {
+                "Requisitenkorb",
+                "items/rpg/item_stick_wizardly.png",
+                "Zauberstäbe, aber kein Umhang."
+              },
+              {"Unter der Bühne", "items/rpg/item_torch.png", "Da glitzert etwas! Miras Umhang!"},
+              {"Spiegel", "items/rpg/item_mirror.png", "Du siehst nur dich selbst."},
+              {"Hutschachtel", "items/rpg/armor_helmet_crusty.png", "Ein Zylinder. Sonst nichts."}
+            });
+      }
+      case BRICK -> {
+        return search(
+            "Fridolin hat den letzten blauen Stein im Bauraum versteckt. Such ihn, damit Ole und "
+                + "Finn weiterbauen können!",
+            style,
+            "items/rpg/item_gem_sapphire.png",
+            4,
+            new String[][] {
+              {"Bausteinkiste", "items/rpg/item_sack.png", "Nur rote und gelbe Steine."},
+              {"Teppich", "items/rpg/item_paper_map.png", "Ein Legomännchen ohne Kopf."},
+              {"Kartonstapel", "items/rpg/item_sack.png", "Leere Kartons, sonst nichts."},
+              {"Fensterbank", "items/rpg/item_mirror.png", "Eine Kressepflanze."},
+              {"Holzvorrat", "items/rpg/item_stick.png", "Zwischen den Brettern: der blaue Stein!"},
+              {"Unter dem Tisch", "items/rpg/item_torch.png", "Krümel und eine Socke."}
+            });
+      }
+      case DICE -> {
+        return search(
+            "Fridolin hat den Würfel vom Brettspiel weggekickt. Such ihn auf der Piazza!",
+            style,
+            "items/rpg/item_gem_quartz.png",
+            1,
+            new String[][] {
+              {"Weihnachtsbaum", "items/rpg/item_stick.png", "Nur Nadeln und Lametta."},
+              {"Unter dem Sofa", "items/rpg/item_torch.png", "Da liegt er ja! Der Würfel!"},
+              {"Adventskalender", "items/rpg/item_paper_map.png", "Die Türchen sind zu."},
+              {"Spielekiste", "items/rpg/item_sack.png", "Karten und ein Kreisel."},
+              {"Garderobe", "items/rpg/armor_helmet_crusty.png", "Mützen und Schals."},
+              {"Zapfentisch", "items/rpg/item_mirror.png", "Zapfen, Stöckchen, kein Würfel."}
+            });
+      }
+      case HAT -> {
+        return search(
+            "Fridolin hat Karlas Mütze im Schnee versteckt. Such sie, damit Karla nicht friert!",
+            KitaCanvasNodes.Style.SNOWFIELD,
+            "items/rpg/armor_helmet_crusty.png",
+            5,
+            new String[][] {
+              {"Schneehügel", "items/rpg/item_paper_map.png", "Nur Schnee. Kalt!"},
+              {"Sandkasten", "items/rpg/item_sack.png", "Eine gefrorene Schaufel."},
+              {"Baumstamm", "items/rpg/item_stick.png", "Ein Eichhörnchen schaut dich an."},
+              {"Rutsche", "items/rpg/item_mirror.png", "Glatt wie ein Spiegel."},
+              {"Bank", "items/rpg/item_torch.png", "Ein vergessener Handschuh."},
+              {"Gebüsch", "items/rpg/item_stick_wizardly.png", "Da hängt sie! Karlas Mütze!"}
+            });
+      }
+      case BOARD -> {
+        help =
+            "Fridolin hat das Spielbrett umgekippt! Stell die Figuren zurück in ihre Häuser, "
+                + "damit Yusuf, Ben und Lotta weiterspielen können.";
+        String[][] colors = {
+          {"red", "Rot", "e06060ff"},
+          {"blue", "Blau", "5b8fd6ff"},
+          {"yellow", "Gelb", "f0d04bff"},
+          {"green", "Grün", "6cbf6cff"}
         };
-        List<CanvasNode> nodes = new ArrayList<>();
-        nodes.add(
-            KitaCanvasNodes.BoardNode.of(
-                style,
-                "Fridolin hat Miras Umhang im Theater versteckt. Such ihn, damit Mira "
-                    + "mitspielen kann!",
-                "Klick die Verstecke an."));
-        for (int i = 0; i < places.length; i++) {
-          nodes.add(
-              SpotNode.of(i, places[i][0], places[i][1], places[i][2], i == 3)
-                  .found("items/rpg/armor_chest_gold.png")
-                  .position(105f + (i % 3) * 230f, 300f - (i / 3) * 180f));
+        slots = new ArrayList<>();
+        List<Piece> figures = new ArrayList<>();
+        for (int i = 0; i < colors.length; i++) {
+          Color color = Color.valueOf(colors[i][2]);
+          for (int j = 0; j < 2; j++) {
+            slots.add(
+                new Slot(
+                    205 + j * 220, 380 - i * 90, colors[i][0], colors[i][1] + "es Haus", color));
+          }
         }
-        return nodes;
+        // Mixed so that no figure starts next to its own house.
+        int[] order = {2, 0, 3, 1, 1, 3, 0, 2};
+        for (int i : order) {
+          figures.add(
+              new Piece(
+                  colors[i][0],
+                  colors[i][1] + "e Figur",
+                  "",
+                  Color.valueOf(colors[i][2]),
+                  "Die Figur gehört in das Haus ihrer Farbe."));
+        }
+        pieces = figures;
       }
       case TRACK -> {
         help =
@@ -364,8 +462,49 @@ public final class RepairPrefab extends Prefab {
     return nodes;
   }
 
+  /** Sliding puzzle on a board: tiles that read {@code word} once in order. */
+  private static List<CanvasNode> slide(
+      String help, String word, String start, KitaCanvasNodes.Style style) {
+    return List.of(
+        KitaCanvasNodes.BoardNode.of(
+            style, help, "Klick ein Teil neben der Lücke, um es hineinzuschieben."),
+        SlideNode.of(word, start).position(274f, 104f));
+  }
+
+  /**
+   * Search on a board: six hiding places, one of them hides what is looked for.
+   *
+   * @param places title, icon and text of every place
+   */
+  private static List<CanvasNode> search(
+      String help, KitaCanvasNodes.Style style, String found, int hidden, String[][] places) {
+    List<CanvasNode> nodes = new ArrayList<>();
+    nodes.add(KitaCanvasNodes.BoardNode.of(style, help, "Klick die Verstecke an."));
+    for (int i = 0; i < places.length; i++) {
+      nodes.add(
+          SpotNode.of(i, places[i][0], places[i][1], places[i][2], i == hidden)
+              .found(found)
+              .position(105f + (i % 3) * 230f, 300f - (i / 3) * 180f));
+    }
+    return nodes;
+  }
+
   private static List<PrefabProperty<String>> modes() {
-    List<String> choices = List.of(SKETCH, INVITATION, TOWER, TRACK, DEN, POSTER, CAPE);
+    List<String> choices =
+        List.of(
+            SKETCH,
+            INVITATION,
+            TOWER,
+            TRACK,
+            DEN,
+            POSTER,
+            CAPE,
+            BRICK_LABEL,
+            BRICK,
+            BOARD,
+            DICE,
+            SIGN,
+            HAT);
     List<PrefabProperty<String>> modes = new ArrayList<>(MAX_STAGES);
     for (int index = 0; index < MAX_STAGES; index++) {
       int number = index + 1;
