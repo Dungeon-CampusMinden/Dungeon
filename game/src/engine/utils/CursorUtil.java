@@ -118,7 +118,7 @@ public class CursorUtil {
    * @param hit actor under the pointer, or null for the world
    * @return the cursor for the current UI and world state
    */
-  private static Cursors cursorFor(Actor hit) {
+  public static Cursors cursorFor(Actor hit) {
     Cursors target = null;
     for (Actor actor = hit; actor != null; actor = actor.getParent()) {
       if (actor instanceof CursorOverride override) {

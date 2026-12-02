@@ -120,8 +120,7 @@ public final class CanvasNodeType {
     return !value.isBlank() && value.length() <= MAX_NAME_LENGTH;
   }
 
-  // Whether a value is a coordinate a canvas can have; the server also checks cursors.
-  static boolean coordinate(float value) {
+  private static boolean coordinate(float value) {
     return Float.isFinite(value) && Math.abs(value) <= MAX_COORDINATE;
   }
 

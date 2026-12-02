@@ -24,14 +24,4 @@ public record CanvasCursor(int player, boolean shown, float x, float y, Cursors 
   public CanvasCursor {
     Objects.requireNonNull(cursor, "cursor");
   }
-
-  /**
-   * Returns the cursor as the cursor of a player.
-   *
-   * @param number the number of the player
-   * @return the same cursor with the player's number
-   */
-  public CanvasCursor player(int number) {
-    return new CanvasCursor(number, shown, x, y, cursor);
-  }
 }

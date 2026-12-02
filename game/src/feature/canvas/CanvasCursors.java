@@ -17,7 +17,6 @@ import engine.network.server.ClientState;
 import engine.network.server.DialogTracker;
 import engine.network.server.DialogTracker.Viewer;
 import engine.utils.CursorUtil;
-import engine.utils.Cursors;
 import engine.utils.components.draw.TextureMap;
 import engine.utils.components.path.SimpleIPath;
 import engine.utils.logging.DungeonLogger;
@@ -28,7 +27,6 @@ import feature.hud.dialogs.DialogType;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.Consumer;
 import org.lwjgl.glfw.GLFW;
 
@@ -45,13 +43,14 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class CanvasCursors {
 
-  /** Callback key under which a canvas sends its {@link CanvasCursor} to the server. */
-  public static final String KEY = "canvasCursor";
+  // Callback key under which a canvas sends its cursor to the server.
+  static final String KEY = "canvasCursor";
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasCursors.class);
-  private static final String PREFIX = "canvasCursor:";
+  // Names the values of shared state that are cursors.
+  static final String PREFIX = "canvasCursor:";
   // Marks a message with the cursors of all other players: the cursors shown before are gone.
-  private static final String ALL_NAME = "canvasCursorsAll";
+  private static final String ALL_NAME = PREFIX + "all";
   private static final Attributes.Key<Boolean> ALL = Attributes.Key.of(ALL_NAME, Boolean.class);
 
   // The colours of the players, picked by their number.
@@ -101,7 +100,7 @@ public final class CanvasCursors {
    * @param context the context of the dialog
    * @return true if the canvas shows the cursors
    */
-  public static boolean shown(DialogContext context) {
+  static boolean shown(DialogContext context) {
     return PreRunConfiguration.multiplayerEnabled()
         && CanvasSync.sharing(context) != CanvasSharing.NONE
         && context
@@ -110,30 +109,21 @@ public final class CanvasCursors {
             .orElseGet(() -> context.dialogType().canvasCursors());
   }
 
-  /**
-   * Returns whether a value of shared state is a cursor.
-   *
-   * @param name the name of the value
-   * @return true if the value is a cursor or marks the cursors of all others
-   */
-  static boolean named(String name) {
-    return name.startsWith(PREFIX) || name.equals(ALL_NAME);
-  }
-
   // Server: the cursor goes to the others at the puzzle. A viewer who sends its first cursor has
   // just opened the dialog or got it again after a reconnect, and gets the cursors of the others.
   private static void relay(
       UIComponent dialog, Viewer viewer, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasCursor cursor)) return;
-    if (!shown(dialog.dialogContext())
-        || cursor.shown()
-            && !(CanvasNodeType.coordinate(cursor.x()) && CanvasNodeType.coordinate(cursor.y()))) {
+    if (!shown(dialog.dialogContext())) {
       LOGGER.warn("Dropped a canvas cursor of client {}", viewer.clientId());
       return;
     }
     String puzzle = DialogState.keyOf(dialog.dialogContext());
     Map<Viewer, CanvasCursor> cursors = CURSORS.computeIfAbsent(puzzle, key -> new HashMap<>());
-    CanvasCursor named = cursor.shown() ? cursor.player(number(viewer)) : CanvasCursor.HIDDEN;
+    CanvasCursor named =
+        cursor.shown()
+            ? new CanvasCursor(number(viewer), true, cursor.x(), cursor.y(), cursor.cursor())
+            : CanvasCursor.HIDDEN;
     CanvasCursor before = cursors.put(viewer, named);
     if (before == null) {
       Attributes.Builder all = Attributes.builder().put(ALL, true);
@@ -201,10 +191,8 @@ public final class CanvasCursors {
       return CanvasCursor.HIDDEN;
     }
     Vector2 world = area.areaToWorld(point.x, point.y);
-    // An edit goes out with the cursor before the frame updates it, as when a drag ends.
-    CursorUtil.update(stage);
-    Cursors cursor = Optional.ofNullable(CursorUtil.getCurrentCursor()).orElse(Cursors.DEFAULT);
-    return new CanvasCursor(0, true, world.x, world.y, cursor);
+    // Resolved afresh: an edit takes the cursor along before the frame updates it, as a drop.
+    return new CanvasCursor(0, true, world.x, world.y, CursorUtil.cursorFor(hit));
   }
 
   // Whether the game window has an attribute: the mouse must be over it with no other window in
@@ -226,7 +214,7 @@ public final class CanvasCursors {
     if (full) sent = null;
     if (values.find(ALL).isPresent()) others.clear();
     for (String name : values.names()) {
-      if (!name.startsWith(PREFIX)) continue;
+      if (!name.startsWith(PREFIX) || name.equals(ALL_NAME)) continue;
       CanvasCursor cursor = values.require(Attributes.Key.of(name, CanvasCursor.class));
       if (cursor.shown()) others.put(name, cursor);
       else others.remove(name);

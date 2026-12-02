@@ -76,16 +76,17 @@ public final class CanvasSync {
   // The canvas sends changed nodes and its cursor this often, see CanvasArea#act.
   static final float INTERVAL = 1 / 15f;
   private static final String NODE = "canvasNode:";
-  static final Attributes.Key<Integer> CONFIRMED =
-      Attributes.Key.of("canvasEditConfirmed", Integer.class);
+  private static final String CONFIRMED_NAME = "canvasEditConfirmed";
+  private static final String HELD_NAME = "canvasHeld";
+  private static final String HOLDERS_NAME = "canvasHolders";
+  static final Attributes.Key<Integer> CONFIRMED = Attributes.Key.of(CONFIRMED_NAME, Integer.class);
   // The nodes players hold, and at the same index the viewer who holds each.
-  static final Attributes.Key<List<String>> HELD = Attributes.Key.strings("canvasHeld");
-  private static final Attributes.Key<List<String>> HOLDERS =
-      Attributes.Key.strings("canvasHolders");
+  static final Attributes.Key<List<String>> HELD = Attributes.Key.strings(HELD_NAME);
+  private static final Attributes.Key<List<String>> HOLDERS = Attributes.Key.strings(HOLDERS_NAME);
   // Sent with the full state to a player whose edit the server refused: all nodes the edit names.
   static final Attributes.Key<List<String>> REFUSED = Attributes.Key.strings("canvasHoldRefused");
   // Values that change no node.
-  private static final Set<String> QUIET = Set.of(CONFIRMED.name(), HELD.name(), HOLDERS.name());
+  private static final Set<String> QUIET = Set.of(CONFIRMED_NAME, HELD_NAME, HOLDERS_NAME);
 
   private final CanvasArea area;
   private final boolean geometry;
@@ -391,7 +392,7 @@ public final class CanvasSync {
     return !full
         && !values.isEmpty()
         && values.names().stream()
-            .allMatch(name -> QUIET.contains(name) || CanvasCursors.named(name));
+            .allMatch(name -> QUIET.contains(name) || name.startsWith(CanvasCursors.PREFIX));
   }
 
   // The confirmed edit is no longer pending, and who holds what comes with a change of it.
