@@ -133,6 +133,9 @@ public final class CanvasSync {
     if (!values.isEmpty()) state.put(values, editor);
     Attributes.Builder reply = Attributes.builder();
     if (refused) reply.putAll(state.values()).put(REFUSED, edit.held());
+    // The others get who holds what with the change; the editor needs it too, or a node it let go
+    // stays held for it by the list it last got.
+    else if (!next.equals(holders)) held(reply, next);
     reply.put(CONFIRMED, edit.number());
     DialogTracker.instance().sendState(editor, reply.build(), refused);
   }
