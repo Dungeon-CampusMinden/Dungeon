@@ -924,6 +924,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
 
   @Override
   public void draw(Batch batch, float parentAlpha) {
+    // The nodes take the size of their content as they draw for the first time. Right after that
+    // the canvas notes what it starts with, before the player can change anything.
+    boolean first = !drawn;
     drawn = true;
     if (orderDirty) {
       orderDirty = false;
@@ -946,6 +949,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       batch.flush();
       clipEnd();
     }
+    if (first && sync != null) sync.sendChanges();
   }
 
   private static final Comparator<Actor> NODE_ORDER =
