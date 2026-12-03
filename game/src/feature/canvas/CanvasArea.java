@@ -257,6 +257,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   @Override
   public void act(float delta) {
     super.act(delta);
+    // Only nodes on the canvas itself glide, see applyRemote.
+    nodesById.values().forEach(node -> node.glide().act(delta));
+    if (cursors != null) cursors.act(delta);
     // Once drawn, the nodes have the size of their content. The cursor also goes out when no node
     // changed, see sendEdit.
     if (sync == null || !drawn) return;
@@ -282,11 +285,16 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
    * Gives a node the state another player gave it; called by {@link CanvasSync} only. The canvas
    * listeners hear of it like of a change made here.
    *
+   * <p>A node that moves on the canvas glides there, see {@link Glide}: it is at its new position
+   * at once and only drawn behind it. A node that comes or goes, or changes between the world and
+   * the viewport, shows where it is at once.
+   *
    * @param state the state of the node, or its deletion
    * @param geometry whether the state also says where the node is and that it exists; without, only
    *     the props of a node the canvas has are taken
+   * @param glide whether a node that moves glides; false shows it where it is at once
    */
-  void applyRemote(NodeState state, boolean geometry) {
+  void applyRemote(NodeState state, boolean geometry, boolean glide) {
     CanvasNode node = nodesById.get(state.id());
     if (!geometry) {
       if (node == null || state.deleted()) return;
@@ -337,12 +345,16 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       return;
     }
     boolean wasSticky = node.sticky();
+    float fromX = node.x();
+    float fromY = node.y();
     node.applyState(state, prototypes);
     if (wasSticky != node.sticky()) {
       // The state has the coordinates of the new space already.
       (wasSticky ? sticky : world).removeActor(node);
       groupOf(node).addActor(node);
     }
+    if (glide && wasSticky == node.sticky()) node.glide().by(fromX - node.x(), fromY - node.y());
+    else node.glide().stop();
     onNodeStateChanged(node);
   }
 
@@ -469,6 +481,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
     }
     nodesById.remove(node.id());
     groupOf(node).removeActor(node);
+    // Only nodes on the canvas glide, see act: one that leaves it, also into a socket, shows where
+    // it is.
+    node.glide().stop();
     if (selection.remove(node)) {
       node.setSelectedInternal(false);
       fireSelectionChanged();
@@ -1071,6 +1086,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   private void drawNodeOutline(
       Batch batch, float parentAlpha, CanvasNode node, Color color, float thickness) {
     Rectangle bounds = node.bounds();
+    // The outline goes where the node is drawn.
+    bounds.x += node.glide().x();
+    bounds.y += node.glide().y();
     if (node.sticky()) {
       CanvasGraphics.outline(
           batch,
@@ -1336,6 +1354,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
         }
         draggedNode = hit;
         draggedGroup = selection.contains(hit) ? List.copyOf(selection) : List.of(hit);
+        // A node another player just let go of follows the pointer, not its glide.
+        draggedGroup.forEach(node -> node.glide().stop());
         dragMode = DragMode.NODE;
         GameInput.startDrag();
         bringToFront(hit);

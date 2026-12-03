@@ -31,7 +31,10 @@ public class CanvasSyncTest {
   private final CanvasSync secondSync =
       new CanvasSync(second, CanvasSharing.NODES, fromSecond::add);
 
-  /** A canvas sends what the player changed, and what it takes from the server it sends nowhere. */
+  /**
+   * A canvas sends what the player changed, and what it takes from the server it sends nowhere: a
+   * node another player moved is where they put it at once and only drawn behind while it glides.
+   */
   @Test
   public void changesReachTheOtherCanvasOnce() {
     start();
@@ -44,6 +47,7 @@ public class CanvasSyncTest {
     assertEquals(1, edit.number());
     assertEquals(3, edit.nodes().size());
     secondSync.receive(changes(edit), false);
+    assertEquals(-40, second.nodeById("node").orElseThrow().glide().x(), 1e-4);
     secondSync.sendChanges();
 
     assertEquals(40, second.nodeById("node").orElseThrow().x());
