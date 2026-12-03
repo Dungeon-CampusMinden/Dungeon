@@ -405,22 +405,26 @@ Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Ge
 
 **Dekorationen (Deco)**
 
-| Asset | Platzhalter |
-| --- | --- |
-| Weihnachtsbaum (groß, mit/ohne Lichter) | `TreeMedium` + Fackeln |
-| Geschenke (3 Farben) | `FolderRed`, `FolderGreen`, `FolderBlue` |
-| Adventskalender (Wandobjekt) | `Board` |
-| Wichteltür (klein, an der Wand) | `Stickies` |
-| Sofa Piazza | `CouchOrange` |
-| Fotowand / Ausstellungsfläche | `Painting1` |
-| Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` |
-| Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` |
-| Kleiderstange, Bühne | `LabLocker`, `ThinWallHorizontal` |
-| Podeste in verschiedenen Höhen | `StampingTable` |
-| Boxen mit Stöckchen und Tannenzapfen | `Cabinet` |
-| Sandkasten, Schneemann, Schlitten | `LogBig`, `Bush1` |
-| Küchenzeile Gruppenraum II | `Sink`, `CoffeeMaker` |
-| Kinderbücherregal | `BookShelf` |
+Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Einträge im
+`Deco`-Enum mit dem Präfix `Kita`.
+
+| Asset | Platzhalter | Umgesetzt |
+| --- | --- | --- |
+| Weihnachtsbaum (groß, mit/ohne Lichter) | `TreeMedium` + Fackeln | `KitaChristmasTree` (`christmas_tree.png`); `KitaChristmasTreeLit` (`christmas_tree_lit.png`) ist platzierbar, das Licht schalten weiter die Fackeln |
+| Geschenke (3 Farben) | `FolderRed`, `FolderGreen`, `FolderBlue` | `KitaGiftRed`, `KitaGiftGreen`, `KitaGiftBlue` (`gift_*.png`) |
+| Adventskalender (Wandobjekt) | `Board` | `KitaAdventCalendar` (`advent_calendar.png`) |
+| Wichteltür (klein, an der Wand) | `Stickies` | `KitaElfDoor` (`elf_door.png`) |
+| Sofa Piazza | `CouchOrange` | `KitaSofa` (`sofa.png`) |
+| Fotowand / Ausstellungsfläche | `Painting1` | `KitaPhotoWall` (`photo_wall.png`) |
+| Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` | `KitaPictureFrame` (`picture_frame.png`), `KitaPinboard` (`pinboard.png`) |
+| Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` | `KitaBoardGameTable`, `KitaLegoTable`, `KitaTable` (`board_game_table.png`, `lego_table.png`, `kita_table.png`) |
+| Kleiderstange, Bühne | `LabLocker`, `ThinWallHorizontal` | `KitaClothesRack` (`clothes_rack.png`), `KitaStage` (`stage.png`) |
+| Podeste in verschiedenen Höhen | `StampingTable` | `KitaPodiums` (`podiums.png`) |
+| Boxen mit Stöckchen und Tannenzapfen | `Cabinet` | `KitaNatureBoxes` (`nature_boxes.png`) |
+| Sandkasten, Schneemann, Schlitten | `LogBig`, `Bush1`, `Bush2` | `KitaSandbox`, `KitaSnowman`, `KitaSled` (`sandbox.png`, `snowman.png`, `sled.png`) |
+| Verschneite Bäume und Büsche | `TreeBig`, `TreeMedium`, `TreeSmall` | `KitaSnowyTreeBig`, `KitaSnowyTreeMedium`, `KitaSnowyBush` (`snowy_*.png`) |
+| Küchenzeile Gruppenraum II | `Sink`, `CoffeeMaker` | `KitaKitchenette` (`kitchenette.png`) |
+| Kinderbücherregal | `BookShelf` | `KitaBookshelf` (`kids_bookshelf.png`) |
 
 **Items und Bilder**
 
@@ -431,6 +435,6 @@ Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Ge
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `rooms/morphCo/art/picture_marmot_large.png` |
 | Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | Food- und Item-Icons aus `items/rpg/` |
 | Altes Buch (Item-Icon) | `items/rpg/item_book_brown.png` |
-| Floor-Design „Kita“ (Holzboden, Teppich) und Schnee draußen | `DEFAULT`, Außengelände `ICE` |
+| Floor-Design „Kita“ (Holzboden, Teppich) und Schnee draußen | umgesetzt: `KITA` (`game/assets/dungeon/kita/`, Holzboden) und `SNOW` (`game/assets/dungeon/snow/`) statt `DEFAULT` und `ICE` |
 
 **Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.

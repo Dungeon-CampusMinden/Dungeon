@@ -39,5 +39,11 @@ public enum DesignLabel {
    * A word factory: warm grey tread plates on the floor, steel walls with an orange-black hazard
    * stripe along their face.
    */
-  MORPH_CO;
+  MORPH_CO,
+
+  /** A kindergarten: warm wooden floorboards between brown brick walls. */
+  KITA,
+
+  /** Snowy outdoor ground: soft white snow between icy walls. */
+  SNOW;
 }
