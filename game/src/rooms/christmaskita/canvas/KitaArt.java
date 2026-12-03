@@ -69,30 +69,80 @@ final class KitaArt {
 
   private KitaArt() {}
 
-  /** Fills a rectangle. */
+  /**
+   * Fills a rectangle.
+   *
+   * @param batch batch to draw with
+   * @param color fill color
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   */
   static void fill(Batch batch, Color color, float alpha, float x, float y, float w, float h) {
     CanvasGraphics.fill(batch, color, alpha, x, y, w, h);
   }
 
-  /** Draws a rectangle outline. */
+  /**
+   * Draws a rectangle outline.
+   *
+   * @param batch batch to draw with
+   * @param color fill color
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   * @param t line thickness in pixels
+   */
   static void outline(
       Batch batch, Color color, float alpha, float x, float y, float w, float h, float t) {
     CanvasGraphics.outline(batch, color, alpha, x, y, w, h, t);
   }
 
-  /** Draws the drop shadow the interaction dialogs give lifted parts. */
+  /**
+   * Draws the drop shadow the interaction dialogs give lifted parts.
+   *
+   * @param batch batch to draw with
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   * @param lift offset of the shadow in pixels
+   */
   static void shadow(Batch batch, float alpha, float x, float y, float w, float h, float lift) {
     fill(batch, SHADOW, alpha, x + lift, y - lift, w, h);
   }
 
-  /** Draws a lifted panel: shadow, fill and a thin ink border. */
+  /**
+   * Draws a lifted panel: shadow, fill and a thin ink border.
+   *
+   * @param batch batch to draw with
+   * @param color fill color
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   */
   static void panel(Batch batch, Color color, float alpha, float x, float y, float w, float h) {
     shadow(batch, alpha, x, y, w, h, 5f);
     fill(batch, color, alpha, x, y, w, h);
     outline(batch, INK, alpha, x, y, w, h, 2f);
   }
 
-  /** Draws a filled circle. */
+  /**
+   * Draws a filled circle.
+   *
+   * @param batch batch to draw with
+   * @param color fill color
+   * @param alpha opacity factor, 0 to 1
+   * @param cx center x in pixels
+   * @param cy center y in pixels
+   * @param radius radius in pixels
+   */
   static void disc(Batch batch, Color color, float alpha, float cx, float cy, float radius) {
     TextureRegion region = circle();
     if (region == null) return;
@@ -102,7 +152,18 @@ final class KitaArt {
     batch.setColor(previous);
   }
 
-  /** Scatters snowflakes over an area; the same seed always gives the same flakes. */
+  /**
+   * Scatters snowflakes over an area; the same seed always gives the same flakes.
+   *
+   * @param batch batch to draw with
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   * @param seed random seed
+   * @param n number of flakes
+   */
   static void snow(Batch batch, float alpha, float x, float y, float w, float h, long seed, int n) {
     Random random = new Random(seed);
     for (int i = 0; i < n; i++) {
@@ -117,7 +178,14 @@ final class KitaArt {
     }
   }
 
-  /** Draws a holly sprig: two leaves and three berries. */
+  /**
+   * Draws a holly sprig: two leaves and three berries.
+   *
+   * @param batch batch to draw with
+   * @param alpha opacity factor, 0 to 1
+   * @param cx center x in pixels
+   * @param cy center y in pixels
+   */
   static void holly(Batch batch, float alpha, float cx, float cy) {
     disc(batch, GREEN_DARK, alpha, cx - 13, cy + 2, 11);
     disc(batch, GREEN, alpha, cx - 11, cy + 4, 9);
@@ -128,17 +196,42 @@ final class KitaArt {
     disc(batch, RED, alpha, cx, cy + 3, 6);
   }
 
-  /** Draws a sprite with its bottom-left corner at x, y, sized in sprite pixels. */
+  /**
+   * Draws a sprite with its bottom-left corner at x, y, sized in sprite pixels.
+   *
+   * @param batch batch to draw with
+   * @param sprite sprite to draw
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param pixel size of one sprite pixel on screen
+   */
   static void sprite(Batch batch, Sprite sprite, float alpha, float x, float y, float pixel) {
     image(batch, sprite.path(), alpha, x, y, sprite.width() * pixel, sprite.height() * pixel);
   }
 
-  /** Returns the width of a sprite. */
+  /**
+   * Returns the width of a sprite.
+   *
+   * @param sprite sprite to measure
+   * @param pixel size of one sprite pixel on screen
+   * @return width in pixels
+   */
   static float spriteWidth(Sprite sprite, float pixel) {
     return sprite.width() * pixel;
   }
 
-  /** Draws a texture fitted into a box, keeping its aspect ratio; missing textures draw nothing. */
+  /**
+   * Draws a texture fitted into a box, keeping its aspect ratio; missing textures draw nothing.
+   *
+   * @param batch batch to draw with
+   * @param path texture path
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param width box width in pixels
+   * @param height box height in pixels
+   */
   static void image(
       Batch batch, String path, float alpha, float x, float y, float width, float height) {
     Texture texture = texture(path);
@@ -152,7 +245,15 @@ final class KitaArt {
     batch.setColor(previous);
   }
 
-  /** Creates a label in the ink of the interaction dialogs that lets clicks pass through. */
+  /**
+   * Creates a label in the ink of the interaction dialogs that lets clicks pass through.
+   *
+   * @param text label text
+   * @param size font size
+   * @param color font color
+   * @param bold whether to use the bold font
+   * @return the label
+   */
   static Label label(String text, int size, Color color, boolean bold) {
     Label label =
         bold
@@ -162,7 +263,12 @@ final class KitaArt {
     return label;
   }
 
-  /** Eases a value in 0..1 so motion starts fast and settles softly. */
+  /**
+   * Eases a value in 0..1 so motion starts fast and settles softly.
+   *
+   * @param t progress; clamped to 0..1
+   * @return eased progress, 0 to 1
+   */
   static float ease(float t) {
     float clamped = Math.max(0f, Math.min(1f, t));
     return 1f - (1f - clamped) * (1f - clamped);

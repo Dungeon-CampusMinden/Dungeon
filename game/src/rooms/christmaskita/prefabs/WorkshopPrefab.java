@@ -218,7 +218,12 @@ public final class WorkshopPrefab extends Prefab {
     return nodes;
   }
 
-  /** A plank of the bridge: length and the load it carries. */
+  /**
+   * A plank of the bridge.
+   *
+   * @param length length of the plank
+   * @param strength load the plank carries
+   */
   private record Plank(int length, int strength) {}
 
   private static List<CanvasNode> bridge(int round) {
