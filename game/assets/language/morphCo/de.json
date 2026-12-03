@@ -568,9 +568,6 @@
       "final": "Ohne neue Wörter bricht die Kommunikation zusammen. Niemand versteht mehr irgendwen, und die Aufträge der Morph & Co. KG bleiben liegen. Vielleicht hat die nächste Schicht mehr Glück ...",
       "title": "Schicht gescheitert"
     },
-    "hud": {
-      "countdown": "Totalstopp in $1"
-    },
     "items": {
       "fragment-name": "Zirkumfix-Teil $1",
       "fragment-description": "Ein zerbrochenes Zirkumfix-Teil. Die Markierung der Gebundenheit ist abgebrochen.",

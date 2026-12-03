@@ -47,7 +47,6 @@ import rooms.morphco.petrinet.MorphCoMilestone;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 import rooms.morphco.save.MorphCoSave;
 import rooms.morphco.ui.MorphCoDialogs;
-import rooms.morphco.ui.ShiftCountdownHud;
 import rooms.morphco.util.MorphCoAchievements;
 import rooms.morphco.util.MorphCoText;
 import rooms.morphco.util.MorphCoTranslator;
@@ -277,7 +276,6 @@ public final class MorphCo {
     Game.add(new ControlsDialogSystem(MorphCoText::controls));
     if (!Game.isHeadless()) {
       Game.add(new WorldTimerSystem());
-      Game.add(new ShiftCountdownHud());
       Game.add(new MorphCoMusic());
     }
     if (debugMode) addDebugSystems();

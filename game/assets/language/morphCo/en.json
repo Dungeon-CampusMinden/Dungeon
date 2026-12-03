@@ -568,9 +568,6 @@
       "final": "Without new words, communication collapses. Nobody understands anybody anymore, and the orders of Morph & Co. KG stay where they are. Maybe the next shift will be luckier ...",
       "title": "Shift failed"
     },
-    "hud": {
-      "countdown": "Total stop in $1"
-    },
     "items": {
       "fragment-name": "Circumfix piece $1",
       "fragment-description": "A broken circumfix piece. Its boundary hyphen has broken off.",
