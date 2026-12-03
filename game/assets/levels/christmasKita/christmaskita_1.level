@@ -523,8 +523,8 @@
         },
         "name": "Foto: Naturmaterial",
         "description": "Beschriftung: \"Kinder bauen mit Naturmaterialien ohne vorgegebenes Ziel\". Es steckte hinter Türchen 9.",
-        "icon": "items/rpg/item_paper.png",
-        "image": "images/random_nothing.png"
+        "icon": "rooms/christmasKita/items/photo_nature.png",
+        "image": "rooms/christmasKita/images/photo_nature.png"
       }
     },
     {
@@ -538,8 +538,8 @@
         },
         "name": "Foto: Origami-Boot",
         "description": "Beschriftung: \"Kinder falten nach Bastelvorlage ein Origami-Boot\". Es steckte hinter Türchen 5.",
-        "icon": "items/rpg/item_paper.png",
-        "image": "images/random_nothing.png"
+        "icon": "rooms/christmasKita/items/photo_origami.png",
+        "image": "rooms/christmasKita/images/photo_origami.png"
       }
     },
     {
@@ -553,8 +553,8 @@
         },
         "name": "Foto: Brettspiel",
         "description": "Beschriftung: \"Kinder würfeln reihum bei einem Brettspiel\". Es steckte hinter Türchen 14.",
-        "icon": "items/rpg/item_paper.png",
-        "image": "images/random_nothing.png"
+        "icon": "rooms/christmasKita/items/photo_board_game.png",
+        "image": "rooms/christmasKita/images/photo_board_game.png"
       }
     },
     {
@@ -568,8 +568,8 @@
         },
         "name": "Murmeln",
         "description": "Ein Säckchen bunter Murmeln. Wohin die wohl rollen wollen?",
-        "icon": "items/rpg/item_pearl.png",
-        "image": "items/rpg/item_pearl.png"
+        "icon": "rooms/christmasKita/items/marbles.png",
+        "image": "rooms/christmasKita/items/marbles.png"
       }
     },
     {
@@ -583,8 +583,8 @@
         },
         "name": "Hüte",
         "description": "Krone, Zylinder und Zauberhut - zum Verkleiden.",
-        "icon": "items/rpg/armor_helmet_crusty.png",
-        "image": "items/rpg/armor_helmet_crusty.png"
+        "icon": "rooms/christmasKita/items/hats.png",
+        "image": "rooms/christmasKita/items/hats.png"
       }
     },
     {
@@ -598,8 +598,8 @@
         },
         "name": "Würfel",
         "description": "Zwei Holzwürfel. Ohne Spielregeln sind es nur Klötzchen.",
-        "icon": "items/rpg/item_gem_quartz.png",
-        "image": "items/rpg/item_gem_quartz.png"
+        "icon": "rooms/christmasKita/items/dice.png",
+        "image": "rooms/christmasKita/items/dice.png"
       }
     },
     {
@@ -613,8 +613,8 @@
         },
         "name": "Leere Kartons",
         "description": "Schachteln in allen Größen. Daraus lässt sich alles bauen!",
-        "icon": "items/rpg/item_sack.png",
-        "image": "items/rpg/item_sack.png"
+        "icon": "rooms/christmasKita/items/boxes.png",
+        "image": "rooms/christmasKita/items/boxes.png"
       }
     },
     {
@@ -887,6 +887,14 @@
         },
         "deco": "TableShort",
         "pairs": 8,
+        "image-1": "rooms/christmasKita/items/toy_top.png",
+        "image-2": "rooms/christmasKita/items/toy_teddy.png",
+        "image-3": "rooms/christmasKita/items/toy_train.png",
+        "image-4": "rooms/christmasKita/items/toy_blocks.png",
+        "image-5": "rooms/christmasKita/items/toy_ball.png",
+        "image-6": "rooms/christmasKita/items/toy_rocking_horse.png",
+        "image-7": "rooms/christmasKita/items/toy_drum.png",
+        "image-8": "rooms/christmasKita/items/toy_car.png",
         "solved-text": "Alle Paare gefunden! Unter der letzten Karte klackern bunte Murmeln.",
         "required-flag": "gr2-offen",
         "locked-text": "Ein großes Memory-Spiel. Auf dem Etikett steht: \"Für Gruppenraum II und die Bauecke.\" Darüber klebt ein Glitzerzettel: \"Erst wenn Gruppenraum II offen ist. Hihi. - F.\""
@@ -2623,7 +2631,7 @@
       "type": "image-puzzle",
       "group": "garten",
       "properties": {
-        "image": "rooms/morphCo/art/picture_marmot_large.png",
+        "image": "rooms/christmasKita/images/picture_hut.png",
         "pieceItemName": "Bildstück",
         "pieceItemDescription": "Ein Stück eines Fotos. Benutze es, um es mit anderen Stücken zusammenzusetzen.",
         "hintItemName": "Foto: Hüttenbau",
