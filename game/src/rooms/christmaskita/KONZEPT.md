@@ -435,6 +435,7 @@ Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Ei
 | Item: Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | umgesetzt: Icons `rooms/christmasKita/items/photo_*.png`, Bilder `rooms/christmasKita/images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | umgesetzt: `rooms/christmasKita/images/picture_hut.png` (256 px) |
 | Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | umgesetzt: `rooms/christmasKita/items/memory_*.png`, `rooms/christmasKita/items/star.png`; Murmel-Memory mit Spielzeug-Motiven `rooms/christmasKita/items/toy_*.png` |
+| Büroschlüssel (Item-Icon, Schlüssel mit rotem Anhänger) | umgesetzt: `rooms/christmasKita/items/office_key.png` |
 | Altes Buch (Item-Icon) | Icon erzeugt: `rooms/christmasKita/items/old_book.png` (noch nicht eingebunden: das Buch ist ein Canvas-Buch im Bücherregal) |
 | Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png`, `rooms/christmasKita/items/bow.png`, `rooms/christmasKita/items/star.png` statt Pixel-Sprites aus Code |
 | Floor-Design „Kita“ (Holzboden) und Schnee draußen | umgesetzt: `KITA` (`game/assets/dungeon/kita/`, Holzboden; Türen und Wände aus `DEFAULT`) und `SNOW` (`game/assets/dungeon/snow/`, Schneeboden; Türen und Wände aus `ICE`); ein Teppich ist nicht umgesetzt |

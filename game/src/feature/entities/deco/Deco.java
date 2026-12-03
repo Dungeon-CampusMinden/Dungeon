@@ -795,6 +795,7 @@ public enum Deco {
       new AnimationConfig(),
       new Rectangle(0.9f, 0.9f, 0.05f, 0.05f),
       DepthLayer.Normal.depth()),
+
   /** Decorated Christmas tree in a pot in the Christmas Kita. */
   KitaChristmasTree(
       "rooms/christmasKita/deco/christmas_tree.png",
