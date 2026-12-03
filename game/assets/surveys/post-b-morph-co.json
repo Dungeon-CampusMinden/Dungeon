@@ -1,0 +1,1289 @@
+{
+  "schemaVersion": 1,
+  "roomId": "morph-co",
+  "questionnaireId": "morph-co-evaluation-post-b-v1",
+  "title": {
+    "de": "Morph & Co. - Nachher-Fragebogen"
+  },
+  "skippable": false,
+  "pages": [
+    {
+      "title": {
+        "de": "Nach Morph & Co."
+      },
+      "questions": [
+        {
+          "id": "post_survey_intro",
+          "type": "info",
+          "text": {
+            "de": "Nach dem Escape Room"
+          },
+          "description": {
+            "de": "Dieser Fragebogen besteht aus einer aktuellen und einer rückblickenden Selbsteinschätzung, einem Wissenstest und Fragen zu deiner Spielerfahrung. Bitte beantworte die Fragen so ehrlich wie möglich. Es gibt keine Rückmeldung zu einzelnen Antworten im Wissenstest."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Hinweise zur Selbsteinschätzung"
+      },
+      "questions": [
+        {
+          "id": "selbsteinschaetzung_hinweise",
+          "type": "info",
+          "text": {
+            "de": "So gehst du vor"
+          },
+          "description": {
+            "de": "Du schätzt dich auf den nächsten beiden Seiten zweimal ein. Auf der ersten Seite bewertest du, wie gut du die Aussagen jetzt, unmittelbar nach dem Escape Room, bewältigen kannst. Auf der darauffolgenden Seite denkst du an die Zeit unmittelbar vor dem Escape Room zurück und schätzt ein, wie gut du die gleichen Aussagen damals bewältigen konntest. Verwende beide Male dieselbe Antwortskala. Es geht um deine persönliche Einschätzung; es gibt keine richtigen oder falschen Antworten. Antworte für die rückblickende Einschätzung nach deiner bestmöglichen Erinnerung."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Selbsteinschätzung: Dein Können jetzt"
+      },
+      "questions": [
+        {
+          "id": "post_intro",
+          "type": "info",
+          "text": {
+            "de": "Bitte schätze dein Können ein. (direkt nach dem Escape Room)"
+          },
+          "description": {
+            "de": "Schätze bitte ein, wie gut du die folgenden Handlungen und Erklärungen direkt nach dem Escape Room bewältigen kannst. Es geht um deine eigene Einschätzung, nicht um die richtigen Antworten im Wissenstest."
+          }
+        },
+        {
+          "id": "post_01_kompetenzmatrix",
+          "type": "matrix",
+          "required": true,
+          "text": {
+            "de": "Wie sehr treffen die folgenden Aussagen auf dich zu?"
+          },
+          "rows": [
+            {
+              "id": "post_01_morpheme_zerlegen",
+              "text": {
+                "de": "Ich kann Wörter in ihre Morpheme zerlegen."
+              }
+            },
+            {
+              "id": "post_02_frei_gebunden_unterscheiden",
+              "text": {
+                "de": "Ich kann freie und gebundene Morpheme unterscheiden."
+              }
+            },
+            {
+              "id": "post_03_lexikalisch_grammatisch_unterscheiden",
+              "text": {
+                "de": "Ich kann lexikalische und grammatische Morpheme unterscheiden."
+              }
+            },
+            {
+              "id": "post_04_affixe_identifizieren",
+              "text": {
+                "de": "Ich kann Affixe innerhalb eines Wortes identifizieren."
+              }
+            },
+            {
+              "id": "post_05_affixtypen_unterscheiden",
+              "text": {
+                "de": "Ich kann Präfixe, Suffixe und Zirkumfixe unterscheiden."
+              }
+            },
+            {
+              "id": "post_06_flexion_wortbildung_erklaeren",
+              "text": {
+                "de": "Ich kann den Unterschied zwischen Flexion und Wortbildung erklären."
+              }
+            },
+            {
+              "id": "post_07_affixfunktion_klassifizieren",
+              "text": {
+                "de": "Ich kann Affixe nach ihrer morphologischen Funktion klassifizieren."
+              }
+            },
+            {
+              "id": "post_08_wortformen_identifizieren",
+              "text": {
+                "de": "Ich kann Wortformen desselben Lexems identifizieren."
+              }
+            },
+            {
+              "id": "post_09_flektierbarkeit_unterscheiden",
+              "text": {
+                "de": "Ich kann flektierbare und unflektierbare Wortarten unterscheiden."
+              }
+            },
+            {
+              "id": "post_10_flexionsverfahren_identifizieren",
+              "text": {
+                "de": "Ich kann unterschiedliche Verfahren der Flexion an Beispielen identifizieren."
+              }
+            }
+          ],
+          "columns": [
+            {
+              "id": "1",
+              "text": {
+                "de": "Stimme überhaupt nicht zu"
+              }
+            },
+            {
+              "id": "2",
+              "text": {
+                "de": "Stimme eher nicht zu"
+              }
+            },
+            {
+              "id": "3",
+              "text": {
+                "de": "Teils, teils"
+              }
+            },
+            {
+              "id": "4",
+              "text": {
+                "de": "Stimme eher zu"
+              }
+            },
+            {
+              "id": "5",
+              "text": {
+                "de": "Stimme voll und ganz zu"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Rückblickende Selbsteinschätzung: Dein Können vorher"
+      },
+      "questions": [
+        {
+          "id": "then_intro",
+          "type": "info",
+          "text": {
+            "de": "Bitte schätze dein Können ein. (direkt vor dem Escape Room)"
+          },
+          "description": {
+            "de": "Denke an den Zeitpunkt unmittelbar vor Beginn des Escape Rooms zurück. Schätze ein, wie gut du die folgenden Dinge damals konntest. Die Aussagen und Antwortskala sind dieselben wie auf der vorherigen Seite. Antworte nach deiner bestmöglichen Erinnerung."
+          }
+        },
+        {
+          "id": "then_01_kompetenzmatrix",
+          "type": "matrix",
+          "required": true,
+          "text": {
+            "de": "Wie sehr treffen die folgenden Aussagen auf dich zu?"
+          },
+          "rows": [
+            {
+              "id": "then_01_morpheme_zerlegen",
+              "text": {
+                "de": "Ich kann Wörter in ihre Morpheme zerlegen."
+              }
+            },
+            {
+              "id": "then_02_frei_gebunden_unterscheiden",
+              "text": {
+                "de": "Ich kann freie und gebundene Morpheme unterscheiden."
+              }
+            },
+            {
+              "id": "then_03_lexikalisch_grammatisch_unterscheiden",
+              "text": {
+                "de": "Ich kann lexikalische und grammatische Morpheme unterscheiden."
+              }
+            },
+            {
+              "id": "then_04_affixe_identifizieren",
+              "text": {
+                "de": "Ich kann Affixe innerhalb eines Wortes identifizieren."
+              }
+            },
+            {
+              "id": "then_05_affixtypen_unterscheiden",
+              "text": {
+                "de": "Ich kann Präfixe, Suffixe und Zirkumfixe unterscheiden."
+              }
+            },
+            {
+              "id": "then_06_flexion_wortbildung_erklaeren",
+              "text": {
+                "de": "Ich kann den Unterschied zwischen Flexion und Wortbildung erklären."
+              }
+            },
+            {
+              "id": "then_07_affixfunktion_klassifizieren",
+              "text": {
+                "de": "Ich kann Affixe nach ihrer morphologischen Funktion klassifizieren."
+              }
+            },
+            {
+              "id": "then_08_wortformen_identifizieren",
+              "text": {
+                "de": "Ich kann Wortformen desselben Lexems identifizieren."
+              }
+            },
+            {
+              "id": "then_09_flektierbarkeit_unterscheiden",
+              "text": {
+                "de": "Ich kann flektierbare und unflektierbare Wortarten unterscheiden."
+              }
+            },
+            {
+              "id": "then_10_flexionsverfahren_identifizieren",
+              "text": {
+                "de": "Ich kann unterschiedliche Verfahren der Flexion an Beispielen identifizieren."
+              }
+            }
+          ],
+          "columns": [
+            {
+              "id": "1",
+              "text": {
+                "de": "Stimme überhaupt nicht zu"
+              }
+            },
+            {
+              "id": "2",
+              "text": {
+                "de": "Stimme eher nicht zu"
+              }
+            },
+            {
+              "id": "3",
+              "text": {
+                "de": "Teils, teils"
+              }
+            },
+            {
+              "id": "4",
+              "text": {
+                "de": "Stimme eher zu"
+              }
+            },
+            {
+              "id": "5",
+              "text": {
+                "de": "Stimme voll und ganz zu"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Morpheme und Morphemtypen"
+      },
+      "questions": [
+        {
+          "id": "a_intro",
+          "type": "info",
+          "text": {
+            "de": "Hinweise zum Wissenstest"
+          },
+          "description": {
+            "de": "Bitte beantworte die Fragen selbstständig und wähle jeweils genau eine Antwort. Es gibt während des Tests keine Rückmeldung zu einzelnen Antworten."
+          }
+        },
+        {
+          "id": "a01_morphem_definition",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was ist ein Morphem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Die kleinste lautliche sprachliche Einheit."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Die kleinste bedeutungstragende sprachliche Einheit."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Die kleinste selbstständig verwendbare Einheit."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Die kleinste prosodische sprachliche Einheit."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a02_frei_gebunden",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Aussage über freie Morpheme trifft zu?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie sind ausschließlich lexikalisch."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Sie sind ausschließlich grammatisch."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sie können lexikalisch oder grammatisch sein."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Sie sind immer Affixe."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a03_morpheme_zaehlen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Aus wie vielen Morphemen besteht das Wort „Unklarheiten“?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "4"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "2"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "3"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "5"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a04_portmanteaumorphem",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welches Wort in „Wir gehen zum Markt“ ist ein Portmanteaumorphem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Wir"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "gehen"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Markt"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "zum"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Affixe"
+      },
+      "questions": [
+        {
+          "id": "a05_praefix_suffix",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wodurch unterscheiden sich Präfixe und Suffixe?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Durch ihre selbstständige Verwendbarkeit."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Durch ihre Position relativ zur Basis."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Durch ihre Anzahl an Silben."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Durch ihre Zugehörigkeit zu einer Wortart."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a06_zirkumfix_merkmal",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was kennzeichnet ein Zirkumfix?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Zwei Affixe stehen gemeinsam vor einer Basis."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Zwei Affixe stehen gemeinsam nach einer Basis."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Zwei zusammengehörige Affixteile umschließen eine Basis."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Zwei Wortstämme werden miteinander verbunden."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a07_affixtypen_bestimmen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Affixtypen enthält „unlesbar“?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Präfix und Suffix"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Nur Präfix"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Nur Suffix"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Zirkumfix"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a08_zirkumfix_erkennen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welches Wort enthält ein Zirkumfix?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Freiheit"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "unfair"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Tische"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "getanzt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Flexion und Wortbildung"
+      },
+      "questions": [
+        {
+          "id": "a09_flexion_wortbildung",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was unterscheidet Flexion von Wortbildung?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Flexion bildet neue Lexeme, Wortbildung Wortformen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Flexion bildet Wortformen, Wortbildung neue Lexeme."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Flexion verändert stets die Wortart, Wortbildung nie."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Flexion nutzt nur Präfixe, Wortbildung nur Suffixe."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a10_zirkumfix_funktion",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Aussage über Zirkumfixe trifft zu?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie dienen ausschließlich der Flexion."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Sie dienen ausschließlich der Derivation."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sie können der Flexion oder der Derivation dienen."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Sie gehören zu den freien Morphemen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a11_flexion_wortpaar",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Bei welchem Wortpaar liegt ausschließlich ein Unterschied in der Flexion vor?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Kind – Kinder"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Kind – kindlich"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Kind – Kindheit"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Kind – Kleinkind"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a12_affixfunktion_einordnen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wie sind {-ung} und {-en} in „Wohnungen“ funktional einzuordnen?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "-ung: Flexion; -en: Wortbildung"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Beide: Flexion"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Beide: Wortbildung"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "-ung: Wortbildung; -en: Flexion"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Flexion und Wortarten"
+      },
+      "questions": [
+        {
+          "id": "a13_unflektierbare_wortart",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Wortart ist nicht flektierbar?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Nomen"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Präposition"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Verb"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Artikel"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a14_flexionsverfahren",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wie kann Flexion im Deutschen realisiert werden?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Nur durch Veränderungen der Wortstellung."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Nur durch Verbindung zweier Wortstämme."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Durch Affixe und Veränderungen des Wortstamms."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Nur durch Anfügen von Wortbildungsaffixen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a15_unflektierbares_wort",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welches Wort in dem folgenden Satz gehört einer unflektierbaren Wortart an?\n„Die Katze schläft dort.“"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "dort"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "die"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Katze"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "schläft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a16_plural_stammveraenderung",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wie wird der Plural von „Apfel“ („Äpfel“) morphologisch realisiert?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Durch Anfügen eines Suffixes."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Durch Anfügen eines Präfixes."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Durch Veränderung des Wortstamms (Ablaut)."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Durch Veränderung des Wortstamms (Umlaut)."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Deine Erfahrung mit dem Spiel"
+      },
+      "questions": [
+        {
+          "id": "game_experience_intro",
+          "type": "info",
+          "text": {
+            "de": "Deine Erfahrung mit dem Spiel"
+          },
+          "description": {
+            "de": "Im folgenden Abschnitt geht es um deine persönliche Erfahrung mit dem Escape Room. Bewerte unter anderem die Spielmechanik, die Schwierigkeit und den Spielspaß. Beziehe dich dabei auf deine eigene Spielerfahrung."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Deine Einschätzung des Escape Rooms"
+      },
+      "questions": [
+        {
+          "id": "q14_lernhilfe",
+          "type": "scale",
+          "text": {
+            "de": "Wie hilfreich war der Escape Room für dein Verständnis von Morphologie (Morpheme, Affixe, Flexion und Wortbildung)?"
+          },
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "minLabel": {
+            "de": "Gar nicht hilfreich"
+          },
+          "maxLabel": {
+            "de": "Sehr hilfreich"
+          }
+        },
+        {
+          "id": "q15_aktive_beteiligung",
+          "type": "scale",
+          "text": {
+            "de": "Wie gut konntest du dich aktiv an der Lösung der Rätsel beteiligen?"
+          },
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "minLabel": {
+            "de": "Gar nicht gut"
+          },
+          "maxLabel": {
+            "de": "Sehr gut"
+          }
+        },
+        {
+          "id": "q16_hilfreichster_aspekt",
+          "type": "longText",
+          "maxLength": 1200,
+          "text": {
+            "de": "Was hat dir beim Lernen oder Verstehen besonders geholfen?"
+          },
+          "required": true
+        },
+        {
+          "id": "q17_offene_lernfragen",
+          "type": "longText",
+          "maxLength": 1200,
+          "text": {
+            "de": "Welche Aspekte zu Morphemen, Affixen, Flexion und Wortbildung oder den behandelten Aufgaben sind für dich noch unklar geblieben?"
+          },
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Spielmechanik und Strategie"
+      },
+      "questions": [
+        {
+          "id": "q18_benutzeroberflaeche",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Die Benutzeroberfläche war intuitiv und leicht verständlich."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q19_hinweissystem",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Das Hinweissystem hat mir genau das richtige Maß an Unterstützung geboten (nicht zu viel, nicht zu wenig)."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q20_informationen_verknuepfen",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Der Spielverlauf erforderte ein strategisches Verknüpfen von Informationen aus verschiedenen Quellen."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Herausforderung und Balance"
+      },
+      "questions": [
+        {
+          "id": "q21_schwierigkeit",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Die Schwierigkeit des Spiels war angemessen."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q22_raetselverstaendlichkeit",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Die Rätsel waren verständlich und die dafür geforderten Aufgaben leicht ersichtlich."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q23_flow_erleben",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich fühlte mich während des gesamten Spiels im „Flow“ (weder unter- noch überfordert)."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q24_timer_zeitdruck",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Der Timer hat mich unter Zeitdruck gesetzt."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Spaß und Wiederspielwert"
+      },
+      "questions": [
+        {
+          "id": "q25_spielspass",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Das Spiel hat Spaß gemacht."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q26_rahmengeschichte",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Die Rahmengeschichte war packend und hat mich in das Szenario hineingezogen."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q27_loesungserfolg",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Es war befriedigend, wenn ich ein Rätsel erfolgreich gelöst hatte."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q28_wiederspielwert",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich würde das Spiel noch einmal spielen, um meine Leistung zu verbessern oder Details zu entdecken."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Gameplay-Feedback"
+      },
+      "questions": [
+        {
+          "id": "q29_steuerung",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Die Steuerung war intuitiv und präzise."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q30_mechaniken_erklaert",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Die Mechaniken des Spiels waren gut erklärt."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q31_fluessiges_spiel",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Das Spiel hat sich responsiv und flüssig angefühlt."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Allgemeine Erfahrung"
+      },
+      "questions": [
+        {
+          "id": "q32_spielziel_verstanden",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich habe das Ziel des Spieles eindeutig verstanden."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q33_technische_fehler",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Mir sind viele technische Fehler im Spiel aufgefallen."
+          },
+          "minLabel": {
+            "de": "Stimme überhaupt nicht zu"
+          },
+          "maxLabel": {
+            "de": "Stimme voll und ganz zu"
+          }
+        },
+        {
+          "id": "q34_gesamtbewertung",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Wie würdest du das Spiel insgesamt bewerten?"
+          },
+          "minLabel": {
+            "de": "Sehr schlecht"
+          },
+          "maxLabel": {
+            "de": "Sehr gut"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Offenes Feedback"
+      },
+      "questions": [
+        {
+          "id": "q35_spass_highlight",
+          "type": "longText",
+          "required": false,
+          "maxLength": 2000,
+          "text": {
+            "de": "Was hat dir am meisten Spaß gemacht?"
+          }
+        },
+        {
+          "id": "q36_frustration",
+          "type": "longText",
+          "required": false,
+          "maxLength": 2000,
+          "text": {
+            "de": "Gab es etwas, das dich frustriert hat?"
+          }
+        },
+        {
+          "id": "q37_verbesserungswuensche",
+          "type": "longText",
+          "required": false,
+          "maxLength": 2000,
+          "text": {
+            "de": "Welche weiteren Funktionen oder Inhalte würdest du dir in diesem Spiel wünschen?"
+          }
+        },
+        {
+          "id": "q38_weitere_kommentare",
+          "type": "longText",
+          "required": false,
+          "maxLength": 2000,
+          "text": {
+            "de": "Weitere Kommentare oder Anmerkungen"
+          }
+        }
+      ]
+    }
+  ]
+}

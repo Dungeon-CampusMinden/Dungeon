@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 1,
+  "roomId": "morph-co",
+  "questionnaireId": "morph-co-evaluation-pre-a-v1",
+  "title": {
+    "de": "Morph & Co. - Vorher-Fragebogen"
+  },
+  "skippable": false,
+  "pages": [
+    {
+      "title": {
+        "de": "Vor Morph & Co."
+      },
+      "questions": [
+        {
+          "id": "pre_survey_intro",
+          "type": "info",
+          "text": {
+            "de": "Vor dem Escape Room"
+          },
+          "description": {
+            "de": "Dieser Fragebogen enthält Angaben zu deinen bisherigen Erfahrungen, einen Wissenstest und Fragen zur Morphologie des Deutschen (Morpheme, Affixe, Flexion und Wortbildung). Bitte beantworte die Wissensfragen selbstständig. Bei Fragen zu deinen persönlichen Erfahrungen gibt es keine richtigen oder falschen Antworten."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Datenerfassung"
+      },
+      "questions": [
+        {
+          "id": "q01_dateneinwilligung",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Ich bin damit einverstanden, dass meine Antworten und zugehörigen Spieldaten für die Auswertung des Spiels erfasst und verarbeitet werden. Ich gebe in Freitextfeldern keine Namen oder Kontaktdaten an."
+          },
+          "options": [
+            {
+              "id": "yes",
+              "text": {
+                "de": "Ja"
+              }
+            },
+            {
+              "id": "no",
+              "text": {
+                "de": "Nein"
+              },
+              "declinesConsent": true
+            }
+          ]
+        },
+        {
+          "id": "q02_alter",
+          "type": "number",
+          "required": true,
+          "text": {
+            "de": "Alter"
+          }
+        },
+        {
+          "id": "q03_geschlecht",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Geschlecht"
+          },
+          "options": [
+            {
+              "id": "male",
+              "text": {
+                "de": "Männlich"
+              }
+            },
+            {
+              "id": "female",
+              "text": {
+                "de": "Weiblich"
+              }
+            },
+            {
+              "id": "diverse",
+              "text": {
+                "de": "Divers"
+              }
+            },
+            {
+              "id": "prefer_not_to_say",
+              "text": {
+                "de": "Keine Angabe"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Erfahrungen und Vorkenntnisse"
+      },
+      "questions": [
+        {
+          "id": "erfahrung_intro",
+          "type": "info",
+          "text": {
+            "de": "Noch ein paar Fragen zu deinen Erfahrungen und Vorkenntnissen"
+          },
+          "description": {
+            "de": "Im nächsten Abschnitt geht es um deine bisherigen Erfahrungen mit Escape Rooms und deine Vorkenntnisse im Bereich Morphologie / Wortbildung des Deutschen. Es gibt keine richtigen oder falschen Antworten. Bewerte bitte deine Erfahrungen möglichst ehrlich. Gib keine Namen oder Kontaktdaten an."
+          }
+        },
+        {
+          "id": "q04_physische_escape_rooms",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich habe bereits Erfahrung mit realen (physischen) Escape Rooms."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu"
+          }
+        },
+        {
+          "id": "q05_digitale_escape_rooms",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich habe bereits digitale Escape Rooms (im Browser oder als App) gespielt."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu"
+          }
+        },
+        {
+          "id": "q06_escape_rooms_haeufigkeit",
+          "type": "singleChoice",
+          "text": {
+            "de": "Wie oft hast du vor diesem Spiel bereits einen Escape Room (vor Ort oder digital) gespielt?"
+          },
+          "required": true,
+          "options": [
+            {
+              "id": "never",
+              "text": {
+                "de": "Noch nie"
+              }
+            },
+            {
+              "id": "once_or_twice",
+              "text": {
+                "de": "Ein- oder zweimal"
+              }
+            },
+            {
+              "id": "several",
+              "text": {
+                "de": "Drei- bis fünfmal"
+              }
+            },
+            {
+              "id": "many",
+              "text": {
+                "de": "Öfter als fünfmal"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q07_morphologie_vorkenntnisse",
+          "type": "singleChoice",
+          "text": {
+            "de": "Wie schätzt du deine bisherigen Vorkenntnisse im Bereich Morphologie / Wortbildung des Deutschen ein?"
+          },
+          "required": true,
+          "options": [
+            {
+              "id": "none",
+              "text": {
+                "de": "Keine Vorkenntnisse"
+              }
+            },
+            {
+              "id": "basic",
+              "text": {
+                "de": "Geringe Vorkenntnisse"
+              }
+            },
+            {
+              "id": "intermediate",
+              "text": {
+                "de": "Grundlegende Kenntnisse"
+              }
+            },
+            {
+              "id": "advanced",
+              "text": {
+                "de": "Gute bis sehr gute Kenntnisse"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q08_sprachwissenschaft_beschaeftigung",
+          "type": "singleChoice",
+          "text": {
+            "de": "Wie häufig hast du dich bisher bewusst mit Grammatik oder Sprachwissenschaft beschäftigt (z. B. in Schule, Studium, Beruf, Kursen oder selbstständigem Lernen)?"
+          },
+          "required": true,
+          "options": [
+            {
+              "id": "never",
+              "text": {
+                "de": "Noch nie"
+              }
+            },
+            {
+              "id": "rarely",
+              "text": {
+                "de": "Ein- oder zweimal"
+              }
+            },
+            {
+              "id": "sometimes",
+              "text": {
+                "de": "Gelegentlich"
+              }
+            },
+            {
+              "id": "often",
+              "text": {
+                "de": "Regelmäßig"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q09_raetselmechaniken",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich bin mit den typischen Mechaniken von Rätselspielen (z. B. Codes finden, Kombinieren von Gegenständen) vertraut."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu"
+          }
+        },
+        {
+          "id": "q10_logische_raetsel",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich löse gerne komplexe logische Probleme und Rätsel."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu"
+          }
+        },
+        {
+          "id": "q11_spielerisches_lernen",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich lerne lieber spielerisch als durch klassische Texte oder Vorträge."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu"
+          }
+        },
+        {
+          "id": "q12_zeitdruck",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich arbeite gerne unter Zeitdruck."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu"
+          }
+        },
+        {
+          "id": "q13_storytelling",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich finde es motivierend, wenn Lerninhalte in eine Geschichte (Storytelling) verpackt sind."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Morpheme und Morphemtypen"
+      },
+      "questions": [
+        {
+          "id": "a_intro",
+          "type": "info",
+          "text": {
+            "de": "Hinweise zum Wissenstest"
+          },
+          "description": {
+            "de": "Bitte beantworte die Fragen selbstständig und wähle jeweils genau eine Antwort. Es gibt während des Tests keine Rückmeldung zu einzelnen Antworten."
+          }
+        },
+        {
+          "id": "a01_morphem_definition",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was ist ein Morphem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Die kleinste lautliche sprachliche Einheit."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Die kleinste bedeutungstragende sprachliche Einheit."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Die kleinste selbstständig verwendbare Einheit."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Die kleinste prosodische sprachliche Einheit."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a02_frei_gebunden",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Aussage über freie Morpheme trifft zu?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie sind ausschließlich lexikalisch."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Sie sind ausschließlich grammatisch."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sie können lexikalisch oder grammatisch sein."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Sie sind immer Affixe."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a03_morpheme_zaehlen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Aus wie vielen Morphemen besteht das Wort „Unklarheiten“?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "4"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "2"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "3"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "5"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a04_portmanteaumorphem",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welches Wort in „Wir gehen zum Markt“ ist ein Portmanteaumorphem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Wir"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "gehen"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Markt"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "zum"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Affixe"
+      },
+      "questions": [
+        {
+          "id": "a05_praefix_suffix",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wodurch unterscheiden sich Präfixe und Suffixe?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Durch ihre selbstständige Verwendbarkeit."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Durch ihre Position relativ zur Basis."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Durch ihre Anzahl an Silben."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Durch ihre Zugehörigkeit zu einer Wortart."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a06_zirkumfix_merkmal",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was kennzeichnet ein Zirkumfix?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Zwei Affixe stehen gemeinsam vor einer Basis."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Zwei Affixe stehen gemeinsam nach einer Basis."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Zwei zusammengehörige Affixteile umschließen eine Basis."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Zwei Wortstämme werden miteinander verbunden."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a07_affixtypen_bestimmen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Affixtypen enthält „unlesbar“?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Präfix und Suffix"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Nur Präfix"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Nur Suffix"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Zirkumfix"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a08_zirkumfix_erkennen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welches Wort enthält ein Zirkumfix?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Freiheit"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "unfair"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Tische"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "getanzt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Flexion und Wortbildung"
+      },
+      "questions": [
+        {
+          "id": "a09_flexion_wortbildung",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was unterscheidet Flexion von Wortbildung?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Flexion bildet neue Lexeme, Wortbildung Wortformen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Flexion bildet Wortformen, Wortbildung neue Lexeme."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Flexion verändert stets die Wortart, Wortbildung nie."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Flexion nutzt nur Präfixe, Wortbildung nur Suffixe."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a10_zirkumfix_funktion",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Aussage über Zirkumfixe trifft zu?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie dienen ausschließlich der Flexion."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Sie dienen ausschließlich der Derivation."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sie können der Flexion oder der Derivation dienen."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Sie gehören zu den freien Morphemen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a11_flexion_wortpaar",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Bei welchem Wortpaar liegt ausschließlich ein Unterschied in der Flexion vor?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Kind – Kinder"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Kind – kindlich"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Kind – Kindheit"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Kind – Kleinkind"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a12_affixfunktion_einordnen",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wie sind {-ung} und {-en} in „Wohnungen“ funktional einzuordnen?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "-ung: Flexion; -en: Wortbildung"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Beide: Flexion"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Beide: Wortbildung"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "-ung: Wortbildung; -en: Flexion"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Flexion und Wortarten"
+      },
+      "questions": [
+        {
+          "id": "a13_unflektierbare_wortart",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Wortart ist nicht flektierbar?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Nomen"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Präposition"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Verb"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Artikel"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a14_flexionsverfahren",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wie kann Flexion im Deutschen realisiert werden?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Nur durch Veränderungen der Wortstellung."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Nur durch Verbindung zweier Wortstämme."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Durch Affixe und Veränderungen des Wortstamms."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Nur durch Anfügen von Wortbildungsaffixen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a15_unflektierbares_wort",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welches Wort in dem folgenden Satz gehört einer unflektierbaren Wortart an?\n„Die Katze schläft dort.“"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "dort"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "die"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Katze"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "schläft"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a16_plural_stammveraenderung",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Wie wird der Plural von „Apfel“ („Äpfel“) morphologisch realisiert?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Durch Anfügen eines Suffixes."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Durch Anfügen eines Präfixes."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Durch Veränderung des Wortstamms (Ablaut)."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Durch Veränderung des Wortstamms (Umlaut)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
