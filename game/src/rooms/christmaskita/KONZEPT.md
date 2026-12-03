@@ -398,11 +398,11 @@ ersetzt.
 
 | Asset | Platzhalter | Hinweis |
 | --- | --- | --- |
-| Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | Kindergartenkinder, Winterkleidung für draußen |
-| Frau Tannberg (NPC) | `Knight` | Kita-Leiterin, hebt sich von Held und Kindern ab |
-| Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | Für `[speaker img=…]` bei Streichen und im Finale |
-| Porträt Frau Tannberg, 1:1 | `rooms/ki/quinlan_portrait.png` | |
-| Neuer NPC-Typ „Kind“ im `npc`-Prefab | – | Erweiterung von `NpcPrefab.Appearance` |
+| Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | umgesetzt: 13 benannte Kinder unter `character/kita_<name>/`, die vier Kinder im Außengelände in Winterkleidung |
+| Frau Tannberg (NPC) | `Knight` | umgesetzt: `character/kita_tannberg/`, im `leaving-npc` als `Kita-Leiterin` |
+| Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | umgesetzt: `rooms/christmasKita/portraits/fridolin_portrait.png` |
+| Porträt Frau Tannberg, 1:1 | `rooms/ki/quinlan_portrait.png` | umgesetzt: `rooms/christmasKita/portraits/tannberg_portrait.png` |
+| Neuer NPC-Typ „Kind“ im `npc`-Prefab | – | umgesetzt: `NpcPrefab.Appearance` `Child <Name>` |
 
 **Dekorationen (Deco)**
 
