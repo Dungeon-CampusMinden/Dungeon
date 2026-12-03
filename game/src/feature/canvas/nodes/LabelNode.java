@@ -10,6 +10,10 @@ import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
 import feature.hud.dialogs.DialogDesign;
 import feature.hud.elements.RichLabel;
+import feature.hud.elements.richlabel.ImageBlockRun;
+import feature.hud.elements.richlabel.ImageRun;
+import feature.hud.elements.richlabel.RichLabelParser;
+import feature.hud.elements.richlabel.TextRun;
 
 /**
  * A simple node that renders a piece of text inside a colored box.
@@ -68,7 +72,7 @@ public class LabelNode extends CanvasNode {
 
   /** Registers this node type with the {@link CanvasNodeType} registry. */
   public static void registerType() {
-    CanvasNodeType.register(TYPE, LabelNode::new);
+    CanvasNodeType.register(TYPE, LabelNode::new, LabelNode::takes);
   }
 
   /**
@@ -260,6 +264,31 @@ public class LabelNode extends CanvasNode {
     props.put(PROP_TEXT, text);
     props.put(PROP_FONT_SIZE, fontSize);
     props.put(PROP_MAX_WIDTH, maxWidth);
+  }
+
+  // A state from a client: a font size the game can render, each size is a font of its own, and
+  // only assets of the game in the markup of the text.
+  private static boolean takes(NodeState state) {
+    int size = state.intProp(PROP_FONT_SIZE, 18);
+    return size > 0
+        && size <= RichLabelParser.MAX_SIZE
+        && namesOnlyAssets(state.prop(PROP_TEXT, ""));
+  }
+
+  // Whether markup from a client names only assets of the game as images, image blocks and fonts,
+  // read as the label reads them.
+  static boolean namesOnlyAssets(String markup) {
+    return new RichLabelParser()
+        .parse(markup, false).stream()
+            .allMatch(run ->
+                switch (run) {
+                  case ImageRun image -> ImageNode.assetPath(image.path());
+                  case ImageBlockRun block -> ImageNode.assetPath(block.path());
+                  case TextRun text ->
+                      text.fontPathOverride() == null
+                          || ImageNode.assetPath(text.fontPathOverride());
+                  default -> true;
+                });
   }
 
   @Override

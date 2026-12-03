@@ -91,7 +91,7 @@ public class ImageNode extends CanvasNode {
 
   /** Registers this node type with the {@link CanvasNodeType} registry. */
   public static void registerType() {
-    CanvasNodeType.register(TYPE, ImageNode::new);
+    CanvasNodeType.register(TYPE, ImageNode::new, ImageNode::takes);
   }
 
   /**
@@ -303,6 +303,26 @@ public class ImageNode extends CanvasNode {
     updateNodeSize();
   }
 
+  // A state from a client names an image among the assets of the game, no file elsewhere.
+  private static boolean takes(NodeState state) {
+    return assetPath(state.prop(PROP_PATH, state.prop("imagePath", null)));
+  }
+
+  /**
+   * Returns whether a path from a client names an asset of the game, no file elsewhere.
+   *
+   * @param path the path
+   * @return true if the path stays among the assets
+   */
+  static boolean assetPath(String path) {
+    return path != null
+        && !path.isBlank()
+        && !path.startsWith("/")
+        && !path.contains("..")
+        && !path.contains(":")
+        && !path.contains("\\");
+  }
+
   private static String pathFrom(NodeState state) {
     Objects.requireNonNull(state, "state");
     String path = state.prop(PROP_PATH, null);
@@ -345,7 +365,12 @@ public class ImageNode extends CanvasNode {
       return;
     }
     textureLookupAttempted = true;
-    texture = TextureMap.instance().textureAt(new SimpleIPath(imagePath));
+    try {
+      texture = TextureMap.instance().textureAt(new SimpleIPath(imagePath));
+    } catch (GdxRuntimeException e) {
+      // An asset that is no image, named by another player.
+      texture = null;
+    }
     if (texture == null) {
       LOGGER.warn("Could not load image '{}' for canvas node '{}'", imagePath, id());
       return;

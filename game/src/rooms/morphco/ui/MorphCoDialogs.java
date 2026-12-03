@@ -4,6 +4,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.input.CoreActions;
 import engine.input.UiActions;
 import engine.network.codec.Attributes;
+import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogInput;
@@ -23,19 +24,19 @@ import java.util.function.Function;
  */
 public enum MorphCoDialogs implements DialogType {
   /** Word classes for the crates next to the inflection machine. */
-  WORD_CLASSES("morphCoWordClasses", WordClassUI::build),
+  WORD_CLASSES("morphCoWordClasses", WordClassUI::build, CanvasSharing.PROPS),
   /** Digging through the waste paper basket in F-04 for the defect report. */
-  TRASH("morphCoTrash", TrashUI::build),
+  TRASH("morphCoTrash", TrashUI::build, CanvasSharing.PROPS),
   /** Digging through the pile of odds and ends in A-12 for the circumfix parts. */
-  PILE("morphCoPile", PileUI::build),
+  PILE("morphCoPile", PileUI::build, CanvasSharing.PROPS),
   /** Close-up of the affix sorter A-12 with display, hatch lock, hatch and lever. */
   AFFIX_SORTER("morphCoAffixSorter", AffixSorterUI::build),
   /** Cutting words and sorting their affixes in A-12. */
-  AFFIXES("morphCoAffixes", AffixUI::build),
+  AFFIXES("morphCoAffixes", AffixUI::build, CanvasSharing.PROPS),
   /** Pushing the freed affixes into the input shafts of A-12. */
-  SHAFTS("morphCoShafts", ShaftUI::build),
+  SHAFTS("morphCoShafts", ShaftUI::build, CanvasSharing.PROPS),
   /** The circumfix assembly station. */
-  STATION("morphCoStation", StationUI::build),
+  STATION("morphCoStation", StationUI::build, CanvasSharing.PROPS),
   /** Close-up of the console in the control room; the payload is the name of a button. */
   CONSOLE("morphCoConsole", AlarmConsoleUI::build),
   /** The production control system in the control room. */
@@ -207,19 +208,31 @@ public enum MorphCoDialogs implements DialogType {
 
   private final String type;
   private final Function<DialogContext, Group> builder;
+  // What the canvas of the dialog shares; the dialogs place their nodes themselves.
+  private final CanvasSharing sharing;
 
   private static Attributes.Key<Boolean> flag(String name) {
     return Attributes.Key.of(name, Boolean.class);
   }
 
   MorphCoDialogs(String type, Function<DialogContext, Group> builder) {
+    this(type, builder, CanvasSharing.NONE);
+  }
+
+  MorphCoDialogs(String type, Function<DialogContext, Group> builder, CanvasSharing sharing) {
     this.type = type;
     this.builder = builder;
+    this.sharing = sharing;
   }
 
   @Override
   public String type() {
     return type;
+  }
+
+  @Override
+  public CanvasSharing canvasSharing() {
+    return sharing;
   }
 
   /**
@@ -228,7 +241,9 @@ public enum MorphCoDialogs implements DialogType {
    * entrance, of the cable dialog and of the phone in the control room; safe to call several times.
    */
   public static void register() {
-    for (MorphCoDialogs dialog : values()) DialogFactory.register(dialog, dialog.builder);
+    for (MorphCoDialogs dialog : values()) {
+      DialogFactory.register(dialog, dialog.builder);
+    }
     DialogInput.register(HAMSTER_BOOK, BookUI.INPUT);
     DialogInput.register(DOCUMENT, BookUI.INPUT);
     DialogInput.register(CONSOLE, AlarmConsoleUI.INPUT.takes(MorphCoConsoleUI.HELP));

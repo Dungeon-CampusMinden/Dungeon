@@ -9,7 +9,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import engine.Game;
 import engine.network.codec.Attributes;
 import feature.canvas.CanvasNode;
-import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
@@ -56,8 +55,7 @@ final class StationUI extends MorphCoConsoleUI {
         context,
         MorphCoText.text("ui.station.title"),
         "",
-        MorphCoText.text("ui.station.instruction") + "\n\n" + MorphCoText.text("ui.station.help"),
-        CanvasSharing.PROPS);
+        MorphCoText.text("ui.station.instruction") + "\n\n" + MorphCoText.text("ui.station.help"));
     bench.z(-1);
     left = board.addBin(LEFT, MorphCoText.text("ui.station.left"), 1, SIDE_HEIGHT);
     right = board.addBin(RIGHT, MorphCoText.text("ui.station.right"), 1, SIDE_HEIGHT);

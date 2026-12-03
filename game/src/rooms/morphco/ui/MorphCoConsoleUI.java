@@ -27,7 +27,6 @@ import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.Cursors;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasOptions;
-import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.hud.UIUtils;
@@ -78,7 +77,8 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
   private float contentHeight;
 
   /**
-   * Creates the frame with an empty canvas.
+   * Creates the frame with an empty canvas. What its nodes share with the other players at the
+   * puzzle comes from the dialog type, see {@link MorphCoDialogs}.
    *
    * @param context dialog context of the server dialog
    * @param title localized title
@@ -86,21 +86,6 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
    * @param help localized text of the help popup; without one the dialog has no "?" button
    */
   MorphCoConsoleUI(DialogContext context, String title, String instruction, String help) {
-    this(context, title, instruction, help, CanvasSharing.NONE);
-  }
-
-  /**
-   * Creates the frame with an empty canvas that shares its nodes with the other players at the
-   * puzzle.
-   *
-   * @param context dialog context of the server dialog
-   * @param title localized title
-   * @param instruction localized instruction, may be empty
-   * @param help localized text of the help popup; without one the dialog has no "?" button
-   * @param sharing what the nodes share; the dialog places them itself, so at most their props
-   */
-  MorphCoConsoleUI(
-      DialogContext context, String title, String instruction, String help, CanvasSharing sharing) {
     super(
         context.dialogType().type(),
         new CanvasLayout(
@@ -108,7 +93,6 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
             1,
             1,
             new CanvasOptions()
-                .sharing(sharing)
                 .backgroundColor(MorphCoUI.FLOOR)
                 .grid(24, true)
                 .gridColor(MorphCoUI.GROOVE)
@@ -120,7 +104,7 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
                 .zoom(1, 1),
             false),
         CanvasSnapshot.empty(),
-        context.dialogId(),
+        context,
         List.of());
     clearChildren();
     setUserObject(Cursors.DEFAULT);

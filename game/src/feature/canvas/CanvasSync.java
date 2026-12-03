@@ -6,16 +6,22 @@ import engine.network.server.DialogTracker;
 import engine.network.server.DialogTracker.Viewer;
 import engine.utils.logging.DungeonLogger;
 import feature.components.UIComponent;
+import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogState;
+import feature.hud.dialogs.DialogType;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 /**
@@ -48,7 +54,9 @@ import java.util.function.Consumer;
  *
  * <p>A dialog shares one canvas: the nodes and the confirmations are kept per dialog.
  *
- * <p>What the canvas shares is set by {@link CanvasOptions#sharing()}.
+ * <p>What the canvas shares comes from its dialog, see {@link #sharing(DialogContext)}; the server
+ * and the client read it alike. The server takes an edit only for a dialog whose canvas shares, and
+ * only with node states their types can take, see {@link CanvasNodeType#valid}.
  */
 public final class CanvasSync {
 
@@ -57,8 +65,13 @@ public final class CanvasSync {
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasSync.class);
   // What the server keeps of one canvas at most: a client that sends more is not playing it.
-  private static final int MAX_ID_LENGTH = 128;
-  private static final int MAX_NODES = 1024;
+  static final int MAX_NODES = 1024;
+  // The full state goes to a player in one message, which must stay below its size limit.
+  private static final int MAX_BYTES = 512 * 1024;
+  // Server: the size of a stored node on the wire, so that a check does not encode every node of
+  // the canvas again. An entry goes with the state it was made for.
+  private static final Map<NodeState, Integer> SIZES =
+      Collections.synchronizedMap(new WeakHashMap<>());
 
   // Changes of a node that is being dragged go out this often.
   private static final float INTERVAL = 1 / 15f;
@@ -103,11 +116,12 @@ public final class CanvasSync {
    * Creates the sharing of a canvas.
    *
    * @param area the canvas
+   * @param sharing what the canvas shares; not {@link CanvasSharing#NONE}
    * @param send sends an edit to the server
    */
-  CanvasSync(CanvasArea area, Consumer<CanvasEdit> send) {
+  CanvasSync(CanvasArea area, CanvasSharing sharing, Consumer<CanvasEdit> send) {
     this.area = area;
-    this.geometry = area.options().sharing() == CanvasSharing.NODES;
+    this.geometry = sharing == CanvasSharing.NODES;
     this.send = send;
   }
 
@@ -117,14 +131,29 @@ public final class CanvasSync {
     DialogTracker.instance().registerLeave(CanvasSync::leave);
   }
 
+  /**
+   * Returns what the canvas of a dialog shares: what its layout says, otherwise what its type
+   * declares, see {@link DialogType#canvasSharing()}.
+   *
+   * @param context the context of the dialog
+   * @return what the canvas shares
+   */
+  public static CanvasSharing sharing(DialogContext context) {
+    return context
+        .find(CanvasDialog.KEY_LAYOUT, CanvasLayout.class)
+        .map(layout -> layout.options().sharing())
+        .orElseGet(() -> context.dialogType().canvasSharing());
+  }
+
   // Server: the last edit of a node counts; the others get it, the editor the confirmation. A node
   // goes to the first player who holds it; an edit that names a node someone else holds is
   // refused as a whole, and the editor gets the full state with the confirmation.
   private static void store(
       UIComponent dialog, Viewer editor, DialogResponseMessage.Payload payload) {
     if (!(payload instanceof CanvasEdit edit)) return;
-    if (!fits(dialog, edit)) {
-      LOGGER.warn("Dropped a canvas edit of client {} that exceeds the limits", editor.clientId());
+    if (!accepts(dialog.dialogContext(), holder(editor), edit)) {
+      LOGGER.warn(
+          "Dropped a canvas edit of client {} that its dialog cannot take", editor.clientId());
       DialogTracker.instance()
           .sendState(editor, Attributes.builder().put(CONFIRMED, edit.number()).build(), false);
       return;
@@ -215,17 +244,52 @@ public final class CanvasSync {
     return viewer.clientId() + "/" + viewer.dialogId();
   }
 
-  // Server: whether the state of the puzzle stays within what a canvas can have with the edit.
-  private static boolean fits(UIComponent dialog, CanvasEdit edit) {
-    if (edit.nodes().stream().anyMatch(node -> node.id().length() > MAX_ID_LENGTH)) return false;
-    if (edit.held().size() > MAX_NODES) return false;
-    if (edit.held().stream().anyMatch(id -> id.length() > MAX_ID_LENGTH)) return false;
-    Set<String> names = new HashSet<>();
-    DialogState.find(DialogState.keyOf(dialog.dialogContext()))
-        .ifPresent(state -> names.addAll(state.values().names()));
-    names.removeIf(name -> !name.startsWith(NODE));
-    edit.nodes().forEach(node -> names.add(NODE + node.id()));
-    return names.size() <= MAX_NODES;
+  // Server: whether a player at the dialog can make the edit. The canvas of the dialog shares,
+  // every node takes its state, a canvas that shares props keeps its nodes, all players together
+  // hold no more than there are and the puzzle stays within what a canvas has, in nodes and in
+  // bytes: its nodes with their keys and who holds what, all of which go out in one message.
+  static boolean accepts(DialogContext context, String holder, CanvasEdit edit) {
+    CanvasSharing sharing = sharing(context);
+    if (sharing == CanvasSharing.NONE) return false;
+    for (NodeState node : edit.nodes()) {
+      if (!CanvasNodeType.valid(node)) return false;
+      if (node.deleted() && sharing == CanvasSharing.PROPS) return false;
+    }
+    if (!edit.held().stream().allMatch(CanvasNodeType::name)) return false;
+    Optional<DialogState> state = DialogState.find(DialogState.keyOf(context));
+    // Per held node its holder, with the nodes the player holds after the edit.
+    Map<String, String> holders = state.map(CanvasSync::holders).orElseGet(LinkedHashMap::new);
+    holders.values().removeIf(holder::equals);
+    edit.held().forEach(id -> holders.putIfAbsent(id, holder));
+    if (holders.size() > MAX_NODES) return false;
+    // Per node its key and state on the wire, with the edit.
+    Map<String, Integer> sizes = new HashMap<>();
+    state
+        .map(DialogState::values)
+        .ifPresent(values ->
+            values.names().stream()
+                .filter(name -> name.startsWith(NODE))
+                .forEach(name ->
+                    sizes.put(
+                        name,
+                        bytes(name)
+                            + size(values.require(Attributes.Key.of(name, NodeState.class))))));
+    edit.nodes().forEach(node -> sizes.put(NODE + node.id(), bytes(NODE + node.id()) + size(node)));
+    int held =
+        holders.entrySet().stream()
+            .mapToInt(entry -> bytes(entry.getKey()) + bytes(entry.getValue()))
+            .sum();
+    return sizes.size() <= MAX_NODES
+        && sizes.values().stream().mapToInt(Integer::intValue).sum() + held <= MAX_BYTES;
+  }
+
+  private static int bytes(String text) {
+    return text.getBytes(StandardCharsets.UTF_8).length;
+  }
+
+  private static int size(NodeState state) {
+    return SIZES.computeIfAbsent(
+        state, node -> CanvasSnapshotCodec.toProto(node).getSerializedSize());
   }
 
   static Attributes.Key<NodeState> key(String nodeId) {
@@ -378,7 +442,9 @@ public final class CanvasSync {
       // A change from the server is one edit, so a deletion in it belongs to the same move; the
       // full state mixes the edits of all players.
       if (geometry && !full)
-        area.nodeById(state.id()).ifPresent(node -> keptOut.addAll(node.ownedIds(state)));
+        area.nodeById(state.id())
+            .filter(node -> node.typeId().equals(state.typeId()))
+            .ifPresent(node -> keptOut.addAll(node.ownedIds(state)));
     }
     // Another player put a node into one this canvas changed itself, like a chip into a socket,
     // and the server then took the own change. The node is not gone but kept out: it stays where

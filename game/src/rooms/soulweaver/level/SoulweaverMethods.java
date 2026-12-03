@@ -44,7 +44,7 @@ public final class SoulweaverMethods {
           return Game.isHeadless()
               ? new HeadlessDialogGroup()
               : new SoulweaverMethodsUI(
-                  context.dialogId(),
+                  context,
                   decode(context.require(ID, String.class)),
                   context.require("editorViewer", Integer.class));
         });

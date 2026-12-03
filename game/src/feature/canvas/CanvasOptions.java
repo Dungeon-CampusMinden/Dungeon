@@ -425,7 +425,9 @@ public final class CanvasOptions {
   }
 
   /**
-   * Sets what of its nodes the canvas shares between the players who have it open.
+   * Sets what of its nodes a canvas dialog of the engine, see {@link CanvasDefinition}, shares
+   * between the players who have it open. A dialog of its own type declares it with {@link
+   * feature.hud.dialogs.DialogType#canvasSharing()} instead.
    *
    * <p>Defaults to {@link CanvasSharing#NODES}.
    *

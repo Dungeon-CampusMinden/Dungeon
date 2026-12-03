@@ -27,7 +27,6 @@ import engine.utils.Scene2dElementFactory;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
-import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogStateReceiver;
@@ -77,7 +76,6 @@ public final class SortingUI extends Table implements DialogStateReceiver {
             MAX_WIDTH,
             BIN_HEIGHT,
             new CanvasOptions()
-                .sharing(CanvasSharing.PROPS)
                 .backgroundColor(PANEL)
                 .grid(24, false)
                 .selectionEnabled(false)
@@ -86,7 +84,7 @@ public final class SortingUI extends Table implements DialogStateReceiver {
                 .keyboardShortcutsEnabled(false)
                 .panButton(-1)
                 .zoom(1, 1));
-    area.dialogId(context.dialogId());
+    area.dialog(context);
     board = new SortBoard(area, this::changed);
     for (int term = 0; term < sorting.terms().size(); term++) {
       slots.add(board.addItem(termId(term), sorting.terms().get(term), 20));

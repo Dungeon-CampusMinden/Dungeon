@@ -10,6 +10,7 @@ import engine.utils.CursorUtil;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
+import feature.hud.dialogs.DialogContext;
 import java.util.Optional;
 import rooms.soulweaver.modules.loops.TerminalState;
 import rooms.soulweaver.util.SoulweaverText;
@@ -46,10 +47,10 @@ final class SoulweaverTerminalUI extends SoulweaverWorkbenchUI
         }
       };
 
-  SoulweaverTerminalUI(String dialogId, TerminalState initial) {
+  SoulweaverTerminalUI(DialogContext context, TerminalState initial) {
     super(
         SoulweaverTerminal.ID,
-        dialogId,
+        context,
         SoulweaverText.text("terminal.title"),
         SoulweaverText.text("terminal.goal"),
         SoulweaverTerminal.nodes(initial));

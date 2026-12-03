@@ -2,7 +2,6 @@ package rooms.morphco.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Group;
 import engine.Game;
-import feature.canvas.CanvasSharing;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.HeadlessDialogGroup;
 import feature.interaction.sorting.SortBoard;
@@ -35,8 +34,7 @@ final class WordClassUI extends MorphCoConsoleUI {
         context,
         MorphCoText.text("ui.word-classes.title"),
         MorphCoText.text("ui.word-classes.instruction"),
-        MorphCoText.text("ui.word-classes.help"),
-        CanvasSharing.PROPS);
+        MorphCoText.text("ui.word-classes.help"));
     for (int sentence = 0; sentence < WordClassPuzzle.sentenceCount(); sentence++) {
       PanelNode belt = area().addNode(new PanelNode("belt" + sentence, PanelNode.Look.BELT, 10));
       belt.content()

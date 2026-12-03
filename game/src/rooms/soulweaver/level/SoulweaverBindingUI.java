@@ -3,6 +3,7 @@ package rooms.soulweaver.level;
 import engine.utils.CursorUtil;
 import engine.utils.Cursors;
 import feature.canvas.CanvasNode;
+import feature.hud.dialogs.DialogContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -32,10 +33,10 @@ final class SoulweaverBindingUI extends SoulweaverWorkbenchUI implements CursorU
     return Optional.empty();
   }
 
-  SoulweaverBindingUI(String dialogId, BindingState initial) {
+  SoulweaverBindingUI(DialogContext context, BindingState initial) {
     super(
         SoulweaverBinding.ID,
-        dialogId,
+        context,
         SoulweaverText.text("binding.ui.title"),
         SoulweaverText.text("binding.ui.goal"),
         nodes());

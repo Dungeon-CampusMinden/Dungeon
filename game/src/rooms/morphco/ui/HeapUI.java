@@ -27,7 +27,6 @@ import engine.utils.components.draw.TextureMap;
 import engine.utils.components.path.SimpleIPath;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
-import feature.canvas.CanvasSharing;
 import feature.canvas.NodeState;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
@@ -118,7 +117,7 @@ abstract class HeapUI extends MorphCoConsoleUI {
    * @param bed the bed, {@link #BED_WIDTH} by {@link #BED_HEIGHT}
    */
   HeapUI(DialogContext context, String title, String instruction, String help, CanvasNode bed) {
-    super(context, title, instruction, help, CanvasSharing.PROPS);
+    super(context, title, instruction, help);
     random = new RandomXS128(context.find(MorphCoDialogs.HEAP_SEED, Integer.class).orElse(0));
     this.bed = area().addNode(bed);
     UIUtils.onUiAction(this, NEXT, () -> focusNext(1));

@@ -39,8 +39,7 @@ public final class SoulweaverBinding {
           context.find(SoulweaverHelp.ID, String.class).ifPresent(SoulweaverHelp::receive);
           return Game.isHeadless()
               ? new HeadlessDialogGroup()
-              : new SoulweaverBindingUI(
-                  context.dialogId(), decode(context.require(ID, String.class)));
+              : new SoulweaverBindingUI(context, decode(context.require(ID, String.class)));
         });
   }
 
