@@ -10,6 +10,7 @@ import engine.network.server.Session;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -92,6 +93,16 @@ public final class NetworkUtils {
         .flatMap(session -> session.clientState().stream())
         .filter(ClientState::initialWorldReady)
         .toList();
+  }
+
+  /**
+   * Returns the state of a client on the server.
+   *
+   * @param clientId the client
+   * @return its state, or empty if the client is unknown
+   */
+  public static Optional<ClientState> clientState(short clientId) {
+    return Optional.ofNullable(getServerSessions().get(clientId)).flatMap(Session::clientState);
   }
 
   /**

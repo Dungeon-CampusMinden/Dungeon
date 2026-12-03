@@ -34,7 +34,7 @@ public final class GameOfGamesCanvas {
               canvas
                   .title("Rule Board [img=items/rpg/item_book_black_lines.png]")
                   .areaSize(AREA_WIDTH, AREA_HEIGHT)
-                  .options(o -> o.zoom(0.25f, 4f).grid(32f, false).snapToGrid(false))
+                  .options(o -> o.zoom(0.25f, 4f).grid(32f, false).snapToGrid(false).cursors(true))
                   .nodes(GameOfGamesCanvas::nodes));
 
   private static boolean extraNodesUnlocked;

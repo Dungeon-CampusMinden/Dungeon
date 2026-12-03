@@ -73,17 +73,20 @@ public final class CanvasSync {
   private static final Map<NodeState, Integer> SIZES =
       Collections.synchronizedMap(new WeakHashMap<>());
 
-  // Changes of a node that is being dragged go out this often.
-  private static final float INTERVAL = 1 / 15f;
+  // The canvas sends changed nodes and its cursor this often, see CanvasArea#act.
+  static final float INTERVAL = 1 / 15f;
   private static final String NODE = "canvasNode:";
-  static final Attributes.Key<Integer> CONFIRMED =
-      Attributes.Key.of("canvasEditConfirmed", Integer.class);
+  private static final String CONFIRMED_NAME = "canvasEditConfirmed";
+  private static final String HELD_NAME = "canvasHeld";
+  private static final String HOLDERS_NAME = "canvasHolders";
+  static final Attributes.Key<Integer> CONFIRMED = Attributes.Key.of(CONFIRMED_NAME, Integer.class);
   // The nodes players hold, and at the same index the viewer who holds each.
-  static final Attributes.Key<List<String>> HELD = Attributes.Key.strings("canvasHeld");
-  private static final Attributes.Key<List<String>> HOLDERS =
-      Attributes.Key.strings("canvasHolders");
+  static final Attributes.Key<List<String>> HELD = Attributes.Key.strings(HELD_NAME);
+  private static final Attributes.Key<List<String>> HOLDERS = Attributes.Key.strings(HOLDERS_NAME);
   // Sent with the full state to a player whose edit the server refused: all nodes the edit names.
   static final Attributes.Key<List<String>> REFUSED = Attributes.Key.strings("canvasHoldRefused");
+  // Values that change no node.
+  private static final Set<String> QUIET = Set.of(CONFIRMED_NAME, HELD_NAME, HOLDERS_NAME);
 
   private final CanvasArea area;
   private final boolean geometry;
@@ -109,7 +112,6 @@ public final class CanvasSync {
   private final Set<String> heldByOthers = new HashSet<>();
   private int sent;
   private int confirmed;
-  private float sinceCheck;
   private boolean started;
 
   /**
@@ -218,7 +220,9 @@ public final class CanvasSync {
 
   // Server: a player who leaves the puzzle drops what it holds.
   private static void leave(UIComponent dialog, Viewer viewer) {
-    DialogState state = DialogState.of(dialog);
+    Optional<DialogState> found = DialogState.find(DialogState.keyOf(dialog.dialogContext()));
+    if (found.isEmpty()) return;
+    DialogState state = found.get();
     Map<String, String> holders = holders(state);
     if (!holders.values().removeIf(holder(viewer)::equals)) return;
     Attributes.Builder change = Attributes.builder();
@@ -296,19 +300,6 @@ public final class CanvasSync {
     return Attributes.Key.of(NODE + nodeId, NodeState.class);
   }
 
-  /**
-   * Looks for changed nodes at the sharing interval and sends them. Called with every frame once
-   * the canvas was drawn, so that the nodes have the size of their content.
-   *
-   * @param delta seconds since the last frame
-   */
-  void act(float delta) {
-    sinceCheck += delta;
-    if (sinceCheck < INTERVAL) return;
-    sinceCheck = 0;
-    sendChanges();
-  }
-
   /** Sends the nodes that differ from what the server has, without waiting for the interval. */
   void sendChanges() {
     List<NodeState> changed = new ArrayList<>();
@@ -367,12 +358,13 @@ public final class CanvasSync {
   /**
    * Takes a look before the dialog applies shared state from the server: what changed here since
    * the last look is newer than what the server sends, so it goes out first and then counts as
-   * pending.
+   * pending. Values that change no node take no look, see {@link #quiet}.
    *
+   * @param values the state values that follow
    * @param full whether the state that follows is all nodes anyone changed so far
    */
-  void beforeReceive(boolean full) {
-    if (!full && started) sendChanges();
+  void beforeReceive(Attributes values, boolean full) {
+    if (!full && started && !quiet(values, full)) sendChanges();
   }
 
   /**
@@ -385,10 +377,22 @@ public final class CanvasSync {
    */
   void receive(Attributes values, boolean full) {
     applyConfirmation(values, full);
-    List<String> refused = values.find(REFUSED).orElse(List.of());
-    if (!refused.isEmpty()) applyRefusal(refused);
-    applyNodes(values, full, refused);
+    if (!quiet(values, full)) {
+      List<String> refused = values.find(REFUSED).orElse(List.of());
+      if (!refused.isEmpty()) applyRefusal(refused);
+      applyNodes(values, full, refused);
+    }
     resolveDoubts();
+  }
+
+  // Whether the values change no node: a confirmation, who holds what, or the cursors of others.
+  // The canvas takes no look for them and leaves its nodes as they are, so a node the player
+  // changed since the last look goes out at the next tick, together with the cursor.
+  private static boolean quiet(Attributes values, boolean full) {
+    return !full
+        && !values.isEmpty()
+        && values.names().stream()
+            .allMatch(name -> QUIET.contains(name) || name.startsWith(CanvasCursors.PREFIX));
   }
 
   // The confirmed edit is no longer pending, and who holds what comes with a change of it.

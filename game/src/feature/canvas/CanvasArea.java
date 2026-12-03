@@ -67,7 +67,8 @@ import java.util.stream.Stream;
  * example) already handled a touch, the canvas does not start a drag.
  *
  * <p>Inside a dialog the canvas shares its nodes with the players who have the same puzzle open,
- * unless its options say otherwise, see {@link CanvasSync}.
+ * unless its options say otherwise, see {@link CanvasSync}, and may show their cursors, see {@link
+ * CanvasCursors}.
  */
 public class CanvasArea extends Group implements CursorUtil.CursorOverride, DialogStateReceiver {
 
@@ -86,6 +87,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
 
   private String dialogId;
   private CanvasSync sync;
+  private CanvasCursors cursors;
+  private float sinceShare;
   private Map<String, CanvasNode> prototypes = Map.of();
   private Set<String> defaults = Set.of();
   private boolean drawn;
@@ -193,8 +196,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
 
   /**
    * Connects the canvas with its dialog: server events go to the dialog, and the canvas shares its
-   * nodes as the dialog says, see {@link CanvasSync#sharing(DialogContext)}. The server reads the
-   * same, so both sides agree on what is shared.
+   * nodes as the dialog says, see {@link CanvasSync#sharing(DialogContext)}, and shows the cursors
+   * of the other players if the dialog asks for it, see {@link CanvasCursors#shown(DialogContext)}.
+   * The server reads the same, so both sides agree on what is shared.
    *
    * @param context the context of the surrounding dialog
    */
@@ -204,7 +208,22 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
     this.sync =
         dialogId == null || sharing == CanvasSharing.NONE
             ? null
-            : new CanvasSync(this, sharing, edit -> fireServerEvent(CanvasSync.EDIT, edit));
+            : new CanvasSync(this, sharing, this::sendEdit);
+    // The cursor does not go through fireServerEvent: that sends the changed nodes first, whose
+    // edit takes the cursor along again, see sendEdit.
+    this.cursors =
+        sync == null || !CanvasCursors.shown(context)
+            ? null
+            : new CanvasCursors(
+                this,
+                DialogCallbackResolver.createButtonCallback(dialogId, CanvasCursors.KEY)::accept);
+  }
+
+  // The cursor goes along with every edit, also with one between two ticks, so the others see a
+  // dragged node move together with the hand.
+  private void sendEdit(CanvasEdit edit) {
+    fireServerEvent(CanvasSync.EDIT, edit);
+    if (cursors != null) cursors.send();
   }
 
   /**
@@ -238,17 +257,25 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
   @Override
   public void act(float delta) {
     super.act(delta);
-    if (sync != null && drawn) sync.act(delta);
+    // Once drawn, the nodes have the size of their content. The cursor also goes out when no node
+    // changed, see sendEdit.
+    if (sync == null || !drawn) return;
+    sinceShare += delta;
+    if (sinceShare < CanvasSync.INTERVAL) return;
+    sinceShare = 0;
+    sync.sendChanges();
+    if (cursors != null) cursors.send();
   }
 
   @Override
-  public void beforeState(boolean full) {
-    if (sync != null) sync.beforeReceive(full);
+  public void beforeState(Attributes values, boolean full) {
+    if (sync != null) sync.beforeReceive(values, full);
   }
 
   @Override
   public void applyState(Attributes values, boolean full) {
     if (sync != null) sync.receive(values, full);
+    if (cursors != null) cursors.receive(values, full);
   }
 
   /**
@@ -974,6 +1001,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
       drawGrid(batch, parentAlpha);
       super.draw(batch, parentAlpha);
       drawOverlays(batch, parentAlpha);
+      if (cursors != null) cursors.draw(batch, parentAlpha);
     } finally {
       batch.flush();
       clipEnd();
@@ -1359,10 +1387,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
             select(released);
             bringToFront(released);
           }
-          // The first move holds the nodes, see CanvasSync.
-          if (!dragApplied && sync != null) {
-            sync.hold(draggedGroup.stream().map(CanvasNode::id).toList());
-          }
+          boolean first = !dragApplied;
           Vector2 current = areaToWorld(x, y);
           float worldDx = current.x - lastPointerWorld.x;
           float worldDy = current.y - lastPointerWorld.y;
@@ -1377,6 +1402,9 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride, Dial
           lastPointerWorld.set(current);
           lastPointerArea.set(x, y);
           updateDragTargets(x, y);
+          // The first move holds the nodes, see CanvasSync. The edit carries them where the move
+          // put them, so the cursor that goes along stays on them.
+          if (first && sync != null) sync.hold(draggedGroup.stream().map(CanvasNode::id).toList());
         }
         case RUBBER_BAND -> {
           rubberEnd.set(areaToWorld(x, y));

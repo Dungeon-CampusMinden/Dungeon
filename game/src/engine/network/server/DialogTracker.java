@@ -42,7 +42,7 @@ import java.util.function.Predicate;
  *   <li>Ensure only the first responder's callback executes (for dialogs shown to several players)
  *   <li>Support dialog resync on client reconnect
  *   <li>Allow server-initiated dialog closure
- *   <li>Tell who has a puzzle with shared state open, send them the state and take their edits
+ *   <li>Tell who has a puzzle open, send them its shared state and take their edits
  * </ul>
  *
  * @see DialogShowMessage
@@ -57,8 +57,7 @@ public final class DialogTracker {
   public static final short LOCAL_CLIENT = 0;
 
   /**
-   * A player's view of a puzzle with shared state: the dialog that shows it on that player's
-   * client.
+   * A player's view of a puzzle: the dialog that shows it on that player's client.
    *
    * @param clientId the client, {@link #LOCAL_CLIENT} in singleplayer
    * @param dialogId the dialog the client shows the puzzle in
@@ -174,8 +173,8 @@ public final class DialogTracker {
   }
 
   /**
-   * Registers what a viewer leaves behind in the shared state of a puzzle when it closes the dialog
-   * or loses the connection.
+   * Registers what a viewer leaves behind at a puzzle when it closes the dialog or loses the
+   * connection. It is called for every dialog, also for one whose puzzle has no shared state.
    *
    * @param leave applies the leave to the state, given the dialog the viewer had open and the
    *     viewer
@@ -199,7 +198,6 @@ public final class DialogTracker {
   }
 
   private void left(DialogInfo info, Viewer viewer) {
-    if (DialogState.find(info.stateKey()).isEmpty()) return;
     leaves.forEach(leave -> leave.accept(info.uiComponent(), viewer));
   }
 
@@ -222,7 +220,7 @@ public final class DialogTracker {
   }
 
   /**
-   * Returns everyone who has a puzzle with shared state open.
+   * Returns everyone who has a puzzle open.
    *
    * @param stateKey key of the puzzle, see {@link DialogState#keyOf}
    * @return one viewer per client and dialog

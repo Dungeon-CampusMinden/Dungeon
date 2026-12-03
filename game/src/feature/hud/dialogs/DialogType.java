@@ -33,6 +33,18 @@ public interface DialogType {
   }
 
   /**
+   * Returns whether the players at a canvas in a dialog of this type see each other's mouse
+   * cursors. It takes effect only if the canvas shares, see {@link #canvasSharing()}. A canvas
+   * dialog of the engine says it in its layout instead, see {@link
+   * feature.canvas.CanvasOptions#cursors(boolean)}.
+   *
+   * @return true if the cursors are shown; false unless the type declares otherwise
+   */
+  default boolean canvasCursors() {
+    return false;
+  }
+
+  /**
    * Enumeration of built-in dialog types provided by the framework.
    *
    * <p>These types are automatically registered with {@link DialogFactory} at startup.

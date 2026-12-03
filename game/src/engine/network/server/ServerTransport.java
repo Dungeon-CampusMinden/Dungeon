@@ -984,6 +984,8 @@ public final class ServerTransport {
         (restoredClientId, currentSession) -> {
           if (currentSession == replacedSession) {
             TrackingRuntime.participantLeft(restoredClientId);
+            // The disconnect event may still be queued and then skips the replaced session.
+            DialogTracker.instance().clientLeft(restoredClientId);
             oldClientState.playerEntity().ifPresent(Game::remove);
             return null;
           }

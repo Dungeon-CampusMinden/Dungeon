@@ -9,6 +9,8 @@ import engine.network.codec.CustomValueCodecRegistry;
 import engine.network.codec.codecs.TransitionSpeedCodec;
 import engine.utils.IVoidFunction;
 import engine.utils.Tuple;
+import feature.canvas.CanvasCursorCodec;
+import feature.canvas.CanvasCursors;
 import feature.canvas.CanvasEditCodec;
 import feature.canvas.CanvasLayoutCodec;
 import feature.canvas.CanvasSnapshotCodec;
@@ -90,7 +92,9 @@ public abstract class AbstractStarter {
     registry.register(new CanvasSnapshotCodec());
     registry.register(new NodeStateCodec());
     registry.register(new CanvasEditCodec());
+    registry.register(new CanvasCursorCodec());
     CanvasSync.register();
+    CanvasCursors.register();
   }
 
   /**

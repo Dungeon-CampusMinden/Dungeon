@@ -30,9 +30,10 @@ public interface DialogStateReceiver {
    * Prepares the receiver for shared state: called on every receiver of the dialog before any of
    * them applies the state, see {@link #applyState}.
    *
+   * @param values the values that follow, see {@link #applyState}
    * @param full whether the values are the complete state
    */
-  default void beforeState(boolean full) {}
+  default void beforeState(Attributes values, boolean full) {}
 
   /**
    * Delivers shared state to the receivers of the open dialog with the message's ID.
@@ -57,7 +58,7 @@ public interface DialogStateReceiver {
    */
   static void apply(Actor dialog, Attributes values, boolean full) {
     List<DialogStateReceiver> receivers = receivers(dialog).toList();
-    receivers.forEach(receiver -> receiver.beforeState(full));
+    receivers.forEach(receiver -> receiver.beforeState(values, full));
     receivers.forEach(receiver -> receiver.applyState(values, full));
   }
 
