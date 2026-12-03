@@ -49,14 +49,14 @@ public final class MemoryPrefab extends Prefab {
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final List<String> DEFAULT_IMAGES =
       List.of(
-          "items/rpg/food_cookie.png",
-          "items/rpg/item_gem_amber.png",
-          "items/rpg/item_torch.png",
-          "items/rpg/food_cake.png",
-          "items/rpg/item_flower.png",
-          "items/rpg/item_envelope.png",
-          "items/rpg/food_apple.png",
-          "items/rpg/item_feather.png");
+          "rooms/christmasKita/items/memory_cookie.png",
+          "rooms/christmasKita/items/star.png",
+          "rooms/christmasKita/items/memory_bell.png",
+          "rooms/christmasKita/items/memory_candle.png",
+          "rooms/christmasKita/items/memory_hat.png",
+          "rooms/christmasKita/items/memory_gift.png",
+          "rooms/christmasKita/items/wichtel.png",
+          "rooms/christmasKita/items/bow.png");
   private static final InstanceState<boolean[]> SOLVED_STATE = new InstanceState<>();
   private static final InstanceState<List<UIComponent>> OPEN = new InstanceState<>();
 
