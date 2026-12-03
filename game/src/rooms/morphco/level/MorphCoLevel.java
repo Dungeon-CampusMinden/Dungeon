@@ -9,6 +9,7 @@ import engine.level.DungeonLevel;
 import engine.level.elements.tile.DoorTile;
 import engine.level.utils.DesignLabel;
 import engine.level.utils.LevelElement;
+import engine.network.codec.Attributes;
 import engine.rendering.Atmosphere;
 import engine.rendering.Light;
 import engine.sound.SoundSpec;
@@ -21,6 +22,7 @@ import feature.entities.deco.Deco;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.BlackFadeCutscene;
 import feature.hud.dialogs.DialogFactory;
+import feature.hud.dialogs.DialogState;
 import feature.survey.SurveyFeature;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -33,6 +35,7 @@ import rooms.morphco.petrinet.MorphCoMilestone;
 import rooms.morphco.petrinet.MorphCoProgressNet;
 import rooms.morphco.puzzles.CircumfixPuzzle;
 import rooms.morphco.save.MorphCoSave;
+import rooms.morphco.ui.MorphCoDialogs;
 import rooms.morphco.util.MorphCoAchievements;
 import rooms.morphco.util.MorphCoText;
 import rooms.morphco.util.MorphCoTracking;
@@ -306,7 +309,7 @@ public class MorphCoLevel extends DungeonLevel {
    */
   boolean observe(String flag) {
     if (!state.set(flag)) return false;
-    questLog.sync(state);
+    changed();
     return true;
   }
 
@@ -337,7 +340,7 @@ public class MorphCoLevel extends DungeonLevel {
    */
   boolean complete(MorphCoMilestone milestone) {
     if (!MorphCoProgressNet.complete(milestone)) return false;
-    questLog.sync(state);
+    changed();
     ambience.completed(milestone);
     if (milestone != MorphCoMilestone.PRODUCTION_RESTARTED) save();
     return true;
@@ -351,9 +354,42 @@ public class MorphCoLevel extends DungeonLevel {
    */
   boolean assemble(CircumfixPuzzle.Circumfix circumfix) {
     if (!state.assemble(circumfix)) return false;
-    questLog.sync(state);
+    changed();
     save();
     return true;
+  }
+
+  /**
+   * Shows the plant status in a dialog that has just opened with the shared state {@link
+   * MorphCoDialogs#PLANT}; from then on every change of the status reaches it.
+   *
+   * @param dialog the computer or the close-up of A-12
+   */
+  void showPlant(UIComponent dialog) {
+    publishPlant(DialogState.of(dialog));
+  }
+
+  // The quest log and the open dialogs of the plant follow every change of the state.
+  private void changed() {
+    questLog.sync(state);
+    DialogState.find(MorphCoDialogs.PLANT).ifPresent(this::publishPlant);
+  }
+
+  // Sends only what changed, so a dialog redraws only when the plant does.
+  private void publishPlant(DialogState plant) {
+    Attributes status =
+        Attributes.builder()
+            .put(MorphCoDialogs.F04_OK, state.done(MorphCoMilestone.F04_REPAIRED))
+            .put(MorphCoDialogs.POWER_OK, state.has(MorphCoState.FUSE_BOX_WIRED))
+            .put(MorphCoDialogs.HATCH_OK, state.done(MorphCoMilestone.HATCH_UNLOCKED))
+            .put(MorphCoDialogs.AFFIXES_OK, state.done(MorphCoMilestone.AFFIXES_SORTED))
+            .put(MorphCoDialogs.SHAFTS_OK, state.has(MorphCoState.SHAFTS_FILLED))
+            .put(MorphCoDialogs.A12_EMPTY, state.waitsForCircumfixes())
+            .put(MorphCoDialogs.A12_MAGAZINE, state.waitsForMagazine())
+            .put(MorphCoDialogs.A12_OK, state.done(MorphCoMilestone.A12_REPAIRED))
+            .build()
+            .changedFrom(plant.values());
+    if (!status.isEmpty()) plant.put(status, null);
   }
 
   /** Writes a checkpoint with the current state, unless the hour of the shift is over. */

@@ -46,7 +46,13 @@ public final class CanvasLayoutCodec implements CustomValueCodec<CanvasLayout> {
                 .setKeyboardShortcutsEnabled(options.keyboardShortcutsEnabled())
                 .setNudgeStep(options.nudgeStep())
                 .setPruneStaleOverrides(options.pruneStaleOverrides())
-                .setPruneStaleTombstones(options.pruneStaleTombstones()))
+                .setPruneStaleTombstones(options.pruneStaleTombstones())
+                .setSharing(
+                    switch (options.sharing()) {
+                      case NODES -> engine.network.proto.common.CanvasSharing.CANVAS_SHARING_NODES;
+                      case PROPS -> engine.network.proto.common.CanvasSharing.CANVAS_SHARING_PROPS;
+                      case NONE -> engine.network.proto.common.CanvasSharing.CANVAS_SHARING_NONE;
+                    }))
         .setShowResetViewButton(value.showResetViewButton())
         .build()
         .toByteArray();
@@ -78,7 +84,15 @@ public final class CanvasLayoutCodec implements CustomValueCodec<CanvasLayout> {
               .keyboardShortcutsEnabled(options.getKeyboardShortcutsEnabled())
               .nudgeStep(options.getNudgeStep())
               .pruneStaleOverrides(options.getPruneStaleOverrides())
-              .pruneStaleTombstones(options.getPruneStaleTombstones()),
+              .pruneStaleTombstones(options.getPruneStaleTombstones())
+              .sharing(
+                  switch (options.getSharing()) {
+                    case CANVAS_SHARING_NODES -> CanvasSharing.NODES;
+                    case CANVAS_SHARING_PROPS -> CanvasSharing.PROPS;
+                    case CANVAS_SHARING_NONE -> CanvasSharing.NONE;
+                    case CANVAS_SHARING_UNSPECIFIED, UNRECOGNIZED ->
+                        throw new IllegalArgumentException("Canvas layout without sharing");
+                  }),
           proto.getShowResetViewButton());
     } catch (InvalidProtocolBufferException | IllegalArgumentException e) {
       throw new IllegalStateException("Could not decode CanvasLayout", e);

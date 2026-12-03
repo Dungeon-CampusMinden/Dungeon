@@ -53,6 +53,28 @@ message CanvasSnapshot {
   repeated CanvasNodeState nodes = 1;
 }
 
+// The nodes one player changed on a shared canvas.
+// Maps to: feature.canvas.CanvasEdit
+message CanvasEdit {
+  // Counts the edits a dialog sent; the server confirms it to the sender.
+  int32 number = 1;
+
+  // The changed nodes; a removed one has `deleted` set.
+  repeated CanvasNodeState nodes = 2;
+
+  // The nodes the player holds now, for no one else to drag.
+  repeated string held = 3;
+}
+
+// What of its nodes a canvas shares between the players who have it open.
+// Maps to: feature.canvas.CanvasSharing
+enum CanvasSharing {
+  CANVAS_SHARING_UNSPECIFIED = 0;
+  CANVAS_SHARING_NODES = 1;
+  CANVAS_SHARING_PROPS = 2;
+  CANVAS_SHARING_NONE = 3;
+}
+
 // Interaction and rendering options of a canvas. Colors are RGBA8888.
 // Maps to: feature.canvas.CanvasOptions
 message CanvasOptions {
@@ -77,6 +99,7 @@ message CanvasOptions {
   float nudge_step = 16;
   bool prune_stale_overrides = 17;
   bool prune_stale_tombstones = 18;
+  CanvasSharing sharing = 19;
 }
 
 // Visual configuration needed to render a canvas without its local definition.

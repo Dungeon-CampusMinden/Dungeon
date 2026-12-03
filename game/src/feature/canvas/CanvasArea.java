@@ -6,16 +6,22 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import engine.input.GameInput;
+import engine.input.UiActions;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.CursorUtil;
 import engine.utils.Cursors;
 import engine.utils.logging.DungeonLogger;
 import feature.hud.dialogs.DialogCallbackResolver;
+import feature.hud.dialogs.DialogInput;
+import feature.hud.dialogs.DialogStateReceiver;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -58,8 +64,11 @@ import java.util.stream.Stream;
  *
  * <p>Interactions of individual nodes take precedence: if a child actor of a node (a button for
  * example) already handled a touch, the canvas does not start a drag.
+ *
+ * <p>Inside a dialog the canvas shares its nodes with the players who have the same puzzle open,
+ * unless its options say otherwise, see {@link CanvasSync}.
  */
-public class CanvasArea extends Group implements CursorUtil.CursorOverride {
+public class CanvasArea extends Group implements CursorUtil.CursorOverride, DialogStateReceiver {
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasArea.class);
 
@@ -75,6 +84,23 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
   private final List<CanvasListener> listeners = new ArrayList<>();
 
   private String dialogId;
+  private CanvasSync sync;
+  private Map<String, CanvasNode> prototypes = Map.of();
+  private Set<String> defaults = Set.of();
+  private boolean drawn;
+  // The close shortcut asks the server to close the dialog without passing the canvas. The server
+  // gets the nodes as the player sees them before that, like with every other event.
+  private final EventListener beforeClose =
+      event -> {
+        if (event instanceof DialogInput.UiActionEvent action
+            && action.action().equals(UiActions.CLOSE)
+            && isDescendantOf(event.getTarget())
+            && sync != null
+            && drawn) {
+          sync.sendChanges();
+        }
+        return false;
+      };
 
   private float panX;
   private float panY;
@@ -95,6 +121,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
   private final Set<CanvasNode> dragTargets = new LinkedHashSet<>();
   private boolean dragMoved;
   private boolean dragApplied;
+  // The node under the pointer, or null.
+  private CanvasNode hovered;
   private final Vector2 pressArea = new Vector2();
 
   /** Pointer movement in pixels below which a press is still treated as a click, not a drag. */
@@ -169,6 +197,163 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
    */
   public void dialogId(String value) {
     this.dialogId = value;
+    this.sync =
+        value == null || options.sharing() == CanvasSharing.NONE
+            ? null
+            : new CanvasSync(this, edit -> fireServerEvent(CanvasSync.EDIT, edit));
+  }
+
+  /**
+   * Sets the nodes that carry the runtime behavior of the canvas definition. A node another player
+   * adds or brings back takes its instance from here, if there is a free one for its id.
+   *
+   * @param value callback-bearing prototypes indexed by node id
+   * @param defaultIds the ids of the default nodes the canvas was opened with
+   */
+  void prototypes(Map<String, CanvasNode> value, Set<String> defaultIds) {
+    this.prototypes = Objects.requireNonNull(value, "prototypes");
+    this.defaults = Set.copyOf(defaultIds);
+  }
+
+  @Override
+  protected void setStage(Stage stage) {
+    if (getStage() != null) getStage().removeCaptureListener(beforeClose);
+    super.setStage(stage);
+    if (stage != null) stage.addCaptureListener(beforeClose);
+  }
+
+  @Override
+  public void act(float delta) {
+    super.act(delta);
+    if (sync != null && drawn) sync.act(delta);
+  }
+
+  @Override
+  public void beforeState(boolean full) {
+    if (sync != null) sync.beforeReceive(full);
+  }
+
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    if (sync != null) sync.receive(values, full);
+  }
+
+  /**
+   * Gives a node the state another player gave it; called by {@link CanvasSync} only. The canvas
+   * listeners hear of it like of a change made here.
+   *
+   * @param state the state of the node, or its deletion
+   * @param geometry whether the state also says where the node is and that it exists; without, only
+   *     the props of a node the canvas has are taken
+   */
+  void applyRemote(NodeState state, boolean geometry) {
+    CanvasNode node = nodesById.get(state.id());
+    if (!geometry) {
+      if (node == null || state.deleted()) return;
+      node.applyState(
+          new NodeState(
+              state.typeId(),
+              state.id(),
+              state.origin(),
+              node.x(),
+              node.y(),
+              node.z(),
+              node.width(),
+              node.height(),
+              node.movable(),
+              node.deletable(),
+              node.sticky(),
+              false,
+              state.props()),
+          prototypes);
+      onNodeStateChanged(node);
+      return;
+    }
+    if (state.deleted()) {
+      removeNode(node);
+      return;
+    }
+    if (node == null) {
+      // Another player took the node out of the node that owned it.
+      CanvasNode owned =
+          ownerOf(state.id()).flatMap(owner -> owner.releaseOwnedNode(state.id())).orElse(null);
+      CanvasNode prototype = prototypes.get(state.id());
+      // A default the canvas was opened without is gone, however the players left it.
+      if (owned == null && state.origin() == NodeOrigin.DEFAULT && !defaults.contains(state.id())) {
+        return;
+      }
+      if (owned != null) {
+        owned.applyState(state, prototypes);
+        addNode(owned);
+      } else if (prototype != null
+          && prototype.typeId().equals(state.typeId())
+          && prototype.canvas() == null
+          && prototype.getParent() == null) {
+        prototype.applyState(state, prototypes);
+        addNode(prototype);
+      } else {
+        addNode(CanvasNodeType.create(state, prototypes));
+      }
+      return;
+    }
+    boolean wasSticky = node.sticky();
+    node.applyState(state, prototypes);
+    if (wasSticky != node.sticky()) {
+      // The state has the coordinates of the new space already.
+      (wasSticky ? sticky : world).removeActor(node);
+      groupOf(node).addActor(node);
+    }
+    onNodeStateChanged(node);
+  }
+
+  /**
+   * Returns whether the canvas has a node, on its own or owned by another node.
+   *
+   * @param nodeId the id of the node
+   * @return true if the node is on this canvas
+   */
+  public boolean holds(String nodeId) {
+    return nodesById.containsKey(nodeId) || ownerOf(nodeId).isPresent();
+  }
+
+  /**
+   * Hands a node of this canvas to a node that takes it in because the shared state of the canvas
+   * says so, see {@link CanvasSync}. The node comes from the canvas itself or from the node that
+   * owns it.
+   *
+   * <p>The canvas keeps the node where it is in two cases, so that all players end with the same
+   * canvas when they moved the node at the same time: the player's own change of the node is not
+   * yet confirmed by the server and therefore newer, or the node is owned by a node whose id sorts
+   * before the taker's.
+   *
+   * @param nodeId the id of the node
+   * @param taker the node that takes it in
+   * @return the node, detached from where it was; empty if the canvas does not have it or keeps it
+   */
+  public Optional<CanvasNode> give(String nodeId, CanvasNode taker) {
+    CanvasNode node = nodesById.get(nodeId);
+    if (node != null) {
+      if (sync != null && sync.pending(nodeId)) return Optional.empty();
+      removeNode(node);
+      return Optional.of(node);
+    }
+    return ownerOf(nodeId)
+        .filter(owner -> owner != taker && owner.id().compareTo(taker.id()) > 0)
+        .flatMap(owner -> owner.releaseOwnedNode(nodeId));
+  }
+
+  // The node that owns the node with the given id, directly.
+  private Optional<CanvasNode> ownerOf(String nodeId) {
+    List<CanvasNode> owners = new ArrayList<>();
+    nodesById.values().forEach(node -> collectOwner(node, nodeId, owners));
+    return owners.stream().findFirst();
+  }
+
+  private static void collectOwner(CanvasNode owner, String nodeId, List<CanvasNode> owners) {
+    owner.forEachOwnedNode(owned -> {
+      if (owned.id().equals(nodeId)) owners.add(owner);
+      else collectOwner(owned, nodeId, owners);
+    });
   }
 
   /**
@@ -248,8 +433,11 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
       node.setSelectedInternal(false);
       fireSelectionChanged();
     }
-    if (cancelDrag && draggedNode == node) {
-      draggedNode = null;
+    if (cancelDrag) {
+      if (draggedNode == node) draggedNode = null;
+      if (draggedGroup.contains(node)) {
+        draggedGroup = draggedGroup.stream().filter(dragged -> dragged != node).toList();
+      }
     }
     dragTargets.remove(node);
     if (detach) {
@@ -734,6 +922,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
       LOGGER.warn("Canvas '{}' fired event '{}' without a dialog id; ignoring", canvasId, key);
       return;
     }
+    // The server gets the nodes as the player sees them before it gets the event.
+    if (sync != null && drawn && !key.equals(CanvasSync.EDIT)) sync.sendChanges();
     DialogCallbackResolver.createButtonCallback(dialogId, key).accept(payload);
   }
 
@@ -750,6 +940,10 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
 
   @Override
   public void draw(Batch batch, float parentAlpha) {
+    // The nodes take the size of their content as they draw for the first time. Right after that
+    // the canvas notes what it starts with, before the player can change anything.
+    boolean first = !drawn;
+    drawn = true;
     if (orderDirty) {
       orderDirty = false;
       world.getChildren().sort(NODE_ORDER);
@@ -771,6 +965,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
       batch.flush();
       clipEnd();
     }
+    if (first && sync != null) sync.sendChanges();
   }
 
   private static final Comparator<Actor> NODE_ORDER =
@@ -965,7 +1160,41 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
 
   @Override
   public Optional<Cursors> cursorOverride() {
-    return dragMode == DragMode.NODE ? Optional.of(Cursors.GRABBING) : Optional.empty();
+    if (dragMode == DragMode.NODE) return Optional.of(Cursors.GRABBING);
+    if (hovered != null && heldByOthers(hovered)) return Optional.of(Cursors.DISABLED);
+    return Optional.empty();
+  }
+
+  /**
+   * Returns whether another player drags a node of this canvas, so that this player cannot.
+   *
+   * @param node the node
+   * @return true if someone else holds the node
+   */
+  boolean heldByOthers(CanvasNode node) {
+    return sync != null && sync.heldByOthers(node.id());
+  }
+
+  /**
+   * Ends the drag of the player without a drop if it moves one of the nodes; called by {@link
+   * CanvasSync} when another player holds them.
+   *
+   * @param nodeIds the ids of the nodes
+   * @return true if a drag ended
+   */
+  boolean cancelDrag(Collection<String> nodeIds) {
+    if (dragMode != DragMode.NODE
+        || draggedGroup.stream().noneMatch(node -> nodeIds.contains(node.id()))) {
+      return false;
+    }
+    clearDragTargets(lastPointerArea.x, lastPointerArea.y);
+    draggedGroup.forEach(CanvasNode::onDragCancel);
+    dragMode = DragMode.NONE;
+    dragPointerButton = -1;
+    draggedNode = null;
+    draggedGroup = List.of();
+    draggedNodeOwner = null;
+    return true;
   }
 
   /** Routes pointer and keyboard input to view manipulation and node interactions. */
@@ -976,6 +1205,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
       if (event.getStage() != null) {
         event.getStage().setScrollFocus(CanvasArea.this);
       }
+      NodeHit hit = nodeHitOf(event.getTarget());
+      hovered = hit == null ? null : hit.node();
       return false;
     }
 
@@ -991,6 +1222,7 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
       if (toActor != null && toActor.isDescendantOf(CanvasArea.this)) {
         return;
       }
+      hovered = null;
       if (event.getStage() != null && event.getStage().getScrollFocus() == CanvasArea.this) {
         event.getStage().setScrollFocus(null);
       }
@@ -1036,6 +1268,15 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
       NodeHit nodeHit = nodeHitOf(event.getTarget());
       if (nodeHit != null) {
         CanvasNode hit = nodeHit.node();
+        // Another player drags the node, or one of the selection it would move with.
+        List<CanvasNode> moving =
+            nodeHit.owner() == null && selection.contains(hit)
+                ? List.copyOf(selection)
+                : List.of(hit);
+        if (moving.stream().anyMatch(CanvasArea.this::heldByOthers)) {
+          dragPointerButton = -1;
+          return true;
+        }
         draggedNodeOwner = nodeHit.owner();
         if (draggedNodeOwner != null) {
           draggedNode = hit;
@@ -1105,6 +1346,10 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
             select(released);
             bringToFront(released);
           }
+          // The first move holds the nodes, see CanvasSync.
+          if (!dragApplied && sync != null) {
+            sync.hold(draggedGroup.stream().map(CanvasNode::id).toList());
+          }
           Vector2 current = areaToWorld(x, y);
           float worldDx = current.x - lastPointerWorld.x;
           float worldDy = current.y - lastPointerWorld.y;
@@ -1168,6 +1413,8 @@ public class CanvasArea extends Group implements CursorUtil.CursorOverride {
           draggedNode = null;
           draggedGroup = List.of();
           draggedNodeOwner = null;
+          // The drop goes out with the release, so no one grabs the node before it lies there.
+          if (dragApplied && sync != null) sync.hold(List.of());
         }
         case RUBBER_BAND -> {
           rubberEnd.set(worldPos);

@@ -1,9 +1,12 @@
 package engine.network.codec.converters.c2s;
 
 import com.google.protobuf.Parser;
+import engine.network.codec.CustomValueCodec;
+import engine.network.codec.CustomValueCodecRegistry;
 import engine.network.codec.MessageConverter;
 import engine.network.codec.ValueCodec;
 import engine.network.messages.c2s.DialogResponseMessage;
+import engine.network.proto.common.Value;
 import java.io.Serializable;
 
 /** Converter for client-to-server dialog response messages. */
@@ -36,6 +39,7 @@ public final class DialogResponseConverter
     if (DIALOG_CLOSED_KEY.equals(callbackKey)) {
       callbackKey = null;
     }
+    requireClientSendable(proto.getPayload());
     DialogResponseMessage.Payload payload =
         ValueCodec.fromProtoWithArrays(proto.getPayload())
             .map(DialogResponseConverter::payload)
@@ -61,6 +65,19 @@ public final class DialogResponseConverter
   @Override
   public byte wireTypeId() {
     return WIRE_TYPE_ID;
+  }
+
+  // A response comes from a client: its custom payload is decoded only if the codec allows that.
+  private static void requireClientSendable(Value payload) {
+    if (payload.getKindCase() != Value.KindCase.CUSTOM_VALUE) return;
+    String typeId = payload.getCustomValue().getTypeId();
+    if (CustomValueCodecRegistry.global()
+        .byTypeId(typeId)
+        .filter(CustomValueCodec::clientMaySend)
+        .isEmpty()) {
+      throw new IllegalArgumentException(
+          "Clients may not send the custom type '" + typeId + "' in a dialog response");
+    }
   }
 
   // The value a built-in payload wraps; any other payload is itself a value with a codec.

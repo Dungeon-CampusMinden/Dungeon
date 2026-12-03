@@ -35,11 +35,12 @@ import rooms.morphco.util.MorphCoText;
  * lamp.
  *
  * <p>The button "Nerviger Alarmton" is pushed in and trembles with the siren. A pressed button
- * sends its name to the server, which answers on the display of the close-up; the close-up stays
- * open until the player closes it. Once the alarm is off, the lamp goes dark and the button is
- * released. Without a mouse, the arrow keys, Tab or the pad's direction keys pick a button; space,
- * enter or the pad's A button presses it. The first button is picked from the start, so the first
- * press already pushes it. The mouse picks the button it rests on.
+ * sends its name to the server, which answers on the display of the close-up of the player who
+ * pressed it; the close-up stays open until the player closes it. Once the alarm is off, the lamp
+ * goes dark and the button is released in every open close-up of the console. Without a mouse, the
+ * arrow keys, Tab or the pad's direction keys pick a button; space, enter or the pad's A button
+ * presses it. The first button is picked from the start, so the first press already pushes it. The
+ * mouse picks the button it rests on.
  */
 final class AlarmConsoleUI extends MorphCoConsoleUI implements DialogFeedbackReceiver {
 
@@ -142,12 +143,21 @@ final class AlarmConsoleUI extends MorphCoConsoleUI implements DialogFeedbackRec
     submit(button.spec.name());
   }
 
+  // The answer to this player's press; good news means the alarm is off.
   @Override
   public void applyFeedback(Attributes feedback) {
     pressed = null;
     boolean off = feedback.require(MorphCoDialogs.FEEDBACK_GOOD);
     if (off) silenced = true;
     feedback(MorphCoText.text(feedback.require(MorphCoDialogs.FEEDBACK_TEXT)), off);
+  }
+
+  // Someone switched the alarm off; the one who pressed gets their own answer as well.
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    if (silenced || !values.find(MorphCoDialogs.ALARM_OFF).orElse(false)) return;
+    silenced = true;
+    feedback(MorphCoText.text("world.control.console-done"), true);
   }
 
   private record Spec(String name, Color cap) {}

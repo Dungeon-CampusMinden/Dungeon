@@ -13,9 +13,12 @@ import engine.components.PlayerComponent;
 import engine.game.PreRunConfiguration;
 import engine.input.ContextLayer;
 import engine.input.GameInput;
+import engine.network.codec.Attributes;
 import engine.network.handler.NettyNetworkHandler;
+import engine.network.messages.NetworkMessage;
 import engine.network.messages.s2c.DialogCloseMessage;
 import engine.network.messages.s2c.DialogShowMessage;
+import engine.network.messages.s2c.DialogStateMessage;
 import engine.network.server.ClientState;
 import engine.network.server.DialogTracker;
 import engine.network.server.ServerRuntime;
@@ -26,14 +29,18 @@ import feature.entities.CharacterClass;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogFactory;
+import feature.hud.dialogs.DialogState;
 import feature.hud.dialogs.DialogType;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatcher;
+import org.mockito.InOrder;
 import org.mockito.Mockito;
 import testingUtils.MockNetworkHandler;
 
@@ -69,6 +76,7 @@ public class HudSystemTest {
     Game.removeAllEntities();
     Game.removeAllSystems();
     DialogTracker.instance().clear();
+    DialogState.clear();
     PreRunConfiguration.multiplayerEnabled(false);
     PreRunConfiguration.isNetworkServer(true);
   }
@@ -342,6 +350,111 @@ public class HudSystemTest {
         .send(Mockito.eq(other.clientId()), Mockito.any(), Mockito.anyBoolean());
   }
 
+  /**
+   * Players show one puzzle in dialogs of their own. Its state reaches exactly those who have it
+   * open, a dialog that opens later starts with all of it, and every viewer may edit.
+   */
+  @Test
+  public void puzzleStateFollowsTheOpenDialogs() {
+    ClientState first = readyClient((short) 1);
+    ClientState second = readyClient((short) 2);
+    ClientState bystander = readyClient((short) 3);
+    NettyNetworkHandler network = serverNetwork(first, second, bystander);
+    int firstPlayer = first.playerEntity().orElseThrow().id();
+    int secondPlayer = second.playerEntity().orElseThrow().id();
+    UIComponent firstDialog = show(owner(), firstPlayer);
+    UIComponent secondDialog = show(owner(), secondPlayer);
+    String firstId = firstDialog.dialogContext().dialogId();
+    String secondId = secondDialog.dialogContext().dialogId();
+    Attributes.Key<Integer> step = Attributes.Key.of("step", Integer.class);
+    DialogTracker tracker = DialogTracker.instance();
+    tracker.registerEdit(
+        "advance",
+        (dialog, editor, payload) ->
+            DialogState.of(dialog).put(Attributes.builder().put(step, 1).build(), editor));
+
+    assertTrue(tracker.edit(second.clientId(), secondId, "advance", null));
+
+    Attributes change = Attributes.builder().put(step, 1).build();
+    Mockito.verify(network)
+        .send(first.clientId(), new DialogStateMessage(firstId, change, false), true);
+    Mockito.verify(network, Mockito.never())
+        .send(
+            Mockito.eq(second.clientId()),
+            Mockito.any(DialogStateMessage.class),
+            Mockito.anyBoolean());
+
+    UIUtils.closeDialog(firstDialog, true);
+    DialogState.of(secondDialog).put(Attributes.Key.of("solved", Boolean.class), true);
+    UIComponent reopened = show(owner(), firstPlayer);
+
+    Mockito.verify(network, Mockito.times(1))
+        .send(Mockito.eq(first.clientId()), Mockito.argThat(isChange()), Mockito.anyBoolean());
+    Mockito.verify(network)
+        .send(
+            first.clientId(),
+            new DialogStateMessage(
+                reopened.dialogContext().dialogId(), DialogState.of(reopened).values(), true),
+            true);
+    assertEquals(Set.of("step", "solved"), DialogState.of(reopened).values().names());
+    Mockito.verify(network, Mockito.never())
+        .send(
+            Mockito.eq(bystander.clientId()),
+            Mockito.any(DialogStateMessage.class),
+            Mockito.anyBoolean());
+  }
+
+  /** A dialog for all players that shows shared state also takes a player who joins later. */
+  @Test
+  public void dialogForAllWithStateTakesALateJoiner() {
+    ClientState ready = readyClient((short) 1);
+    NettyNetworkHandler network = serverNetwork(ready);
+    UIComponent forAll = show(owner());
+    String dialogId = forAll.dialogContext().dialogId();
+    DialogState.of(forAll).put(Attributes.Key.of("step", Integer.class), 1);
+
+    ClientState late = readyClient((short) 2);
+    connect(network, late);
+    assertFalse(DialogTracker.instance().canRespond(late.clientId(), dialogId));
+    DialogTracker.instance().resyncDialogsToClient(late.clientId());
+
+    assertTrue(DialogTracker.instance().canRespond(late.clientId(), dialogId));
+    InOrder order = Mockito.inOrder(network);
+    order
+        .verify(network)
+        .send(Mockito.eq(late.clientId()), Mockito.any(DialogShowMessage.class), Mockito.eq(true));
+    order
+        .verify(network)
+        .send(
+            late.clientId(),
+            new DialogStateMessage(dialogId, DialogState.of(forAll).values(), true),
+            true);
+  }
+
+  private static ArgumentMatcher<NetworkMessage> isChange() {
+    return message -> message instanceof DialogStateMessage state && !state.full();
+  }
+
+  private static ClientState readyClient(short clientId) {
+    ClientState state =
+        new ClientState(clientId, "client" + clientId, 1, new byte[] {1}, CharacterClass.WIZARD);
+    state.playerEntity(player());
+    state.initialWorldReady(true);
+    return state;
+  }
+
+  private static void connect(NettyNetworkHandler network, ClientState state) {
+    Session session = Mockito.mock(Session.class);
+    Mockito.when(session.clientState()).thenReturn(Optional.of(state));
+    Mockito.when(session.clientId()).thenReturn(state.clientId());
+    network
+        .serverRuntime()
+        .flatMap(ServerRuntime::transport)
+        .orElseThrow()
+        .clientIdToSessionMap()
+        .put(state.clientId(), session);
+  }
+
   private static NettyNetworkHandler serverNetwork(ClientState... states) {
     PreRunConfiguration.multiplayerEnabled(true);
     NettyNetworkHandler network = Mockito.mock(NettyNetworkHandler.class);
@@ -350,14 +463,8 @@ public class HudSystemTest {
     Mockito.when(network.isServer()).thenReturn(true);
     Mockito.when(network.serverRuntime()).thenReturn(Optional.of(runtime));
     Mockito.when(runtime.transport()).thenReturn(Optional.of(transport));
-    Map<Short, Session> sessions = new HashMap<>();
-    for (ClientState state : states) {
-      Session session = Mockito.mock(Session.class);
-      Mockito.when(session.clientState()).thenReturn(Optional.of(state));
-      Mockito.when(session.clientId()).thenReturn(state.clientId());
-      sessions.put(state.clientId(), session);
-    }
-    Mockito.when(transport.clientIdToSessionMap()).thenReturn(sessions);
+    Mockito.when(transport.clientIdToSessionMap()).thenReturn(new HashMap<>());
+    for (ClientState state : states) connect(network, state);
     MockNetworkHandler.useNetworkHandler(network);
     return network;
   }
@@ -367,6 +474,12 @@ public class HudSystemTest {
     player.add(new PlayerComponent());
     Game.add(player);
     return player;
+  }
+
+  private static Entity owner() {
+    Entity owner = new Entity("dialog owner");
+    Game.add(owner);
+    return owner;
   }
 
   private static UIComponent show(Entity owner, int... targetEntityIds) {

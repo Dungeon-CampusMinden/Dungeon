@@ -14,12 +14,11 @@ import feature.hud.dialogs.ChoiceOption;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
+import feature.hud.dialogs.DialogState;
 import feature.systems.EventScheduler;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 import rooms.morphco.items.CircumfixMagazineItem;
 import rooms.morphco.items.MorphCoBookItem;
@@ -61,8 +60,6 @@ final class AffixSorter {
   private final MorphCoState state;
   private final List<Integer> hamsterJokes = new ArrayList<>();
   private int lastJoke;
-  // What the players cut and sorted so far; it comes back when the hatch opens again.
-  private String affixDraft = "";
   private Entity sorter;
   private Entity lock;
   private Entity display;
@@ -142,22 +139,18 @@ final class AffixSorter {
     DialogContext context =
         DialogContext.builder()
             .type(MorphCoDialogs.AFFIX_SORTER)
+            .put(DialogContextKeys.STATE, MorphCoDialogs.PLANT)
             .put(MorphCoDialogs.A12_PART, part)
-            .put(MorphCoDialogs.HATCH_OK, state.done(MorphCoMilestone.HATCH_UNLOCKED))
-            .put(MorphCoDialogs.AFFIXES_OK, state.done(MorphCoMilestone.AFFIXES_SORTED))
-            .put(MorphCoDialogs.SHAFTS_OK, filled())
-            .put(MorphCoDialogs.A12_OK, state.done(MorphCoMilestone.A12_REPAIRED))
-            .put(MorphCoDialogs.A12_EMPTY, state.waitsForCircumfixes())
-            .put(MorphCoDialogs.A12_MAGAZINE, state.waitsForMagazine())
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
+    level.showPlant(ui);
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
           if (!(payload instanceof DialogResponseMessage.StringValue(String encoded))) return;
           MorphCoDialogs.A12Answer answer = MorphCoDialogs.A12Answer.parse(encoded);
           switch (answer.part()) {
-            case MorphCoDialogs.A12_LOCK -> unlock(answer.value(), player, ui);
+            case MorphCoDialogs.A12_LOCK -> unlock(answer.value(), player);
             case MorphCoDialogs.A12_HATCH -> hatch(player, ui);
             default -> {
               // Nothing else in the close-up answers.
@@ -174,8 +167,6 @@ final class AffixSorter {
     inventory.remove(CircumfixMagazineItem.class, inventory.count(CircumfixMagazineItem.class));
     if (!level.observe(MorphCoState.MAGAZINE_INSERTED)) return false;
     level.save();
-    // Open close-ups of A-12 still show the missing magazine.
-    UIUtils.closeDialogs(MorphCoDialogs.AFFIX_SORTER, context -> true);
     Sounds.play(MorphCoSounds.ASSEMBLED);
     if (!state.leverStuck()) MorphCoTracking.started(MorphCoTracking.Puzzle.LEVER);
     return true;
@@ -190,7 +181,7 @@ final class AffixSorter {
     };
   }
 
-  private void unlock(String answer, Entity player, UIComponent closeUp) {
+  private void unlock(String answer, Entity player) {
     if (state.done(MorphCoMilestone.HATCH_UNLOCKED)) return;
     boolean correct = MorphemeQuestions.hatchAnswer(answer);
     MorphCoTracking.attempt(
@@ -200,10 +191,6 @@ final class AffixSorter {
       return;
     }
     if (!level.complete(MorphCoMilestone.HATCH_UNLOCKED)) return;
-    // Close-ups opened before a step still show the old state; clicking the sorter again opens a
-    // new one. The close-up of the player who took the step stays open.
-    UIUtils.closeDialogs(
-        MorphCoDialogs.AFFIX_SORTER, context -> context != closeUp.dialogContext());
     MorphCoProps.switchOn(lock);
     Game.audio().playGlobal(SoundSpec.builder("retro_event_correct"));
     MorphCoTracking.solved(MorphCoTracking.Puzzle.HATCH);
@@ -245,8 +232,6 @@ final class AffixSorter {
       return;
     }
     if (!level.complete(MorphCoMilestone.A12_REPAIRED)) return;
-    UIUtils.closeDialogs(
-        MorphCoDialogs.AFFIX_SORTER, context -> context != closeUp.dialogContext());
     MorphCoProps.switchOn(sorter);
     MorphCoProps.switchOn(display);
     Game.levelEntities()
@@ -265,47 +250,16 @@ final class AffixSorter {
         RESTART_MILLIS);
   }
 
-  // Keeps only the known words, their cuts sorted and once each where they fall between two
-  // letters, and a bin per part.
-  private static String cleanDraft(String draft) {
-    Map<String, AffixPuzzle.WordAnswer> sent = AffixPuzzle.decodeWords(draft);
-    Map<String, AffixPuzzle.WordAnswer> kept = new LinkedHashMap<>();
-    for (AffixPuzzle.Word word : AffixPuzzle.words()) {
-      AffixPuzzle.WordAnswer answer = sent.get(word.id());
-      if (answer == null) continue;
-      List<Integer> cuts =
-          answer.cuts().stream()
-              .filter(cut -> cut > 0 && cut < word.text().length())
-              .distinct()
-              .sorted()
-              .toList();
-      // A dropped cut also drops the bin of the part it would have made.
-      int parts = AffixPuzzle.split(word.text(), cuts).size();
-      List<AffixPuzzle.Bin> bins = answer.bins().subList(0, Math.min(answer.bins().size(), parts));
-      kept.put(word.id(), new AffixPuzzle.WordAnswer(cuts, bins));
-    }
-    return AffixPuzzle.encodeWords(kept);
-  }
-
   /**
-   * Opens the maintenance hatch with the cuts and bins it was last closed with.
+   * Opens the maintenance hatch. The cuts and bins of the players are shared state of the dialog,
+   * so the hatch opens as it was left.
    *
    * @param player player at the hatch
    */
   void affixes(Entity player) {
     UIComponent ui =
         DialogFactory.show(
-            DialogContext.builder()
-                .type(MorphCoDialogs.AFFIXES)
-                .put(MorphCoDialogs.AFFIX_DRAFT, affixDraft)
-                .build(),
-            player.id());
-    ui.registerCallback(
-        MorphCoDialogs.DRAFT,
-        payload -> {
-          if (payload instanceof DialogResponseMessage.StringValue(String draft))
-            affixDraft = cleanDraft(draft);
-        });
+            DialogContext.builder().type(MorphCoDialogs.AFFIXES).build(), player.id());
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
@@ -321,11 +275,12 @@ final class AffixSorter {
               player);
           if (!result.solved()) {
             Sounds.playFor(MorphCoSounds.WRONG, player);
+            // Everyone at the hatch sees what is wrong while cuts and bins are as checked.
+            DialogState.of(ui).put(MorphCoDialogs.CHECKED, answer);
             return;
           }
           UIUtils.closeDialogs(MorphCoDialogs.AFFIXES, context -> true);
           if (!level.complete(MorphCoMilestone.AFFIXES_SORTED)) return;
-          UIUtils.closeDialogs(MorphCoDialogs.AFFIX_SORTER, context -> true);
           Game.audio().playGlobal(SoundSpec.builder("retro_event_correct"));
           MorphCoTracking.solved(MorphCoTracking.Puzzle.AFFIXES);
           MorphCoTracking.started(MorphCoTracking.Puzzle.SHAFTS);
@@ -347,12 +302,13 @@ final class AffixSorter {
               MorphCoTracking.Puzzle.SHAFTS, "input-shafts", "assignment", answer, correct, player);
           if (!correct) {
             Sounds.playFor(MorphCoSounds.WRONG, player);
+            // Everyone at the shafts sees what is wrong while the affixes lie as checked.
+            DialogState.of(ui).put(MorphCoDialogs.CHECKED, answer);
             return;
           }
           UIUtils.closeDialogs(MorphCoDialogs.SHAFTS, context -> true);
           if (!level.observe(MorphCoState.SHAFTS_FILLED)) return;
           level.save();
-          UIUtils.closeDialogs(MorphCoDialogs.AFFIX_SORTER, context -> true);
           Game.audio().playGlobal(SoundSpec.builder("retro_event_correct"));
           MorphCoTracking.solved(MorphCoTracking.Puzzle.SHAFTS);
           if (!state.leverStuck()) MorphCoTracking.started(MorphCoTracking.Puzzle.LEVER);

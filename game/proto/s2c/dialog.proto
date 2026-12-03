@@ -45,3 +45,17 @@ message DialogFeedbackMessage {
   // What the feature that owns the dialog tells it, under the feature's own keys.
   repeated dungeon.common.Attribute attributes = 2;
 }
+
+// Server-to-client: Shared state of the puzzle a dialog shows, for every player who has it open.
+// Maps to: engine.network.messages.s2c.DialogStateMessage
+message DialogStateMessage {
+  // The receiving player's dialog showing the puzzle.
+  string dialog_id = 1;
+
+  // The values that are new or changed, under the keys of the feature that owns the puzzle.
+  repeated dungeon.common.Attribute values = 2;
+
+  // Whether the values are the complete state, as sent when the dialog opens or the client
+  // reconnects, rather than a change.
+  bool full = 3;
+}

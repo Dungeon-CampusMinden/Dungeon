@@ -3,7 +3,6 @@ package rooms.morphco.ui;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Interpolation;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -11,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.sound.Sounds;
 import engine.utils.Cursors;
 import feature.canvas.CanvasGraphics;
@@ -31,10 +31,11 @@ import rooms.morphco.util.MorphCoText;
  * <p>Crumpled production slips fill the basket. Each one is a reject of the inflection machine and
  * shows its faulty word form while the pointer rests on it or it is dragged. A click tosses a slip
  * out, a drag pulls it aside. Below the top slips lies a folded sheet; a click unfolds the defect
- * report and tells the server that it has been found. Once found, the basket opens with the report
- * already unfolded. Without a mouse, tab and the left and right arrow keys pick a slip or the
- * uncovered sheet, and space or enter tosses or unfolds it. With the pad, A tosses the slip under
- * the cursor at once.
+ * report and tells the server that it has been found. The server shares that in {@link
+ * MorphCoDialogs#REPORT_UNFOLDED}, so the report unfolds in the basket of every player who has it
+ * open. Once found, the basket opens with the report already unfolded. Without a mouse, tab and the
+ * left and right arrow keys pick a slip or the uncovered sheet, and space or enter tosses or
+ * unfolds it. With the pad, A tosses the slip under the cursor at once.
  */
 final class TrashUI extends HeapUI {
 
@@ -98,13 +99,25 @@ final class TrashUI extends HeapUI {
   /**
    * Builds the dialog or a headless placeholder on the server.
    *
-   * @param context dialog context with {@link MorphCoDialogs#COMPLAINT_FOUND}
+   * @param context dialog context with {@link MorphCoDialogs#COMPLAINT_FOUND} and {@link
+   *     MorphCoDialogs#HEAP_SEED}
    * @return dialog group
    */
   static Group build(DialogContext context) {
     if (Game.isHeadless()) return new HeadlessDialogGroup();
     return new TrashUI(
         context, context.find(MorphCoDialogs.COMPLAINT_FOUND, Boolean.class).orElse(false));
+  }
+
+  /**
+   * Unfolds the report once another player unfolded it.
+   *
+   * @param values the shared state
+   * @param full whether it is the complete state
+   */
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    if (values.find(MorphCoDialogs.REPORT_UNFOLDED).orElse(false) && !sheet.open) sheet.unfold();
   }
 
   private void showRejects() {
@@ -128,7 +141,7 @@ final class TrashUI extends HeapUI {
 
   @Override
   protected void open(CanvasNode choice) {
-    sheet.unfold();
+    sheet.find();
   }
 
   /** The basket seen from above: a steel rim around a wire mesh. */
@@ -167,7 +180,7 @@ final class TrashUI extends HeapUI {
   /** A crumpled production slip with a reject of the machine on it. */
   private final class Slip extends TossNode {
     private final String reject;
-    private final Color tint = Color.WHITE.cpy().lerp(Color.BLACK, MathUtils.random(.25f));
+    private final Color tint = Color.WHITE.cpy().lerp(Color.BLACK, seeded(0, .25f));
     private Table tag;
 
     private Slip(int index, float size, String reject) {
@@ -229,7 +242,7 @@ final class TrashUI extends HeapUI {
           new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-              if (!open) unfold();
+              if (!open) find();
             }
           });
     }
@@ -244,9 +257,14 @@ final class TrashUI extends HeapUI {
       area().bringToFront(this);
     }
 
+    // The player unfolds the report and tells the server.
+    private void find() {
+      submit("complaint");
+      unfold();
+    }
+
     // Grows from the folded slip to where lieOpen() puts the sheet, then the text appears.
     private void unfold() {
-      submit("complaint");
       Sounds.playUi(MorphCoSounds.RUSTLE, .75f);
       float foldedX = x();
       float foldedY = y();

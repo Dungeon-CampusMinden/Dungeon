@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.protobuf.ByteString;
 import engine.network.codec.converters.c2s.ConnectRequestConverter;
 import engine.network.codec.converters.c2s.DebugPingConverter;
 import engine.network.codec.converters.c2s.DebugTelemetryRequestConverter;
@@ -27,8 +28,11 @@ import engine.network.messages.c2s.RegisterUdp;
 import engine.network.messages.c2s.RequestEntitySpawn;
 import engine.network.messages.c2s.SnapshotAck;
 import engine.network.messages.c2s.SoundFinishedMessage;
+import engine.network.proto.common.CustomValue;
+import engine.network.proto.common.Value;
 import engine.utils.Point;
 import engine.utils.Vector2;
+import feature.canvas.CanvasSnapshotCodec;
 import feature.entities.CharacterClass;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
@@ -474,6 +478,11 @@ public class C2SConverterTest {
               String[] parts = new String(data, StandardCharsets.UTF_8).split("\\|");
               return new TestPayload(parts[0], Integer.parseInt(parts[1]));
             }
+
+            @Override
+            public boolean clientMaySend() {
+              return true;
+            }
           });
     }
 
@@ -517,6 +526,11 @@ public class C2SConverterTest {
               String[] parts = new String(data, StandardCharsets.UTF_8).split("\\|");
               return new TestData(parts[0], Integer.parseInt(parts[1]));
             }
+
+            @Override
+            public boolean clientMaySend() {
+              return true;
+            }
           });
     }
 
@@ -541,6 +555,30 @@ public class C2SConverterTest {
     TestData value = (TestData) wrapped.value();
     assertEquals("wrapped", value.label());
     assertEquals(99, value.count());
+  }
+
+  /** A custom type clients may not send, like a canvas snapshot, is rejected before decoding. */
+  @Test
+  public void testDialogResponseRejectsCustomTypeClientsMayNotSend() {
+    CanvasSnapshotCodec codec = new CanvasSnapshotCodec();
+    CustomValueCodecRegistry registry = CustomValueCodecRegistry.global();
+    if (registry.byTypeId(codec.typeId()).isEmpty()) registry.register(codec);
+    // No snapshot: decoding these bytes would fail with an IllegalStateException.
+    Value payload =
+        Value.newBuilder()
+            .setCustomValue(
+                CustomValue.newBuilder()
+                    .setTypeId(codec.typeId())
+                    .setData(ByteString.copyFrom(new byte[] {0})))
+            .build();
+    engine.network.proto.c2s.DialogResponseMessage proto =
+        engine.network.proto.c2s.DialogResponseMessage.newBuilder()
+            .setDialogId("dialog-1")
+            .setCallbackKey("onConfirm")
+            .setPayload(payload)
+            .build();
+
+    assertThrows(IllegalArgumentException.class, () -> DIALOG_RESPONSE_CONVERTER.fromProto(proto));
   }
 
   /** Verifies UDP registration conversion. */

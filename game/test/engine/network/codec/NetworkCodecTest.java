@@ -21,6 +21,7 @@ import engine.network.messages.s2c.DebugTelemetrySnapshot;
 import engine.network.messages.s2c.DeltaSnapshotMessage;
 import engine.network.messages.s2c.DialogCloseMessage;
 import engine.network.messages.s2c.DialogFeedbackMessage;
+import engine.network.messages.s2c.DialogStateMessage;
 import engine.network.messages.s2c.EntityDelta;
 import engine.network.messages.s2c.EntityDespawnEvent;
 import engine.network.messages.s2c.EntityState;
@@ -87,6 +88,7 @@ class NetworkCodecTest {
         new ConnectReject(ConnectReject.Reason.INVALID_NAME),
         new DialogCloseMessage("dialog-2"),
         new DialogFeedbackMessage("dialog-terminal", Attributes.builder().build()),
+        new DialogStateMessage("dialog-cables", Attributes.builder().build(), true),
         new EntityDespawnEvent(77, "left"),
         new DeltaSnapshotMessage(
             10,

@@ -22,15 +22,18 @@ import engine.input.ContextSpec;
 import engine.input.GameInput;
 import engine.input.InputContext;
 import engine.input.UiActions;
+import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.Cursors;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasOptions;
+import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
+import feature.hud.dialogs.DialogStateReceiver;
 import java.util.List;
 import rooms.morphco.util.MorphCoText;
 
@@ -48,7 +51,10 @@ import rooms.morphco.util.MorphCoText;
  * take {@link #HELP} so that keyboard and pad open it as well, see {@link
  * MorphCoDialogs#register()}.
  */
-abstract class MorphCoConsoleUI extends CanvasUI {
+abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver {
+
+  // The answer the server checked last, as all players at the console got it; null before.
+  private String checked;
 
   /** Opens the help popup; closes it as well. */
   static final ActionId HELP = new ActionId("morphco", "help", key(Keys.H), pad(Pad.Y));
@@ -80,6 +86,21 @@ abstract class MorphCoConsoleUI extends CanvasUI {
    * @param help localized text of the help popup; without one the dialog has no "?" button
    */
   MorphCoConsoleUI(DialogContext context, String title, String instruction, String help) {
+    this(context, title, instruction, help, CanvasSharing.NONE);
+  }
+
+  /**
+   * Creates the frame with an empty canvas that shares its nodes with the other players at the
+   * puzzle.
+   *
+   * @param context dialog context of the server dialog
+   * @param title localized title
+   * @param instruction localized instruction, may be empty
+   * @param help localized text of the help popup; without one the dialog has no "?" button
+   * @param sharing what the nodes share; the dialog places them itself, so at most their props
+   */
+  MorphCoConsoleUI(
+      DialogContext context, String title, String instruction, String help, CanvasSharing sharing) {
     super(
         context.dialogType().type(),
         new CanvasLayout(
@@ -87,6 +108,7 @@ abstract class MorphCoConsoleUI extends CanvasUI {
             1,
             1,
             new CanvasOptions()
+                .sharing(sharing)
                 .backgroundColor(MorphCoUI.FLOOR)
                 .grid(24, true)
                 .gridColor(MorphCoUI.GROOVE)
@@ -220,6 +242,43 @@ abstract class MorphCoConsoleUI extends CanvasUI {
   protected final void changed() {
     feedback("", true);
     arrangedWidth = -1;
+  }
+
+  /**
+   * Takes the answer the server checked last, see {@link MorphCoDialogs#CHECKED}. A console that
+   * shows more of the shared state overrides this.
+   */
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    values
+        .find(MorphCoDialogs.CHECKED)
+        .ifPresent(answer -> {
+          checked = answer;
+          showCheck();
+        });
+  }
+
+  /**
+   * Returns the answer as the console submits it, for a console whose answer the server checks.
+   *
+   * @return the answer, or null if the console submits none
+   */
+  protected String answer() {
+    return null;
+  }
+
+  /** Shows what is wrong with the answer; called while it is as the server checked it. */
+  protected void showWrong() {}
+
+  /** A player changed the answer: the feedback goes, and comes back with the checked answer. */
+  protected final void placed() {
+    changed();
+    showCheck();
+  }
+
+  /** Shows what is wrong with the answer if it is as the server checked it. */
+  protected final void showCheck() {
+    if (checked != null && checked.equals(answer())) showWrong();
   }
 
   @Override

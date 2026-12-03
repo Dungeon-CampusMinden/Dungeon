@@ -472,6 +472,7 @@ public final class ServerTransport {
                         disconnectEvents.add(() -> {
                           if (clientIdToSession.get(clientId) != session) return;
                           TrackingRuntime.participantLeft(clientId);
+                          DialogTracker.instance().clientLeft(clientId);
                           state
                               .playerEntity()
                               .ifPresent(player -> {
@@ -1295,13 +1296,18 @@ public final class ServerTransport {
       return;
     }
 
-    // 3. Try to claim (first-responder wins)
+    // 3. Edits of shared state come from every viewer and claim nothing
+    if (tracker.edit(clientId, dialogId, msg.callbackKey(), msg.payload())) {
+      return;
+    }
+
+    // 4. Try to claim (first-responder wins)
     if (!tracker.tryClaimDialog(dialogId, clientId)) {
       LOGGER.debug("Dialog {} already claimed by another client, ignoring response", dialogId);
       return;
     }
 
-    // 4. Execute callback by key from DialogTracker
+    // 5. Execute callback by key from DialogTracker
     Optional<Consumer<DialogResponseMessage.Payload>> callbackOpt =
         DialogTracker.instance().getCallback(dialogId, msg.callbackKey());
     if (callbackOpt.isPresent()) {

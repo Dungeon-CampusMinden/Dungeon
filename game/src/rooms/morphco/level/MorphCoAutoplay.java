@@ -121,7 +121,12 @@ final class MorphCoAutoplay {
     show("empty magazine", player -> dismiss());
     add("pile", player -> dismissAndGo(player, "pile"));
     show("dig in the pile", player -> use(player, "pile"));
-    add("take parts", player -> CircumfixPuzzle.PILE.forEach(part -> submit(part.name())));
+    add(
+        "take parts",
+        player -> {
+          for (int slot = 0; slot < CircumfixPuzzle.PILE.size(); slot++)
+            submit(Integer.toString(slot));
+        });
     add("station", player -> dismissAndGo(player, "station"));
     show("open station", player -> use(player, "station"));
     for (String pair : List.of("GE|E", "BE|IG", "GE|EN")) {

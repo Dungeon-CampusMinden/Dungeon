@@ -60,9 +60,6 @@ public enum MorphCoDialogs implements DialogType {
    */
   public static final String LEVER_INCOMPLETE = "morphCoLeverIncomplete";
 
-  /** Callback key for the unfinished cuts and bins of the maintenance hatch, sent on closing. */
-  public static final String DRAFT = "morphCoDraft";
-
   /** Context key: name of the document, see {@link DocumentUI}. */
   public static final String DOCUMENT_ID = "morphCoDocumentId";
 
@@ -90,41 +87,54 @@ public enum MorphCoDialogs implements DialogType {
   /** Number of jokes in the hamster book. */
   public static final int HAMSTER_JOKES = 100;
 
-  /** Context key: whether F-04 has been repaired. */
-  public static final String F04_OK = "morphCoF04Ok";
-
   /** Context key: whether the defect report in the waste paper basket of F-04 has been found. */
   public static final String COMPLAINT_FOUND = "morphCoComplaintFound";
 
   /** Context key: the number of the mailbox while it holds the unheard message. */
   public static final String MESSAGE_WAITING = "morphCoMessageWaiting";
 
-  /** Context key: whether A-12 has been repaired. */
-  public static final String A12_OK = "morphCoA12Ok";
+  /**
+   * Name of the shared state with the status of the plant, see {@link
+   * feature.hud.dialogs.DialogContextKeys#STATE}. The computer and the close-up of A-12 show it;
+   * the server keeps it current while one of them is open.
+   */
+  public static final String PLANT = "morphCoPlant";
+
+  /** Plant status: whether F-04 has been repaired. */
+  public static final Attributes.Key<Boolean> F04_OK = flag("morphCoF04Ok");
+
+  /** Plant status: whether the fuse box powers the door to the corridor. */
+  public static final Attributes.Key<Boolean> POWER_OK = flag("morphCoPowerOk");
+
+  /** Plant status: whether the hatch lock of A-12 is open. */
+  public static final Attributes.Key<Boolean> HATCH_OK = flag("morphCoHatchOk");
+
+  /** Plant status: whether the affixes of A-12 have been cut and sorted. */
+  public static final Attributes.Key<Boolean> AFFIXES_OK = flag("morphCoAffixesOk");
+
+  /** Plant status: whether the affixes lie in the input shafts of A-12. */
+  public static final Attributes.Key<Boolean> SHAFTS_OK = flag("morphCoShaftsOk");
 
   /**
-   * Context key: whether the affixes lie in the shafts of A-12 but its circumfixes are missing;
+   * Plant status: whether the affixes lie in the shafts of A-12 but its circumfixes are missing;
    * also true while the magazine waits, so {@link #A12_MAGAZINE} is checked first.
    */
-  public static final String A12_EMPTY = "morphCoA12Empty";
+  public static final Attributes.Key<Boolean> A12_EMPTY = flag("morphCoA12Empty");
 
   /**
-   * Context key: whether the shafts of A-12 are filled and the circumfixes assembled, but the
+   * Plant status: whether the shafts of A-12 are filled and the circumfixes assembled, but the
    * magazine is not in A-12 yet.
    */
-  public static final String A12_MAGAZINE = "morphCoA12Magazine";
+  public static final Attributes.Key<Boolean> A12_MAGAZINE = flag("morphCoA12Magazine");
 
-  /** Context key: whether the fuse box powers the door to the corridor. */
-  public static final String POWER_OK = "morphCoPowerOk";
+  /** Plant status: whether A-12 has been repaired. */
+  public static final Attributes.Key<Boolean> A12_OK = flag("morphCoA12Ok");
 
-  /** Context key: whether the hatch lock of A-12 is open. */
-  public static final String HATCH_OK = "morphCoHatchOk";
-
-  /** Context key: whether the affixes of A-12 have been cut and sorted. */
-  public static final String AFFIXES_OK = "morphCoAffixesOk";
-
-  /** Context key: whether the affixes lie in the input shafts of A-12. */
-  public static final String SHAFTS_OK = "morphCoShaftsOk";
+  /**
+   * Plant status: whether a player has answered the security question and the production restarts;
+   * every open computer shows the restart until the server starts the ending.
+   */
+  public static final Attributes.Key<Boolean> RESTARTING = flag("morphCoRestarting");
 
   /** Context key: part of A-12 that was used in the world; the close-up highlights it. */
   public static final String A12_PART = "morphCoA12Part";
@@ -141,11 +151,13 @@ public enum MorphCoDialogs implements DialogType {
   /** The computer shows the restart this long before the server starts the ending. */
   public static final long RESTART_MILLIS = 6500;
 
-  /** Context key: fragments that the connected players carry, for the station. */
-  public static final String FRAGMENTS = "morphCoFragments";
+  /** Shared state of the station: names of the fragments that the connected players carry. */
+  public static final Attributes.Key<List<String>> FRAGMENTS =
+      Attributes.Key.strings("morphCoFragments");
 
-  /** Context key: circumfixes that have already been assembled. */
-  public static final String ASSEMBLED = "morphCoAssembled";
+  /** Shared state of the station: names of the circumfixes assembled so far. */
+  public static final Attributes.Key<List<String>> ASSEMBLED =
+      Attributes.Key.strings("morphCoAssembled");
 
   /**
    * Context key: the color of the jack of every socket in the fuse box, from top to bottom. The
@@ -153,8 +165,11 @@ public enum MorphCoDialogs implements DialogType {
    */
   public static final String FUSE_BOX_JACKS = "morphCoFuseBoxJacks";
 
-  /** Context key: names of the circumfix parts in the pile of A-12. */
-  public static final String PILE_PARTS = "morphCoPileParts";
+  /**
+   * Context key: seed of the random places and turns the pieces of a heap start with, the same for
+   * every player at the heap.
+   */
+  public static final String HEAP_SEED = "morphCoHeapSeed";
 
   /** Feedback key: the text a close-up shows as the server's answer, as a text key. */
   public static final Attributes.Key<String> FEEDBACK_TEXT =
@@ -167,15 +182,35 @@ public enum MorphCoDialogs implements DialogType {
   public static final Attributes.Key<Boolean> FEEDBACK_GOOD =
       Attributes.Key.of("morphCoFeedbackGood", Boolean.class);
 
-  /** Feedback key of the pile: name of the part that leaves it; empty if the part stays. */
-  public static final Attributes.Key<String> FEEDBACK_PART =
-      Attributes.Key.of("morphCoFeedbackPart", String.class);
+  /**
+   * Shared state of the pile in A-12: the places that show a circumfix part, bit {@code i} for the
+   * part {@code i} of {@link rooms.morphco.puzzles.CircumfixPuzzle#PILE}.
+   */
+  public static final Attributes.Key<Integer> PILE_SLOTS =
+      Attributes.Key.of("morphCoPileSlots", Integer.class);
 
-  /** Context key: cuts and bins the maintenance hatch was closed with, as the player sent them. */
-  public static final String AFFIX_DRAFT = "morphCoAffixDraft";
+  /**
+   * Shared state of the waste paper basket in F-04: whether a player unfolded the defect report.
+   */
+  public static final Attributes.Key<Boolean> REPORT_UNFOLDED =
+      Attributes.Key.of("morphCoReportUnfolded", Boolean.class);
+
+  /**
+   * Shared state of a puzzle the players solve together: the answer the server checked last and
+   * found wrong, as it came in with {@link #SUBMIT}.
+   */
+  public static final Attributes.Key<String> CHECKED =
+      Attributes.Key.of("morphCoChecked", String.class);
+
+  /** Shared state of the console: whether the alarm is off. */
+  public static final Attributes.Key<Boolean> ALARM_OFF = flag("morphCoAlarmOff");
 
   private final String type;
   private final Function<DialogContext, Group> builder;
+
+  private static Attributes.Key<Boolean> flag(String name) {
+    return Attributes.Key.of(name, Boolean.class);
+  }
 
   MorphCoDialogs(String type, Function<DialogContext, Group> builder) {
     this.type = type;

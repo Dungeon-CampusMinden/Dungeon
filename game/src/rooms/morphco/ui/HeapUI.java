@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.RandomXS128;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
@@ -26,6 +27,8 @@ import engine.utils.components.draw.TextureMap;
 import engine.utils.components.path.SimpleIPath;
 import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
+import feature.canvas.CanvasSharing;
+import feature.canvas.NodeState;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import java.util.ArrayList;
@@ -39,6 +42,11 @@ import rooms.morphco.util.MorphCoSounds;
  * pulls it away. Without a mouse, tab and the left and right arrow keys pick one of the {@link
  * #choices()}, and space or enter uses it. With the pad, A tosses the piece under the cursor at
  * once.
+ *
+ * <p>All players at a heap see the same heap. The pieces start from the places and turns of the
+ * heap's seed in {@link MorphCoDialogs#HEAP_SEED}, and the canvas shares where a piece lies,
+ * relative to the bed, in its props: a piece another player tosses flies off here too, one they
+ * drag slides along.
  */
 abstract class HeapUI extends MorphCoConsoleUI {
 
@@ -80,15 +88,25 @@ abstract class HeapUI extends MorphCoConsoleUI {
   /** Seconds a tossed piece flies. */
   static final float TOSS_SECONDS = .5f;
 
+  /** Seconds a piece takes to follow a drag of another player, a little longer than they come. */
+  private static final float SLIDE_SECONDS = .1f;
+
   /** Seconds a word on a piece takes to fade in or out. */
   private static final float WORD_FADE_SECONDS = .15f;
 
   private static final float MARGIN = 16;
+  private static final String PROP_X = "heapX";
+  private static final String PROP_Y = "heapY";
+  private static final String PROP_SPIN = "heapSpin";
+  private static final String PROP_TOSSES = "heapTosses";
+  private static final String PROP_Z = "heapZ";
 
+  private final RandomXS128 random;
   private final CanvasNode bed;
   private final List<CanvasNode> lying = new ArrayList<>();
   private float fieldWidth;
   private CanvasNode focused;
+  private boolean drawn;
 
   /**
    * Creates the dialog with the bed, but nothing on it yet.
@@ -100,7 +118,8 @@ abstract class HeapUI extends MorphCoConsoleUI {
    * @param bed the bed, {@link #BED_WIDTH} by {@link #BED_HEIGHT}
    */
   HeapUI(DialogContext context, String title, String instruction, String help, CanvasNode bed) {
-    super(context, title, instruction, help);
+    super(context, title, instruction, help, CanvasSharing.PROPS);
+    random = new RandomXS128(context.find(MorphCoDialogs.HEAP_SEED, Integer.class).orElse(0));
     this.bed = area().addNode(bed);
     UIUtils.onUiAction(this, NEXT, () -> focusNext(1));
     UIUtils.onUiAction(this, PREVIOUS, () -> focusNext(-1));
@@ -135,16 +154,38 @@ abstract class HeapUI extends MorphCoConsoleUI {
   }
 
   /**
-   * Places a node at a spot, shifted by a random amount so no two heaps look alike.
+   * Places a piece at a spot, shifted by a random amount so no two heaps look alike.
    *
-   * @param node the node
+   * @param piece the piece, before the dialog was drawn
    * @param spot place relative to the bed's center
    * @param jitter largest shift in each direction
    */
-  protected static void place(CanvasNode node, Spot spot, float jitter) {
-    node.position(
-        (BED_WIDTH - spot.size()) / 2 + spot.x() + MathUtils.random(-jitter, jitter),
-        (BED_HEIGHT - spot.size()) / 2 + spot.y() + MathUtils.random(-jitter, jitter));
+  protected final void place(TossNode piece, Spot spot, float jitter) {
+    piece.restX = (BED_WIDTH - spot.size()) / 2 + spot.x() + seeded(-jitter, jitter);
+    piece.restY = (BED_HEIGHT - spot.size()) / 2 + spot.y() + seeded(-jitter, jitter);
+    piece.position(bed.x() + piece.restX, bed.y() + piece.restY);
+  }
+
+  /**
+   * Returns a random number from the heap's seed. Every player's dialog draws the same numbers in
+   * the same order, so the dialog must draw them while it builds the heap, never later.
+   *
+   * @param min smallest number
+   * @param max largest number
+   * @return a number between both
+   */
+  protected final float seeded(float min, float max) {
+    return min + random.nextFloat() * (max - min);
+  }
+
+  /**
+   * Tells whether the dialog has been drawn. Before, it shows shared state at once instead of
+   * moving pieces there.
+   *
+   * @return true from the first frame on
+   */
+  protected final boolean drawn() {
+    return drawn;
   }
 
   /**
@@ -169,6 +210,7 @@ abstract class HeapUI extends MorphCoConsoleUI {
   @Override
   protected final float arrange(float width, float height) {
     fieldWidth = width;
+    drawn = true;
     float needed = MARGIN + BED_HEIGHT + MARGIN;
     float x = Math.round((width - BED_WIDTH) / 2);
     float y = -Math.round((Math.max(needed, height) + BED_HEIGHT) / 2);
@@ -209,7 +251,13 @@ abstract class HeapUI extends MorphCoConsoleUI {
    */
   record Spot(float x, float y, float size) {}
 
-  /** A loose piece of the heap that can be tossed off the bed or pulled aside. */
+  /**
+   * A loose piece of the heap that can be tossed off the bed or pulled aside.
+   *
+   * <p>Its props are where it lies, relative to the bed, its turn there, how often it was tossed
+   * and its place in the stack; they change at once when a player moves the piece, while the piece
+   * itself may still be on its way.
+   */
   abstract class TossNode extends CanvasNode {
     private final TextureRegion picture;
 
@@ -217,8 +265,12 @@ abstract class HeapUI extends MorphCoConsoleUI {
     private boolean dragging;
     private boolean gone;
     // Kept apart from the actor's rotation and scale, which would also turn and scale its hit area.
-    private float spin = MathUtils.random(360f);
+    private float spin = seeded(0, 360);
     private float zoom = 1;
+    private float restX;
+    private float restY;
+    private float restSpin = spin;
+    private int tosses;
 
     /**
      * Creates a piece; it lies above the pieces with a lower z.
@@ -293,18 +345,31 @@ abstract class HeapUI extends MorphCoConsoleUI {
       return gone;
     }
 
-    /** Takes the piece out of the heap; the keys no longer pick it. */
-    final void leaveHeap() {
-      gone = true;
+    /**
+     * Takes the piece out of the heap or puts it back; the keys pick only pieces in the heap.
+     *
+     * @param value true to take it out
+     */
+    final void gone(boolean value) {
+      gone = value;
     }
 
     /**
-     * Turns the piece.
+     * Turns the piece where it lies.
      *
      * @param degrees angle of the picture
      */
     final void spin(float degrees) {
       spin = degrees;
+      restSpin = degrees;
+    }
+
+    /** Puts the piece back where it lies, right away. */
+    final void settle() {
+      clearActions();
+      position(bed.x() + restX, bed.y() + restY);
+      spin = restSpin;
+      zoom = 1;
     }
 
     /**
@@ -384,6 +449,9 @@ abstract class HeapUI extends MorphCoConsoleUI {
         Sounds.playUi(MorphCoSounds.RUSTLE, MathUtils.random(.9f, 1.15f));
       }
       super.onMove(dx, dy);
+      // The other players see the piece follow the drag.
+      restX = x() - bed.x();
+      restY = y() - bed.y();
     }
 
     @Override
@@ -392,11 +460,15 @@ abstract class HeapUI extends MorphCoConsoleUI {
       zoom = 1;
     }
 
+    @Override
+    public void onDragCancel() {
+      onDrop(x(), y());
+    }
+
     /** Tossed to the nearer side of the bed, the piece lands on the floor next to it. */
     final void toss() {
-      leaveHeap();
-      clearActions();
-      zoom = 1;
+      gone = true;
+      tosses++;
       Sounds.playUi(MorphCoSounds.RUSTLE, MathUtils.random(.9f, 1.15f));
       boolean left = centerX() < bed.centerX();
       float size = width();
@@ -404,20 +476,81 @@ abstract class HeapUI extends MorphCoConsoleUI {
           left
               ? MathUtils.random(0, bed.x() - size * .6f)
               : MathUtils.random(bed.x() + BED_WIDTH - size * .4f, fieldWidth - size);
-      float targetY = MathUtils.random(bed.y(), bed.y() + BED_HEIGHT - size);
+      restX = targetX - bed.x();
+      restY = MathUtils.random(0, BED_HEIGHT - size);
+      restSpin = spin + MathUtils.random(240f, 480f) * (left ? 1 : -1);
+      fly();
+    }
+
+    // Flies to where the piece lies now and turns on the way. It ends exactly there, so every
+    // player sees the same heap whatever way the piece took.
+    private void fly() {
+      clearActions();
+      zoom = 1;
       float from = spin;
-      float turn = MathUtils.random(240f, 480f) * (left ? 1 : -1);
+      float turn = restSpin - from;
       addAction(
-          Actions.parallel(
-              Actions.moveBy(targetX - x(), targetY - y(), TOSS_SECONDS, Interpolation.pow2Out),
-              new TemporalAction(TOSS_SECONDS) {
-                @Override
-                protected void update(float percent) {
-                  spin = from + turn * Interpolation.pow2Out.apply(percent);
-                  // Up through the air and down again: the piece grows and shrinks on the way.
-                  zoom = 1 + .35f * MathUtils.sin(percent * MathUtils.PI);
-                }
-              }));
+          Actions.sequence(
+              Actions.parallel(
+                  Actions.moveBy(
+                      bed.x() + restX - x(),
+                      bed.y() + restY - y(),
+                      TOSS_SECONDS,
+                      Interpolation.pow2Out),
+                  new TemporalAction(TOSS_SECONDS) {
+                    @Override
+                    protected void update(float percent) {
+                      spin = from + turn * Interpolation.pow2Out.apply(percent);
+                      // Up through the air and down again: the piece grows and shrinks on the way.
+                      zoom = 1 + .35f * MathUtils.sin(percent * MathUtils.PI);
+                    }
+                  }),
+              Actions.run(this::settle)));
+    }
+
+    @Override
+    protected void writeProps(NodeState.Props props) {
+      props.put(PROP_X, restX);
+      props.put(PROP_Y, restY);
+      props.put(PROP_SPIN, restSpin);
+      props.put(PROP_TOSSES, tosses);
+      // A piece a player touched lies on top, for everyone.
+      props.put(PROP_Z, z());
+    }
+
+    // Another player moved the piece: it flies off if they tossed it, otherwise it slides along.
+    // While this player drags it, the drag counts for where it is; the canvas sends it after this.
+    @Override
+    protected void readProps(NodeState state) {
+      int newTosses = state.intProp(PROP_TOSSES, tosses);
+      if (dragging) {
+        // A toss of another player still took the piece out of the heap.
+        tosses = Math.max(tosses, newTosses);
+        if (tosses > 0) gone = true;
+        return;
+      }
+      boolean tossed = newTosses > tosses;
+      restX = state.floatProp(PROP_X, restX);
+      restY = state.floatProp(PROP_Y, restY);
+      restSpin = state.floatProp(PROP_SPIN, restSpin);
+      tosses = newTosses;
+      z(state.intProp(PROP_Z, z()));
+      if (tosses > 0) gone = true;
+      if (!drawn) {
+        settle();
+      } else if (tossed) {
+        Sounds.playUi(MorphCoSounds.RUSTLE, MathUtils.random(.9f, 1.15f));
+        fly();
+      } else {
+        // The piece may be in the air from this player's own toss of it.
+        clearActions();
+        spin = restSpin;
+        zoom = 1;
+        addAction(
+            Actions.sequence(
+                Actions.moveBy(bed.x() + restX - x(), bed.y() + restY - y(), SLIDE_SECONDS),
+                Actions.run(this::settle)));
+      }
     }
   }
 }

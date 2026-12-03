@@ -2,6 +2,7 @@ package feature.canvas;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.InvalidProtocolBufferException;
+import com.google.protobuf.Message;
 import engine.network.codec.CustomValueCodec;
 import engine.network.proto.common.CanvasNodeOrigin;
 import engine.network.proto.common.CanvasNodeState;
@@ -37,37 +38,44 @@ public final class CanvasSnapshotCodec implements CustomValueCodec<CanvasSnapsho
   public byte[] encode(CanvasSnapshot value) {
     engine.network.proto.common.CanvasSnapshot.Builder proto =
         engine.network.proto.common.CanvasSnapshot.newBuilder();
-    for (NodeState state : value.nodes()) {
-      proto.addNodes(
-          CanvasNodeState.newBuilder()
-              .setTypeId(state.typeId())
-              .setId(state.id())
-              .setOrigin(
-                  switch (state.origin()) {
-                    case DEFAULT -> CanvasNodeOrigin.CANVAS_NODE_ORIGIN_DEFAULT;
-                    case LOCAL -> CanvasNodeOrigin.CANVAS_NODE_ORIGIN_LOCAL;
-                  })
-              .setX(state.x())
-              .setY(state.y())
-              .setZ(state.z())
-              .setWidth(state.width())
-              .setHeight(state.height())
-              .setMovable(state.movable())
-              .setDeletable(state.deletable())
-              .setSticky(state.sticky())
-              .setDeleted(state.deleted())
-              .putAllProps(state.props()));
-    }
+    value.nodes().forEach(state -> proto.addNodes(toProto(state)));
     // Deterministic bytes: SocketNode stores an encoded child as a prop, and the canvas compares
     // props to tell which nodes the player changed. Map order must not depend on the JVM.
-    engine.network.proto.common.CanvasSnapshot message = proto.build();
+    return bytes(proto.build());
+  }
+
+  // One node as the protobuf message all canvas values carry it in.
+  static CanvasNodeState toProto(NodeState state) {
+    return CanvasNodeState.newBuilder()
+        .setTypeId(state.typeId())
+        .setId(state.id())
+        .setOrigin(
+            switch (state.origin()) {
+              case DEFAULT -> CanvasNodeOrigin.CANVAS_NODE_ORIGIN_DEFAULT;
+              case LOCAL -> CanvasNodeOrigin.CANVAS_NODE_ORIGIN_LOCAL;
+            })
+        .setX(state.x())
+        .setY(state.y())
+        .setZ(state.z())
+        .setWidth(state.width())
+        .setHeight(state.height())
+        .setMovable(state.movable())
+        .setDeletable(state.deletable())
+        .setSticky(state.sticky())
+        .setDeleted(state.deleted())
+        .putAllProps(state.props())
+        .build();
+  }
+
+  // The bytes of a canvas message, equal for equal messages.
+  static byte[] bytes(Message message) {
     byte[] bytes = new byte[message.getSerializedSize()];
     CodedOutputStream out = CodedOutputStream.newInstance(bytes);
     out.useDeterministicSerialization();
     try {
       message.writeTo(out);
     } catch (IOException e) {
-      throw new IllegalStateException("Could not encode CanvasSnapshot", e);
+      throw new IllegalStateException("Could not encode " + message.getClass().getSimpleName(), e);
     }
     return bytes;
   }
@@ -84,7 +92,7 @@ public final class CanvasSnapshotCodec implements CustomValueCodec<CanvasSnapsho
     }
   }
 
-  private static NodeState fromProto(CanvasNodeState proto) {
+  static NodeState fromProto(CanvasNodeState proto) {
     NodeOrigin origin =
         switch (proto.getOrigin()) {
           case CANVAS_NODE_ORIGIN_DEFAULT -> NodeOrigin.DEFAULT;

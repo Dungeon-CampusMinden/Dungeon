@@ -9,6 +9,8 @@ import com.badlogic.gdx.utils.Align;
 import engine.utils.Scene2dElementFactory;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -463,6 +465,15 @@ public class CanvasNode extends Group {
   public void onDragExit(CanvasDragContext context) {}
 
   /**
+   * Called when the drag of this node ends without a drop, because another player holds the node or
+   * one dragged with it, see {@link CanvasSync}. The node takes the state the server has right
+   * after.
+   *
+   * <p>Default implementation does nothing; a node that looks different while dragged resets that.
+   */
+  public void onDragCancel() {}
+
+  /**
    * Gives this node the opportunity to consume a node dropped onto it.
    *
    * <p>Default implementation rejects the drop. An accepting implementation is responsible for
@@ -487,6 +498,19 @@ public class CanvasNode extends Group {
    */
   public CanvasNode releaseOwnedNodeForDrag(CanvasNode node) {
     return null;
+  }
+
+  /**
+   * Lets go of a node owned and rendered inside this node, without a gesture: the shared state of
+   * the canvas has the node somewhere else. The caller puts it there.
+   *
+   * <p>Default implementation returns empty, indicating that this node does not own such a node.
+   *
+   * @param nodeId the id of the owned node
+   * @return the released node in the size it had outside of this node, if this node owned it
+   */
+  public Optional<CanvasNode> releaseOwnedNode(String nodeId) {
+    return Optional.empty();
   }
 
   /**
@@ -558,6 +582,7 @@ public class CanvasNode extends Group {
   }
 
   private static final Color BORDER = new Color(0f, 0f, 0f, 1f);
+  private static final float HELD_ALPHA = 0.5f;
 
   @Override
   public void draw(Batch batch, float parentAlpha) {
@@ -568,8 +593,11 @@ public class CanvasNode extends Group {
       lastLayoutHeight = getHeight();
       layoutContent();
     }
-    drawBackground(batch, parentAlpha);
-    super.draw(batch, parentAlpha);
+    // A node another player drags shows faded.
+    float alpha =
+        canvas != null && canvas.heldByOthers(this) ? parentAlpha * HELD_ALPHA : parentAlpha;
+    drawBackground(batch, alpha);
+    super.draw(batch, alpha);
   }
 
   /**
@@ -734,6 +762,17 @@ public class CanvasNode extends Group {
    * @param area the new canvas context, or null when fully detached
    */
   protected void onCanvasChanged(CanvasArea area) {}
+
+  /**
+   * Returns the ids of the nodes this node owns in a state of it, like the nodes in its sockets. A
+   * shared canvas sees by it which nodes another player put into this node.
+   *
+   * @param state a state of this node
+   * @return the ids of the owned nodes; empty for ordinary nodes
+   */
+  protected Set<String> ownedIds(NodeState state) {
+    return Set.of();
+  }
 
   /**
    * Visits nodes owned by this node.

@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.TimeUtils;
 import engine.Game;
+import engine.network.codec.Attributes;
 import engine.utils.Cursors;
 import engine.utils.Scene2dElementFactory;
 import feature.hud.dialogs.DialogContext;
@@ -29,6 +30,10 @@ import rooms.morphco.util.MorphCoText;
  * available when F-04 and A-12 run again and is protected by a security question about morphemes.
  * After the right answer the systems report back on the screen like in a terminal, line by line
  * behind a blinking cursor, until the server starts the ending.
+ *
+ * <p>The status comes from the plant status, see {@link MorphCoDialogs#PLANT}, and the screen
+ * follows it while the computer is open. The restart runs on every open computer once the server
+ * has accepted a player's answer; a wrong answer only the player who typed it sees.
  */
 final class ComputerUI extends MorphCoConsoleUI {
 
@@ -38,12 +43,9 @@ final class ComputerUI extends MorphCoConsoleUI {
   private static final long LINE_MILLIS = 350;
   private static final long BLINK_MILLIS = 400;
 
-  private final boolean f04Ok;
-  private final boolean a12Ok;
-  private final boolean a12Empty;
-  private final boolean a12Magazine;
-  private final boolean shaftsOk;
-  private final boolean powerOk;
+  // The plant status as far as it has arrived.
+  private Attributes plant = Attributes.EMPTY;
+  private boolean awake;
   private final PanelNode monitor =
       area().addNode(new PanelNode("monitor", PanelNode.Look.SCREEN, 36));
   private final Table screen = monitor.content();
@@ -56,13 +58,25 @@ final class ComputerUI extends MorphCoConsoleUI {
 
   private ComputerUI(DialogContext context) {
     super(context, MorphCoText.text("pc.title"), "", "");
-    f04Ok = context.find(MorphCoDialogs.F04_OK, Boolean.class).orElse(false);
-    a12Ok = context.find(MorphCoDialogs.A12_OK, Boolean.class).orElse(false);
-    a12Empty = context.find(MorphCoDialogs.A12_EMPTY, Boolean.class).orElse(false);
-    a12Magazine = context.find(MorphCoDialogs.A12_MAGAZINE, Boolean.class).orElse(false);
-    shaftsOk = context.find(MorphCoDialogs.SHAFTS_OK, Boolean.class).orElse(false);
-    powerOk = context.find(MorphCoDialogs.POWER_OK, Boolean.class).orElse(false);
     showScreenSaver();
+  }
+
+  // The status screen redraws when the plant has changed; the tab stays as the player chose it.
+  @Override
+  public void applyState(Attributes values, boolean full) {
+    Attributes before = plant;
+    plant = full ? values : Attributes.builder().putAll(plant).putAll(values).build();
+    if (restarting) return;
+    if (ok(MorphCoDialogs.RESTARTING)) {
+      restarting = true;
+      showTerminal();
+    } else if (awake && !plant.equals(before)) {
+      showSystem();
+    }
+  }
+
+  private boolean ok(Attributes.Key<Boolean> key) {
+    return plant.find(key).orElse(false);
   }
 
   /**
@@ -101,13 +115,14 @@ final class ComputerUI extends MorphCoConsoleUI {
             screen.removeListener(this);
             screen.setTouchable(Touchable.childrenOnly);
             screen.setUserObject(null);
+            awake = true;
             showSystem();
           }
         });
   }
 
   private void showSystem() {
-    boolean ready = f04Ok && a12Ok;
+    boolean ready = ok(MorphCoDialogs.F04_OK) && ok(MorphCoDialogs.A12_OK);
     screen.clearChildren();
     screen.top().left();
     screen.defaults().left().growX();
@@ -155,17 +170,17 @@ final class ComputerUI extends MorphCoConsoleUI {
   }
 
   private void fillStatus() {
-    status(f04Ok, "pc.status-f04-ok", "pc.status-f04-error");
-    status(a12Ok, "pc.status-a12-ok", a12Problem());
-    status(powerOk, "pc.status-door-ok", "pc.status-door-error");
+    status(ok(MorphCoDialogs.F04_OK), "pc.status-f04-ok", "pc.status-f04-error");
+    status(ok(MorphCoDialogs.A12_OK), "pc.status-a12-ok", a12Problem());
+    status(ok(MorphCoDialogs.POWER_OK), "pc.status-door-ok", "pc.status-door-error");
     screen.add(line(MorphCoText.text("pc.status-k03"), MorphCoUI.GO)).padBottom(6).row();
     screen.add(line(MorphCoText.text("pc.status-z01"), MorphCoUI.GO)).padBottom(6).row();
   }
 
   private String a12Problem() {
-    if (a12Magazine) return "pc.status-a12-magazine";
-    if (a12Empty) return "pc.status-a12-empty";
-    return shaftsOk ? "pc.status-a12-restart" : "pc.status-a12-error";
+    if (ok(MorphCoDialogs.A12_MAGAZINE)) return "pc.status-a12-magazine";
+    if (ok(MorphCoDialogs.A12_EMPTY)) return "pc.status-a12-empty";
+    return ok(MorphCoDialogs.SHAFTS_OK) ? "pc.status-a12-restart" : "pc.status-a12-error";
   }
 
   private void status(boolean ok, String okKey, String errorKey) {
@@ -179,12 +194,14 @@ final class ComputerUI extends MorphCoConsoleUI {
     for (String key : new String[] {"pc.log-1", "pc.log-2", "pc.log-3"}) {
       screen.add(line(MorphCoText.text(key), MorphCoUI.MUTED)).padBottom(6).row();
     }
-    if (a12Ok) screen.add(line(MorphCoText.text("pc.log-a12"), MorphCoUI.GO)).padBottom(6).row();
-    if (f04Ok) screen.add(line(MorphCoText.text("pc.log-f04"), MorphCoUI.GO)).padBottom(6).row();
+    if (ok(MorphCoDialogs.A12_OK))
+      screen.add(line(MorphCoText.text("pc.log-a12"), MorphCoUI.GO)).padBottom(6).row();
+    if (ok(MorphCoDialogs.F04_OK))
+      screen.add(line(MorphCoText.text("pc.log-f04"), MorphCoUI.GO)).padBottom(6).row();
   }
 
   private void fillRestart() {
-    if (!f04Ok || !a12Ok) {
+    if (!ok(MorphCoDialogs.F04_OK) || !ok(MorphCoDialogs.A12_OK)) {
       screen.add(line(MorphCoText.text("pc.restart-unavailable"), MorphCoUI.STOP)).row();
       screen
           .add(line(MorphCoText.text("pc.restart-unavailable-note"), MorphCoUI.MUTED))
@@ -223,11 +240,7 @@ final class ComputerUI extends MorphCoConsoleUI {
 
   private void answer(String value) {
     if (restarting || value == null || value.isBlank()) return;
-    boolean correct = MorphemeQuestions.restartAnswer(value);
-    if (correct) {
-      restarting = true;
-      showTerminal();
-    } else {
+    if (!MorphemeQuestions.restartAnswer(value)) {
       feedback(MorphCoText.text("pc.security-wrong"), false);
     }
     submit(value.trim());
@@ -240,6 +253,10 @@ final class ComputerUI extends MorphCoConsoleUI {
     restartedAt = TimeUtils.millis();
     terminal = MorphCoUI.display("", 34, MorphCoUI.GO);
     monitor.look(PanelNode.Look.TERMINAL);
+    // The restart may also wake the computer from its screen saver.
+    screen.clearListeners();
+    screen.setTouchable(Touchable.childrenOnly);
+    screen.setUserObject(null);
     screen.clearChildren();
     screen.top().left();
     screen.add(terminal).growX();

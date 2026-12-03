@@ -136,15 +136,8 @@ public final class CablePlugging {
   public void applyFeedback(Attributes feedback) {
     int cable = feedback.require(Cables.PLUGGED_CABLE);
     int socket = feedback.require(Cables.PLUGGED_SOCKET);
-    List<Integer> accepted = feedback.require(Cables.WIRING);
-    for (int index = 0; index < wiring.length; index++) {
-      // Another player may have plugged a cable in since this dialog opened.
-      boolean moved = wiring[index] != accepted.get(index);
-      wiring[index] = accepted.get(index);
-      if (moved && index != cable) plugs[index].settle();
-    }
     asked[cable] = CablePuzzle.LOOSE;
-    if (selected >= 0 && plugged(selected)) selected = -1;
+    take(feedback.require(Cables.WIRING), cable);
     // The server keeps the cable in this socket, or another player has already plugged it in.
     if (plugged(cable)) {
       plugs[cable].settle();
@@ -154,6 +147,30 @@ public final class CablePlugging {
     plugs[cable].bounce(sockets[socket]);
     Sounds.playUi(CoreSounds.INTERFACE_BUTTON_BACKWARD);
     onPlug.accept(Result.WRONG);
+  }
+
+  /**
+   * Applies the wiring all players of the puzzle share; the dialog passes it on from {@link
+   * feature.hud.dialogs.DialogStateReceiver#applyState}. The cables another player plugged in sit
+   * in their sockets. A dialog that shows the connected puzzle keeps showing it.
+   *
+   * @param values the shared state the server sent to the dialog
+   */
+  public void applyState(Attributes values) {
+    Optional<List<Integer>> shared = values.find(Cables.WIRING);
+    if (shared.isEmpty() || allPlugged()) return;
+    take(shared.get(), -1);
+    if (allPlugged()) onPlug.accept(Result.CONNECTED);
+  }
+
+  // The cables sit as the server says; the caller places the cable the player just plugged.
+  private void take(List<Integer> accepted, int own) {
+    for (int index = 0; index < wiring.length; index++) {
+      boolean moved = wiring[index] != accepted.get(index);
+      wiring[index] = accepted.get(index);
+      if (moved && index != own) plugs[index].settle();
+    }
+    if (selected >= 0 && plugged(selected)) selected = -1;
   }
 
   /**
@@ -391,6 +408,12 @@ public final class CablePlugging {
         plugging.onPlug.accept(Result.PICKED);
       }
       super.onMove(dx, dy);
+    }
+
+    // Another player holds the plug: it goes back to where it is for everyone.
+    @Override
+    public void onDragCancel() {
+      settle();
     }
 
     // Let go anywhere but on a socket, the plug drops back to where it hangs.

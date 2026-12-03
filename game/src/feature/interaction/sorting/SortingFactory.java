@@ -10,7 +10,7 @@ import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
-import feature.hud.dialogs.DialogFeedbackRouter;
+import feature.hud.dialogs.DialogState;
 import feature.hud.dialogs.DialogType;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
@@ -25,10 +25,11 @@ import java.util.Map;
  * <p>Interacting with a sorting board shows the dialog {@link DialogType.DefaultTypes#SORTING} with
  * the terms and bins of its {@link Sorting}; where the terms belong stays on the server. The dialog
  * sends a placement as {@link DialogResponseMessage.IntList} to the server, which checks it with
- * the board's {@link TaskComponent} and answers the player with the number of wrong terms; register
- * reactions with {@link TaskComponent#onCorrect} and {@link TaskComponent#onWrong}. Once the task
- * is solved, the dialogs of all players close, and from then on the dialog gets the solution to
- * show. A room that saves its progress restores this with {@link TaskComponent#setSolved}.
+ * the board's {@link TaskComponent} and tells everyone at the board the number of wrong terms;
+ * register reactions with {@link TaskComponent#onCorrect} and {@link TaskComponent#onWrong}. Once
+ * the task is solved, the dialogs of all players close, and from then on the dialog gets the
+ * solution to show. A room that saves its progress restores this with {@link
+ * TaskComponent#setSolved}.
  */
 public final class SortingFactory {
 
@@ -75,7 +76,7 @@ public final class SortingFactory {
   }
 
   /**
-   * Checks a placement on the server and tells the player's dialog how many terms are wrong. A
+   * Checks a placement on the server and tells everyone at the board how many terms are wrong. A
    * right placement solves the task and closes the dialogs of the board shortly after.
    *
    * @param board the sorting board
@@ -94,14 +95,14 @@ public final class SortingFactory {
       UIComponent ui) {
     // Another player may have solved the task a moment earlier.
     if (task.isSolved()) return;
-    // The dialog shows the count only while its terms still lie as they were checked.
-    DialogFeedbackRouter.send(
-        player,
-        ui.dialogContext().dialogId(),
-        Attributes.builder()
-            .put(Sorting.CHECKED, Arrays.stream(placement).boxed().toList())
-            .put(Sorting.WRONG, sorting.wrongCount(placement))
-            .build());
+    // Everyone at the board sees the count while the terms still lie as they were checked.
+    DialogState.of(ui)
+        .put(
+            Attributes.builder()
+                .put(Sorting.CHECKED, Arrays.stream(placement).boxed().toList())
+                .put(Sorting.WRONG, sorting.wrongCount(placement))
+                .build(),
+            null);
     if (!task.submit(sorting.answer(placement), player)) {
       Game.audio().playGlobal(SoundSpec.builder("retro_event_wrong").targets(player.id()));
       return;

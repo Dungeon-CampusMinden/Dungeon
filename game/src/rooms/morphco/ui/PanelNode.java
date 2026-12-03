@@ -11,7 +11,7 @@ import feature.canvas.CanvasNode;
  * A fixed part of a control panel on the canvas: a steel plate, a conveyor belt, a screen, a sheet
  * of paper or a workbench, with scene2d content inside.
  */
-final class PanelNode extends CanvasNode {
+class PanelNode extends CanvasNode {
 
   /** How the node looks. */
   enum Look {

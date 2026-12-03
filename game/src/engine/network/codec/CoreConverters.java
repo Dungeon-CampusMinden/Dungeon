@@ -21,6 +21,7 @@ import engine.network.codec.converters.s2c.DeltaSnapshotConverter;
 import engine.network.codec.converters.s2c.DialogCloseConverter;
 import engine.network.codec.converters.s2c.DialogFeedbackConverter;
 import engine.network.codec.converters.s2c.DialogShowConverter;
+import engine.network.codec.converters.s2c.DialogStateConverter;
 import engine.network.codec.converters.s2c.EntityDespawnConverter;
 import engine.network.codec.converters.s2c.EntitySpawnBatchConverter;
 import engine.network.codec.converters.s2c.EntitySpawnEventConverter;
@@ -68,6 +69,7 @@ public final class CoreConverters {
     registry.register(new DialogShowConverter());
     registry.register(new DialogCloseConverter());
     registry.register(new DialogFeedbackConverter());
+    registry.register(new DialogStateConverter());
     registry.register(new EntitySpawnEventConverter());
     registry.register(new EntitySpawnBatchConverter());
     registry.register(new EntityDespawnConverter());

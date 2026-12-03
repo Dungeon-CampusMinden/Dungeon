@@ -17,7 +17,6 @@ import engine.utils.BaseContainerUI;
 import engine.utils.Scene2dElementFactory;
 import engine.utils.logging.DungeonLogger;
 import feature.hud.UIUtils;
-import feature.hud.dialogs.DialogCallbackResolver;
 import feature.hud.dialogs.DialogDesign;
 import feature.hud.elements.RichLabel;
 import java.util.Collections;
@@ -27,15 +26,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * The dialog shell around a {@link CanvasArea}.
  *
- * <p>Renders a viewport-filling window with an optional title and canvas-overlay controls. It also
- * owns the local persistence lifecycle: on construction it merges the server provided defaults with
- * the changes stored in the {@link CanvasStore}, and when the dialog leaves the stage it diffs the
- * live nodes against the defaults and stores the result, so the player's arrangement survives
- * closing and reopening the canvas.
+ * <p>Renders a viewport-filling window with an optional title and canvas-overlay controls.
+ *
+ * <p>A shared canvas gets the changes to the server provided defaults from the server, see {@link
+ * CanvasSync}. For a canvas that {@link CanvasOptions#sharing() shares nothing} the dialog owns the
+ * local persistence lifecycle: on construction it merges the defaults with the changes stored in
+ * the {@link CanvasStore}, and when the dialog leaves the stage it diffs the live nodes against the
+ * defaults and stores the result, so the player's arrangement survives closing and reopening the
+ * canvas.
  */
 public class CanvasUI extends Group {
 
@@ -82,7 +85,7 @@ public class CanvasUI extends Group {
     this.area = new CanvasArea(canvasId, layout.areaWidth(), layout.areaHeight(), options);
     this.area.dialogId(dialogId);
 
-    this.loadedChanges = CanvasStore.load(canvasId);
+    this.loadedChanges = local() ? CanvasStore.load(canvasId) : CanvasSnapshot.empty();
     Map<String, CanvasNode> prototypesById = new LinkedHashMap<>();
     for (CanvasNode prototype : Objects.requireNonNull(prototypes, "prototypes")) {
       prototypesById.put(prototype.id(), prototype);
@@ -107,6 +110,8 @@ public class CanvasUI extends Group {
         area.addNode(prototype);
       }
     }
+    area.prototypes(
+        prototypesById, defaults.nodes().stream().map(NodeState::id).collect(Collectors.toSet()));
     area.resetView();
 
     BaseContainerUI container = new BaseContainerUI(null, true, true);
@@ -202,15 +207,21 @@ public class CanvasUI extends Group {
   public void requestClose() {
     flush();
     if (dialogId != null) {
-      DialogCallbackResolver.createButtonCallback(dialogId, EVENT_CLOSE).accept(null);
+      area.fireServerEvent(EVENT_CLOSE);
     }
+  }
+
+  // Whether the nodes are the player's own and kept in the canvas store.
+  private boolean local() {
+    return options.sharing() == CanvasSharing.NONE;
   }
 
   /**
    * Diffs the live nodes against the server defaults and stores the result in the {@link
-   * CanvasStore}.
+   * CanvasStore}. A shared canvas has nothing to store; the server has its changes.
    */
   public void flush() {
+    if (!local()) return;
     List<NodeState> live = area.nodes().stream().map(CanvasNode::toState).toList();
     CanvasStore.save(
         area.canvasId(), CanvasSnapshot.changesOf(defaults, live, loadedChanges, options));

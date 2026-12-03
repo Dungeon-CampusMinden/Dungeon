@@ -2,6 +2,7 @@ package feature.canvas;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import java.util.Objects;
 
 /**
  * Mutable configuration for a {@link CanvasArea}.
@@ -52,6 +53,7 @@ public final class CanvasOptions {
 
   private boolean pruneStaleOverrides = true;
   private boolean pruneStaleTombstones = false;
+  private CanvasSharing sharing = CanvasSharing.NODES;
 
   /** Creates a new options instance with all defaults applied. */
   public CanvasOptions() {}
@@ -420,6 +422,28 @@ public final class CanvasOptions {
    */
   public boolean pruneStaleOverrides() {
     return pruneStaleOverrides;
+  }
+
+  /**
+   * Sets what of its nodes the canvas shares between the players who have it open.
+   *
+   * <p>Defaults to {@link CanvasSharing#NODES}.
+   *
+   * @param value what to share
+   * @return this instance for chaining
+   */
+  public CanvasOptions sharing(CanvasSharing value) {
+    this.sharing = Objects.requireNonNull(value, "sharing");
+    return this;
+  }
+
+  /**
+   * Returns what of its nodes the canvas shares between the players who have it open.
+   *
+   * @return what the canvas shares
+   */
+  public CanvasSharing sharing() {
+    return sharing;
   }
 
   /**

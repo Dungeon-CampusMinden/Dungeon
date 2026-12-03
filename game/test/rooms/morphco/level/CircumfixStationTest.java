@@ -39,6 +39,31 @@ class CircumfixStationTest {
   }
 
   @Test
+  void pilePartKeepsItsPlaceAndAReturningPartTakesTheFirstFreeOneOfItsKind() {
+    // The second GE (place 3) was taken; the first stays where it is.
+    int slots =
+        CircumfixStation.pileSlots(
+            0b110111, List.of(Fragment.GE, Fragment.BE, Fragment.IG, Fragment.E, Fragment.EN));
+    assertEquals(0b110111, slots);
+
+    // The first GE leaves too, then one GE comes back: it takes place 0.
+    assertEquals(
+        0b110110,
+        CircumfixStation.pileSlots(
+            slots, List.of(Fragment.BE, Fragment.IG, Fragment.E, Fragment.EN)));
+    assertEquals(
+        0b110111,
+        CircumfixStation.pileSlots(
+            0b110110, List.of(Fragment.BE, Fragment.IG, Fragment.GE, Fragment.E, Fragment.EN)));
+
+    // A GE that stays on place 3 keeps it, though place 0 is free.
+    assertEquals(
+        0b111110,
+        CircumfixStation.pileSlots(
+            0b111110, List.of(Fragment.BE, Fragment.IG, Fragment.GE, Fragment.E, Fragment.EN)));
+  }
+
+  @Test
   void stationAssemblesPartsThatTwoPlayersCarry() {
     Entity first = carrying(Fragment.GE);
     Entity second = carrying(Fragment.EN);

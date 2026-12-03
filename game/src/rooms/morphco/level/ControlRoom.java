@@ -9,11 +9,11 @@ import engine.sound.CoreSounds;
 import engine.sound.Sounds;
 import feature.components.UIComponent;
 import feature.emote.Emote;
-import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogFeedbackRouter;
+import feature.hud.dialogs.DialogState;
 import feature.interaction.cables.CablePuzzle;
 import feature.interaction.cables.Cables;
 import feature.interaction.cables.CablesComponent;
@@ -266,9 +266,8 @@ final class ControlRoom {
       answer(ui, player, "world.control.console-done", true);
       return Emote.FACE_HAPPY;
     }
-    // Close-ups of other players still show the alarm; clicking the console again shows it is off.
-    String dialogId = ui.dialogContext().dialogId();
-    UIUtils.closeDialogs(MorphCoDialogs.CONSOLE, context -> !context.dialogId().equals(dialogId));
+    // Every open close-up of the console shows that the alarm is off.
+    DialogState.of(ui).put(MorphCoDialogs.ALARM_OFF, true);
     level.stopAlarm();
     MorphCoProps.switchOn(console);
     if (alarmLight != null) Game.remove(alarmLight);
@@ -280,15 +279,14 @@ final class ControlRoom {
     return Emote.FACE_HAPPY;
   }
 
-  // Only the close-up of the player who pressed shows the answer; silenced tells it the alarm is
-  // off.
-  private static void answer(UIComponent ui, Entity player, String textKey, boolean silenced) {
+  // Only the close-up of the player who pressed shows the answer; good news means the alarm is off.
+  private static void answer(UIComponent ui, Entity player, String textKey, boolean good) {
     DialogFeedbackRouter.send(
         player,
         ui.dialogContext().dialogId(),
         Attributes.builder()
             .put(MorphCoDialogs.FEEDBACK_TEXT, textKey)
-            .put(MorphCoDialogs.FEEDBACK_GOOD, silenced)
+            .put(MorphCoDialogs.FEEDBACK_GOOD, good)
             .build());
   }
 
@@ -406,14 +404,10 @@ final class ControlRoom {
     DialogContext context =
         DialogContext.builder()
             .type(MorphCoDialogs.COMPUTER)
-            .put(MorphCoDialogs.F04_OK, f04)
-            .put(MorphCoDialogs.A12_OK, a12)
-            .put(MorphCoDialogs.A12_EMPTY, state.waitsForCircumfixes())
-            .put(MorphCoDialogs.A12_MAGAZINE, state.waitsForMagazine())
-            .put(MorphCoDialogs.SHAFTS_OK, state.has(MorphCoState.SHAFTS_FILLED))
-            .put(MorphCoDialogs.POWER_OK, state.has(MorphCoState.FUSE_BOX_WIRED))
+            .put(DialogContextKeys.STATE, MorphCoDialogs.PLANT)
             .build();
     UIComponent ui = DialogFactory.show(context, player.id());
+    level.showPlant(ui);
     ui.registerCallback(
         MorphCoDialogs.SUBMIT,
         payload -> {
@@ -429,10 +423,12 @@ final class ControlRoom {
               answer,
               correct,
               player);
-          // The ending waits until the systems have reported back on the screen.
-          if (correct)
-            EventScheduler.scheduleAction(
-                () -> level.finish(player), MorphCoDialogs.RESTART_MILLIS);
+          DialogState plant = DialogState.of(ui);
+          if (!correct || plant.find(MorphCoDialogs.RESTARTING).orElse(false)) return;
+          // Every open computer shows the restart; the ending waits until the systems have
+          // reported back on the screen.
+          plant.put(MorphCoDialogs.RESTARTING, true);
+          EventScheduler.scheduleAction(() -> level.finish(player), MorphCoDialogs.RESTART_MILLIS);
         });
   }
 }

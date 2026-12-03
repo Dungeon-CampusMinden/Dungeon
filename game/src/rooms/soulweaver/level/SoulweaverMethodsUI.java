@@ -22,6 +22,7 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasLayout;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasOptions;
+import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasSnapshot;
 import feature.canvas.CanvasUI;
 import feature.canvas.NodeOrigin;
@@ -92,6 +93,7 @@ final class SoulweaverMethodsUI extends CanvasUI implements CursorUtil.CursorOve
             1,
             1,
             new CanvasOptions()
+                .sharing(CanvasSharing.NONE)
                 .backgroundColor(SoulweaverUI.INK)
                 .grid(32, true)
                 .gridColor(com.badlogic.gdx.graphics.Color.valueOf("242c2e"))

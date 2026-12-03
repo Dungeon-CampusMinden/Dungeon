@@ -9,6 +9,7 @@ import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogFeedbackRouter;
+import feature.hud.dialogs.DialogState;
 import feature.hud.dialogs.DialogType;
 import java.util.List;
 import java.util.function.Consumer;
@@ -22,9 +23,9 @@ import java.util.function.Consumer;
  * #PLUG} to the server, which keeps the cable in its socket or sends it back, and answers with the
  * wiring.
  *
- * <p>The answer goes only to the player who plugged. A dialog another player has open at the same
- * time shows that player's cables as loose until its own next plug; a cable the server already
- * keeps then goes into its socket, whichever socket the player chose.
+ * <p>The answer goes only to the player who plugged. The wiring the server keeps is the shared
+ * state of the entity's puzzle, see {@link DialogState}: every dialog of the entity shows the
+ * cables the other players plugged in as they go in.
  */
 public final class Cables {
 
@@ -35,7 +36,7 @@ public final class Cables {
   public static final String PLUG = "cablesPlug";
 
   // What the server answers to a plug: the cable and the socket of the plug, and the socket every
-  // cable sits in after it.
+  // cable sits in after it. That wiring is also the shared state of the puzzle.
   static final Attributes.Key<Integer> PLUGGED_CABLE =
       Attributes.Key.of("cablesPluggedCable", Integer.class);
   static final Attributes.Key<Integer> PLUGGED_SOCKET =
@@ -97,6 +98,7 @@ public final class Cables {
 
   private static void plug(
       Entity entity, CablesComponent cables, int cable, int socket, Entity player, UIComponent ui) {
+    List<Integer> before = cables.wiring();
     List<Integer> wiring = cables.plug(cable, socket, player);
     DialogFeedbackRouter.send(
         player,
@@ -106,11 +108,16 @@ public final class Cables {
             .put(PLUGGED_SOCKET, socket)
             .put(WIRING, wiring)
             .build());
-    if (wiring.contains(CablePuzzle.LOOSE)) return;
+    DialogState shared = DialogState.of(ui);
+    if (wiring.contains(CablePuzzle.LOOSE)) {
+      // Everyone at the entity sees the cable go in.
+      if (!wiring.equals(before)) shared.put(WIRING, wiring);
+      return;
+    }
     // This dialog shows the connected puzzle; a plug of it that is still on its way must not go
     // into the next round of a puzzle that does not stay solved.
     ui.registerCallback(PLUG, late -> {});
-    // The other players' dialogs of the entity still show loose cables.
+    // The round is over for the other players' dialogs of the entity as well.
     UIUtils.closeDialogs(
         DialogType.DefaultTypes.CABLES,
         other ->
@@ -119,5 +126,8 @@ public final class Cables {
                     .find(DialogContextKeys.ENTITY, Integer.class)
                     .filter(id -> id == entity.id())
                     .isPresent());
+    // A dialog that opens from now on starts with what the entity shows: the connected cables,
+    // or loose ones for the next round.
+    shared.put(WIRING, cables.wiring());
   }
 }
