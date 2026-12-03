@@ -336,7 +336,20 @@ public final class NpcPrefab extends Prefab {
     ROGUE("Rogue", "character/rogue", false),
     KNIGHT("Knight", "character/knight", true),
     WIZARD("Wizard", "character/wizard", true),
-    ROBOT("Robot", "character/roboter_cleaner", true);
+    ROBOT("Robot", "character/roboter_cleaner", true),
+    CHILD_BEN("Child Ben", "character/kita_ben", false),
+    CHILD_ELIN("Child Elin", "character/kita_elin", false),
+    CHILD_FINN("Child Finn", "character/kita_finn", false),
+    CHILD_LOTTA("Child Lotta", "character/kita_lotta", false),
+    CHILD_MIRA("Child Mira", "character/kita_mira", false),
+    CHILD_NOAH("Child Noah", "character/kita_noah", false),
+    CHILD_OLE("Child Ole", "character/kita_ole", false),
+    CHILD_PIA("Child Pia", "character/kita_pia", false),
+    CHILD_THEO("Child Theo", "character/kita_theo", false),
+    CHILD_FEMI("Child Femi (Winter)", "character/kita_femi", false),
+    CHILD_IDA("Child Ida (Winter)", "character/kita_ida", false),
+    CHILD_JONAS("Child Jonas (Winter)", "character/kita_jonas", false),
+    CHILD_KARLA("Child Karla (Winter)", "character/kita_karla", false);
 
     private final String label;
     private final String sprite;
