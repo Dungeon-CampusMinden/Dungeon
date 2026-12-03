@@ -426,11 +426,12 @@ Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Ge
 
 | Asset | Platzhalter |
 | --- | --- |
-| Item: Murmeln, Hüte, Würfel, leere Kartons | `items/rpg/item_pearl.png`, `armor_helmet_crusty.png`, `item_gem_quartz.png`, `item_sack.png` |
-| Item: Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | `items/rpg/item_paper.png`, `images/random_nothing.png` |
-| Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `rooms/morphCo/art/picture_marmot_large.png` |
-| Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | Food- und Item-Icons aus `items/rpg/` |
-| Altes Buch (Item-Icon) | `items/rpg/item_book_brown.png` |
+| Item: Murmeln, Hüte, Würfel, leere Kartons | umgesetzt: `rooms/christmasKita/items/marbles.png`, `hats.png`, `dice.png`, `boxes.png` |
+| Item: Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | umgesetzt: Icons `rooms/christmasKita/items/photo_*.png`, Bilder `rooms/christmasKita/images/photo_*.png` |
+| Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | umgesetzt: `rooms/christmasKita/images/picture_hut.png` (256 px) |
+| Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | umgesetzt: `rooms/christmasKita/items/memory_*.png` und `star.png`; Murmel-Memory mit Spielzeug `toy_*.png` |
+| Altes Buch (Item-Icon) | umgesetzt: `rooms/christmasKita/items/old_book.png` (noch ohne Verwendung: das Buch ist ein Canvas-Buch im Bücherregal) |
+| Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png`, `bow.png`, `star.png` statt Pixel-Sprites aus Code |
 | Floor-Design „Kita“ (Holzboden, Teppich) und Schnee draußen | `DEFAULT`, Außengelände `ICE` |
 
 **Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.
