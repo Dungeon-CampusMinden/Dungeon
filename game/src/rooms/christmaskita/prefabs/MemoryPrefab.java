@@ -55,8 +55,8 @@ public final class MemoryPrefab extends Prefab {
           "rooms/christmasKita/items/memory_candle.png",
           "rooms/christmasKita/items/memory_hat.png",
           "rooms/christmasKita/items/memory_gift.png",
-          "rooms/christmasKita/items/wichtel.png",
-          "rooms/christmasKita/items/bow.png");
+          "rooms/christmasKita/items/toy_top.png",
+          "rooms/christmasKita/items/toy_teddy.png");
   private static final InstanceState<boolean[]> SOLVED_STATE = new InstanceState<>();
   private static final InstanceState<List<UIComponent>> OPEN = new InstanceState<>();
 

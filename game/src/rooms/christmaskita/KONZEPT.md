@@ -354,8 +354,8 @@ Papier-Paneele mit Schlagschatten, dunkle Tinten-Schrift, das Spiel scheint dahi
 Minigame liegt auf einem eigenen Spielbrett (Nachthimmel mit Schneehügeln, Holztisch, Filz,
 Bücherregal mit aufgeschlagenem Buch, Kita-Boden, Schneegarten). Türchen schwingen auf, Karten
 drehen sich um, aus dem Geschenk steigt der Inhalt mit Funkeln. Grafiken wie Fridolin, Schleife
-und Stern sind kleine Pixel-Sprites aus Code (`KitaArt`). Sie brauchen keine Assets und lassen
-sich später durch generierte Grafiken ersetzen.
+und Stern sind kleine Pixelart-Bilder aus `rooms/christmasKita/items/`; `KitaArt` zeichnet Tafeln
+und Dekoration aus Code.
 
 Vorhandene Minigames, die wiederverwendet werden: **Bildpuzzle** (Außengelände),
 **Papierkorb** (Archiv), **Kabel** (Lichterkette), **Text-Keypad** (Einloggmaske).
@@ -391,7 +391,8 @@ einzeln ein- und ausblenden.
 
 ## Assets, die noch generiert werden müssen
 
-Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Generierung.
+Die Platzhalter sind vorhandene Texturen. Zeilen mit „umgesetzt“ sind durch generierte Assets
+ersetzt.
 
 **Charaktere und Porträts**
 
@@ -426,12 +427,12 @@ Alle Platzhalter sind vorhandene Texturen. Diese Liste gilt für die spätere Ge
 
 | Asset | Platzhalter |
 | --- | --- |
-| Item: Murmeln, Hüte, Würfel, leere Kartons | umgesetzt: `rooms/christmasKita/items/marbles.png`, `hats.png`, `dice.png`, `boxes.png` |
+| Item: Murmeln, Hüte, Würfel, leere Kartons | umgesetzt: `rooms/christmasKita/items/marbles.png`, `rooms/christmasKita/items/hats.png`, `rooms/christmasKita/items/dice.png`, `rooms/christmasKita/items/boxes.png` |
 | Item: Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | umgesetzt: Icons `rooms/christmasKita/items/photo_*.png`, Bilder `rooms/christmasKita/images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | umgesetzt: `rooms/christmasKita/images/picture_hut.png` (256 px) |
-| Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | umgesetzt: `rooms/christmasKita/items/memory_*.png` und `star.png`; Murmel-Memory mit Spielzeug `toy_*.png` |
-| Altes Buch (Item-Icon) | umgesetzt: `rooms/christmasKita/items/old_book.png` (noch ohne Verwendung: das Buch ist ein Canvas-Buch im Bücherregal) |
-| Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png`, `bow.png`, `star.png` statt Pixel-Sprites aus Code |
+| Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | umgesetzt: `rooms/christmasKita/items/memory_*.png`, `rooms/christmasKita/items/star.png`; Murmel-Memory mit Spielzeug-Motiven `rooms/christmasKita/items/toy_*.png` |
+| Altes Buch (Item-Icon) | Icon erzeugt: `rooms/christmasKita/items/old_book.png` (noch nicht eingebunden: das Buch ist ein Canvas-Buch im Bücherregal) |
+| Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png`, `rooms/christmasKita/items/bow.png`, `rooms/christmasKita/items/star.png` statt Pixel-Sprites aus Code |
 | Floor-Design „Kita“ (Holzboden, Teppich) und Schnee draußen | `DEFAULT`, Außengelände `ICE` |
 
 **Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.

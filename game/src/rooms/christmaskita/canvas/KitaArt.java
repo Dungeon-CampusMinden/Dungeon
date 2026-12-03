@@ -49,22 +49,23 @@ final class KitaArt {
   private static TextureRegion circle;
 
   /**
-   * A picture drawn like a pixel sprite, fitted into a box measured in sprite pixels.
+   * A small picture with its size in sprite pixels, in the aspect ratio of the picture.
    *
-   * @param path asset path of the picture
-   * @param width width of the box in sprite pixels
-   * @param height height of the box in sprite pixels
+   * @param path asset path
+   * @param width width in sprite pixels
+   * @param height height in sprite pixels
    */
-  record Sprite(String path, int width, int height) {}
+  record Sprite(String path, float width, float height) {}
 
-  /** Fridolin, a gnome with a pointed hat and a beard. */
-  static final Sprite WICHTEL = new Sprite("rooms/christmasKita/items/wichtel.png", 12, 16);
+  /** Fridolin, a gnome with a pointed hat and a beard; the picture is 16x28 pixels. */
+  static final Sprite WICHTEL =
+      new Sprite("rooms/christmasKita/items/wichtel.png", 16f * 16 / 28, 16);
 
-  /** A bow for gifts. */
-  static final Sprite BOW = new Sprite("rooms/christmasKita/items/bow.png", 11, 9);
+  /** A bow for gifts; the picture is 26x22 pixels. */
+  static final Sprite BOW = new Sprite("rooms/christmasKita/items/bow.png", 11, 11f * 22 / 26);
 
-  /** A five-pointed star. */
-  static final Sprite STAR = new Sprite("rooms/christmasKita/items/star.png", 9, 8);
+  /** A five-pointed star; the picture is square. */
+  static final Sprite STAR = new Sprite("rooms/christmasKita/items/star.png", 8, 8);
 
   private KitaArt() {}
 
