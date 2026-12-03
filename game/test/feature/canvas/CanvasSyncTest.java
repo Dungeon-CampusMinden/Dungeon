@@ -367,6 +367,25 @@ public class CanvasSyncTest {
         IntStream.rangeClosed(0, CanvasSync.MAX_NODES)
             .mapToObj(i -> new CanvasNode("node" + i).toState())
             .toList();
+    // One node of valid props that together weigh more than a canvas may.
+    NodeState node = new CanvasNode("node").toState();
+    Map<String, String> heavy = new LinkedHashMap<>();
+    IntStream.range(0, 100).forEach(i -> heavy.put("prop" + i, "x".repeat(8000)));
+    NodeState tooBig =
+        new NodeState(
+            node.typeId(),
+            node.id(),
+            node.origin(),
+            node.x(),
+            node.y(),
+            node.z(),
+            node.width(),
+            node.height(),
+            node.movable(),
+            node.deletable(),
+            node.sticky(),
+            false,
+            heavy);
 
     assertTrue(CanvasSync.accepts(props, "1/dialog", move));
     assertFalse(
@@ -376,6 +395,11 @@ public class CanvasSyncTest {
         CanvasSync.accepts(
             props, "1/dialog", new CanvasEdit(1, List.of(NodeState.deletion("node")), List.of())));
     assertFalse(CanvasSync.accepts(props, "1/dialog", new CanvasEdit(1, tooMany, List.of())));
+    assertFalse(
+        CanvasSync.accepts(props, "1/dialog", new CanvasEdit(1, List.of(tooBig), List.of())));
+    assertFalse(
+        CanvasSync.accepts(
+            props, "1/dialog", new CanvasEdit(1, List.of(), List.of("n".repeat(129)))));
   }
 
   // Both canvases take the nodes they start with as what the server has.
