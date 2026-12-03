@@ -366,8 +366,8 @@
         },
         "name": "Büroschlüssel",
         "description": "Ein Schlüssel mit einem Anhänger: \"Büro P. Tannberg\". Er riecht nach Lebkuchen.",
-        "icon": "items/rpg/key1.png",
-        "image": "items/rpg/key1.png"
+        "icon": "rooms/christmasKita/items/office_key.png",
+        "image": "rooms/christmasKita/items/office_key.png"
       }
     },
     {
