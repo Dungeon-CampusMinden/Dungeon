@@ -75,7 +75,11 @@ public final class KitaPuzzleNodes {
       return 8f;
     }
 
-    /** Space on the left kept free for a picture. */
+    /**
+     * Space on the left kept free for a picture.
+     *
+     * @return inset in pixels
+     */
     float leftInset() {
       return 0f;
     }

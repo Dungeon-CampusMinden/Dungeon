@@ -118,7 +118,13 @@ public final class RhymeBookPrefab extends Prefab {
     feedback.point(value(instance, POSITION), instance.name());
   }
 
-  /** A line of a rhyme as authored in the level. */
+  /**
+   * A line of a rhyme as authored in the level.
+   *
+   * @param rhyme number of the rhyme
+   * @param line number of the line within the rhyme
+   * @param text text of the line
+   */
   private record Line(int rhyme, int line, String text) {}
 
   private static List<Line> lines(PrefabCreationContext context) {

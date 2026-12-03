@@ -185,10 +185,26 @@ public final class RepairPrefab extends Prefab {
     }
   }
 
-  /** A slot of a layout: where it is, which kind it takes, what it says while empty. */
+  /**
+   * A slot of a layout.
+   *
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param kind kind of piece the slot takes
+   * @param hint text shown while the slot is empty
+   * @param tint color of the slot
+   */
   private record Slot(float x, float y, String kind, String hint, Color tint) {}
 
-  /** A loose piece of a layout. */
+  /**
+   * A loose piece of a layout.
+   *
+   * @param kind kind of slot the piece fits
+   * @param label text on the piece
+   * @param icon icon of the piece
+   * @param color color of the piece
+   * @param wrong text shown when the piece is put in a wrong slot
+   */
   private record Piece(String kind, String label, String icon, Color color, String wrong) {}
 
   static List<CanvasNode> nodes(String mode) {
@@ -462,7 +478,15 @@ public final class RepairPrefab extends Prefab {
     return nodes;
   }
 
-  /** Sliding puzzle on a board: tiles that read {@code word} once in order. */
+  /**
+   * Sliding puzzle on a board: tiles that read {@code word} once in order.
+   *
+   * @param help help text of the board
+   * @param word the word the tiles spell when solved
+   * @param start the shuffled start order of the tiles
+   * @param style look of the board
+   * @return the nodes of the puzzle
+   */
   private static List<CanvasNode> slide(
       String help, String word, String start, KitaCanvasNodes.Style style) {
     return List.of(
@@ -474,7 +498,12 @@ public final class RepairPrefab extends Prefab {
   /**
    * Search on a board: six hiding places, one of them hides what is looked for.
    *
+   * @param help help text of the board
+   * @param style look of the board
+   * @param found text shown when the right place is found
+   * @param hidden index of the place that hides what is looked for
    * @param places title, icon and text of every place
+   * @return the nodes of the puzzle
    */
   private static List<CanvasNode> search(
       String help, KitaCanvasNodes.Style style, String found, int hidden, String[][] places) {

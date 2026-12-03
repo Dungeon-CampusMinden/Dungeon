@@ -155,7 +155,11 @@ public final class KitaPrefabs {
     return "items/rpg/item_sack.png";
   }
 
-  /** Closes dialogs a despawned instance still shows. */
+  /**
+   * Closes dialogs a despawned instance still shows.
+   *
+   * @param open the dialogs to close; emptied afterwards
+   */
   static void closeAll(List<UIComponent> open) {
     for (UIComponent ui : List.copyOf(open)) UIUtils.closeDialog(ui, true);
     open.clear();
