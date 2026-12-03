@@ -1,4 +1,4 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Minigame-Sprite und Memory-Motiv Wichtel Fridolin), mit PixelLab (pixellab.ai) generiert und nachbearbeitet (auf den Inhalt zugeschnitten)
+- Quelle: Eigenes Christmas-Kita-Asset (Minigame-Sprite Wichtel Fridolin), mit PixelLab (pixellab.ai) generiert und nachbearbeitet (auf den Inhalt zugeschnitten)
 - Author: amatutat
 - License: CC0 1.0
 - Hinweis: KI-generiertes Asset.
