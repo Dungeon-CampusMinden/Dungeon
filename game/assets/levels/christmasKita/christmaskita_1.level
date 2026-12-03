@@ -322,12 +322,12 @@
           "x": 21.0,
           "y": 6.0
         },
-        "character": "Knight",
+        "character": "Kita-Leiterin",
         "speed": 4,
         "dialog-count": 3,
-        "dialog-1": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier stehen 42 Kinder und ihre Eltern vor dieser Tür. Die Kinder haben wochenlang auf heute hingefiebert ...",
-        "dialog-2": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Irgendjemand will nicht, dass diese Feier stattfindet. Ich verstehe nur nicht, wer. Und warum. Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg![p]Bitte sehen Sie sich um. Sie kennen sich mit Spielbereichen besser aus als jeder andere hier.",
-        "dialog-3": "[speaker img=rooms/ki/quinlan_portrait.png name=\"Frau Tannberg\"]Ich halte die Kinder im Turnraum hin, so lange es geht. Sie haben bis vier Uhr. Ich schreibe Ihnen, wenn es eng wird!",
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier stehen 42 Kinder und ihre Eltern vor dieser Tür. Die Kinder haben wochenlang auf heute hingefiebert ...",
+        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Irgendjemand will nicht, dass diese Feier stattfindet. Ich verstehe nur nicht, wer. Und warum. Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg![p]Bitte sehen Sie sich um. Sie kennen sich mit Spielbereichen besser aus als jeder andere hier.",
+        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich halte die Kinder im Turnraum hin, so lange es geht. Sie haben bis vier Uhr. Ich schreibe Ihnen, wenn es eng wird!",
         "waypoint-count": 4,
         "waypoint-1": {
           "x": 22.5,
@@ -991,7 +991,7 @@
           "x": 28.0,
           "y": 14.0
         },
-        "character": "Villager",
+        "character": "Child Ben",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -1006,7 +1006,7 @@
           "x": 30.0,
           "y": 14.0
         },
-        "character": "Rogue",
+        "character": "Child Lotta",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -1021,7 +1021,7 @@
           "x": 32.0,
           "y": 12.0
         },
-        "character": "Villager",
+        "character": "Child Theo",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -1200,8 +1200,8 @@
       "properties": {
         "stages": 1,
         "mode-1": "Höhle",
-        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch! Ihr Großen wisst gar nicht mehr, wie freies Spiel aussieht. Bau doch selbst mal was - ganz ohne Vorlage!",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na? Hat dein Bau ein Ziel gebraucht? Eine Vorlage? Dann sieh dir die Fotos noch einmal an."
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch! Ihr Großen wisst gar nicht mehr, wie freies Spiel aussieht. Bau doch selbst mal was - ganz ohne Vorlage!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na? Hat dein Bau ein Ziel gebraucht? Eine Vorlage? Dann sieh dir die Fotos noch einmal an."
       },
       "inputs": {
         "start": [
@@ -1568,7 +1568,7 @@
           "x": 4.0,
           "y": 5.0
         },
-        "character": "Villager",
+        "character": "Child Elin",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -1583,7 +1583,7 @@
           "x": 5.0,
           "y": 6.0
         },
-        "character": "Rogue",
+        "character": "Child Noah",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -1598,7 +1598,7 @@
           "x": 6.0,
           "y": 4.0
         },
-        "character": "Villager",
+        "character": "Child Pia",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -1613,7 +1613,7 @@
           "x": 9.0,
           "y": 4.0
         },
-        "character": "Rogue",
+        "character": "Child Mira",
         "mode": "Advanced",
         "view-direction": "Left",
         "face-interactor": true
@@ -2358,7 +2358,7 @@
           "x": 45.0,
           "y": 5.0
         },
-        "character": "Villager",
+        "character": "Child Ole",
         "mode": "Advanced",
         "view-direction": "Right",
         "face-interactor": true
@@ -2373,7 +2373,7 @@
           "x": 49.0,
           "y": 5.0
         },
-        "character": "Rogue",
+        "character": "Child Finn",
         "mode": "Advanced",
         "view-direction": "Left",
         "face-interactor": true
@@ -2865,7 +2865,7 @@
           "x": 28.0,
           "y": 27.0
         },
-        "character": "Villager",
+        "character": "Child Jonas (Winter)",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -2880,7 +2880,7 @@
           "x": 31.0,
           "y": 25.0
         },
-        "character": "Rogue",
+        "character": "Child Ida (Winter)",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -2895,7 +2895,7 @@
           "x": 33.0,
           "y": 27.0
         },
-        "character": "Villager",
+        "character": "Child Femi (Winter)",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -2910,7 +2910,7 @@
           "x": 25.0,
           "y": 24.0
         },
-        "character": "Rogue",
+        "character": "Child Karla (Winter)",
         "mode": "Advanced",
         "view-direction": "Down",
         "face-interactor": true
@@ -2923,14 +2923,14 @@
       "properties": {
         "stages": 3,
         "mode-1": "Kistenetikett",
-        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hihi! Falsch eingegriffen! Zur Strafe hab ich das Etikett der Bausteinkiste zerschnitten. Viel Spaß beim Schieben!",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]BAUSTEIN. Toll. Ole und Finn streiten trotzdem noch.",
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi! Falsch eingegriffen! Zur Strafe hab ich das Etikett der Bausteinkiste zerschnitten. Viel Spaß beim Schieben!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]BAUSTEIN. Toll. Ole und Finn streiten trotzdem noch.",
         "mode-2": "Fahrzeugskizze",
-        "intro-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Schon wieder daneben! Und schwupps, hab ich die Fahrzeugskizze der beiden zerrissen!",
-        "done-text-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hmpf. Wieder ganz. Dann überleg nochmal, wie man den beiden hilft.",
+        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder daneben! Und schwupps, hab ich die Fahrzeugskizze der beiden zerrissen!",
+        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. Wieder ganz. Dann überleg nochmal, wie man den beiden hilft.",
         "mode-3": "Stein suchen",
-        "intro-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Immer noch falsch! Dann versteck ich den blauen Stein eben ganz. Dann hat ihn keiner!",
-        "done-text-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Gefunden. Pff. Jetzt bleibt ja nicht mehr viel übrig."
+        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Immer noch falsch! Dann versteck ich den blauen Stein eben ganz. Dann hat ihn keiner!",
+        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden. Pff. Jetzt bleibt ja nicht mehr viel übrig."
       },
       "inputs": {
         "start": [
@@ -3019,14 +3019,14 @@
       "properties": {
         "stages": 3,
         "mode-1": "Plakat",
-        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch! Und weil Mira sowieso keiner sieht, hab ich das Plakat der Zauberschule zerschnitten. Viel Spaß beim Puzzeln!",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hmpf. ZAUBEREI. Na und? Mira steht trotzdem noch am Rand.",
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch! Und weil Mira sowieso keiner sieht, hab ich das Plakat der Zauberschule zerschnitten. Viel Spaß beim Puzzeln!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. ZAUBEREI. Na und? Mira steht trotzdem noch am Rand.",
         "mode-2": "Einladung",
-        "intro-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Schon wieder daneben! Siehste, Mira will ja doch keiner. Dann schreib ihr halt selbst eine Einladung, wenn du so schlau bist.",
-        "done-text-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Eine Einladung? Pah. Na los, versuch es nochmal.",
+        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder daneben! Siehste, Mira will ja doch keiner. Dann schreib ihr halt selbst eine Einladung, wenn du so schlau bist.",
+        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Eine Einladung? Pah. Na los, versuch es nochmal.",
         "mode-3": "Umhang suchen",
-        "intro-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hihi, und noch mal falsch! Jetzt hab ich Miras Umhang versteckt. Ohne Umhang keine Zauberschülerin!",
-        "done-text-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Gefunden. Langweilig. Jetzt weißt du ja, was übrig bleibt."
+        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, und noch mal falsch! Jetzt hab ich Miras Umhang versteckt. Ohne Umhang keine Zauberschülerin!",
+        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden. Langweilig. Jetzt weißt du ja, was übrig bleibt."
       },
       "inputs": {
         "start": [
@@ -3123,14 +3123,14 @@
       "properties": {
         "stages": 3,
         "mode-1": "Zapfenturm",
-        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Rumms! Ich hab den Zapfenturm gleich ganz umgestoßen. Das kommt davon! Am ruhigen Tisch kannst du ihn ja neu bauen. Teil für Teil, hihi.",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Steht wieder. Langweilig. Und jetzt?",
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Rumms! Ich hab den Zapfenturm gleich ganz umgestoßen. Das kommt davon! Am ruhigen Tisch kannst du ihn ja neu bauen. Teil für Teil, hihi.",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Steht wieder. Langweilig. Und jetzt?",
         "mode-2": "Spielbrett",
-        "intro-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch, falsch, falsch! Jetzt hab ich auch noch das Spielbrett umgekippt. Alle Figuren liegen durcheinander!",
-        "done-text-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na gut, die Figuren stehen wieder. Laut ist es trotzdem noch.",
+        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch, falsch, falsch! Jetzt hab ich auch noch das Spielbrett umgekippt. Alle Figuren liegen durcheinander!",
+        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na gut, die Figuren stehen wieder. Laut ist es trotzdem noch.",
         "mode-3": "Würfel suchen",
-        "intro-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Und nochmal falsch! Den Würfel hab ich weggekickt. Ohne Würfel kein Remmidemmi!",
-        "done-text-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Da war er. Schade. Dann überleg halt nochmal."
+        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Und nochmal falsch! Den Würfel hab ich weggekickt. Ohne Würfel kein Remmidemmi!",
+        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Da war er. Schade. Dann überleg halt nochmal."
       },
       "inputs": {
         "start": [
@@ -3223,14 +3223,14 @@
       "properties": {
         "stages": 3,
         "mode-1": "Laufbahn-Schild",
-        "intro-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch! Und das Schild an der Laufbahn hab ich auch gleich verdreht. Jetzt findet keiner mehr hin!",
-        "done-text-1": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]LAUFBAHN. Steht wieder. Karla steht aber immer noch am Rand.",
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch! Und das Schild an der Laufbahn hab ich auch gleich verdreht. Jetzt findet keiner mehr hin!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]LAUFBAHN. Steht wieder. Karla steht aber immer noch am Rand.",
         "mode-2": "Rundkurs",
-        "intro-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Schon wieder falsch! Ich hab die Laufbahn im Schnee verwischt. Jetzt kann erst recht keiner mehr mitspielen!",
-        "done-text-2": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na gut, die Bahn ist wieder da. Versuch es halt nochmal.",
+        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder falsch! Ich hab die Laufbahn im Schnee verwischt. Jetzt kann erst recht keiner mehr mitspielen!",
+        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na gut, die Bahn ist wieder da. Versuch es halt nochmal.",
         "mode-3": "Mütze suchen",
-        "intro-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Hihi, und nochmal daneben! Jetzt hab ich Karlas Mütze im Schnee versteckt.",
-        "done-text-3": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Gefunden. Langweilig. Jetzt weißt du ja, was übrig bleibt."
+        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, und nochmal daneben! Jetzt hab ich Karlas Mütze im Schnee versteckt.",
+        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden. Langweilig. Jetzt weißt du ja, was übrig bleibt."
       },
       "inputs": {
         "start": [
@@ -3355,7 +3355,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Irgendwo hinter den Wänden scheppert es, als würde jemand vor Wut gegen eine Kiste treten.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Murmeln, Hüte, Würfel, Kartons ... alles wieder da, wo es hingehört. Hmpf. Glück gehabt.",
+        "text": "Irgendwo hinter den Wänden scheppert es, als würde jemand vor Wut gegen eine Kiste treten.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Murmeln, Hüte, Würfel, Kartons ... alles wieder da, wo es hingehört. Hmpf. Glück gehabt.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3403,7 +3403,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Überall in der Kita wird wieder gelacht, gebaut und getobt.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Pff. Die Kinder spielen wieder, als wäre nichts gewesen. Na und? Die Feier gehört trotzdem noch mir!",
+        "text": "Überall in der Kita wird wieder gelacht, gebaut und getobt.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pff. Die Kinder spielen wieder, als wäre nichts gewesen. Na und? Die Feier gehört trotzdem noch mir!",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3468,7 +3468,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Das Geschenkpapier auf dem Sofa raschelt, und eine kleine, beleidigte Stimme ruft:[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
+        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Das Geschenkpapier auf dem Sofa raschelt, und eine kleine, beleidigte Stimme ruft:[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
         "translate": false,
         "audience": "Everyone"
       },
@@ -3886,7 +3886,7 @@
       "type": "dialog",
       "group": "finale",
       "properties": {
-        "text": "Du ziehst das Geschenkpapier vom Sofa. Darunter sitzt ein Wichtel, nicht größer als eine Kaffeetasse, und verschränkt die Arme.[p][speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Heute wolltet ihr den Eltern zeigen, was die Kinder alles \"gelernt\" haben. Keiner hat gefragt, was die Kinder SPIELEN wollen.[p]Du hast meine Räume aufgeschlossen. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt eure Feier zurück.",
+        "text": "Du ziehst das Geschenkpapier vom Sofa. Darunter sitzt ein Wichtel, nicht größer als eine Kaffeetasse, und verschränkt die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Heute wolltet ihr den Eltern zeigen, was die Kinder alles \"gelernt\" haben. Keiner hat gefragt, was die Kinder SPIELEN wollen.[p]Du hast meine Räume aufgeschlossen. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt eure Feier zurück.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -4249,12 +4249,12 @@
       "group": "logik",
       "properties": {
         "mode": "Abwechselnd",
-        "chaos-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Falsch geraten! Hihi! Wer falsch rät, dem spiel ich einen Streich. Zur Strafe hab ich die Spielkisten ausgekippt.[p]Räum erst mal auf, dann darfst du es noch einmal versuchen!",
-        "catch-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Daneben! Die richtige Antwort hab ich mir geschnappt.[p]Fang mich doch, wenn du kannst!",
+        "chaos-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch geraten! Hihi! Wer falsch rät, dem spiel ich einen Streich. Zur Strafe hab ich die Spielkisten ausgekippt.[p]Räum erst mal auf, dann darfst du es noch einmal versuchen!",
+        "catch-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Daneben! Die richtige Antwort hab ich mir geschnappt.[p]Fang mich doch, wenn du kannst!",
         "toys": 6,
         "catches": 3,
         "growth": 1,
-        "done-text": "[speaker img=rooms/automaton/kleene_portrait.png name=\"Fridolin\"]Pah. Na gut, versuch es halt nochmal. Aber diesmal richtig!"
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pah. Na gut, versuch es halt nochmal. Aber diesmal richtig!"
       },
       "inputs": {
         "start": [
