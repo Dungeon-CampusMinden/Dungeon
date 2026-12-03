@@ -74,7 +74,10 @@ public final class LeavingNpcPrefab extends Prefab {
   /** Look of the character. */
   public static final PrefabProperty<String> CHARACTER =
       PrefabProperty.selection(
-          "character", "Figur", "Wizard", List.of("Wizard", "Knight", "Villager", "Rogue"));
+          "character",
+          "Figur",
+          "Wizard",
+          List.of("Wizard", "Knight", "Villager", "Rogue", "Kita-Leiterin"));
 
   /** Walking speed in tiles per second. */
   public static final PrefabProperty<Integer> SPEED =
@@ -273,6 +276,7 @@ public final class LeavingNpcPrefab extends Prefab {
       case "Knight" -> "character/knight";
       case "Villager" -> "character/char03";
       case "Rogue" -> "character/rogue";
+      case "Kita-Leiterin" -> "character/kita_tannberg";
       default -> "character/wizard";
     };
   }
