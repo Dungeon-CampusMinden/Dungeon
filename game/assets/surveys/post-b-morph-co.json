@@ -349,15 +349,15 @@
               }
             },
             {
-              "id": "c",
-              "text": {
-                "de": "Sie können lexikalisch oder grammatisch sein."
-              }
-            },
-            {
               "id": "d",
               "text": {
                 "de": "Sie sind immer Affixe."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sie können lexikalisch oder grammatisch sein."
               }
             }
           ]
@@ -367,15 +367,9 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Aus wie vielen Morphemen besteht das Wort „Unklarheiten“?"
+            "de": "Aus wie vielen Morphemen besteht das Wort \"Unklarheiten\"?"
           },
           "options": [
-            {
-              "id": "a",
-              "text": {
-                "de": "4"
-              }
-            },
             {
               "id": "b",
               "text": {
@@ -386,6 +380,12 @@
               "id": "c",
               "text": {
                 "de": "3"
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "4"
               }
             },
             {
@@ -401,9 +401,15 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Welches Wort in „Wir gehen zum Markt“ ist ein Portmanteaumorphem?"
+            "de": "Welches Wort in \"Wir gehen zum Markt\" ist ein Portmanteaumorphem?"
           },
           "options": [
+            {
+              "id": "d",
+              "text": {
+                "de": "zum"
+              }
+            },
             {
               "id": "a",
               "text": {
@@ -420,12 +426,6 @@
               "id": "c",
               "text": {
                 "de": "Markt"
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "de": "zum"
               }
             }
           ]
@@ -452,12 +452,6 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "Durch ihre Position relativ zur Basis."
-              }
-            },
-            {
               "id": "c",
               "text": {
                 "de": "Durch ihre Anzahl an Silben."
@@ -467,6 +461,12 @@
               "id": "d",
               "text": {
                 "de": "Durch ihre Zugehörigkeit zu einer Wortart."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Durch ihre Position relativ zur Basis."
               }
             }
           ]
@@ -486,15 +486,15 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "Zwei Affixe stehen gemeinsam nach einer Basis."
-              }
-            },
-            {
               "id": "c",
               "text": {
                 "de": "Zwei zusammengehörige Affixteile umschließen eine Basis."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Zwei Affixe stehen gemeinsam nach einer Basis."
               }
             },
             {
@@ -510,7 +510,7 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Welche Affixtypen enthält „unlesbar“?"
+            "de": "Welche Affixtypen enthält \"unlesbar\"?"
           },
           "options": [
             {
@@ -560,15 +560,15 @@
               }
             },
             {
-              "id": "c",
-              "text": {
-                "de": "Tische"
-              }
-            },
-            {
               "id": "d",
               "text": {
                 "de": "getanzt"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Tische"
               }
             }
           ]
@@ -589,15 +589,15 @@
           },
           "options": [
             {
-              "id": "a",
-              "text": {
-                "de": "Flexion bildet neue Lexeme, Wortbildung Wortformen."
-              }
-            },
-            {
               "id": "b",
               "text": {
                 "de": "Flexion bildet Wortformen, Wortbildung neue Lexeme."
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Flexion bildet neue Lexeme, Wortbildung Wortformen."
               }
             },
             {
@@ -657,27 +657,27 @@
           },
           "options": [
             {
-              "id": "a",
+              "id": "b",
               "text": {
-                "de": "Kind – Kinder"
+                "de": "Kind / kindlich"
               }
             },
             {
-              "id": "b",
+              "id": "a",
               "text": {
-                "de": "Kind – kindlich"
+                "de": "Kind / Kinder"
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Kind – Kindheit"
+                "de": "Kind / Kindheit"
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Kind – Kleinkind"
+                "de": "Kind / Kleinkind"
               }
             }
           ]
@@ -687,7 +687,7 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Wie sind {-ung} und {-en} in „Wohnungen“ funktional einzuordnen?"
+            "de": "Wie sind {-ung} und {-en} in \"Wohnungen\" funktional einzuordnen?"
           },
           "options": [
             {
@@ -738,15 +738,15 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "Präposition"
-              }
-            },
-            {
               "id": "c",
               "text": {
                 "de": "Verb"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Präposition"
               }
             },
             {
@@ -766,6 +766,12 @@
           },
           "options": [
             {
+              "id": "c",
+              "text": {
+                "de": "Durch Affixe und Veränderungen des Wortstamms."
+              }
+            },
+            {
               "id": "a",
               "text": {
                 "de": "Nur durch Veränderungen der Wortstellung."
@@ -775,12 +781,6 @@
               "id": "b",
               "text": {
                 "de": "Nur durch Verbindung zweier Wortstämme."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "de": "Durch Affixe und Veränderungen des Wortstamms."
               }
             },
             {
@@ -796,15 +796,9 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Welches Wort in dem folgenden Satz gehört einer unflektierbaren Wortart an?\n„Die Katze schläft dort.“"
+            "de": "Welches Wort in dem folgenden Satz gehört einer unflektierbaren Wortart an?\n\"Die Katze schläft dort.\""
           },
           "options": [
-            {
-              "id": "a",
-              "text": {
-                "de": "dort"
-              }
-            },
             {
               "id": "b",
               "text": {
@@ -822,6 +816,12 @@
               "text": {
                 "de": "schläft"
               }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "dort"
+              }
             }
           ]
         },
@@ -830,13 +830,19 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Wie wird der Plural von „Apfel“ („Äpfel“) morphologisch realisiert?"
+            "de": "Wie wird der Plural von \"Apfel\" (\"Äpfel\") morphologisch realisiert?"
           },
           "options": [
             {
               "id": "a",
               "text": {
                 "de": "Durch Anfügen eines Suffixes."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Durch Veränderung des Wortstamms (Umlaut)."
               }
             },
             {
@@ -849,12 +855,6 @@
               "id": "c",
               "text": {
                 "de": "Durch Veränderung des Wortstamms (Ablaut)."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "de": "Durch Veränderung des Wortstamms (Umlaut)."
               }
             }
           ]
@@ -1034,7 +1034,7 @@
           "min": 1,
           "max": 5,
           "text": {
-            "de": "Ich fühlte mich während des gesamten Spiels im „Flow“ (weder unter- noch überfordert)."
+            "de": "Ich fühlte mich während des gesamten Spiels im \"Flow\" (weder unter- noch überfordert)."
           },
           "minLabel": {
             "de": "Stimme überhaupt nicht zu"

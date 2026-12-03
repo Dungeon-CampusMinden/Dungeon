@@ -303,6 +303,12 @@
           },
           "options": [
             {
+              "id": "d",
+              "text": {
+                "de": "Die feste Verbindung von Form und Bedeutung."
+              }
+            },
+            {
               "id": "a",
               "text": {
                 "de": "Selbstständige Verwendbarkeit als Wort."
@@ -319,12 +325,6 @@
               "text": {
                 "de": "Die Fähigkeit, eine eigene Silbe zu bilden."
               }
-            },
-            {
-              "id": "d",
-              "text": {
-                "de": "Die feste Verbindung von Form und Bedeutung."
-              }
             }
           ]
         },
@@ -336,12 +336,6 @@
             "de": "Welche Aussage über gebundene Morpheme trifft zu?"
           },
           "options": [
-            {
-              "id": "a",
-              "text": {
-                "de": "Sie können lexikalisch oder grammatisch sein."
-              }
-            },
             {
               "id": "b",
               "text": {
@@ -359,6 +353,12 @@
               "text": {
                 "de": "Sie sind immer Flexionsaffixe."
               }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie können lexikalisch oder grammatisch sein."
+              }
             }
           ]
         },
@@ -367,7 +367,7 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Aus wie vielen Morphemen besteht das Wort „Unreinheiten“?"
+            "de": "Aus wie vielen Morphemen besteht das Wort \"Unreinheiten\"?"
           },
           "options": [
             {
@@ -401,7 +401,7 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Welches Wort in „Sie fährt zur Schule“ ist ein Portmanteaumorphem?"
+            "de": "Welches Wort in \"Sie fährt zur Schule\" ist ein Portmanteaumorphem?"
           },
           "options": [
             {
@@ -458,15 +458,15 @@
               }
             },
             {
-              "id": "c",
-              "text": {
-                "de": "Nach der Wortart des gesamten Wortes."
-              }
-            },
-            {
               "id": "d",
               "text": {
                 "de": "Nach ihrer Position vor oder nach der Basis."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Nach der Wortart des gesamten Wortes."
               }
             }
           ]
@@ -510,7 +510,7 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Welche Affixtypen enthält „unlösbar“?"
+            "de": "Welche Affixtypen enthält \"unlösbar\"?"
           },
           "options": [
             {
@@ -520,15 +520,15 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "Nur Suffix"
-              }
-            },
-            {
               "id": "c",
               "text": {
                 "de": "Präfix und Suffix"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Nur Suffix"
               }
             },
             {
@@ -554,12 +554,6 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "gefragt"
-              }
-            },
-            {
               "id": "c",
               "text": {
                 "de": "unwahr"
@@ -569,6 +563,12 @@
               "id": "d",
               "text": {
                 "de": "Hunde"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "gefragt"
               }
             }
           ]
@@ -595,6 +595,12 @@
               }
             },
             {
+              "id": "d",
+              "text": {
+                "de": "Flexion liefert Formen eines Lexems, Wortbildung neue Lexeme."
+              }
+            },
+            {
               "id": "b",
               "text": {
                 "de": "Beide liefern ausschließlich neue Lexeme."
@@ -604,12 +610,6 @@
               "id": "c",
               "text": {
                 "de": "Wortbildung liefert Wortformen, Flexion neue Lexeme."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "de": "Flexion liefert Formen eines Lexems, Wortbildung neue Lexeme."
               }
             }
           ]
@@ -623,12 +623,6 @@
           },
           "options": [
             {
-              "id": "a",
-              "text": {
-                "de": "Flexion und Derivation"
-              }
-            },
-            {
               "id": "b",
               "text": {
                 "de": "Nur Derivation"
@@ -638,6 +632,12 @@
               "id": "c",
               "text": {
                 "de": "Nur Flexion"
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Flexion und Derivation"
               }
             },
             {
@@ -659,25 +659,25 @@
             {
               "id": "a",
               "text": {
-                "de": "Freund – freundlich"
+                "de": "Freund / freundlich"
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Freund – Freundschaft"
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "de": "Freund – Freunde"
+                "de": "Freund / Freundschaft"
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Freund – Schulfreund"
+                "de": "Freund / Schulfreund"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Freund / Freunde"
               }
             }
           ]
@@ -687,19 +687,19 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Wie sind {-ung} und {-en} in „Rettungen“ funktional einzuordnen?"
+            "de": "Wie sind {-ung} und {-en} in \"Rettungen\" funktional einzuordnen?"
           },
           "options": [
-            {
-              "id": "a",
-              "text": {
-                "de": "-ung: Flexion; -en: Wortbildung"
-              }
-            },
             {
               "id": "b",
               "text": {
                 "de": "-ung: Wortbildung; -en: Flexion"
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "-ung: Flexion; -en: Wortbildung"
               }
             },
             {
@@ -766,15 +766,15 @@
           },
           "options": [
             {
-              "id": "a",
-              "text": {
-                "de": "Affigierung und Stammveränderung."
-              }
-            },
-            {
               "id": "b",
               "text": {
                 "de": "Komposition und Wortkürzung."
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Affigierung und Stammveränderung."
               }
             },
             {
@@ -796,9 +796,15 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Welches Wort in dem folgenden Satz gehört einer unflektierbaren Wortart an?\n„Der Hund wartet draußen.“"
+            "de": "Welches Wort in dem folgenden Satz gehört einer unflektierbaren Wortart an?\n\"Der Hund wartet draußen.\""
           },
           "options": [
+            {
+              "id": "c",
+              "text": {
+                "de": "draußen"
+              }
+            },
             {
               "id": "a",
               "text": {
@@ -809,12 +815,6 @@
               "id": "b",
               "text": {
                 "de": "Hund"
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "de": "draußen"
               }
             },
             {
@@ -830,7 +830,7 @@
           "type": "singleChoice",
           "required": true,
           "text": {
-            "de": "Wie wird der Plural von „Mutter“ („Mütter“) morphologisch realisiert?"
+            "de": "Wie wird der Plural von \"Mutter\" (\"Mütter\") morphologisch realisiert?"
           },
           "options": [
             {
@@ -840,15 +840,15 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "Durch Veränderung des Wortstamms (Umlaut)."
-              }
-            },
-            {
               "id": "c",
               "text": {
                 "de": "Durch Anfügen eines Präfixes."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Durch Veränderung des Wortstamms (Umlaut)."
               }
             },
             {
@@ -1034,7 +1034,7 @@
           "min": 1,
           "max": 5,
           "text": {
-            "de": "Ich fühlte mich während des gesamten Spiels im „Flow“ (weder unter- noch überfordert)."
+            "de": "Ich fühlte mich während des gesamten Spiels im \"Flow\" (weder unter- noch überfordert)."
           },
           "minLabel": {
             "de": "Stimme überhaupt nicht zu"

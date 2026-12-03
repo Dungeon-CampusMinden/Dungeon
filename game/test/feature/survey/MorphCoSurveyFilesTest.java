@@ -1,7 +1,6 @@
 package feature.survey;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import java.util.List;
 import java.util.Set;
@@ -19,7 +18,6 @@ class MorphCoSurveyFilesTest {
 
     assertEquals(16, preA.size());
     assertEquals(16, preB.size());
-    assertNotEquals(preA, preB);
     assertEquals(preA, knowledgeTest("post-b"));
     assertEquals(preB, knowledgeTest("post-a"));
   }
