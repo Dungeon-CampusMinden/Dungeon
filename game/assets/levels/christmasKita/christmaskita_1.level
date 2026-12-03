@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "design": "DEFAULT",
+  "design": "KITA",
   "layout": [
     "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
     "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
@@ -44,14 +44,14 @@
   "namedPoints": {},
   "decorations": [
     {
-      "type": "TreeMedium",
+      "type": "KitaChristmasTree",
       "position": {
         "x": 24.5,
         "y": 16.5
       }
     },
     {
-      "type": "TableLong",
+      "type": "KitaTable",
       "position": {
         "x": 28.5,
         "y": 12.5
@@ -72,7 +72,7 @@
       }
     },
     {
-      "type": "TableShort",
+      "type": "KitaTable",
       "position": {
         "x": 31.2,
         "y": 13.2
@@ -86,21 +86,21 @@
       }
     },
     {
-      "type": "BookShelf",
+      "type": "KitaBookshelf",
       "position": {
         "x": 54.0,
         "y": 20.0
       }
     },
     {
-      "type": "CoffeeMaker",
+      "type": "KitaKitchenette",
       "position": {
         "x": 46.0,
         "y": 20.0
       }
     },
     {
-      "type": "TableShort",
+      "type": "KitaTable",
       "position": {
         "x": 46.0,
         "y": 15.0
@@ -156,7 +156,7 @@
       }
     },
     {
-      "type": "TableShort",
+      "type": "KitaTable",
       "position": {
         "x": 4.0,
         "y": 15.0
@@ -177,42 +177,42 @@
       }
     },
     {
-      "type": "TreeBig",
+      "type": "KitaSnowyTreeBig",
       "position": {
         "x": 3.0,
         "y": 26.0
       }
     },
     {
-      "type": "TreeBig",
+      "type": "KitaSnowyTreeBig",
       "position": {
         "x": 50.0,
         "y": 26.0
       }
     },
     {
-      "type": "TreeMedium",
+      "type": "KitaSnowyTreeMedium",
       "position": {
         "x": 8.0,
         "y": 28.0
       }
     },
     {
-      "type": "TreeSmall",
+      "type": "KitaSnowyBush",
       "position": {
         "x": 42.0,
         "y": 28.0
       }
     },
     {
-      "type": "Bush1",
+      "type": "KitaSnowman",
       "position": {
         "x": 15.0,
         "y": 24.0
       }
     },
     {
-      "type": "Bush2",
+      "type": "KitaSled",
       "position": {
         "x": 38.0,
         "y": 24.0
@@ -292,7 +292,7 @@
             "y": 31.0
           }
         },
-        "designLabel": "ICE"
+        "designLabel": "SNOW"
       }
     },
     {
@@ -419,7 +419,7 @@
           "x": 21.0,
           "y": 20.0
         },
-        "deco": "Stickies",
+        "deco": "KitaElfDoor",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -453,7 +453,7 @@
           "x": 14.0,
           "y": 18.0
         },
-        "deco": "Painting1",
+        "deco": "KitaPhotoWall",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -626,7 +626,7 @@
           "x": 17.0,
           "y": 20.0
         },
-        "deco": "Board",
+        "deco": "KitaAdventCalendar",
         "reward-count": 3,
         "reward-1-door": 5,
         "reward-text-1": "Ein Foto! Kinder falten ein Origami-Boot.",
@@ -678,7 +678,7 @@
           "x": 27.0,
           "y": 15.0
         },
-        "deco": "FolderBlue",
+        "deco": "KitaGiftBlue",
         "papers": 18,
         "tag": "Für die Kinder draußen. Zusammen ist man weniger allein!"
       },
@@ -724,7 +724,7 @@
           "x": 39.3,
           "y": 21.1
         },
-        "deco": "FolderGreen",
+        "deco": "KitaGiftGreen",
         "papers": 16,
         "tag": "Wer mich trägt, ist König, Zauberin oder Pirat - ganz wie es gefällt.",
         "required-flag": "gr1-offen",
@@ -917,7 +917,7 @@
           "x": 36.6,
           "y": 1.4
         },
-        "deco": "FolderRed",
+        "deco": "KitaGiftRed",
         "papers": 18,
         "tag": "Groß, leer und eckig - und trotzdem steckt in mir ein ganzes Schloss.",
         "required-flag": "gr2-offen",
@@ -1036,7 +1036,7 @@
           "x": 30.0,
           "y": 19.0
         },
-        "deco": "CouchOrange",
+        "deco": "KitaSofa",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -1106,7 +1106,7 @@
           "x": 14.0,
           "y": 16.0
         },
-        "deco": "Painting2",
+        "deco": "KitaPictureFrame",
         "title": "Bilderrahmen an der Tür",
         "consume": true,
         "done-text": "Im Rahmen hängt das Foto: Kinder bauen mit Ästen und Zapfen, ganz ohne Vorlage."
@@ -1221,7 +1221,7 @@
           "x": 2.0,
           "y": 20.0
         },
-        "deco": "BookShelf",
+        "deco": "KitaBookshelf",
         "books": 6,
         "title-1": "Die kleine Raupe Nimmersatt",
         "text-1": "Am Montag fraß sie sich durch einen Apfel. Aber satt war sie noch immer nicht ...",
@@ -1348,7 +1348,7 @@
           "x": 7.0,
           "y": 15.0
         },
-        "deco": "TableShort",
+        "deco": "KitaBoardGameTable",
         "title": "Brettspieltisch",
         "consume": true,
         "done-text": "Die Würfel liegen beim Brettspiel bereit. Yusuf kann gleich loslegen."
@@ -1424,7 +1424,7 @@
           "x": 2.0,
           "y": 7.0
         },
-        "deco": "ThinWallHorizontal",
+        "deco": "KitaStage",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -1458,7 +1458,7 @@
           "x": 10.0,
           "y": 7.0
         },
-        "deco": "LabLocker",
+        "deco": "KitaClothesRack",
         "title": "Kleiderstange",
         "consume": true,
         "done-text": "Krone, Zylinder und Zauberhut hängen an der Kleiderstange. Bühne frei!"
@@ -1970,7 +1970,7 @@
           "x": 52.0,
           "y": 15.0
         },
-        "deco": "StampingTable",
+        "deco": "KitaPodiums",
         "title": "Podeste in verschiedenen Höhen",
         "consume": true,
         "done-text": "Die Murmeln liegen auf den Podesten und warten aufs Rollen."
@@ -2046,7 +2046,7 @@
           "x": 52.0,
           "y": 12.0
         },
-        "deco": "TableLong",
+        "deco": "KitaTable",
         "mode": "Murmelbahn",
         "required-flag": "spielformen",
         "locked-text": "Eine Werkbank mit Holzrinnen. Ein Schild: \"Murmelbahn - erst wenn alle Spielsachen wieder an ihrem Platz sind.\"",
@@ -2113,7 +2113,7 @@
           "x": 44.0,
           "y": 20.0
         },
-        "deco": "Sink",
+        "deco": "KitaKitchenette",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2147,7 +2147,7 @@
           "x": 54.0,
           "y": 7.0
         },
-        "deco": "Cabinet",
+        "deco": "KitaNatureBoxes",
         "title": "Boxen mit Stöckchen und Tannenzapfen",
         "consume": true,
         "done-text": "Die Kartons stehen bei den Stöckchen und Zapfen. Hier kann gebaut werden."
@@ -2257,7 +2257,7 @@
           "x": 41.0,
           "y": 7.0
         },
-        "deco": "TableLong",
+        "deco": "KitaTable",
         "mode": "Kartonbrücke",
         "required-flag": "spielformen",
         "locked-text": "Ein Fluss aus blauen Tüchern, daneben ein Schlitten. Für eine Brücke fehlt das richtige Baumaterial.",
@@ -2290,7 +2290,7 @@
           "x": 46.0,
           "y": 3.0
         },
-        "deco": "TableLong",
+        "deco": "KitaLegoTable",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2701,7 +2701,7 @@
           "x": 26.0,
           "y": 20.0
         },
-        "deco": "Board",
+        "deco": "KitaPinboard",
         "title": "Pinnwand an der Gartentür",
         "consume": true,
         "done-text": "An der Pinnwand hängt das Foto vom Hüttenbau. Die Gartentür steht offen."
@@ -2797,7 +2797,7 @@
           "x": 20.0,
           "y": 26.0
         },
-        "deco": "LogBig",
+        "deco": "KitaSandbox",
         "scale": {
           "x": 1.0,
           "y": 1.0
