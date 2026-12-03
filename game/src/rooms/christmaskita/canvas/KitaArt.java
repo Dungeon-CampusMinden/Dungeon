@@ -13,15 +13,14 @@ import engine.utils.components.draw.TextureMap;
 import engine.utils.components.path.SimpleIPath;
 import feature.canvas.CanvasGraphics;
 import feature.interaction.InteractionDialogColors;
-import java.util.Map;
 import java.util.Random;
 
 /**
  * Drawing helpers of the Christmas Kita minigames, in the look of the light interaction dialogs
- * (paper panels, drop shadows, dark ink) with a Christmas palette and small pixel sprites.
+ * (paper panels, drop shadows, dark ink) with a Christmas palette and small pixel-art sprites.
  *
- * <p>Everything is drawn from code, so the minigames need no extra assets. Only call the drawing
- * methods while rendering on a client.
+ * <p>Panels and decorations are drawn from code, the small sprites are pictures of the room. Only
+ * call the drawing methods while rendering on a client.
  */
 final class KitaArt {
 
@@ -45,68 +44,28 @@ final class KitaArt {
   static final Color WOOD_DARK = Color.valueOf("5f3d22ff");
   static final Color FELT = Color.valueOf("2d6a4fff");
   static final Color FELT_DARK = Color.valueOf("1f4d39ff");
-  static final Color SKIN = Color.valueOf("f1c9a5ff");
 
   private static final Color SHADOW = new Color(0f, 0f, 0f, 0.28f);
   private static TextureRegion circle;
 
-  // Pixel sprites: every character is one pixel, '.' is transparent.
-  private static final Map<Character, Color> PALETTE =
-      Map.of(
-          'r', RED,
-          'R', RED_DARK,
-          'g', GREEN,
-          'y', GOLD,
-          'Y', GOLD_DARK,
-          's', SKIN,
-          'w', SNOW,
-          'k', INK,
-          'b', WOOD_DARK);
+  /**
+   * A small picture with its size in sprite pixels, in the aspect ratio of the picture.
+   *
+   * @param path asset path
+   * @param width width in sprite pixels
+   * @param height height in sprite pixels
+   */
+  record Sprite(String path, float width, float height) {}
 
-  /** Fridolin, a gnome with a pointed hat and a beard. */
-  static final String[] WICHTEL = {
-    "......rr....",
-    ".....rrr....",
-    "....rrrrr...",
-    "....rrrrr...",
-    "...rrrrrrr..",
-    "..yyyyyyyyy.",
-    "...sssssss..",
-    "...sksssks..",
-    "...sssrsss..",
-    "..wwsssssww.",
-    "..wwwwwwwww.",
-    "...wwwwwww..",
-    "..ggwwwwwgg.",
-    "..gggwwwggg.",
-    "..ggggggggg.",
-    "...bb...bb..",
-  };
+  /** Fridolin, a gnome with a pointed hat and a beard; the picture is 16x28 pixels. */
+  static final Sprite WICHTEL =
+      new Sprite("rooms/christmasKita/items/wichtel.png", 16f * 16 / 28, 16);
 
-  /** A bow for gifts. */
-  static final String[] BOW = {
-    ".yy.....yy.",
-    "yYYy...yYYy",
-    "yYyYy.yYyYy",
-    ".yyYYyYYyy.",
-    "...yYYYy...",
-    ".yyYYyYYyy.",
-    "yYyYy.yYyYy",
-    "yYYy...yYYy",
-    ".yy.....yy.",
-  };
+  /** A bow for gifts; the picture is 26x22 pixels. */
+  static final Sprite BOW = new Sprite("rooms/christmasKita/items/bow.png", 11, 11f * 22 / 26);
 
-  /** A five-pointed star. */
-  static final String[] STAR = {
-    "....y....",
-    "....y....",
-    "...yyy...",
-    "yyyyyyyyy",
-    ".yyyyyyy.",
-    "..yyyyy..",
-    "..yy.yy..",
-    ".yy...yy.",
-  };
+  /** A five-pointed star; the picture is square. */
+  static final Sprite STAR = new Sprite("rooms/christmasKita/items/star.png", 8, 8);
 
   private KitaArt() {}
 
@@ -169,21 +128,14 @@ final class KitaArt {
     disc(batch, RED, alpha, cx, cy + 3, 6);
   }
 
-  /** Draws a pixel sprite with its bottom-left corner at x, y. */
-  static void sprite(Batch batch, String[] rows, float alpha, float x, float y, float pixel) {
-    for (int row = 0; row < rows.length; row++) {
-      String line = rows[row];
-      float rowY = y + (rows.length - 1 - row) * pixel;
-      for (int column = 0; column < line.length(); column++) {
-        Color color = PALETTE.get(line.charAt(column));
-        if (color != null) fill(batch, color, alpha, x + column * pixel, rowY, pixel, pixel);
-      }
-    }
+  /** Draws a sprite with its bottom-left corner at x, y, sized in sprite pixels. */
+  static void sprite(Batch batch, Sprite sprite, float alpha, float x, float y, float pixel) {
+    image(batch, sprite.path(), alpha, x, y, sprite.width() * pixel, sprite.height() * pixel);
   }
 
-  /** Returns the width of a pixel sprite. */
-  static float spriteWidth(String[] rows, float pixel) {
-    return rows[0].length() * pixel;
+  /** Returns the width of a sprite. */
+  static float spriteWidth(Sprite sprite, float pixel) {
+    return sprite.width() * pixel;
   }
 
   /** Draws a texture fitted into a box, keeping its aspect ratio; missing textures draw nothing. */
