@@ -418,10 +418,10 @@ Büro-Einträge selbst bleiben unverändert. Adventskalender, Wichteltür, Fotow
 Pinnwand haben keinen Collider: Sie hängen an der Wand und werfen keinen Schatten auf den Boden.
 Kleine Wandobjekte mit Büro-Sprites hängen an der Wand, dort verdeckt die Wand ihren Schatten.
 Über jeder Tür liegt eine Holzzarge ohne Collider (`KitaDoorFrame` in Nord- und Südwänden,
-`KitaDoorFrameSide` in Seitenwänden). Offene Türen zeichnet die Engine bei Böden mit Varianten nur
-als Boden; die Zarge macht sie als Durchgang lesbar. Sie gleicht Pixel für Pixel der Zarge der
-geschlossenen Tür und liegt unter den Figuren. Über einer geschlossenen Tür fällt sie deshalb nicht
-auf, und Türen, die im Spiel aufgehen, behalten ihren Rahmen.
+`KitaDoorFrameSide` in Seitenwänden). Die Engine zeichnet offene Türen nur als Lücke im
+Wandstreifen; die Zarge macht sie als Durchgang lesbar. Sie gleicht Pixel für Pixel der Zarge der
+geschlossenen Tür und liegt unter den Figuren, fällt auf einer geschlossenen Tür also nicht auf und
+bleibt, wenn die Tür im Spiel aufgeht.
 
 | Asset | Platzhalter | Umgesetzt |
 | --- | --- | --- |
