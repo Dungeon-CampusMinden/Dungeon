@@ -411,8 +411,11 @@ ersetzt.
 
 Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Einträge im
 `Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1 m, die Heldin etwa 1×2 Tiles. Das
-Sofa ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, Pinnwand und Adventskalender
-etwa 1×1,25, die Wichteltür etwa 0,55×0,7. Kinderstühle (`KitaChair<Farbe>`) sind etwa 0,5×1, der
+Sofa ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, der Adventskalender etwa 1×1,25,
+die Pinnwand etwa 0,8×0,9 (sie passt ganz auf den Wandstreifen), die Wichteltür etwa 0,55×0,7.
+Fotowand und Bilderrahmen hängen an der Westwand und sind deshalb als schmale Seitenansicht
+gezeichnet, gedreht wie die Türen in Seitenwänden: die Fotowand etwa 0,5×1,9, der Rahmen etwa
+0,33×0,87. Kinderstühle (`KitaChair<Farbe>`) sind etwa 0,5×1, der
 Tisch mit dem Reimbuch (`KitaWritingTable`) etwa 1,4×1,3. Beide nutzen die Büro-Sprites, die
 Büro-Einträge selbst bleiben unverändert. Adventskalender, Wichteltür, Fotowand, Bilderrahmen und
 Pinnwand haben keinen Collider: Sie hängen an der Wand und werfen keinen Schatten auf den Boden.

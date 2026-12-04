@@ -900,8 +900,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 34.15,
-          "y": 22.0
+          "x": 34.25,
+          "y": 21.0
         },
         "code": "5914",
         "showDigitCount": true,
@@ -2844,8 +2844,8 @@
       "group": "garten",
       "properties": {
         "position": {
-          "x": 25.0,
-          "y": 21.77
+          "x": 25.15,
+          "y": 22.03
         },
         "deco": "KitaPinboard",
         "title": "Pinnwand an der Gartentür",
