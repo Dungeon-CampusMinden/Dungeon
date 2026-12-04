@@ -55,10 +55,10 @@ Der Plan folgt der Skizze. Der Level ist 58 × 32 Kacheln groß, y = 0 ist unten
  y=31 ┌──────────────────────────────── Außengelände (Schnee) ───────────────────────────────┐
       │  Bäume       Sandkasten     Fangenspiel-Kinder       Schneefläche                    │
  y=22 ├────────────┬──────────[🔒 Puzzle-Tür]──────────────┬───────┬─────────────────────────┤
-      │ Gruppen-   │  Adventskalender         Sofa (Ende)   │Stau-  │ Gruppenraum II          │
+      │ Gruppen-   │ Fotowand Adventskalender Sofa (Ende)   │Stau-  │ Gruppenraum II          │
       │ raum I     │                                        │raum   │ Küche, Podeste, Bücher  │
       │ Bücherregal│  Weihnachtsbaum + Geschenke   Tische   ├───────┤                         │
-      │ Brettspiel-🔒Foto  Fotowand  Würfeltisch            │ WC    │                         │
+      │ Brettspiel-🔒Foto            Würfeltisch            │ WC    │                         │
       │ tisch      │                                        ├───────┼─🔒Login                 │
  y=10 ├───D────────┼──D─────┬──D──┬─────────────────┬──D────┤ Flur  │──────────D──────────────┤
       │ Theater-   │ WC     │Ein- │ Büro            │Archiv │       │ Bauraum                 │
@@ -97,7 +97,7 @@ Rätselzutaten in Minigames und Orten und lässt die Spielerin Zusammenhänge se
 
 | Raum | Funktion | Vorlage | Umsetzung |
 | --- | --- | --- | --- |
-| Gruppenraum I | Freiheit / Selbstentfaltung | Fotos liegen aus, richtiges wählen | Die **Fotowand** neben der Tür hat einen leeren Rahmen. Fridolin hat die drei Fotos im **Adventskalender** versteckt. Die Spielerin legt ein Foto in den **Bilderrahmen an der Tür** (Item-Receptacle). Ein falsches Foto bringt Feedback, warum es zu zielgerichtet ist. |
+| Gruppenraum I | Freiheit / Selbstentfaltung | Fotos liegen aus, richtiges wählen | Die **Fotowand** in der Ecke bei Gruppenraum I ist leer. Fridolin hat die drei Fotos im **Adventskalender** versteckt. Die Spielerin legt ein Foto in den **Bilderrahmen an der Tür** (Item-Receptacle). Ein falsches Foto bringt Feedback, warum es zu zielgerichtet ist. |
 | Außengelände | Interaktion / Integration | Puzzle liegt vor der Tür | Das Bild „Kinder bauen zusammen eine Hütte“ ist in **6 Teile** zerrissen, verteilt auf Adventskalender (2), ein Geschenk, Büroschrank, Kostümkiste im Theater und Papierkorb im Archiv. Zusammengesetzt wird im vorhandenen Puzzle-UI, das fertige Bild kommt an die **Pinnwand an der Gartentür**. |
 | Gruppenraum II | Lernen | Altes Buch mit Code | Das Buch steht im **Bücherregal von Gruppenraum I**, zwischen anderen Büchern (Canvas-Minigame „Bücherregal stöbern“). Den Code „Lernen mit Freude“ gibt man in die **Einloggmaske am Türcomputer** im Flur ein. |
 
@@ -410,13 +410,17 @@ ersetzt.
 **Dekorationen (Deco)**
 
 Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Einträge im
-`Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1 m, die Heldin etwa 1×2 Tiles. Das
-Sofa ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, Pinnwand und Adventskalender
-etwa 1×1,25, die Wichteltür etwa 0,55×0,7. Kinderstühle (`KitaChair<Farbe>`) sind etwa 0,5×1, der
-Tisch mit dem Reimbuch (`KitaWritingTable`) etwa 1,4×1,3. Beide nutzen die Büro-Sprites, die
-Büro-Einträge selbst bleiben unverändert. Adventskalender, Wichteltür, Fotowand, Bilderrahmen und
-Pinnwand haben keinen Collider: Sie hängen an der Wand und werfen keinen Schatten auf den Boden.
-Kleine Wandobjekte mit Büro-Sprites hängen an der Wand, dort verdeckt die Wand ihren Schatten.
+`Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1 m, die Heldin etwa 1×2 Tiles. Das Sofa
+ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, der Adventskalender etwa 1×1,25, die
+Pinnwand etwa 0,8×0,9 (sie passt ganz auf den Wandstreifen), die Wichteltür etwa 0,55×0,7. Die
+Fotowand (etwa 1,9×1,3) hängt an der Nordwand der Piazza in der Ecke bei Gruppenraum I, links vom
+Adventskalender. Der Bilderrahmen hängt an der Westwand neben der Tür von Gruppenraum I und ist
+deshalb als schmale Seitenansicht gezeichnet, wie die Türen in den Seitenwänden, etwa 0,33×0,87.
+Kinderstühle (`KitaChair<Farbe>`) sind etwa 0,5×1, der Tisch mit dem Reimbuch (`KitaWritingTable`)
+etwa 1,4×1,3. Beide nutzen die Büro-Sprites, die Büro-Einträge selbst bleiben unverändert.
+Adventskalender, Wichteltür, Fotowand, Bilderrahmen und Pinnwand haben keinen Collider: Sie hängen
+an der Wand und werfen keinen Schatten auf den Boden. Kleine Wandobjekte mit Büro-Sprites hängen an
+der Wand, dort verdeckt die Wand ihren Schatten.
 Über jeder Tür liegt eine Holzzarge ohne Collider (`KitaDoorFrame` in Nord- und Südwänden,
 `KitaDoorFrameSide` in Seitenwänden). Die Engine zeichnet offene Türen nur als Lücke im
 Wandstreifen; die Zarge macht sie als Durchgang lesbar. Sie gleicht Pixel für Pixel der Zarge der
