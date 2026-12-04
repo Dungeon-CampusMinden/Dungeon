@@ -1,0 +1,8 @@
+- Quelle: https://commons.wikimedia.org/wiki/File:Silent_Nights_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3 (Original der Aufnahme: https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/)
+- Titel: "Silent Nights" (Stille Nacht), Track 18 des Albums "Holiday Brass" (2000)
+- Komposition: Franz Xaver Gruber (1787–1863), gemeinfrei (Urheber vor mehr als 70 Jahren gestorben, vor 1931 veröffentlicht)
+- Interpret: Concert Band der United States Air Force Band of the Rockies (Instrumental)
+- Aufnahme: United States Air Force, Werk eines Angehörigen der US-Streitkräfte, daher gemeinfrei (PD-USGov-Military-Air Force, https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force/en)
+- License: Public Domain, Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/deed.de)
+- Modified by: unverändert (Datei wie auf Wikimedia Commons)
+- Hinweis: Commons stellt die Datei auf Grundlage der Angabe der US Air Force bereit, dass sie gemeinfrei ist.
