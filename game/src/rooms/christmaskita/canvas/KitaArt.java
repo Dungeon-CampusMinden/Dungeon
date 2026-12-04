@@ -88,7 +88,7 @@ final class KitaArt {
    * Draws a rectangle outline.
    *
    * @param batch batch to draw with
-   * @param color fill color
+   * @param color outline color
    * @param alpha opacity factor, 0 to 1
    * @param x left edge in pixels
    * @param y bottom edge in pixels
