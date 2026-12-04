@@ -70,7 +70,7 @@ public final class ChristmasKita {
             .build();
 
     GameStarter game =
-        GameStarter.builder("Spiel der Spiele – Weihnachten in der Kita", ChristmasKita.class)
+        GameStarter.builder("Spiel der Spiele: Weihnachten in der Kita", ChristmasKita.class)
             .backgroundImage(MENU_BACKGROUND_IMAGE)
             .accentColor(MENU_ACCENT_COLOR)
             .language(Language.DE)
