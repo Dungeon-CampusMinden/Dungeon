@@ -1801,11 +1801,11 @@
       "group": "theater",
       "properties": {
         "position": {
-          "x": 6.0,
-          "y": 8.0
+          "x": 1.0,
+          "y": 5.0
         },
         "character": "Elin",
-        "view-direction": "Left",
+        "view-direction": "Right",
         "face-interactor": true
       }
     },
@@ -1815,7 +1815,7 @@
       "group": "theater",
       "properties": {
         "position": {
-          "x": 5.0,
+          "x": 4.3,
           "y": 4.0
         },
         "character": "Noah",
@@ -1829,8 +1829,8 @@
       "group": "theater",
       "properties": {
         "position": {
-          "x": 7.0,
-          "y": 4.0
+          "x": 8.0,
+          "y": 3.0
         },
         "character": "Pia",
         "view-direction": "Left",
@@ -1847,7 +1847,7 @@
           "y": 5.0
         },
         "character": "Mira",
-        "view-direction": "Right",
+        "view-direction": "Up",
         "face-interactor": true
       }
     },
