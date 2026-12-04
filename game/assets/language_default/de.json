@@ -359,7 +359,9 @@
             "the_last_hour_rogue": "Schurke",
             "the_last_hour_char03": "Char03",
             "technician": "Technikerin",
-            "hamster": "Hamster"
+            "hamster": "Hamster",
+            "kita_trainee_woman": "Praktikantin",
+            "kita_trainee_man": "Praktikant"
         }
     }
 }

@@ -381,6 +381,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `rhyme-book` (Reimbuch) | paart die gefundenen Zeilen, setzt ein Flag | Event *Vollständig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht | Aktion *Ansprechen*, Event *Gegangen* |
+| `kita-child` (Kita-Kind) | eines der 13 Kinder mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 
 Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
 und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.
@@ -398,11 +399,13 @@ ersetzt.
 
 | Asset | Platzhalter | Hinweis |
 | --- | --- | --- |
-| Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | umgesetzt: 13 benannte Kinder unter `character/kita_<name>/`, die vier Kinder im Außengelände in Winterkleidung |
-| Frau Tannberg (NPC) | `Knight` | umgesetzt: `character/kita_tannberg/`, im `leaving-npc` als `Kita-Leiterin` |
-| Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | umgesetzt: `rooms/christmasKita/portraits/fridolin_portrait.png` |
+| Spielfiguren Praktikantin und Praktikant | `Wizard`, `Hunter` | umgesetzt: `character/kita_praktikantin/`, `character/kita_praktikant/` (Winterpullover und Schal; Stehen, Gehen, Umfallen), `CharacterClass` `KITA_TRAINEE_WOMAN` und `KITA_TRAINEE_MAN` |
+| Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | umgesetzt: 13 benannte Kinder unter `character/kita_<name>/`, etwa zwei Drittel so groß wie die Spielfigur, mit Atmen im Stehen und Laufanimation; die vier Kinder im Außengelände mit Mütze und Jacke |
+| Tätigkeiten der Kinder | – | umgesetzt als Stehanimation in der Blickrichtung: Basteln (Ben, Lotta), Winken (Theo, Pia), Zaubern und Theaterspielen (Elin, Noah), Lego bauen (Ole, Finn), Fangenspielen (Jonas, Ida, Femi); Mira und Karla stehen nur |
+| Frau Tannberg (NPC) | `Knight` | umgesetzt: `character/kita_tannberg/`, so groß wie die Spielfigur, mit Atmen und Laufanimation, im `leaving-npc` als `Kita-Leiterin` |
+| Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | umgesetzt: `rooms/christmasKita/portraits/fridolin_portrait.png` (neu im Stil des Tannberg-Porträts) |
 | Porträt Frau Tannberg, 1:1 | `rooms/ki/quinlan_portrait.png` | umgesetzt: `rooms/christmasKita/portraits/tannberg_portrait.png` |
-| Neuer NPC-Typ „Kind“ im `npc`-Prefab | – | umgesetzt: `NpcPrefab.Appearance` `Child <Name>` |
+| Neuer NPC-Typ „Kind“ | – | umgesetzt: eigenes Raum-Prefab `kita-child` (Kita-Kind) statt Einträgen in `NpcPrefab.Appearance` |
 
 **Dekorationen (Deco)**
 
@@ -437,7 +440,7 @@ Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Ei
 | Memory-Motive (6×: Plätzchen, Stern, Glocke, Kerze, Mütze, Geschenk) | umgesetzt: `rooms/christmasKita/items/memory_*.png`, `rooms/christmasKita/items/star.png`; Murmel-Memory mit Spielzeug-Motiven `rooms/christmasKita/items/toy_*.png` |
 | Büroschlüssel (Item-Icon, Schlüssel mit rotem Anhänger) | umgesetzt: `rooms/christmasKita/items/office_key.png` |
 | Altes Buch (Item-Icon) | Icon erzeugt: `rooms/christmasKita/items/old_book.png` (noch nicht eingebunden: das Buch ist ein Canvas-Buch im Bücherregal) |
-| Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png`, `rooms/christmasKita/items/bow.png`, `rooms/christmasKita/items/star.png` statt Pixel-Sprites aus Code |
+| Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `rooms/christmasKita/items/bow.png`, `rooms/christmasKita/items/star.png` statt Pixel-Sprites aus Code |
 | Floor-Design „Kita“ (Holzboden) und Schnee draußen | umgesetzt: `KITA` (`game/assets/dungeon/kita/`, Holzboden; Türen und Wände aus `DEFAULT`) und `SNOW` (`game/assets/dungeon/snow/`, Schneeboden; Türen und Wände aus `ICE`); ein Teppich ist nicht umgesetzt |
 
 **Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.
