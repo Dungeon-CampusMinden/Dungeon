@@ -222,7 +222,7 @@
       "type": "Painting3",
       "position": {
         "x": 9.0,
-        "y": 21.2
+        "y": 22.3
       }
     },
     {
@@ -572,7 +572,7 @@
       "properties": {
         "position": {
           "x": 21.8,
-          "y": 21.3
+          "y": 22.0
         },
         "deco": "KitaElfDoor",
         "scale": {
@@ -779,7 +779,7 @@
       "properties": {
         "position": {
           "x": 17.0,
-          "y": 20.7
+          "y": 21.75
         },
         "deco": "KitaAdventCalendar",
         "reward-count": 3,
@@ -853,7 +853,7 @@
       "properties": {
         "position": {
           "x": 38.2,
-          "y": 19.05
+          "y": 22.25
         },
         "deco": "Board",
         "pairs": 6,
@@ -900,8 +900,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 34.4,
-          "y": 21.2
+          "x": 34.15,
+          "y": 22.0
         },
         "code": "5914",
         "showDigitCount": true,
@@ -951,8 +951,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 34.4,
-          "y": 19.4
+          "x": 33.75,
+          "y": 22.25
         },
         "deco": "Stickies",
         "scale": {
@@ -1004,7 +1004,7 @@
       "properties": {
         "position": {
           "x": 37.2,
-          "y": 21.3
+          "y": 22.25
         },
         "deco": "Stickies",
         "scale": {
@@ -1774,7 +1774,7 @@
       "properties": {
         "position": {
           "x": 41.0,
-          "y": 13.0
+          "y": 14.0
         },
         "acceptedAnswers": "Lernen mit Freude|Lernenmitfreude",
         "clearOnWrong": true
@@ -1787,7 +1787,7 @@
       "properties": {
         "position": {
           "x": 40.0,
-          "y": 13.3
+          "y": 14.25
         },
         "deco": "Stickies",
         "scale": {
@@ -1913,7 +1913,7 @@
       "properties": {
         "position": {
           "x": 29.0,
-          "y": 3.0
+          "y": 10.25
         },
         "deco": "SheetWritten1",
         "scale": {
@@ -1987,7 +1987,7 @@
       "properties": {
         "position": {
           "x": 36.2,
-          "y": 13.3
+          "y": 14.25
         },
         "deco": "Stickies",
         "scale": {
@@ -2587,7 +2587,7 @@
       "properties": {
         "position": {
           "x": 40.0,
-          "y": 16.0
+          "y": 18.25
         },
         "deco": "Stickies",
         "scale": {
@@ -2845,7 +2845,7 @@
       "properties": {
         "position": {
           "x": 25.0,
-          "y": 20.8
+          "y": 21.77
         },
         "deco": "KitaPinboard",
         "title": "Pinnwand an der Gartentür",
@@ -4165,7 +4165,7 @@
       "properties": {
         "position": {
           "x": 20.0,
-          "y": 21.2
+          "y": 22.25
         },
         "count-up": false,
         "duration": 3600,
