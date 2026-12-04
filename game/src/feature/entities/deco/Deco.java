@@ -836,10 +836,10 @@ public enum Deco {
       "rooms/christmasKita/deco/elf_door.png",
       new AnimationConfig().scaleX(0.55f),
       (Rectangle) null),
-  /** Photo wall with children's photos under bunting on a side wall in the Christmas Kita. */
+  /** Photo wall with children's photos under bunting in the Christmas Kita. */
   KitaPhotoWall(
       "rooms/christmasKita/deco/photo_wall.png",
-      new AnimationConfig().scaleX(0.5f),
+      new AnimationConfig().scaleX(1.3f),
       (Rectangle) null),
   /** Empty wooden picture frame on a side wall in the Christmas Kita. */
   KitaPictureFrame(
