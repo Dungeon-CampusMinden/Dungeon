@@ -605,8 +605,8 @@
       "group": "piazza",
       "properties": {
         "position": {
-          "x": 14.2,
-          "y": 22.0
+          "x": 14.0,
+          "y": 18.0
         },
         "deco": "KitaPhotoWall",
         "scale": {
@@ -1255,8 +1255,8 @@
       "group": "gruppenraum1",
       "properties": {
         "position": {
-          "x": 22.9,
-          "y": 22.0
+          "x": 14.0,
+          "y": 16.0
         },
         "deco": "KitaPictureFrame",
         "title": "Bilderrahmen an der Tür",
