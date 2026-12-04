@@ -2,11 +2,8 @@ package rooms.christmaskita.prefabs;
 
 import engine.Entity;
 import engine.Game;
-import engine.components.DrawComponent;
-import engine.components.PositionComponent;
 import engine.components.VelocityComponent;
 import engine.level.elements.ILevel;
-import engine.systems.VelocitySystem;
 import engine.utils.Direction;
 import engine.utils.Point;
 import engine.utils.Vector2;
@@ -58,6 +55,7 @@ public final class LeavingNpcPrefab extends Prefab {
   private static final float VIEW_HALF_WIDTH = 14.5f;
   private static final float VIEW_HALF_HEIGHT = 8.5f;
   private static final String STATE_GONE = "gone";
+  private static final String KITA_LEADER = "Kita-Leiterin";
   private static final InstanceState<Walk> WALKS = new InstanceState<>();
 
   /** Raised once the character left. */
@@ -74,7 +72,10 @@ public final class LeavingNpcPrefab extends Prefab {
   /** Look of the character. */
   public static final PrefabProperty<String> CHARACTER =
       PrefabProperty.selection(
-          "character", "Figur", "Wizard", List.of("Wizard", "Knight", "Villager", "Rogue"));
+          "character",
+          "Figur",
+          "Wizard",
+          List.of("Wizard", "Knight", "Villager", "Rogue", KITA_LEADER));
 
   /** Walking speed in tiles per second. */
   public static final PrefabProperty<Integer> SPEED =
@@ -141,11 +142,14 @@ public final class LeavingNpcPrefab extends Prefab {
     walk.gone = gone;
     if (gone) return List.of();
     Entity npc = context.createEntity(instance.name());
-    NPCFactory.createNPC(npc, value(instance, POSITION), sprite(value(instance, CHARACTER)));
+    String character = value(instance, CHARACTER);
+    NPCFactory.createNPC(npc, value(instance, POSITION), sprite(character));
+    // The head of the Kita stands in the middle of a two tiles wide sprite, the others fill one.
+    float left = character.equals(KITA_LEADER) ? 0.6f : 0.1f;
     npc.remove(CollideComponent.class);
-    npc.add(new CollideComponent(Vector2.of(0.1f, 0.1f), Vector2.of(0.8f, 0.8f)).isSolid(true));
+    npc.add(new CollideComponent(Vector2.of(left, 0.1f), Vector2.of(0.8f, 0.8f)).isSolid(true));
     npc.add(new VelocityComponent(value(instance, SPEED)));
-    face(npc, Direction.DOWN);
+    KitaPrefabs.face(npc, Direction.DOWN);
     npc.add(
         new InteractionComponent(
             new Interaction(
@@ -200,7 +204,7 @@ public final class LeavingNpcPrefab extends Prefab {
     if (walk.spoken) return;
     walk.spoken = true;
     for (Entity player : players) {
-      face(npc, directionTo(npc, player));
+      KitaPrefabs.face(npc, KitaPrefabs.directionTo(npc, player));
       say(context, instance, walk, player, 0);
     }
   }
@@ -273,22 +277,9 @@ public final class LeavingNpcPrefab extends Prefab {
       case "Knight" -> "character/knight";
       case "Villager" -> "character/char03";
       case "Rogue" -> "character/rogue";
+      case KITA_LEADER -> "character/kita_tannberg";
       default -> "character/wizard";
     };
-  }
-
-  private static void face(Entity npc, Direction direction) {
-    npc.fetch(PositionComponent.class).ifPresent(position -> position.viewDirection(direction));
-    npc.fetch(DrawComponent.class)
-        .ifPresent(draw -> draw.sendSignal(VelocitySystem.IDLE_SIGNAL, direction));
-  }
-
-  private static Direction directionTo(Entity npc, Entity who) {
-    Vector2 offset = EntityUtils.getPosition(npc).vectorTo(EntityUtils.getPosition(who));
-    if (Math.abs(offset.x()) >= Math.abs(offset.y())) {
-      return offset.x() > 0 ? Direction.RIGHT : Direction.LEFT;
-    }
-    return offset.y() > 0 ? Direction.UP : Direction.DOWN;
   }
 
   private static List<PrefabProperty<Point>> waypoints() {

@@ -30,9 +30,11 @@ import rooms.christmaskita.prefabs.KitaPrefabs;
 public final class ChristmasKita {
 
   private static final String LEVEL_KEY = "christmaskita";
-  private static final Color MENU_ACCENT_COLOR = new Color(0.75f, 0.16f, 0.17f, 1f);
+  private static final String MENU_BACKGROUND_IMAGE =
+      "rooms/christmasKita/menu/menu_background.png";
+  private static final Color MENU_ACCENT_COLOR = new Color(0.98f, 0.8f, 0.33f, 1f);
   private static final CharacterClass[] CHARACTER_CLASSES = {
-    CharacterClass.WIZARD, CharacterClass.HUNTER
+    CharacterClass.KITA_TRAINEE_WOMAN, CharacterClass.KITA_TRAINEE_MAN
   };
 
   /** Enables debug systems and the level editor while developing the room. */
@@ -47,6 +49,8 @@ public final class ChristmasKita {
    */
   public static void main(String[] args) {
     KitaPrefabs.register();
+    // The floors bring their own variants; the engine's checker tint would lay a grid over them.
+    Game.enableCheckPattern(false);
     DungeonLoggerConfig.builder()
         .consoleLevel(Level.WARNING)
         .enableConsole(true)
@@ -68,7 +72,8 @@ public final class ChristmasKita {
             .build();
 
     GameStarter game =
-        GameStarter.builder("Spiel der Spiele – Weihnachten in der Kita", ChristmasKita.class)
+        GameStarter.builder("Spiel der Spiele: Weihnachten in der Kita", ChristmasKita.class)
+            .backgroundImage(MENU_BACKGROUND_IMAGE)
             .accentColor(MENU_ACCENT_COLOR)
             .language(Language.DE)
             .levelEditor("levels/christmasKita")

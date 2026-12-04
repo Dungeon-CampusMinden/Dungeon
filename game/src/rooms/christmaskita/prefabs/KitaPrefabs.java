@@ -1,7 +1,11 @@
 package rooms.christmaskita.prefabs;
 
 import engine.Entity;
+import engine.components.DrawComponent;
 import engine.components.PositionComponent;
+import engine.systems.VelocitySystem;
+import engine.utils.Direction;
+import engine.utils.Vector2;
 import feature.components.InventoryComponent;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
@@ -17,6 +21,7 @@ import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabRegistry;
 import feature.prefabs.PrefabWiring;
 import feature.puzzle.PuzzlePieceItem;
+import feature.utils.EntityUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntFunction;
@@ -50,6 +55,8 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new RhymeBookPrefab(), RhymeBookPrefab::new);
     PrefabRegistry.register(new HintPhonePrefab(), HintPhonePrefab::new);
     PrefabRegistry.register(new LeavingNpcPrefab(), LeavingNpcPrefab::new);
+    PrefabRegistry.register(new KitaChildPrefab(), KitaChildPrefab::new);
+    PrefabRegistry.register(new WallKeypadPrefab(), WallKeypadPrefab::new);
   }
 
   /**
@@ -155,9 +162,40 @@ public final class KitaPrefabs {
     return "items/rpg/item_sack.png";
   }
 
-  /** Closes dialogs a despawned instance still shows. */
+  /**
+   * Closes dialogs a despawned instance still shows.
+   *
+   * @param open the dialogs to close; emptied afterwards
+   */
   static void closeAll(List<UIComponent> open) {
     for (UIComponent ui : List.copyOf(open)) UIUtils.closeDialog(ui, true);
     open.clear();
+  }
+
+  /**
+   * Turns a character without moving it.
+   *
+   * @param npc character with a position and draw component
+   * @param direction new view direction
+   */
+  static void face(Entity npc, Direction direction) {
+    npc.fetch(PositionComponent.class).ifPresent(position -> position.viewDirection(direction));
+    npc.fetch(DrawComponent.class)
+        .ifPresent(draw -> draw.sendSignal(VelocitySystem.IDLE_SIGNAL, direction));
+  }
+
+  /**
+   * Returns the main direction from a character to someone else.
+   *
+   * @param npc looking character
+   * @param who entity to look at
+   * @return direction along the larger offset
+   */
+  static Direction directionTo(Entity npc, Entity who) {
+    Vector2 offset = EntityUtils.getPosition(npc).vectorTo(EntityUtils.getPosition(who));
+    if (Math.abs(offset.x()) >= Math.abs(offset.y())) {
+      return offset.x() > 0 ? Direction.RIGHT : Direction.LEFT;
+    }
+    return offset.y() > 0 ? Direction.UP : Direction.DOWN;
   }
 }
