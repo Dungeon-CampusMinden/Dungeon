@@ -961,6 +961,16 @@ public enum Deco {
       "rooms/christmasKita/deco/snowy_bush.png",
       new AnimationConfig().scaleX(1f),
       (Rectangle) null),
+  /** Wooden frame laid over a door tile, matching the closed door, so open doors show it too. */
+  KitaDoorFrame(
+      "rooms/christmasKita/deco/door_frame.png",
+      new AnimationConfig().scaleX(1f),
+      (Rectangle) null),
+  /** Wooden frame laid over a door tile in a side wall, see {@link #KitaDoorFrame}. */
+  KitaDoorFrameSide(
+      "rooms/christmasKita/deco/door_frame_side.png",
+      new AnimationConfig().scaleX(1f),
+      (Rectangle) null),
   ;
 
   private IPath path;
