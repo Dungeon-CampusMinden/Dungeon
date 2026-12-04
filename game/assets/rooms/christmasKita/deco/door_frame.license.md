@@ -1,7 +1,6 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Holzzarge einer offenen Tür in der Nord- oder Südwand, füllt die Wandkachel, Mitte durchsichtig), per Skript Pixel für Pixel gezeichnet, Rahmen gleich der Zarge der geschlossenen Kita-Tür
+- Quelle: Eigenes Christmas-Kita-Asset (Holzzarge für Türen in Nord- und Südwänden), per Skript gezeichnet
 - Author: amatutat
 - License: CC0 1.0
-- Hinweis: KI-unterstützt erstelltes Asset.
 
 <details>
 
