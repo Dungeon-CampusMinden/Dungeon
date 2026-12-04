@@ -288,11 +288,173 @@
             "y": 23.0
           },
           "topRight": {
-            "x": 57.0,
-            "y": 31.0
+            "x": 58.0,
+            "y": 32.0
           }
         },
         "designLabel": "SNOW"
+      }
+    },
+    {
+      "name": "design-gartenweg-stiel",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 23.0,
+            "y": 23.0
+          },
+          "topRight": {
+            "x": 26.0,
+            "y": 24.0
+          }
+        },
+        "designLabel": "SNOW_PATH"
+      }
+    },
+    {
+      "name": "design-gartenweg",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 17.0,
+            "y": 24.0
+          },
+          "topRight": {
+            "x": 37.0,
+            "y": 26.0
+          }
+        },
+        "designLabel": "SNOW_PATH"
+      }
+    },
+    {
+      "name": "design-gruppenraum1",
+      "type": "design-label-region",
+      "group": "gruppenraum1",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 1.0,
+            "y": 11.0
+          },
+          "topRight": {
+            "x": 13.0,
+            "y": 22.0
+          }
+        },
+        "designLabel": "KITA_CARPET"
+      }
+    },
+    {
+      "name": "design-gruppenraum2",
+      "type": "design-label-region",
+      "group": "gruppenraum2",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 43.0,
+            "y": 11.0
+          },
+          "topRight": {
+            "x": 57.0,
+            "y": 22.0
+          }
+        },
+        "designLabel": "KITA_CARPET"
+      }
+    },
+    {
+      "name": "design-kueche",
+      "type": "design-label-region",
+      "group": "gruppenraum2",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 43.0,
+            "y": 19.0
+          },
+          "topRight": {
+            "x": 49.0,
+            "y": 22.0
+          }
+        },
+        "designLabel": "KITA_TILES"
+      }
+    },
+    {
+      "name": "design-wc1",
+      "type": "design-label-region",
+      "group": "service",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 14.0,
+            "y": 1.0
+          },
+          "topRight": {
+            "x": 20.0,
+            "y": 10.0
+          }
+        },
+        "designLabel": "KITA_TILES"
+      }
+    },
+    {
+      "name": "design-wc2",
+      "type": "design-label-region",
+      "group": "service",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 36.0,
+            "y": 15.0
+          },
+          "topRight": {
+            "x": 42.0,
+            "y": 18.0
+          }
+        },
+        "designLabel": "KITA_TILES"
+      }
+    },
+    {
+      "name": "design-buero",
+      "type": "design-label-region",
+      "group": "buero",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 25.0,
+            "y": 1.0
+          },
+          "topRight": {
+            "x": 31.0,
+            "y": 10.0
+          }
+        },
+        "designLabel": "KITA_LINOLEUM"
+      }
+    },
+    {
+      "name": "design-archiv",
+      "type": "design-label-region",
+      "group": "archiv",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 32.0,
+            "y": 1.0
+          },
+          "topRight": {
+            "x": 38.0,
+            "y": 10.0
+          }
+        },
+        "designLabel": "KITA_LINOLEUM"
       }
     },
     {

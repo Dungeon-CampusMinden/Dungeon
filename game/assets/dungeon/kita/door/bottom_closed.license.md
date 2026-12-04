@@ -1,6 +1,7 @@
-- Quelle: https://github.com/Dungeon-CampusMinden (a Dungeon original)
-- Author: Diana Kirzhner 
+- Quelle: Eigenes Christmas-Kita-Asset (Holztür mit Fenster in der Putzwand), per Skript gezeichnet nach einer mit PixelLab (pixellab.ai) generierten Tür, eingesetzt in den Wandatlas
+- Author: amatutat
 - License: CC0 1.0
+- Hinweis: KI-unterstützt erstelltes Asset.
 
 <details>
 
