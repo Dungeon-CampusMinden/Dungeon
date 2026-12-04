@@ -829,7 +829,7 @@ public enum Deco {
   /** Advent calendar with 24 little pockets, hung on the wall in the Christmas Kita. */
   KitaAdventCalendar(
       "rooms/christmasKita/deco/advent_calendar.png",
-      new AnimationConfig().scaleX(1f),
+      new AnimationConfig().scaleX(0.72f),
       (Rectangle) null),
   /** Tiny elf door with a wreath, hung on the wall in the Christmas Kita. */
   KitaElfDoor(
