@@ -407,7 +407,9 @@ ersetzt.
 **Dekorationen (Deco)**
 
 Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Einträge im
-`Deco`-Enum mit dem Präfix `Kita`.
+`Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1 m, die Heldin etwa 1×2 Tiles. Das
+Sofa ist etwa 3×1,7 Tiles groß, ein Basteltisch etwa 2×1, Pinnwand und Adventskalender etwa
+1×1,25, die Wichteltür etwa 0,55×0,7.
 
 | Asset | Platzhalter | Umgesetzt |
 | --- | --- | --- |
@@ -426,6 +428,7 @@ Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Ei
 | Verschneite Bäume und Büsche | `TreeBig`, `TreeMedium`, `TreeSmall` | `KitaSnowyTreeBig`, `KitaSnowyTreeMedium`, `KitaSnowyBush` (`snowy_*.png`) |
 | Küchenzeile Gruppenraum II | `Sink`, `CoffeeMaker` | `KitaKitchenette` (`kitchenette.png`) |
 | Kinderbücherregal | `BookShelf` | `KitaBookshelf` (`kids_bookshelf.png`) |
+| Tafel auf der Piazza (Kinderzeichnung einer Bausteinmauer) | `LabWhiteboard` | `KitaDrawingBoard` (`drawing_board.png`) |
 
 **Items und Bilder**
 
