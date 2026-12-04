@@ -830,27 +830,27 @@ public enum Deco {
   KitaAdventCalendar(
       "rooms/christmasKita/deco/advent_calendar.png",
       new AnimationConfig().scaleX(1f),
-      new Rectangle(0.95f, 0.40f, 0.03f, 0.00f)),
-  /** Tiny elf door with a wreath at the foot of a wall in the Christmas Kita. */
+      (Rectangle) null),
+  /** Tiny elf door with a wreath, hung on the wall in the Christmas Kita. */
   KitaElfDoor(
       "rooms/christmasKita/deco/elf_door.png",
       new AnimationConfig().scaleX(0.55f),
-      new Rectangle(0.45f, 0.25f, 0.05f, 0.00f)),
+      (Rectangle) null),
   /** Photo wall with children's photos under bunting in the Christmas Kita. */
   KitaPhotoWall(
       "rooms/christmasKita/deco/photo_wall.png",
       new AnimationConfig().scaleX(1.3f),
-      new Rectangle(1.75f, 0.40f, 0.15f, 0.00f)),
+      (Rectangle) null),
   /** Empty wooden picture frame in the Christmas Kita. */
   KitaPictureFrame(
       "rooms/christmasKita/deco/picture_frame.png",
       new AnimationConfig().scaleX(0.65f),
-      new Rectangle(0.60f, 0.30f, 0.03f, 0.00f)),
+      (Rectangle) null),
   /** Pinboard with children's drawings and notes in the Christmas Kita. */
   KitaPinboard(
       "rooms/christmasKita/deco/pinboard.png",
       new AnimationConfig().scaleX(1.1f),
-      new Rectangle(1.05f, 0.40f, 0.03f, 0.00f)),
+      (Rectangle) null),
   /** Easel with a children's drawing of a wall of building blocks in the Christmas Kita. */
   KitaDrawingBoard(
       "rooms/christmasKita/deco/drawing_board.png",
