@@ -1,6 +1,6 @@
 - Quelle: Eigenes Asset für „Spiel der Spiele – Weihnachten in der Kita“ (Dialogporträt des Wichtels Fridolin, 96x96 Pixel), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
 - Author: amatutat
-- Modified by: amatutat (aus vier Vorschlägen ausgewählt, unverändert übernommen)
+- Modified by: amatutat (neu mit PixelLab im Stil des Tannberg-Porträts erzeugt, aus mehreren Vorschlägen ausgewählt)
 - License: CC0 1.0
 - Hinweis: KI-generiertes bzw. KI-unterstütztes Asset.
 

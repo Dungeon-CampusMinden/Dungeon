@@ -139,7 +139,10 @@ public enum CharacterClass {
       0,
       0,
       new Rectangle(0.8f, 0.8f, 0.6f, 0.1f)),
-  /** A trainee teacher of the Christmas Kita in a winter sweater and a scarf. */
+  /**
+   * A trainee teacher of the Christmas Kita in a mustard-yellow winter sweater and a red and white
+   * scarf.
+   */
   KITA_TRAINEE_MAN(
       "character/kita_praktikant",
       Vector2.of(5, 5),
