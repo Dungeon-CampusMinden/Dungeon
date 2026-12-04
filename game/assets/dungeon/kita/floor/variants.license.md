@@ -1,6 +1,7 @@
-- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Christmas-Kita-Asset (Bodenvarianten: heller Eichen-Dielenboden), mit PixelLab (pixellab.ai) generiert und per Skript zusammengestellt
 - Author: amatutat
 - License: CC0 1.0
+- Hinweis: KI-generiertes Asset.
 
 <details>
 
