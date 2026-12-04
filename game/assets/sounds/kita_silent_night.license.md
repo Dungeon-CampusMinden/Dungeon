@@ -2,5 +2,5 @@
 - Author: Composition Franz Xaver Gruber (1787–1863), gemeinfrei, weil der Urheber vor mehr als 70 Jahren gestorben ist (Commons-Vorlage PD-old-auto-expired, https://commons.wikimedia.org/wiki/Template:PD-old-auto-expired); performance by the Concert Band of the United States Air Force Band of the Rockies (instrumental); recording by the United States Air Force
 - Source: https://commons.wikimedia.org/wiki/File:Silent_Nights_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3 (recording originally from https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/)
 - License: Public Domain. The recording is a work of a US Air Force employee (PD-USGov-Military-Air Force, https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force/en); Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/
-- Modified by: converted to mono 16-bit WAV, 22.05 kHz
+- Modified by: converted to mono 16-bit WAV, 22.05 kHz; trailing silence shortened
 - Note: Wikimedia Commons provides the file on the basis of the US Air Force's representation that it is in the public domain; this has not been independently verified.
