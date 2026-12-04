@@ -438,6 +438,7 @@ Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Ei
 | Büroschlüssel (Item-Icon, Schlüssel mit rotem Anhänger) | umgesetzt: `rooms/christmasKita/items/office_key.png` |
 | Altes Buch (Item-Icon) | Icon erzeugt: `rooms/christmasKita/items/old_book.png` (noch nicht eingebunden: das Buch ist ein Canvas-Buch im Bücherregal) |
 | Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png`, `rooms/christmasKita/items/bow.png`, `rooms/christmasKita/items/star.png` statt Pixel-Sprites aus Code |
+| Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | umgesetzt: `rooms/christmasKita/menu/menu_background.png`, Titel in Goldgelb |
 | Floor-Design „Kita“ (Holzboden) und Schnee draußen | umgesetzt: `KITA` (`game/assets/dungeon/kita/`, Holzboden; Türen und Wände aus `DEFAULT`) und `SNOW` (`game/assets/dungeon/snow/`, Schneeboden; Türen und Wände aus `ICE`); ein Teppich ist nicht umgesetzt |
 
 **Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.
