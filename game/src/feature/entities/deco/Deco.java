@@ -841,15 +841,15 @@ public enum Deco {
       "rooms/christmasKita/deco/photo_wall.png",
       new AnimationConfig().scaleX(1.3f),
       (Rectangle) null),
-  /** Empty wooden picture frame in the Christmas Kita. */
+  /** Empty wooden picture frame on a side wall in the Christmas Kita. */
   KitaPictureFrame(
       "rooms/christmasKita/deco/picture_frame.png",
-      new AnimationConfig().scaleX(0.65f),
+      new AnimationConfig().scaleX(0.33f),
       (Rectangle) null),
   /** Pinboard with children's drawings and notes in the Christmas Kita. */
   KitaPinboard(
       "rooms/christmasKita/deco/pinboard.png",
-      new AnimationConfig().scaleX(1.1f),
+      new AnimationConfig().scaleX(0.8f),
       (Rectangle) null),
   /** Easel with a children's drawing of a wall of building blocks in the Christmas Kita. */
   KitaDrawingBoard(

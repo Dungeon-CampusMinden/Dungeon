@@ -689,8 +689,8 @@
       "group": "piazza",
       "properties": {
         "position": {
-          "x": 14.0,
-          "y": 18.0
+          "x": 14.45,
+          "y": 21.7
         },
         "deco": "KitaPhotoWall",
         "scale": {
@@ -704,7 +704,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Die Ausstellungsfläche vor Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Neben der Tür hängt ein leerer Bilderrahmen. Darüber steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p]Auf dem Boden glitzert eine dünne Spur. Sie führt quer über die Piazza zur Wand mit dem Adventskalender.",
+        "text": "Die Ausstellungsfläche in der Ecke bei Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Drüben an der Tür von Gruppenraum I hängt ein leerer Bilderrahmen. Über dem Rahmen steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p]Auf dem Boden glitzert eine dünne Spur. Sie führt an der Wand entlang zum Adventskalender.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -984,8 +984,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 34.15,
-          "y": 22.0
+          "x": 34.25,
+          "y": 20.75
         },
         "code": "5914",
         "showDigitCount": true,
@@ -1035,8 +1035,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 33.75,
-          "y": 22.25
+          "x": 34.5,
+          "y": 21.6
         },
         "deco": "Stickies",
         "scale": {
@@ -2928,8 +2928,8 @@
       "group": "garten",
       "properties": {
         "position": {
-          "x": 25.0,
-          "y": 21.77
+          "x": 25.15,
+          "y": 22.03
         },
         "deco": "KitaPinboard",
         "title": "Pinnwand an der Gartentür",
@@ -4549,7 +4549,7 @@
         "question": "Das Kita-Telefon. Du könntest Frau Tannberg anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
         "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
         "flag-1": "gr1-offen",
-        "hint-1": "Frau Tannberg: \"Haben Sie sich die Fotowand vor Gruppenraum I angesehen? Die Fotos fehlen. Vielleicht hat der Glitzer etwas damit zu tun?\"",
+        "hint-1": "Frau Tannberg: \"Haben Sie sich die Fotowand in der Ecke bei Gruppenraum I angesehen? Die Fotos fehlen. Vielleicht hat der Glitzer etwas damit zu tun?\"",
         "detail-1": "Frau Tannberg: \"Folgen Sie der Glitzerspur zum Adventskalender. Hinter einigen Türchen liegen Fotos. In den Rahmen gehört das Bild, auf dem Kinder ganz ohne Ziel und Vorlage spielen.\"",
         "flag-2": "stauraum-offen",
         "hint-2": "Frau Tannberg: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lesen Sie mal den Zettel daneben.\"",
