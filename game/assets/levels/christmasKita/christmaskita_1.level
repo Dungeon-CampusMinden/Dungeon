@@ -4359,6 +4359,17 @@
         "hint-12": "Frau Tannberg: \"Fridolin wartet auf dem Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
         "detail-12": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess.\""
       }
+    },
+    {
+      "name": "music",
+      "type": "background-music",
+      "group": "spiel",
+      "properties": {
+        "track": "kita_silent_night",
+        "volume": 2.0,
+        "pitch": 1.0,
+        "playing": true
+      }
     }
   ]
 }
