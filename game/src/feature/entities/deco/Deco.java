@@ -826,13 +826,12 @@ public enum Deco {
       "rooms/christmasKita/deco/gift_blue.png",
       new AnimationConfig().scaleX(0.95f),
       new Rectangle(0.75f, 0.50f, 0.10f, 0.00f)),
-  // Kita wall objects hang on the wall: they block nothing and cast no shadow on the floor.
   /** Advent calendar with 24 little pockets, hung on the wall in the Christmas Kita. */
   KitaAdventCalendar(
       "rooms/christmasKita/deco/advent_calendar.png",
       new AnimationConfig().scaleX(1f),
       (Rectangle) null),
-  /** Tiny elf door with a wreath at the foot of a wall in the Christmas Kita. */
+  /** Tiny elf door with a wreath, hung on the wall in the Christmas Kita. */
   KitaElfDoor(
       "rooms/christmasKita/deco/elf_door.png",
       new AnimationConfig().scaleX(0.55f),
