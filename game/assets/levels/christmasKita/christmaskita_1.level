@@ -1767,8 +1767,8 @@
       "group": "theater",
       "properties": {
         "position": {
-          "x": 11.0,
-          "y": 4.0
+          "x": 12.0,
+          "y": 2.0
         },
         "deco": "SheetWritten1",
         "scale": {
