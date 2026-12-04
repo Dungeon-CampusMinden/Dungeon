@@ -32,7 +32,7 @@ public final class ChristmasKita {
   private static final String LEVEL_KEY = "christmaskita";
   private static final Color MENU_ACCENT_COLOR = new Color(0.75f, 0.16f, 0.17f, 1f);
   private static final CharacterClass[] CHARACTER_CLASSES = {
-    CharacterClass.WIZARD, CharacterClass.HUNTER
+    CharacterClass.KITA_TRAINEE_WOMAN, CharacterClass.KITA_TRAINEE_MAN
   };
 
   /** Enables debug systems and the level editor while developing the room. */

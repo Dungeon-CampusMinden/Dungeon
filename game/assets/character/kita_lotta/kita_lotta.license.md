@@ -1,6 +1,6 @@
 - Quelle: Eigenes Asset für „Spiel der Spiele – Weihnachten in der Kita“ (Kita-Kind Lotta), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
 - Author: amatutat
-- Modified by: amatutat (Richtungen und Laufanimation zu einem Spritesheet im Dungeon-Format zusammengesetzt)
+- Modified by: amatutat (Stehen mit Atmen und Gehen in vier Richtungen zu einem Spritesheet im Dungeon-Format zusammengesetzt, die linke Ansicht ist die gespiegelte rechte; dazu eine Zeile „Basteln am Tisch“ als Stehanimation in der Blickrichtung des Kindes)
 - License: CC0 1.0
 - Hinweis: KI-generiertes bzw. KI-unterstütztes Asset.
 
