@@ -1,7 +1,8 @@
-- Quelle: https://0x72.itch.io/dungeontileset-ii
-- Author: Robert (0x72)
-- Modified by: Dungeon-CampusMinden (cut and arranged from the v1.7 sheets, wall interiors blackened)
+- Quelle: Eigenes Christmas-Kita-Asset (Wandatlas: helle Putzwand mit Holzsockelleiste), per Skript gezeichnet; Farben, Putz, Holz und Zaunlatten aus mit PixelLab (pixellab.ai) generierten Kacheln; Autotile-Layout von `game/assets/dungeon/morph_co/wall/walls.png` (abgeleitet von system_recovery, Dungeon-Original, CC0)
+- Original author: Diana Kirzhner (Autotile-Layout)
+- Author: amatutat
 - License: CC0 1.0
+- Hinweis: KI-unterstützt erstelltes Asset.
 
 <details>
 

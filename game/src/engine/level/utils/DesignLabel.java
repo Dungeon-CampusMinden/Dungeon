@@ -41,9 +41,21 @@ public enum DesignLabel {
    */
   MORPH_CO,
 
-  /** A kindergarten: warm wooden floorboards between brown brick walls. */
+  /** A kindergarten: light oak floorboards between cream plaster walls with a wooden skirting. */
   KITA,
 
-  /** Snowy outdoor ground: soft white snow between icy walls. */
-  SNOW;
+  /** White floor tiles, walls and doors as in KITA. */
+  KITA_TILES,
+
+  /** A light blue carpet, walls and doors as in KITA. */
+  KITA_CARPET,
+
+  /** Pale green linoleum, walls and doors as in KITA. */
+  KITA_LINOLEUM,
+
+  /** Snowy outdoor ground: soft white snow inside a snow-capped wooden fence. */
+  SNOW,
+
+  /** Grey paving with snowy joints, fence and doors as in SNOW. */
+  SNOW_PATH;
 }
