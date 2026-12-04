@@ -2,6 +2,7 @@
 - Author: amatutat
 - Modified by: amatutat (von 480x272 auf 960x540 Pixel vergrößert und beschnitten)
 - License: CC0 1.0
+- Hinweis: KI-generiertes Asset.
 
 <details>
 
