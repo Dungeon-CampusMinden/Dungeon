@@ -810,7 +810,7 @@ public enum Deco {
   KitaSofa(
       "rooms/christmasKita/deco/sofa.png",
       new AnimationConfig().scaleX(1.7f),
-      new Rectangle(2.70f, 0.70f, 0.09f, 0.00f)),
+      new Rectangle(2.78f, 0.70f, 0.05f, 0.00f)),
   /** Red gift with a white ribbon in the Christmas Kita. */
   KitaGiftRed(
       "rooms/christmasKita/deco/gift_red.png",
@@ -840,7 +840,7 @@ public enum Deco {
   KitaPhotoWall(
       "rooms/christmasKita/deco/photo_wall.png",
       new AnimationConfig().scaleX(1.3f),
-      new Rectangle(1.85f, 0.40f, 0.04f, 0.00f)),
+      new Rectangle(1.75f, 0.40f, 0.15f, 0.00f)),
   /** Empty wooden picture frame in the Christmas Kita. */
   KitaPictureFrame(
       "rooms/christmasKita/deco/picture_frame.png",
@@ -871,6 +871,36 @@ public enum Deco {
       "rooms/christmasKita/deco/kita_table.png",
       new AnimationConfig().scaleX(0.95f),
       new Rectangle(1.90f, 0.55f, 0.05f, 0.05f)),
+  /** Red chair at children's size in the Christmas Kita. */
+  KitaChairRed(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(6, 41, 1, 1, 11, 22)).scaleX(0.5f),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** Yellow chair at children's size in the Christmas Kita. */
+  KitaChairYellow(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(19, 41, 1, 1, 11, 22)).scaleX(0.5f),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** Green chair at children's size in the Christmas Kita. */
+  KitaChairGreen(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(32, 41, 1, 1, 11, 22)).scaleX(0.5f),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** Blue chair at children's size in the Christmas Kita. */
+  KitaChairBlue(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(45, 41, 1, 1, 11, 22)).scaleX(0.5f),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** White chair at children's size in the Christmas Kita. */
+  KitaChairWhite(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(58, 41, 1, 1, 11, 22)).scaleX(0.5f),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** Writing table at children's size that holds the rhyme book in the Christmas Kita. */
+  KitaWritingTable(
+      "office/writing-table.png",
+      new AnimationConfig(new SpritesheetConfig(13, 13, 1, 1, 38, 36)).scaleX(1.3f),
+      new Rectangle(1.29f, 0.65f, 0.04f, 0.00f)),
   /** Clothes rack on wheels with capes and a wizard hat in the Christmas Kita. */
   KitaClothesRack(
       "rooms/christmasKita/deco/clothes_rack.png",
