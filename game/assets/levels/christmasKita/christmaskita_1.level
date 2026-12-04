@@ -462,7 +462,7 @@
       "type": "available-character",
       "group": "spiel",
       "properties": {
-        "characterClass": "WIZARD",
+        "characterClass": "KITA_TRAINEE_WOMAN",
         "maxCount": 1
       }
     },
@@ -471,7 +471,7 @@
       "type": "available-character",
       "group": "spiel",
       "properties": {
-        "characterClass": "HUNTER",
+        "characterClass": "KITA_TRAINEE_MAN",
         "maxCount": 1
       }
     },
@@ -1146,45 +1146,42 @@
     },
     {
       "name": "kind-remmidemmi-1",
-      "type": "npc",
+      "type": "kita-child",
       "group": "piazza",
       "properties": {
         "position": {
           "x": 28.0,
           "y": 14.0
         },
-        "character": "Child Ben",
-        "mode": "Advanced",
+        "character": "Ben",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-remmidemmi-2",
-      "type": "npc",
+      "type": "kita-child",
       "group": "piazza",
       "properties": {
         "position": {
           "x": 30.0,
           "y": 14.0
         },
-        "character": "Child Lotta",
-        "mode": "Advanced",
+        "character": "Lotta",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-remmidemmi-3",
-      "type": "npc",
+      "type": "kita-child",
       "group": "piazza",
       "properties": {
         "position": {
           "x": 32.0,
           "y": 12.0
         },
-        "character": "Child Theo",
-        "mode": "Advanced",
+        "character": "Theo",
         "view-direction": "Down",
         "face-interactor": true
       }
@@ -1723,60 +1720,56 @@
     },
     {
       "name": "kind-zauberschule-1",
-      "type": "npc",
+      "type": "kita-child",
       "group": "theater",
       "properties": {
         "position": {
           "x": 4.0,
           "y": 5.0
         },
-        "character": "Child Elin",
-        "mode": "Advanced",
+        "character": "Elin",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-zauberschule-2",
-      "type": "npc",
+      "type": "kita-child",
       "group": "theater",
       "properties": {
         "position": {
           "x": 5.0,
           "y": 6.0
         },
-        "character": "Child Noah",
-        "mode": "Advanced",
+        "character": "Noah",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-zauberschule-3",
-      "type": "npc",
+      "type": "kita-child",
       "group": "theater",
       "properties": {
         "position": {
           "x": 6.0,
           "y": 4.0
         },
-        "character": "Child Pia",
-        "mode": "Advanced",
+        "character": "Pia",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-zauberschule-4",
-      "type": "npc",
+      "type": "kita-child",
       "group": "theater",
       "properties": {
         "position": {
           "x": 9.0,
           "y": 4.0
         },
-        "character": "Child Mira",
-        "mode": "Advanced",
+        "character": "Mira",
         "view-direction": "Left",
         "face-interactor": true
       }
@@ -2513,30 +2506,28 @@
     },
     {
       "name": "kind-lego-1",
-      "type": "npc",
+      "type": "kita-child",
       "group": "bauraum",
       "properties": {
         "position": {
           "x": 45.0,
           "y": 5.0
         },
-        "character": "Child Ole",
-        "mode": "Advanced",
+        "character": "Ole",
         "view-direction": "Right",
         "face-interactor": true
       }
     },
     {
       "name": "kind-lego-2",
-      "type": "npc",
+      "type": "kita-child",
       "group": "bauraum",
       "properties": {
         "position": {
           "x": 49.0,
           "y": 5.0
         },
-        "character": "Child Finn",
-        "mode": "Advanced",
+        "character": "Finn",
         "view-direction": "Left",
         "face-interactor": true
       }
@@ -3020,60 +3011,56 @@
     },
     {
       "name": "kind-fangen-1",
-      "type": "npc",
+      "type": "kita-child",
       "group": "garten",
       "properties": {
         "position": {
           "x": 28.0,
           "y": 27.0
         },
-        "character": "Child Jonas (Winter)",
-        "mode": "Advanced",
+        "character": "Jonas",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-fangen-2",
-      "type": "npc",
+      "type": "kita-child",
       "group": "garten",
       "properties": {
         "position": {
           "x": 31.0,
           "y": 25.0
         },
-        "character": "Child Ida (Winter)",
-        "mode": "Advanced",
+        "character": "Ida",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-fangen-3",
-      "type": "npc",
+      "type": "kita-child",
       "group": "garten",
       "properties": {
         "position": {
           "x": 33.0,
           "y": 27.0
         },
-        "character": "Child Femi (Winter)",
-        "mode": "Advanced",
+        "character": "Femi",
         "view-direction": "Down",
         "face-interactor": true
       }
     },
     {
       "name": "kind-fangen-4",
-      "type": "npc",
+      "type": "kita-child",
       "group": "garten",
       "properties": {
         "position": {
           "x": 25.0,
           "y": 24.0
         },
-        "character": "Child Karla (Winter)",
-        "mode": "Advanced",
+        "character": "Karla",
         "view-direction": "Down",
         "face-interactor": true
       }
