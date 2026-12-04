@@ -82,10 +82,11 @@ mehr im Bild ist. Nach dem Laden kommt sie nicht wieder.
 - **Büro:** Anfangs abgeschlossen (`door-lock`). Der Büroschlüssel liegt in der Kuschelecke von
   Gruppenraum I. Das Büro wird also erst nach Gruppenraum I gebraucht: für den Brief an der
   Pinnwand (Wortschloss) und das Bildstück im Schrank.
-- **Stauraum:** Fridolin hat ein Zahlenschloss angebracht (`keypad`, Code `5914`). Der Zettel
-  daneben sagt, wo der Code steckt: die drei Türchen des Adventskalenders mit den Fotos, die
-  kleinste Zahl zuerst. Wer die Fotos gesucht hat, kennt die Türchen 5, 9 und 14 schon. Sie stehen
-  auch in der Beschreibung der Fotos und bleiben im Kalender offen.
+- **Stauraum:** Fridolin hat ein Zahlenschloss angebracht (`kita-wall-keypad`, Code `5914`).
+  Es hängt an der Wand neben der Stauraumtür. Der Zettel daneben sagt, wo der Code steckt: die
+  drei Türchen des Adventskalenders mit den Fotos, die kleinste Zahl zuerst. Wer die Fotos gesucht
+  hat, kennt die Türchen 5, 9 und 14 schon. Sie stehen auch in der Beschreibung der Fotos und
+  bleiben im Kalender offen.
 
 ## Rätsel: von der Vorlage zum Spiel
 
@@ -382,6 +383,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht | Aktion *Ansprechen*, Event *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
+| `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
 
 Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
 und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.
@@ -411,11 +413,15 @@ ersetzt.
 
 Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Einträge im
 `Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1 m, die Heldin etwa 1×2 Tiles. Das Sofa
-ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, der Adventskalender etwa 1×1,25, die
+ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, der Adventskalender etwa 0,7×0,9, die
 Pinnwand etwa 0,8×0,9 (sie passt ganz auf den Wandstreifen), die Wichteltür etwa 0,55×0,7. Die
-Fotowand (etwa 1,9×1,3) hängt an der Nordwand der Piazza in der Ecke bei Gruppenraum I, links vom
-Adventskalender. Der Bilderrahmen hängt an der Westwand neben der Tür von Gruppenraum I und ist
-deshalb als schmale Seitenansicht gezeichnet, wie die Türen in den Seitenwänden, etwa 0,33×0,87.
+Fotowand (etwa 1,35×0,9) hängt an der Nordwand der Piazza in der Ecke bei Gruppenraum I, links vom
+Adventskalender; beide passen ganz auf den Wandstreifen. Der Bilderrahmen hängt an der Westwand
+neben der Tür von Gruppenraum I und ist deshalb als schmale Seitenansicht gezeichnet, wie die Türen
+in den Seitenwänden, etwa 0,33×0,87. Ebenso das Zahlenschloss des Stauraums (`kita-wall-keypad`,
+`keypad_side_off.png` und `keypad_side_on.png`, etwa 0,4×0,7): Es hängt auf der Seite der Piazza
+an der Wand direkt nördlich der Stauraumtür und wirft keinen Schatten; der Zettel dazu klebt gleich
+daneben an der Nordwand.
 Kinderstühle (`KitaChair<Farbe>`) sind etwa 0,5×1, der Tisch mit dem Reimbuch (`KitaWritingTable`)
 etwa 1,4×1,3. Beide nutzen die Büro-Sprites, die Büro-Einträge selbst bleiben unverändert.
 Adventskalender, Wichteltür, Fotowand, Bilderrahmen und Pinnwand haben keinen Collider: Sie hängen
