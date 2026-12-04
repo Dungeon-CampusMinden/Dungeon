@@ -238,6 +238,90 @@
         "x": 47.8,
         "y": 3.0
       }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 6.0,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 16.0,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 22.0,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 37.0,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 48.0,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 38.0,
+        "y": 14.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 24.0,
+        "y": 22.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 13.0,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 35.0,
+        "y": 12.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 42.0,
+        "y": 12.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 35.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 24.0,
+        "y": 4.0
+      }
     }
   ],
   "prefabGroups": [
