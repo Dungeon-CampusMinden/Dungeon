@@ -441,4 +441,6 @@ Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Ei
 | Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | umgesetzt: `rooms/christmasKita/menu/menu_background.png`; die Akzentfarbe des Menüs (Spieltitel) ist Goldgelb |
 | Floor-Design „Kita“ (Holzboden) und Schnee draußen | umgesetzt: `KITA` (`game/assets/dungeon/kita/`, Holzboden; Türen und Wände aus `DEFAULT`) und `SNOW` (`game/assets/dungeon/snow/`, Schneeboden; Türen und Wände aus `ICE`); ein Teppich ist nicht umgesetzt |
 
-**Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.
+**Musik**: umgesetzt, nur im Spiel (nicht im Hauptmenü): „Stille Nacht“ (Gruber, gemeinfrei) als Instrumental der Concert Band der United States Air Force Band of the Rockies, Aufnahme gemeinfrei (US-Regierungswerk), Quelle und Lizenz in `game/assets/rooms/christmasKita/music/silent_night.license.md`. Gespielt von `ChristmasKitaMusic`, Schleife, leise, folgt den Lautstärke-Einstellungen.
+
+**Sound (optional)**: Glöckchen beim Türchen, Papierrascheln.
