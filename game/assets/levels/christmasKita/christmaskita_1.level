@@ -689,13 +689,13 @@
       "group": "piazza",
       "properties": {
         "position": {
-          "x": 14.45,
-          "y": 21.7
+          "x": 14.25,
+          "y": 22.03
         },
         "deco": "KitaPhotoWall",
         "scale": {
-          "x": 1.0,
-          "y": 1.0
+          "x": 0.7,
+          "y": 0.7
         }
       }
     },
@@ -863,7 +863,7 @@
       "properties": {
         "position": {
           "x": 17.0,
-          "y": 21.75
+          "y": 22.03
         },
         "deco": "KitaAdventCalendar",
         "reward-count": 3,
@@ -937,7 +937,7 @@
       "properties": {
         "position": {
           "x": 38.2,
-          "y": 22.25
+          "y": 22.07
         },
         "deco": "Board",
         "pairs": 6,
@@ -984,8 +984,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 34.25,
-          "y": 20.75
+          "x": 34.1,
+          "y": 22.05
         },
         "code": "5914",
         "showDigitCount": true,
@@ -1035,8 +1035,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 34.5,
-          "y": 21.6
+          "x": 33.55,
+          "y": 22.2
         },
         "deco": "Stickies",
         "scale": {
