@@ -414,7 +414,10 @@ Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Ei
 Sofa ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, Pinnwand und Adventskalender
 etwa 1×1,25, die Wichteltür etwa 0,55×0,7. Kinderstühle (`KitaChair<Farbe>`) sind etwa 0,5×1, der
 Tisch mit dem Reimbuch (`KitaWritingTable`) etwa 1,4×1,3. Beide nutzen die Büro-Sprites, die
-Büro-Einträge selbst bleiben unverändert.
+Büro-Einträge selbst bleiben unverändert. Adventskalender, Wichteltür, Fotowand, Bilderrahmen und
+Pinnwand haben keinen Collider: Sie hängen an der Wand und werfen keinen Schatten auf den Boden.
+Kleine Wandobjekte mit Büro-Sprites (Zettel, Schilder, Bild, Zahlenschlösser, Countdown) sitzen auf
+der Wandkachel, dort verdeckt die Wand ihren Schatten.
 
 | Asset | Platzhalter | Umgesetzt |
 | --- | --- | --- |
