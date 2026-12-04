@@ -56,6 +56,7 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new HintPhonePrefab(), HintPhonePrefab::new);
     PrefabRegistry.register(new LeavingNpcPrefab(), LeavingNpcPrefab::new);
     PrefabRegistry.register(new KitaChildPrefab(), KitaChildPrefab::new);
+    PrefabRegistry.register(new WallKeypadPrefab(), WallKeypadPrefab::new);
   }
 
   /**
