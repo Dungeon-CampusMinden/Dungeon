@@ -620,7 +620,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Die Ausstellungsfläche in der Ecke bei Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Drüben an der Tür von Gruppenraum I hängt ein leerer Bilderrahmen. Darüber steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p]Auf dem Boden glitzert eine dünne Spur. Sie führt an der Wand entlang zum Adventskalender.",
+        "text": "Die Ausstellungsfläche in der Ecke bei Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Drüben an der Tür von Gruppenraum I hängt ein leerer Bilderrahmen. Über dem Rahmen steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p]Auf dem Boden glitzert eine dünne Spur. Sie führt an der Wand entlang zum Adventskalender.",
         "translate": false,
         "audience": "Triggering Player"
       },
