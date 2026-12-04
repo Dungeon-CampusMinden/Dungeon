@@ -34,7 +34,7 @@ public final class ChristmasKita {
       "rooms/christmasKita/menu/menu_background.png";
   private static final Color MENU_ACCENT_COLOR = new Color(0.98f, 0.8f, 0.33f, 1f);
   private static final CharacterClass[] CHARACTER_CLASSES = {
-    CharacterClass.WIZARD, CharacterClass.HUNTER
+    CharacterClass.KITA_TRAINEE_WOMAN, CharacterClass.KITA_TRAINEE_MAN
   };
 
   /** Enables debug systems and the level editor while developing the room. */
