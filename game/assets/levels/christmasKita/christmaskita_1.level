@@ -53,29 +53,29 @@
     {
       "type": "KitaTable",
       "position": {
-        "x": 28.5,
-        "y": 12.5
+        "x": 27.5,
+        "y": 13.25
       }
     },
     {
       "type": "ChairRed",
       "position": {
-        "x": 27.5,
-        "y": 13.0
+        "x": 26.6,
+        "y": 13.25
       }
     },
     {
       "type": "ChairBlue",
       "position": {
-        "x": 30.4,
-        "y": 13.0
+        "x": 31.9,
+        "y": 13.25
       }
     },
     {
       "type": "KitaTable",
       "position": {
-        "x": 31.2,
-        "y": 13.2
+        "x": 29.8,
+        "y": 13.25
       }
     },
     {
@@ -89,13 +89,6 @@
       "type": "KitaBookshelf",
       "position": {
         "x": 54.0,
-        "y": 20.0
-      }
-    },
-    {
-      "type": "KitaKitchenette",
-      "position": {
-        "x": 46.0,
         "y": 20.0
       }
     },
@@ -165,14 +158,14 @@
     {
       "type": "ChairRed",
       "position": {
-        "x": 3.5,
+        "x": 3.1,
         "y": 15.0
       }
     },
     {
       "type": "ChairBlue",
       "position": {
-        "x": 5.5,
+        "x": 6.0,
         "y": 15.0
       }
     },
@@ -235,15 +228,15 @@
     {
       "type": "ChairWhite",
       "position": {
-        "x": 47.0,
-        "y": 4.0
+        "x": 45.1,
+        "y": 3.0
       }
     },
     {
       "type": "ChairWhite",
       "position": {
-        "x": 48.5,
-        "y": 4.0
+        "x": 47.7,
+        "y": 3.0
       }
     }
   ],
@@ -1693,7 +1686,7 @@
           "x": 33.0,
           "y": 17.0
         },
-        "deco": "LabWhiteboard",
+        "deco": "KitaDrawingBoard",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2479,8 +2472,8 @@
         },
         "deco": "Sink",
         "scale": {
-          "x": 1.0,
-          "y": 1.0
+          "x": 0.6,
+          "y": 0.6
         }
       }
     },
@@ -2698,8 +2691,8 @@
       "group": "garten",
       "properties": {
         "position": {
-          "x": 26.0,
-          "y": 20.0
+          "x": 25.0,
+          "y": 20.8
         },
         "deco": "KitaPinboard",
         "title": "Pinnwand an der Gartentür",
