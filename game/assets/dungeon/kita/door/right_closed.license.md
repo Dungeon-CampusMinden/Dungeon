@@ -1,4 +1,4 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Holztür mit Fenster in der Putzwand), per Skript gezeichnet nach einer mit PixelLab (pixellab.ai) generierten Tür, eingesetzt in den Wandatlas
+- Quelle: Eigenes Christmas-Kita-Asset (Durchgang im Wandstreifen mit Zarge und Schwelle, geschlossen mit Türblatt von oben gesehen), per Skript Pixel für Pixel gezeichnet, Farben aus dem Wandatlas der Kita
 - Author: amatutat
 - License: CC0 1.0
 - Hinweis: KI-unterstützt erstelltes Asset.
