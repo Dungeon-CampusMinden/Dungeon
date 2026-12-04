@@ -47,6 +47,8 @@ public final class ChristmasKita {
    */
   public static void main(String[] args) {
     KitaPrefabs.register();
+    // The floors bring their own variants; the engine's checker tint would lay a grid over them.
+    Game.enableCheckPattern(false);
     DungeonLoggerConfig.builder()
         .consoleLevel(Level.WARNING)
         .enableConsole(true)

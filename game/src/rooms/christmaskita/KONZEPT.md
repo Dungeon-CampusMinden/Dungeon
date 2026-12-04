@@ -438,6 +438,6 @@ Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Ei
 | Büroschlüssel (Item-Icon, Schlüssel mit rotem Anhänger) | umgesetzt: `rooms/christmasKita/items/office_key.png` |
 | Altes Buch (Item-Icon) | Icon erzeugt: `rooms/christmasKita/items/old_book.png` (noch nicht eingebunden: das Buch ist ein Canvas-Buch im Bücherregal) |
 | Minigame-Sprites Fridolin, Schleife, Stern | umgesetzt: `rooms/christmasKita/items/wichtel.png`, `rooms/christmasKita/items/bow.png`, `rooms/christmasKita/items/star.png` statt Pixel-Sprites aus Code |
-| Floor-Design „Kita“ (Holzboden) und Schnee draußen | umgesetzt: `KITA` (`game/assets/dungeon/kita/`, Holzboden; Türen und Wände aus `DEFAULT`) und `SNOW` (`game/assets/dungeon/snow/`, Schneeboden; Türen und Wände aus `ICE`); ein Teppich ist nicht umgesetzt |
+| Floor-Design „Kita“ (Holzboden) und Schnee draußen | umgesetzt: `KITA` (`game/assets/dungeon/kita/`, Eichendielen, helle Putzwände mit Holzsockelleiste, Holztüren mit Fenster) als Grunddesign; über `design-label-region`-Prefabs `KITA_CARPET` (Teppich in Gruppenraum I und II), `KITA_TILES` (Fliesen in WC 1, WC 2 und der Küchenecke von Gruppenraum II), `KITA_LINOLEUM` (Büro, Archiv), `SNOW` (Garten mit Holzzaun) und `SNOW_PATH` (Pflasterweg von der Gartentür); alle Böden mit PixelLab erzeugt und mit Varianten in `floor/variants.png`, das Schachbrettmuster der Engine ist für den Raum abgeschaltet |
 
 **Sound (optional)**: Weihnachtliche Hintergrundmusik, Glöckchen beim Türchen, Papierrascheln.

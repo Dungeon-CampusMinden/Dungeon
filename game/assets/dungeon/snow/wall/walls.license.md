@@ -1,7 +1,8 @@
-- Quelle: https://github.com/Dungeon-CampusMinden (a Dungeon original)
-- Author: Diana Kirzhner 
+- Quelle: Eigenes Christmas-Kita-Asset (Wandatlas: Holzlattenzaun mit Schneekappe), per Skript gezeichnet; Farben, Putz, Holz und Zaunlatten aus mit PixelLab (pixellab.ai) generierten Kacheln; Autotile-Layout von `game/assets/dungeon/morph_co/wall/walls.png` (abgeleitet von system_recovery, Dungeon-Original, CC0)
+- Original author: Diana Kirzhner (Autotile-Layout)
+- Author: amatutat
 - License: CC0 1.0
-- Modified by: Dungeon-CampusMinden (wall tiles arranged into a blob autotile atlas)
+- Hinweis: KI-unterstützt erstelltes Asset.
 
 <details>
 
