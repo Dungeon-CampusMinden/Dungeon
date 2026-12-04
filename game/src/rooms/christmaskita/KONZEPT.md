@@ -402,7 +402,7 @@ ersetzt.
 | Spielfiguren Praktikantin und Praktikant | `Wizard`, `Hunter` | umgesetzt: `character/kita_praktikantin/`, `character/kita_praktikant/` (Winterpullover und Schal; Stehen, Gehen, Umfallen), `CharacterClass` `KITA_TRAINEE_WOMAN` und `KITA_TRAINEE_MAN` |
 | Kinder-NPCs (mind. 6 Varianten, Animation wie `character/char03`) | `Villager`, `Rogue` | umgesetzt: 13 benannte Kinder unter `character/kita_<name>/`, etwa zwei Drittel so groß wie die Spielfigur, mit Atmen im Stehen und Laufanimation; die vier Kinder im Außengelände mit Mütze und Jacke |
 | Tätigkeiten der Kinder | – | umgesetzt als Stehanimation in der Blickrichtung: Basteln (Ben, Lotta), Winken (Theo, Pia), Zaubern und Theaterspielen (Elin, Noah), Lego bauen (Ole, Finn), Fangenspielen (Jonas, Ida, Femi); Mira und Karla stehen nur |
-| Frau Tannberg (NPC) | `Knight` | umgesetzt: `character/kita_tannberg/`, so groß wie die Spielfigur, mit Atmen und Laufanimation, im `leaving-npc` als `Kita-Leiterin` |
+| Frau Tannberg (NPC) | `Knight` | umgesetzt: `character/kita_tannberg/`, so groß wie die Spielfigur und schmal genug für eine Tür, mit Atmen und Laufanimation, im `leaving-npc` als `Kita-Leiterin` |
 | Porträt Fridolin (Wichtel), 1:1 | `rooms/automaton/kleene_portrait.png` | umgesetzt: `rooms/christmasKita/portraits/fridolin_portrait.png` (neu im Stil des Tannberg-Porträts) |
 | Porträt Frau Tannberg, 1:1 | `rooms/ki/quinlan_portrait.png` | umgesetzt: `rooms/christmasKita/portraits/tannberg_portrait.png` |
 | Neuer NPC-Typ „Kind“ | – | umgesetzt: eigenes Raum-Prefab `kita-child` (Kita-Kind) statt Einträgen in `NpcPrefab.Appearance` |
