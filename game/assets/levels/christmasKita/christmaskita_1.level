@@ -53,28 +53,28 @@
     {
       "type": "KitaTable",
       "position": {
-        "x": 27.5,
+        "x": 26.45,
         "y": 13.25
       }
     },
     {
-      "type": "ChairRed",
+      "type": "KitaChairRed",
       "position": {
-        "x": 26.6,
+        "x": 25.85,
         "y": 13.25
       }
     },
     {
-      "type": "ChairBlue",
+      "type": "KitaChairBlue",
       "position": {
-        "x": 31.9,
+        "x": 30.8,
         "y": 13.25
       }
     },
     {
       "type": "KitaTable",
       "position": {
-        "x": 29.8,
+        "x": 28.75,
         "y": 13.25
       }
     },
@@ -100,16 +100,16 @@
       }
     },
     {
-      "type": "ChairYellow",
+      "type": "KitaChairYellow",
       "position": {
-        "x": 45.0,
+        "x": 45.4,
         "y": 15.0
       }
     },
     {
-      "type": "ChairGreen",
+      "type": "KitaChairGreen",
       "position": {
-        "x": 48.0,
+        "x": 48.05,
         "y": 15.0
       }
     },
@@ -156,16 +156,16 @@
       }
     },
     {
-      "type": "ChairRed",
+      "type": "KitaChairRed",
       "position": {
-        "x": 3.1,
+        "x": 3.4,
         "y": 15.0
       }
     },
     {
-      "type": "ChairBlue",
+      "type": "KitaChairBlue",
       "position": {
-        "x": 6.0,
+        "x": 6.05,
         "y": 15.0
       }
     },
@@ -226,16 +226,16 @@
       }
     },
     {
-      "type": "ChairWhite",
+      "type": "KitaChairWhite",
       "position": {
-        "x": 45.1,
+        "x": 45.4,
         "y": 3.0
       }
     },
     {
-      "type": "ChairWhite",
+      "type": "KitaChairWhite",
       "position": {
-        "x": 47.7,
+        "x": 47.8,
         "y": 3.0
       }
     }
@@ -410,7 +410,7 @@
       "properties": {
         "position": {
           "x": 21.0,
-          "y": 20.0
+          "y": 21.3
         },
         "deco": "KitaElfDoor",
         "scale": {
@@ -617,7 +617,7 @@
       "properties": {
         "position": {
           "x": 17.0,
-          "y": 20.0
+          "y": 20.7
         },
         "deco": "KitaAdventCalendar",
         "reward-count": 3,
@@ -3812,9 +3812,9 @@
       "properties": {
         "position": {
           "x": 26.8,
-          "y": 20.0
+          "y": 20.5
         },
-        "deco": "WritingTable",
+        "deco": "KitaWritingTable",
         "flag": "reime-komplett",
         "empty-text": "Ein Buch mit grünem Einband. Auf dem Deckel in Krakelschrift: \"Fridolins Reime. FINGER WEG!\" Alle Seiten sind herausgerissen."
       }
