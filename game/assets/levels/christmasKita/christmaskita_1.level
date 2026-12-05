@@ -4606,7 +4606,7 @@
       "group": "archiv",
       "properties": {
         "position": {
-          "x": 33.4,
+          "x": 33.7,
           "y": 5.9
         },
         "deco": "TableShort",
@@ -5390,7 +5390,7 @@
       "properties": {
         "position": {
           "x": 30.9,
-          "y": 18.75
+          "y": 18.45
         },
         "character": "Fridolin",
         "view-direction": "Down",
