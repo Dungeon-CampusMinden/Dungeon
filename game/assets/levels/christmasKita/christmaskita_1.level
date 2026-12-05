@@ -3268,6 +3268,7 @@
         "pieceItemDescription": "Ein Stück eines Fotos. Benutze es, um es mit anderen Stücken zusammenzusetzen.",
         "hintItemName": "Foto: Hüttenbau",
         "hintItemDescription": "Kinder bauen gemeinsam eine Hütte aus Ästen. Jeder hilft mit.",
+        "containerTitle": "Fridolins Versteck",
         "settings": {
           "pieceCount": 4,
           "seed": 2312,
