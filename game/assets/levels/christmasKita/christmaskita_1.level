@@ -555,13 +555,6 @@
       }
     },
     {
-      "type": "KitaHandprintsPoster",
-      "position": {
-        "x": 39.1,
-        "y": 14.03
-      }
-    },
-    {
       "type": "KitaShoeBench",
       "position": {
         "x": 39.1,
@@ -3218,7 +3211,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Ordner voller Lernziel-Tabellen: \"Förderplan Bauecke\", \"Lernziel Rollenspiel\". Ganz hinten steht die alte Konzeption der Kita Sternschnuppe. Auf dem Rücken sind winzige, glitzernde Fingerabdrücke, eine Seite ist aufgeschlagen:[p]\"Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat.\"[p]\"Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum hängt neben der Tür von Gruppenraum II unser Leitsatz aus drei Wörtern.\"",
+        "text": "Ordner voller Lernziel-Tabellen: \"Förderplan Bauecke\", \"Lernziel Rollenspiel\". Ganz hinten steht die alte Konzeption der Kita Sternschnuppe. Auf dem Rücken sind winzige, glitzernde Fingerabdrücke, eine Seite ist aufgeschlagen:[p]\"Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat.\"[p]\"Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum hängt neben der Tür von Gruppenraum II unser Leitsatz: Lernen mit Freude.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -4455,7 +4448,7 @@
         "detail-4": "Frau Tannberg: \"Das Foto ist in vier Stücke gerissen: eins in meinem Büroschrank, eins in der Kostümkiste im Theater, eins hinter Türchen 17 des Adventskalenders und eins im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
         "flag-5": "gr2-offen",
         "hint-5": "Frau Tannberg: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
-        "detail-5": "Frau Tannberg: \"Die Tafel auf der Piazza, der Brief in meinem Büro und die Kritzelei im Flur: Nehmen Sie jeweils das Holzwort, das zum Bild passt, und hängen Sie alle drei in der richtigen Reihenfolge an die Haken am Schild.\"",
+        "detail-5": "Frau Tannberg: \"Die Tafel auf der Piazza, der Brief in meinem Büro und die Kritzelei im Flur: Nehmen Sie jeweils das Holzwort, das zum Bild passt, und hängen Sie alle drei der Reihe nach an die Haken: Lernen mit Freude.\"",
         "flag-6": "lichterkette",
         "hint-6": "Frau Tannberg: \"Der Baum ist noch dunkel. Wo bewahren wir wohl die Lichterkette auf?\"",
         "detail-6": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
@@ -4574,7 +4567,7 @@
       "properties": {
         "position": {
           "x": 39.2,
-          "y": 14.4
+          "y": 14.0
         },
         "deco": "KitaMottoSign",
         "scale": {
@@ -4606,7 +4599,7 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Das Wort hängt schief am Haken. Der Leitsatz besteht aus drei Wörtern, die zusammen einen Satz ergeben.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. So ergibt das aber keinen Sinn.",
+        "text": "Das Wort hängt schief am Haken. Der Leitsatz besteht aus drei Wörtern, die zusammen einen Satz ergeben. Die Kita hat ihn in ihrer Konzeption im Archiv aufgeschrieben.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. So ergibt das aber keinen Sinn.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -4656,8 +4649,8 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 39.45,
-          "y": 14.05
+          "x": 39.72,
+          "y": 14.55
         },
         "deco": "KitaWordHook",
         "title": "Erster Haken am Leitsatz-Schild",
@@ -4696,8 +4689,8 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 39.35,
-          "y": 14.55
+          "x": 39.645,
+          "y": 14.2
         },
         "deco": "KitaWordLernen",
         "scale": {
@@ -4755,8 +4748,8 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 40.25,
-          "y": 14.05
+          "x": 40.32,
+          "y": 14.55
         },
         "deco": "KitaWordHook",
         "title": "Zweiter Haken am Leitsatz-Schild",
@@ -4795,8 +4788,8 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 40.15,
-          "y": 14.55
+          "x": 40.245,
+          "y": 14.2
         },
         "deco": "KitaWordMit",
         "scale": {
@@ -4854,8 +4847,8 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 41.050000000000004,
-          "y": 14.05
+          "x": 40.92,
+          "y": 14.55
         },
         "deco": "KitaWordHook",
         "title": "Dritter Haken am Leitsatz-Schild",
@@ -4894,8 +4887,8 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 40.95,
-          "y": 14.55
+          "x": 40.845,
+          "y": 14.2
         },
         "deco": "KitaWordFreude",
         "scale": {
