@@ -83,7 +83,7 @@ public final class KitaCanvases {
   /** Repairing what Fridolin broke after a wrong answer. Players can not close it. */
   public static final CanvasDefinition REPAIR =
       define(
-          "kita-repair", "Wichtelstreich: Wiedergutmachung", false, KitaCanvases::repairPrototypes);
+          "kita-repair", "Fridolins Aufgabe", false, KitaCanvases::repairPrototypes);
 
   /** The cardboard bridge workshop. */
   public static final CanvasDefinition BRIDGE =
