@@ -971,6 +971,406 @@ public enum Deco {
       "rooms/christmasKita/deco/door_frame_side.png",
       new AnimationConfig().scaleX(1f),
       (Rectangle) null),
+  /** Yellow house phone with a coiled cord, hung on the wall in the Christmas Kita. */
+  KitaWallPhone(
+      "rooms/christmasKita/deco/wall_phone.png",
+      new AnimationConfig().scaleX(0.50f),
+      (Rectangle) null),
+  /** Cork notice board with notes and flyers, hung on the wall in the Christmas Kita. */
+  KitaNoticeBoard(
+      "rooms/christmasKita/deco/notice_board.png",
+      new AnimationConfig().scaleX(0.66f),
+      (Rectangle) null),
+  /** Strip of coat hooks with children's jackets on a side wall in the Christmas Kita. */
+  KitaCoatRackSide(
+      "rooms/christmasKita/deco/coat_rack_side.png",
+      new AnimationConfig().scaleX(0.45f),
+      (Rectangle) null),
+  /** Rail with hooks and hand towels, hung on the wall in the Christmas Kita. */
+  KitaTowelHooks(
+      "rooms/christmasKita/deco/towel_hooks.png",
+      new AnimationConfig().scaleX(0.66f),
+      (Rectangle) null),
+  /** Wall shelf with the children's toothbrush cups in the Christmas Kita. */
+  KitaToothbrushShelf(
+      "rooms/christmasKita/deco/toothbrush_shelf.png",
+      new AnimationConfig().scaleX(0.58f),
+      (Rectangle) null),
+  /** Small square mirror, hung on the wall in the Christmas Kita. */
+  KitaMirrorSquare(
+      "rooms/christmasKita/deco/mirror_square.png",
+      new AnimationConfig().scaleX(0.60f),
+      (Rectangle) null),
+  /** Paper towel dispenser, hung on the wall in the Christmas Kita. */
+  KitaPaperTowelDispenser(
+      "rooms/christmasKita/deco/paper_towel_dispenser.png",
+      new AnimationConfig().scaleX(0.60f),
+      (Rectangle) null),
+  /** Colourful wall clock in the Christmas Kita. */
+  KitaWallClock(
+      "rooms/christmasKita/deco/wall_clock.png",
+      new AnimationConfig().scaleX(0.60f),
+      (Rectangle) null),
+  /** Wall calendar with pictures in the Christmas Kita. */
+  KitaWallCalendar(
+      "rooms/christmasKita/deco/wall_calendar.png",
+      new AnimationConfig().scaleX(0.65f),
+      (Rectangle) null),
+  /** Framed certificate, hung on the wall in the Christmas Kita. */
+  KitaCertificate(
+      "rooms/christmasKita/deco/certificate.png",
+      new AnimationConfig().scaleX(0.71f),
+      (Rectangle) null),
+  /** Wall shelf with binders in the Christmas Kita. */
+  KitaOfficeWallShelf(
+      "rooms/christmasKita/deco/office_wall_shelf.png",
+      new AnimationConfig().scaleX(0.77f),
+      (Rectangle) null),
+  /** Hooks with hats and scarves, hung on the wall in the Christmas Kita. */
+  KitaHatHooks(
+      "rooms/christmasKita/deco/hat_hooks.png",
+      new AnimationConfig().scaleX(0.88f),
+      (Rectangle) null),
+  /** Bunting and a string of children's drawings, hung on the wall in the Christmas Kita. */
+  KitaDrawingsGarland(
+      "rooms/christmasKita/deco/drawings_garland.png",
+      new AnimationConfig().scaleX(0.92f),
+      (Rectangle) null),
+  /** Children's crayon drawings pinned to the wall in the Christmas Kita. */
+  KitaDrawingsPinned(
+      "rooms/christmasKita/deco/drawings_pinned.png",
+      new AnimationConfig().scaleX(0.99f),
+      (Rectangle) null),
+  /** Garland of paper stars, hung on the wall in the Christmas Kita. */
+  KitaStarGarland(
+      "rooms/christmasKita/deco/star_garland.png",
+      new AnimationConfig().scaleX(0.75f),
+      (Rectangle) null),
+  /** Poster with the alphabet in colourful letters in the Christmas Kita. */
+  KitaAlphabetPoster(
+      "rooms/christmasKita/deco/alphabet_poster.png",
+      new AnimationConfig().scaleX(0.80f),
+      (Rectangle) null),
+  /** Poster with the children's handprints in the Christmas Kita. */
+  KitaHandprintsPoster(
+      "rooms/christmasKita/deco/handprints_poster.png",
+      new AnimationConfig().scaleX(0.80f),
+      (Rectangle) null),
+  /** Weather chart with sun, clouds and snow in the Christmas Kita. */
+  KitaWeatherPoster(
+      "rooms/christmasKita/deco/weather_poster.png",
+      new AnimationConfig().scaleX(0.80f),
+      (Rectangle) null),
+  /** Birthday calendar shaped like a train in the Christmas Kita. */
+  KitaBirthdayTrainPoster(
+      "rooms/christmasKita/deco/birthday_train_poster.png",
+      new AnimationConfig().scaleX(0.78f),
+      (Rectangle) null),
+  /** Children's painting of a house and the sun in the Christmas Kita. */
+  KitaPaintingHouse(
+      "rooms/christmasKita/deco/painting_house.png",
+      new AnimationConfig().scaleX(0.64f),
+      (Rectangle) null),
+  /** Children's painting of a snowman in the Christmas Kita. */
+  KitaPaintingSnowman(
+      "rooms/christmasKita/deco/painting_snowman.png",
+      new AnimationConfig().scaleX(0.75f),
+      (Rectangle) null),
+  /** Framed photo of a kindergarten group in the Christmas Kita. */
+  KitaGroupPhoto(
+      "rooms/christmasKita/deco/group_photo.png",
+      new AnimationConfig().scaleX(0.72f),
+      (Rectangle) null),
+  /** Whiteboard with drawings, hung on the wall in the Christmas Kita. */
+  KitaWhiteboard(
+      "rooms/christmasKita/deco/whiteboard.png",
+      new AnimationConfig().scaleX(0.80f),
+      (Rectangle) null),
+  /** Wall board with toy hammers and wrenches in the Christmas Kita. */
+  KitaToolRack(
+      "rooms/christmasKita/deco/tool_rack.png",
+      new AnimationConfig().scaleX(0.68f),
+      (Rectangle) null),
+  /** Blue doormat at the entrance of the Christmas Kita. */
+  KitaDoormat(
+      "rooms/christmasKita/deco/doormat.png",
+      new AnimationConfig().scaleX(0.85f),
+      (Rectangle) null),
+  /** Round rainbow play rug in the Christmas Kita. */
+  KitaPlayRug(
+      "rooms/christmasKita/deco/play_rug.png",
+      new AnimationConfig().scaleX(1.50f),
+      (Rectangle) null),
+  /** Soft play mat made of colourful squares in the Christmas Kita. */
+  KitaPlayMat(
+      "rooms/christmasKita/deco/play_mat.png",
+      new AnimationConfig().scaleX(1.44f),
+      (Rectangle) null),
+  /** Narrow wardrobe bench along a side wall with boots below in the Christmas Kita. */
+  KitaShoeBenchSide(
+      "rooms/christmasKita/deco/shoe_bench_side.png",
+      new AnimationConfig().scaleX(0.75f),
+      new Rectangle(0.60f, 1.48f, 0.08f, 0.00f)),
+  /** Pair of red rubber boots in the Christmas Kita. */
+  KitaBootsRed(
+      "rooms/christmasKita/deco/boots_red.png",
+      new AnimationConfig().scaleX(0.55f),
+      new Rectangle(0.47f, 0.30f, 0.04f, 0.00f)),
+  /** Pair of yellow rubber boots in the Christmas Kita. */
+  KitaBootsYellow(
+      "rooms/christmasKita/deco/boots_yellow.png",
+      new AnimationConfig().scaleX(0.55f),
+      new Rectangle(0.47f, 0.30f, 0.04f, 0.00f)),
+  /** Two child-size toilets with a partition in the Christmas Kita. */
+  KitaToilets(
+      "rooms/christmasKita/deco/toilets.png",
+      new AnimationConfig().scaleX(1.72f),
+      new Rectangle(1.61f, 0.60f, 0.14f, 0.00f)),
+  /** Two washbasins at children's height with mirrors in the Christmas Kita. */
+  KitaWashbasins(
+      "rooms/christmasKita/deco/washbasins.png",
+      new AnimationConfig().scaleX(1.74f),
+      new Rectangle(1.53f, 0.60f, 0.14f, 0.00f)),
+  /** Low double washbasin at children's height in the Christmas Kita. */
+  KitaKidsSink(
+      "rooms/christmasKita/deco/kids_sink.png",
+      new AnimationConfig().scaleX(1.56f),
+      new Rectangle(1.53f, 0.60f, 0.14f, 0.00f)),
+  /** Changing table with drawers in the Christmas Kita. */
+  KitaChangingTable(
+      "rooms/christmasKita/deco/changing_table.png",
+      new AnimationConfig().scaleX(1.50f),
+      new Rectangle(1.27f, 0.60f, 0.11f, 0.00f)),
+  /** Small trash bin in the Christmas Kita. */
+  KitaTrashBin(
+      "rooms/christmasKita/deco/trash_bin.png",
+      new AnimationConfig().scaleX(0.55f),
+      new Rectangle(0.47f, 0.30f, 0.04f, 0.00f)),
+  /** Small wooden step stool in the Christmas Kita. */
+  KitaStepStool(
+      "rooms/christmasKita/deco/step_stool.png",
+      new AnimationConfig().scaleX(0.70f),
+      new Rectangle(0.59f, 0.30f, 0.05f, 0.00f)),
+  /** Office shelf with colourful binders in the Christmas Kita. */
+  KitaBinderShelf(
+      "rooms/christmasKita/deco/binder_shelf.png",
+      new AnimationConfig().scaleX(1.49f),
+      new Rectangle(1.36f, 0.60f, 0.12f, 0.00f)),
+  /** Archive shelf with labelled storage boxes in the Christmas Kita. */
+  KitaArchiveShelf(
+      "rooms/christmasKita/deco/archive_shelf.png",
+      new AnimationConfig().scaleX(1.60f),
+      new Rectangle(1.36f, 0.60f, 0.12f, 0.00f)),
+  /** Stack of cardboard archive boxes in the Christmas Kita. */
+  KitaArchiveBoxes(
+      "rooms/christmasKita/deco/archive_boxes.png",
+      new AnimationConfig().scaleX(1.20f),
+      new Rectangle(1.02f, 0.53f, 0.09f, 0.00f)),
+  /** Beige filing cabinet with drawers in the Christmas Kita. */
+  KitaFilingCabinet(
+      "rooms/christmasKita/deco/filing_cabinet.png",
+      new AnimationConfig().scaleX(0.90f),
+      new Rectangle(0.77f, 0.60f, 0.07f, 0.00f)),
+  /** Office printer on a small table in the Christmas Kita. */
+  KitaPrinter(
+      "rooms/christmasKita/deco/printer.png",
+      new AnimationConfig().scaleX(1.20f),
+      new Rectangle(1.02f, 0.48f, 0.09f, 0.00f)),
+  /** Coffee machine with mugs on a small table in the Christmas Kita. */
+  KitaCoffeeMachine(
+      "rooms/christmasKita/deco/coffee_machine.png",
+      new AnimationConfig().scaleX(1.10f),
+      new Rectangle(0.94f, 0.57f, 0.08f, 0.00f)),
+  /** Green potted plant in the Christmas Kita. */
+  KitaOfficePlant(
+      "rooms/christmasKita/deco/office_plant.png",
+      new AnimationConfig().scaleX(0.95f),
+      new Rectangle(0.81f, 0.50f, 0.07f, 0.00f)),
+  /** Metal storage shelf with plastic bins in the Christmas Kita. */
+  KitaStorageShelf(
+      "rooms/christmasKita/deco/storage_shelf.png",
+      new AnimationConfig().scaleX(1.40f),
+      new Rectangle(1.19f, 0.60f, 0.10f, 0.00f)),
+  /** Stacked boxes of Christmas decorations in the Christmas Kita. */
+  KitaDecorationBoxes(
+      "rooms/christmasKita/deco/decoration_boxes.png",
+      new AnimationConfig().scaleX(1.10f),
+      new Rectangle(0.94f, 0.51f, 0.08f, 0.00f)),
+  /** Stack of cardboard boxes in the Christmas Kita. */
+  KitaBoxStack(
+      "rooms/christmasKita/deco/box_stack.png",
+      new AnimationConfig().scaleX(1.12f),
+      new Rectangle(1.02f, 0.45f, 0.09f, 0.00f)),
+  /** Open wooden costume trunk with colourful clothes in the Christmas Kita. */
+  KitaCostumeTrunk(
+      "rooms/christmasKita/deco/costume_trunk.png",
+      new AnimationConfig().scaleX(1.45f),
+      new Rectangle(1.27f, 0.58f, 0.11f, 0.00f)),
+  /** Small puppet theatre with a red curtain in the Christmas Kita. */
+  KitaPuppetTheater(
+      "rooms/christmasKita/deco/puppet_theater.png",
+      new AnimationConfig().scaleX(1.50f),
+      new Rectangle(1.27f, 0.60f, 0.11f, 0.00f)),
+  /** Tall standing mirror with a wooden frame in the Christmas Kita. */
+  KitaStandingMirror(
+      "rooms/christmasKita/deco/standing_mirror.png",
+      new AnimationConfig().scaleX(0.85f),
+      new Rectangle(0.72f, 0.51f, 0.06f, 0.00f)),
+  /** Wooden crate with dress-up hats in the Christmas Kita. */
+  KitaHatCrate(
+      "rooms/christmasKita/deco/hat_crate.png",
+      new AnimationConfig().scaleX(1.10f),
+      new Rectangle(0.94f, 0.47f, 0.08f, 0.00f)),
+  /** Stack of children's chairs in the Christmas Kita. */
+  KitaChairStack(
+      "rooms/christmasKita/deco/chair_stack.png",
+      new AnimationConfig().scaleX(0.80f),
+      new Rectangle(0.68f, 0.46f, 0.06f, 0.00f)),
+  /** Low toy shelf with colourful baskets in the Christmas Kita. */
+  KitaToyShelf(
+      "rooms/christmasKita/deco/toy_shelf.png",
+      new AnimationConfig().scaleX(1.39f),
+      new Rectangle(1.36f, 0.56f, 0.12f, 0.00f)),
+  /** Wooden doll house in the Christmas Kita. */
+  KitaDollHouse(
+      "rooms/christmasKita/deco/doll_house.png",
+      new AnimationConfig().scaleX(1.30f),
+      new Rectangle(1.10f, 0.60f, 0.10f, 0.00f)),
+  /** Cubby shelf with name tags and children's bags in the Christmas Kita. */
+  KitaCubbies(
+      "rooms/christmasKita/deco/cubbies.png",
+      new AnimationConfig().scaleX(1.64f),
+      new Rectangle(1.44f, 0.60f, 0.13f, 0.00f)),
+  /** Wooden rocking horse in the Christmas Kita. */
+  KitaRockingHorse(
+      "rooms/christmasKita/deco/rocking_horse.png",
+      new AnimationConfig().scaleX(1.11f),
+      new Rectangle(1.10f, 0.45f, 0.10f, 0.00f)),
+  /** Orange beanbag in the Christmas Kita. */
+  KitaBeanbag(
+      "rooms/christmasKita/deco/beanbag.png",
+      new AnimationConfig().scaleX(0.93f),
+      new Rectangle(0.85f, 0.37f, 0.08f, 0.00f)),
+  /** Pile of teddy bears and stuffed animals in the Christmas Kita. */
+  KitaStuffedAnimals(
+      "rooms/christmasKita/deco/stuffed_animals.png",
+      new AnimationConfig().scaleX(0.84f),
+      new Rectangle(0.85f, 0.34f, 0.08f, 0.00f)),
+  /** Shelf with colourful cups and plates in the Christmas Kita. */
+  KitaDishShelf(
+      "rooms/christmasKita/deco/dish_shelf.png",
+      new AnimationConfig().scaleX(1.40f),
+      new Rectangle(1.27f, 0.56f, 0.11f, 0.00f)),
+  /** Children's tipi tent with cushions in the Christmas Kita. */
+  KitaTipi(
+      "rooms/christmasKita/deco/tipi.png",
+      new AnimationConfig().scaleX(1.70f),
+      new Rectangle(1.44f, 0.60f, 0.13f, 0.00f)),
+  /** Colourful foam building blocks in the Christmas Kita. */
+  KitaFoamBlocks(
+      "rooms/christmasKita/deco/foam_blocks.png",
+      new AnimationConfig().scaleX(1.20f),
+      new Rectangle(1.02f, 0.50f, 0.09f, 0.00f)),
+  /** Painting easel with a child's painting in the Christmas Kita. */
+  KitaEasel(
+      "rooms/christmasKita/deco/easel.png",
+      new AnimationConfig().scaleX(0.90f),
+      new Rectangle(0.77f, 0.45f, 0.07f, 0.00f)),
+  /** Basket full of balls in the Christmas Kita. */
+  KitaBallBasket(
+      "rooms/christmasKita/deco/ball_basket.png",
+      new AnimationConfig().scaleX(0.80f),
+      new Rectangle(0.68f, 0.35f, 0.06f, 0.00f)),
+  /** Children's workbench with toy tools in the Christmas Kita. */
+  KitaWorkbench(
+      "rooms/christmasKita/deco/workbench.png",
+      new AnimationConfig().scaleX(1.50f),
+      new Rectangle(1.27f, 0.60f, 0.11f, 0.00f)),
+  /** Pile of wooden blocks and planks in the Christmas Kita. */
+  KitaWoodPile(
+      "rooms/christmasKita/deco/wood_pile.png",
+      new AnimationConfig().scaleX(1.15f),
+      new Rectangle(1.27f, 0.46f, 0.11f, 0.00f)),
+  /** Open cardboard boxes with craft material in the Christmas Kita. */
+  KitaCraftBoxes(
+      "rooms/christmasKita/deco/craft_boxes.png",
+      new AnimationConfig().scaleX(1.60f),
+      new Rectangle(1.36f, 0.60f, 0.12f, 0.00f)),
+  /** Shelf with colourful wooden building blocks in the Christmas Kita. */
+  KitaBlockShelf(
+      "rooms/christmasKita/deco/block_shelf.png",
+      new AnimationConfig().scaleX(1.11f),
+      new Rectangle(1.27f, 0.45f, 0.11f, 0.00f)),
+  /** Plastic bin full of toy bricks in the Christmas Kita. */
+  KitaBrickBin(
+      "rooms/christmasKita/deco/brick_bin.png",
+      new AnimationConfig().scaleX(0.84f),
+      new Rectangle(0.77f, 0.33f, 0.07f, 0.00f)),
+  /** Rolling cart with craft supplies in the Christmas Kita. */
+  KitaCraftCart(
+      "rooms/christmasKita/deco/craft_cart.png",
+      new AnimationConfig().scaleX(0.95f),
+      new Rectangle(0.81f, 0.52f, 0.07f, 0.00f)),
+  /** Wooden shoe bench with small shoes below in the Christmas Kita. */
+  KitaShoeBench(
+      "rooms/christmasKita/deco/shoe_bench.png",
+      new AnimationConfig().scaleX(1.21f),
+      new Rectangle(1.27f, 0.48f, 0.11f, 0.00f)),
+  /** Red children's slide covered in snow in the Christmas Kita. */
+  KitaSlide(
+      "rooms/christmasKita/deco/slide.png",
+      new AnimationConfig().scaleX(1.55f),
+      new Rectangle(1.36f, 0.60f, 0.12f, 0.00f)),
+  /** Wooden swing set covered in snow in the Christmas Kita. */
+  KitaSwingSet(
+      "rooms/christmasKita/deco/swing_set.png",
+      new AnimationConfig().scaleX(2.13f),
+      new Rectangle(1.87f, 0.60f, 0.17f, 0.00f)),
+  /** Spring rider shaped like a horse in the Christmas Kita. */
+  KitaSpringRider(
+      "rooms/christmasKita/deco/spring_rider.png",
+      new AnimationConfig().scaleX(1.10f),
+      new Rectangle(0.94f, 0.48f, 0.08f, 0.00f)),
+  /** Small wooden playhouse covered in snow in the Christmas Kita. */
+  KitaPlayhouse(
+      "rooms/christmasKita/deco/playhouse.png",
+      new AnimationConfig().scaleX(1.70f),
+      new Rectangle(1.44f, 0.60f, 0.13f, 0.00f)),
+  /** Birdhouse on a pole covered in snow in the Christmas Kita. */
+  KitaBirdhouse(
+      "rooms/christmasKita/deco/birdhouse.png",
+      new AnimationConfig().scaleX(0.60f),
+      new Rectangle(0.51f, 0.51f, 0.04f, 0.00f)),
+  /** Red and blue seesaw covered in snow in the Christmas Kita. */
+  KitaSeesaw(
+      "rooms/christmasKita/deco/seesaw.png",
+      new AnimationConfig().scaleX(1.50f),
+      new Rectangle(1.70f, 0.60f, 0.15f, 0.00f)),
+  /** Red children's tricycle in the Christmas Kita. */
+  KitaTricycle(
+      "rooms/christmasKita/deco/tricycle.png",
+      new AnimationConfig().scaleX(0.86f),
+      new Rectangle(0.85f, 0.34f, 0.08f, 0.00f)),
+  /** Wooden climbing frame covered in snow in the Christmas Kita. */
+  KitaClimbingFrame(
+      "rooms/christmasKita/deco/climbing_frame.png",
+      new AnimationConfig().scaleX(1.90f),
+      new Rectangle(1.61f, 0.60f, 0.14f, 0.00f)),
+  /** Small wheelbarrow full of snow in the Christmas Kita. */
+  KitaWheelbarrow(
+      "rooms/christmasKita/deco/wheelbarrow.png",
+      new AnimationConfig().scaleX(0.82f),
+      new Rectangle(0.85f, 0.33f, 0.08f, 0.00f)),
+  /** Red ride-on toy car in the Christmas Kita. */
+  KitaBobbyCar(
+      "rooms/christmasKita/deco/bobby_car.png",
+      new AnimationConfig().scaleX(0.69f),
+      new Rectangle(0.77f, 0.30f, 0.07f, 0.00f)),
+  /** Wooden garden bench covered in snow in the Christmas Kita. */
+  KitaGardenBench(
+      "rooms/christmasKita/deco/garden_bench.png",
+      new AnimationConfig().scaleX(1.44f),
+      new Rectangle(1.36f, 0.58f, 0.12f, 0.00f)),
   ;
 
   private IPath path;
