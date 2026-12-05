@@ -1010,6 +1010,11 @@ public enum Deco {
       "rooms/christmasKita/deco/sticky_note.png",
       new AnimationConfig().scaleX(0.50f),
       (Rectangle) null),
+  /** Morning circle in the Christmas Kita: round rug with seat cushions, flat on the floor. */
+  KitaMorningCircle(
+      "rooms/christmasKita/deco/morning_circle.png",
+      new AnimationConfig().scaleX(4.375f),
+      (Rectangle) null),
   /**
    * Blank sheet lying on a table or cart in the Christmas Kita, drawn above it without a shadow.
    */

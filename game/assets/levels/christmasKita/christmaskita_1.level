@@ -86,6 +86,13 @@
       }
     },
     {
+      "type": "KitaMorningCircle",
+      "position": {
+        "x": 16.0,
+        "y": 16.1
+      }
+    },
+    {
       "type": "KitaBookshelf",
       "position": {
         "x": 54.0,
@@ -615,6 +622,34 @@
       "position": {
         "x": 11.0,
         "y": 3.05
+      }
+    },
+    {
+      "type": "KitaChairRed",
+      "position": {
+        "x": 10.1,
+        "y": 4.2
+      }
+    },
+    {
+      "type": "KitaChairYellow",
+      "position": {
+        "x": 10.75,
+        "y": 4.2
+      }
+    },
+    {
+      "type": "KitaChairGreen",
+      "position": {
+        "x": 11.4,
+        "y": 4.2
+      }
+    },
+    {
+      "type": "KitaChairBlue",
+      "position": {
+        "x": 12.05,
+        "y": 4.2
       }
     },
     {
