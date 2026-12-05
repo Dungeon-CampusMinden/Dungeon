@@ -981,6 +981,21 @@ public enum Deco {
       "rooms/christmasKita/deco/word_hook.png",
       new AnimationConfig().scaleX(0.5f),
       (Rectangle) null),
+  /** Wooden word LERNEN hanging on the motto sign in the Christmas Kita. */
+  KitaWordLernen(
+      "rooms/christmasKita/items/word_lernen.png",
+      new AnimationConfig().scaleX(0.7f),
+      (Rectangle) null),
+  /** Wooden word MIT hanging on the motto sign in the Christmas Kita. */
+  KitaWordMit(
+      "rooms/christmasKita/items/word_mit.png",
+      new AnimationConfig().scaleX(0.7f),
+      (Rectangle) null),
+  /** Wooden word FREUDE hanging on the motto sign in the Christmas Kita. */
+  KitaWordFreude(
+      "rooms/christmasKita/items/word_freude.png",
+      new AnimationConfig().scaleX(0.7f),
+      (Rectangle) null),
   ;
 
   private IPath path;
