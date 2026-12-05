@@ -12,11 +12,14 @@ import feature.components.InventoryComponent;
 import feature.prefabs.PrefabLink;
 import feature.prefabs.PrefabRegistry;
 import feature.prefabs.PrefabRuntime;
+import feature.prefabs.PrefabSaveStates;
 import feature.prefabs.PrefabSide;
 import feature.prefabs.PrefabSpawner;
+import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
 
 /** Tests handing a Kita item over instead of laying it into the world. */
 class KitaItemPrefabTest {
@@ -48,6 +51,15 @@ class KitaItemPrefabTest {
     InventoryComponent inventory = new InventoryComponent(4);
     player.add(inventory);
     PrefabRuntime.runAction(level, "laufzettel", "give", Optional.of(player));
+    PrefabRuntime.runAction(level, "laufzettel", "give", Optional.of(player));
+    assertEquals(1, inventory.count());
+
+    // After loading a save the item is still handed over.
+    Map<String, JsonNode> saved = PrefabSaveStates.capture(level);
+    PrefabSpawner.clear(PrefabSide.SERVER);
+    PrefabSaveStates.restore(level, saved);
+    PrefabSpawner.spawn(level, PrefabSide.SERVER);
+    PrefabSaveStates.finishRestore(level);
     PrefabRuntime.runAction(level, "laufzettel", "give", Optional.of(player));
 
     assertEquals(1, inventory.count());
