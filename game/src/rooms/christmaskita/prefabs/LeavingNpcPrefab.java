@@ -52,6 +52,7 @@ public final class LeavingNpcPrefab extends Prefab {
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final float WAYPOINT_REACHED = 0.2f;
   private static final long TICK_MS = 30;
+  private static final long DOOR_RETRY_MS = TICK_MS * 10;
   // Half the visible area around a hero in tiles, plus a margin for the sprite.
   private static final float VIEW_HALF_WIDTH = 14.5f;
   private static final float VIEW_HALF_HEIGHT = 8.5f;
@@ -258,20 +259,22 @@ public final class LeavingNpcPrefab extends Prefab {
       walk.npc = null;
       Game.remove(npc);
       fire(context, instance, LEFT, null);
-      walk.door.ifPresent(LeavingNpcPrefab::closeBehind);
+      if (walk.door != null) closeBehind(walk.door);
       return;
     }
     Point target = instance.get(WAYPOINTS.get(walk.next));
     // A closed door on the way opens for the character and closes again behind it.
-    if (walk.door.isEmpty()) {
-      walk.door =
-          context
-              .level()
-              .tileAt(target)
-              .filter(DoorTile.class::isInstance)
-              .map(DoorTile.class::cast)
-              .filter(door -> !door.isOpen());
-      walk.door.ifPresent(DoorTile::open);
+    if (walk.door == null) {
+      context
+          .level()
+          .tileAt(target)
+          .filter(DoorTile.class::isInstance)
+          .map(DoorTile.class::cast)
+          .filter(door -> !door.isOpen())
+          .ifPresent(door -> {
+            door.open();
+            walk.door = door;
+          });
     }
     Vector2 offset = position.vectorTo(target);
     if (offset.length() < WAYPOINT_REACHED) {
@@ -289,7 +292,7 @@ public final class LeavingNpcPrefab extends Prefab {
         Game.allPlayers()
             .map(EntityUtils::getPosition)
             .anyMatch(hero -> door.coordinate().equals(hero.toCoordinate()));
-    if (blocked) EventScheduler.scheduleAction(() -> closeBehind(door), TICK_MS * 10);
+    if (blocked) EventScheduler.scheduleAction(() -> closeBehind(door), DOOR_RETRY_MS);
     else door.close();
   }
 
@@ -339,6 +342,6 @@ public final class LeavingNpcPrefab extends Prefab {
     private boolean gone;
     private int next;
     private EventScheduler.ScheduledAction timer;
-    private Optional<DoorTile> door = Optional.empty();
+    private DoorTile door;
   }
 }
