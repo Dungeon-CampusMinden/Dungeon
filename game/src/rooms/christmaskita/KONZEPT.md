@@ -264,7 +264,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen), bis zu drei Stufen, nicht schließbar; im Level nur die Höhle | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
 | `workshop` (Werkstatt) | Murmelbahn oder Kartonbrücke mit einstellbarer Zahl an Runden (1–3), öffnet ab einem Flag | Event *Fertig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
-| `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
+| `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 5 Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
 | `gift`, `memory`, `wichtel-prank`, `rhyme-line`, `rhyme-book` | aus der ersten Fassung; im Level nicht mehr verwendet | – |
@@ -320,19 +320,22 @@ der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfos
 Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,
 Haftnotizen) haben keinen Collider; Möbel am Boden haben einen flachen Collider an ihrer Unterkante.
-Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25) bleibt frei
+Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ihr letzter
+Wegpunkt liegt in der Gartentür, die dafür kurz aufgeht) bleibt frei
 von Möbeln und Collidern, ebenso der Gang vor der Bürotür und die Felder vor dem Zahlenschloss des
 Stauraums.
 
 | Asset | Platzhalter | Umgesetzt |
 | --- | --- | --- |
-| Weihnachtsbaum (groß, mit/ohne Lichter) | `TreeMedium` + Fackeln | `KitaChristmasTree` (`christmas_tree.png`); `KitaChristmasTreeLit` (`christmas_tree_lit.png`) ist platzierbar, das Licht schalten weiter die Fackeln |
+| Weihnachtsbaum (groß, mit/ohne Lichter) | `TreeMedium` + Fackeln | `KitaChristmasTree` (`christmas_tree.png`); `KitaChristmasTreeLit` (`christmas_tree_lit.png`) ist platzierbar, das Licht schalten zwei Sternlampen links und rechts vom Baum (`torch` mit Textur `deco/star_lamp.png`, aus und an) |
 | Adventskalender (Wandobjekt) | `Board` | `KitaAdventCalendar` (`advent_calendar.png`) |
 | Wichteltür (klein, an der Wand) | `Stickies` | `KitaElfDoor` (`elf_door.png`) |
 | Sofa Piazza | `CouchOrange` | `KitaSofa` (`sofa.png`) |
 | Fotowand / Ausstellungsfläche | `Painting1` | `KitaPhotoWall` (`photo_wall.png`) |
 | Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` | `KitaPictureFrame` (`picture_frame.png`), `KitaPinboard` (`pinboard.png`) |
-| Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken | – | `KitaMottoSign` (`motto_sign.png`) |
+| Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken, an zwei Nägeln | – | `KitaMottoSign` (`motto_sign.png`) |
+| Tagebuchseiten und Wunschzettel | `SheetBlank`, `SheetWritten1` | flach auf Tisch, Wagen oder Hutkiste `KitaSheetOnTable`, `KitaNoteOnTable` (ohne Schatten, über der Figur gezeichnet); im Schnee `KitaSheetInSnow`; an der Wand weiter `SheetWritten1` |
+| Morgenkreis auf der Piazza (Teppich mit zwölf Sitzkissen) | – | `KitaMorningCircle` (`morning_circle.png`) |
 | Haken und Holzwörter am Schild | – | `KitaWordHook` (`word_hook.png`); die aufgehängten Wörter `KitaWordLernen`, `KitaWordMit`, `KitaWordFreude` nutzen die Item-Bilder `items/word_*.png` |
 | Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` | `KitaBoardGameTable`, `KitaLegoTable`, `KitaTable` (`board_game_table.png`, `lego_table.png`, `kita_table.png`) |
 | Kleiderstange, Bühne | `LabLocker`, `ThinWallHorizontal` | `KitaClothesRack` (`clothes_rack.png`), `KitaStage` (`stage.png`) |
@@ -368,7 +371,7 @@ Stauraums.
 | Murmeln, Hüte, Würfel, leere Kartons | `items/marbles.png`, `items/hats.png`, `items/dice.png`, `items/boxes.png` |
 | Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
-| Büroschlüssel (Schlüssel mit rotem Anhänger) | `items/office_key.png` |
+| Büroschlüssel (Schlüssel mit rotem Anhänger) | im Level und im Inventar `items/office_key_world.png` (16 px auf 32 px Fläche, damit er als Weltobjekt schlüsselgroß bleibt), beim Benutzen `items/office_key.png` |
 | Minigame-Sprites Fridolin, Schleife, Stern | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/bow.png`, `items/star.png` |
 | Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | `menu/menu_background.png`; die Akzentfarbe des Menüs (Spieltitel) ist Goldgelb |
 | Memory-Motive, Spielzeug-Motive, altes Buch | `items/memory_*.png`, `items/toy_*.png`, `items/old_book.png`; im Level nicht mehr verwendet (nur `memory` bzw. gar nicht eingebunden) |
