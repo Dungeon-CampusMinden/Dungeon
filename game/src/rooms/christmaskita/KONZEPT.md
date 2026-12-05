@@ -40,8 +40,8 @@ die Stationen Spielformen heißen und keine Lernziele.
 - **Die Zeit drängt.** Über der Piazza läuft ein Countdown von 60 Minuten. Frau Tannberg schreibt
   nach 15, 30, 45 und 55 Minuten. Läuft die Zeit ab, spielt man weiter und bekommt am Ende den
   traurigen Schluss.
-- **Die Kinder geben dem Fest ein Gesicht.** Am Weihnachtsbaum hängen ihre Wunschzettel („Dass Mira
-  beim Zaubern mitmachen darf“). Genau diesen Kindern begegnet man in den Spielszenen.
+- **Wunschzettel führen zu den Szenen.** Am Weihnachtsbaum hängen die Wunschzettel der Kinder („Dass
+  Mira beim Zaubern mitmachen darf“). Genau diesen Kindern begegnet man in den Spielszenen.
 
 ### Spannungsbogen
 
@@ -69,7 +69,7 @@ Der Plan folgt der Skizze. Der Level ist 58 × 32 Kacheln groß, y = 0 ist unten
       │ Brettspiel-🔒Foto            Würfeltisch            │ WC    │                         │
       │ tisch      │                                        ├───────┼─🔒Leitsatz-Schild       │
  y=10 ├───D────────┼──D─────┬──D──┬─────────────────┬──D────┤ Flur  │──────────D──────────────┤
-      │ Theater-   │ WC     │Ein- │ Büro            │Archiv │       │ Bauraum                 │
+      │ Theater-   │ WC     │Ein- │ Büro            │Archiv │       │ Bauecke                 │
       │ raum       │        │gang D Frau Tannberg   │Papier-│       │ Lego-Tisch, Boxen       │
       │ Bühne,     │        │ ★   │ Schrank         │korb   │       │ mit Stöckchen           │
       │ Kleiderst. │        │Start│                 │       │       │                         │
@@ -136,7 +136,7 @@ das Flag des Stempels.
 | --- | --- | --- | --- |
 | Regelspiel (Würfel) | Würfel → Brettspieltisch, Gruppenraum I | Szene Remmidemmi | `stempel-regelspiel` |
 | Rollenspiel (Krone) | Hüte → Kleiderstange, Theater | Szene Zauberschule | `stempel-rollenspiel` |
-| Konstruktion (Karton) | Kartons → Boxen, Bauraum | Szene Lego-Stein | `stempel-konstruktion` |
+| Konstruktion (Karton) | Kartons → Boxen, Bauecke | Szene Lego-Stein | `stempel-konstruktion` |
 | Funktionsspiel (Murmel) | Murmeln → Podeste, Gruppenraum II | eine Murmelbahn (`workshop`, eine Runde) | `stempel-funktionsspiel` |
 | Draußen (Schneemann) | Garten offen | Szene Fangenspielen | `stempel-draussen` |
 
@@ -166,7 +166,7 @@ Kommentar von Fridolin.
 
 | Szene | Ort | Kinder | Station |
 | --- | --- | --- | --- |
-| Der Lego-Stein | Bauraum, Lego-Tisch | Ole, Finn | Konstruktion |
+| Der Lego-Stein | Bauecke, Lego-Tisch | Ole, Finn | Konstruktion |
 | Die Zauberschule | Theater, Kleiderstange | Elin, Noah, Pia, Mira | Rollenspiel |
 | Remmidemmi | Piazza, Tische | Ben, Lotta (Schnipp-Schnapp), Theo (Zapfenturm) | Regelspiel |
 | Fangenspielen | Garten, Sandkasten | Jonas, Ida, Femi, Karla | Draußen |
@@ -185,7 +185,7 @@ Reime (`rhyme-riddle`). Nach „Später“ setzt er beim ersten ungelösten Reim
 | --- | --- | --- |
 | „Ich bring ein Lachen, ein Kribbeln im Bauch …“ | Freude | Tagebuchseite 1 (Gruppenraum I) |
 | „Kein Muss, kein Zwang, kein fremder Befehl …“ | Freiwilligkeit | Tagebuchseite 2 (Archiv) |
-| „Ein Stock wird zum Schwert, ein Tuch zum Kleid …“ | Fantasie | Tagebuchseite 3 (Bauraum) |
+| „Ein Stock wird zum Schwert, ein Tuch zum Kleid …“ | Fantasie | Tagebuchseite 3 (Bauecke) |
 | „Ich frag nicht: Wann bist du fertig, sag an? …“ | Prozess | Tagebuchseite 4 (Garten) |
 
 Die vier Seiten aus **Fridolins Tagebuch** liegen versteckt in der Kita. Sie erzählen sein Motiv
@@ -230,7 +230,7 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | --- | --- | --- | --- |
 | Adventskalender | `advent-calendar` | 24 Türchen in fester, gemischter Anordnung öffnen: drei Fotos, ein Bildstück, Wichtelsprüche, Spiel-Fakten. Türchen 24 öffnet erst im Finale. | 3–5 min |
 | Höhle | `repair` | nach einem falschen Foto selbst eine Höhle ohne Vorlage bauen | 30–90 s |
-| Bücherregal | `bookshelf` | Buchrücken anklicken und lesen (nur Bilderbücher) | 1 min |
+| Bücherregal | `bookshelf` | Buchrücken anklicken und lesen (Bilder- und Bastelbücher, Förderplan) | 1 min |
 | Murmelbahn | `workshop` | Rinnen drehen, Murmel loslassen, eine Bahn | 1–2 min |
 | Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann im selben Bild antworten | je 30 s |
 
@@ -317,7 +317,7 @@ geschlossenen Tür und liegt unter den Figuren, fällt auf einer geschlossenen T
 bleibt, wenn die Tür im Spiel aufgeht. In Nord- und Südwänden ist der Pfosten nur 1 Pixel breit,
 der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfosten.
 
-Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauraum, Garten)
+Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,
 Haftnotizen) haben keinen Collider; Möbel am Boden haben einen flachen Collider an ihrer Unterkante.
 Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25) bleibt frei
@@ -354,7 +354,7 @@ Stauraums.
 | Theater: Kostümkiste (zugleich Versteck eines Bildstücks), Kasperletheater, Standspiegel, Hutkiste, Stuhlstapel, Gruppenfoto, Sternengirlande | `Cabinet` | `KitaCostumeTrunk`, `KitaPuppetTheater`, `KitaStandingMirror`, `KitaHatCrate`, `KitaChairStack`, `KitaGroupPhoto`, `KitaStarGarland` (`costume_trunk.png`, `puppet_theater.png`, `standing_mirror.png`, `hat_crate.png`, `chair_stack.png`, `group_photo.png`, `star_garland.png`) |
 | Gruppenräume und Küche: Spielteppich, Spielmatte, Spielzeugregal, Puppenhaus, Schaukelpferd, Sitzsack, Kuscheltiere, Geschirrregal, Tipi, Schaumstoffbausteine, Staffelei, Ballkorb | – | `KitaPlayRug`, `KitaPlayMat`, `KitaToyShelf`, `KitaDollHouse`, `KitaRockingHorse`, `KitaBeanbag`, `KitaStuffedAnimals`, `KitaDishShelf`, `KitaTipi`, `KitaFoamBlocks`, `KitaEasel`, `KitaBallBasket` (`play_rug.png`, `play_mat.png`, `toy_shelf.png`, `doll_house.png`, `rocking_horse.png`, `beanbag.png`, `stuffed_animals.png`, `dish_shelf.png`, `tipi.png`, `foam_blocks.png`, `easel.png`, `ball_basket.png`) |
 | Kinderbilder und Poster: Bildergirlande, angepinnte Bilder, ABC-, Handabdruck-, Wetter- und Geburtstagszug-Poster, Haus- und Schneemannbild | – | `KitaDrawingsGarland`, `KitaDrawingsPinned`, `KitaAlphabetPoster`, `KitaHandprintsPoster`, `KitaWeatherPoster`, `KitaBirthdayTrainPoster`, `KitaPaintingHouse`, `KitaPaintingSnowman` (`drawings_garland.png`, `drawings_pinned.png`, `alphabet_poster.png`, `handprints_poster.png`, `weather_poster.png`, `birthday_train_poster.png`, `painting_house.png`, `painting_snowman.png`) |
-| Bauraum: Werkbank, Holzstapel, Bastelkisten, Bausteinregal, Legokiste, Bastelwagen, Werkzeugleiste, Whiteboard | – | `KitaWorkbench`, `KitaWoodPile`, `KitaCraftBoxes`, `KitaBlockShelf`, `KitaBrickBin`, `KitaCraftCart`, `KitaToolRack`, `KitaWhiteboard` (`workbench.png`, `wood_pile.png`, `craft_boxes.png`, `block_shelf.png`, `brick_bin.png`, `craft_cart.png`, `tool_rack.png`, `whiteboard.png`) |
+| Bauecke: Werkbank, Holzstapel, Bastelkisten, Bausteinregal, Legokiste, Bastelwagen, Werkzeugleiste, Whiteboard | – | `KitaWorkbench`, `KitaWoodPile`, `KitaCraftBoxes`, `KitaBlockShelf`, `KitaBrickBin`, `KitaCraftCart`, `KitaToolRack`, `KitaWhiteboard` (`workbench.png`, `wood_pile.png`, `craft_boxes.png`, `block_shelf.png`, `brick_bin.png`, `craft_cart.png`, `tool_rack.png`, `whiteboard.png`) |
 | Garten: Rutsche, Schaukel, Federwippe, Spielhaus, Vogelhaus, Wippe, Dreirad, Klettergerüst, Schubkarre, Bobbycar, Gartenbank (alle verschneit) | – | `KitaSlide`, `KitaSwingSet`, `KitaSpringRider`, `KitaPlayhouse`, `KitaBirdhouse`, `KitaSeesaw`, `KitaTricycle`, `KitaClimbingFrame`, `KitaWheelbarrow`, `KitaBobbyCar`, `KitaGardenBench` (`slide.png`, `swing_set.png`, `spring_rider.png`, `playhouse.png`, `birdhouse.png`, `seesaw.png`, `tricycle.png`, `climbing_frame.png`, `wheelbarrow.png`, `bobby_car.png`, `garden_bench.png`) |
 
 **Items und Bilder** (unter `rooms/christmasKita/`)

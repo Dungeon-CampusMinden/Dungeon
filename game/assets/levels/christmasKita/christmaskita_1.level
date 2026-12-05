@@ -326,7 +326,7 @@
     {
       "type": "KitaDoormat",
       "position": {
-        "x": 22.08,
+        "x": 21.65,
         "y": 8.95
       }
     },
@@ -347,15 +347,15 @@
     {
       "type": "KitaBootsRed",
       "position": {
-        "x": 21.15,
-        "y": 2.95
+        "x": 21.1,
+        "y": 3.3
       }
     },
     {
       "type": "KitaBootsYellow",
       "position": {
-        "x": 21.15,
-        "y": 3.55
+        "x": 21.6,
+        "y": 3.3
       }
     },
     {
@@ -1217,8 +1217,8 @@
         "speed": 4,
         "dialog-count": 3,
         "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier kommen die Eltern zum Spielefest. Die Kinder haben wochenlang darauf hingefiebert ...",
-        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Die Kinder flüstern schon, das war Fridolin, unser Kita-Wichtel. Der schreibt ihnen jeden Advent Briefe ...[p]Hier ist Ihr Laufzettel. Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Dann stempeln Sie sie ab. Um vier müssen fünf Stempel drauf sein. Meine Liste und den Laufzettel finden Sie im Questlog.",
-        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss mit den Kindern in den Turnraum, einer muss ja Aufsicht machen. Die Vorschulkinder dürfen bleiben und die Stationen testen, die Fangen-Gruppe ist mit meiner Kollegin draußen. Ich schreibe Ihnen, wenn es eng wird!",
+        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Die Kinder flüstern schon, das war Fridolin, unser Kita-Wichtel. Der schreibt ihnen jeden Advent Briefe ...[p]Hier ist Ihr Laufzettel. Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Dann stempeln Sie die Station ab. Um vier müssen fünf Stempel drauf sein. Meine Liste und den Laufzettel finden Sie im Questlog.",
+        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss mit den Kindern in den Turnraum, einer muss ja Aufsicht machen. Die Vorschulkinder dürfen bleiben und die Stationen testen, die Fangen-Gruppe ist mit meiner Kollegin draußen. Ich schreibe Ihnen, wenn es eng wird! Und wenn Sie nicht weiterkommen: Mit dem Haustelefon im Eingang erreichen Sie mich im Turnraum.",
         "waypoint-count": 4,
         "waypoint-1": {
           "x": 22.5,
@@ -1971,7 +1971,7 @@
         "stages": 1,
         "mode-1": "Höhle",
         "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch! Ihr Großen wisst gar nicht mehr, wie freies Spiel aussieht. Bau doch selbst mal was - ganz ohne Vorlage!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na? Hat dein Bau ein Ziel gebraucht? Eine Vorlage? Dann sieh dir die Fotos noch einmal an."
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na? Hat dein Bau ein Ziel gebraucht? Eine Vorlage? Genau so spielen Kinder, wenn man sie lässt."
       },
       "inputs": {
         "start": [
@@ -2028,7 +2028,7 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Unter dem Brettspieltisch klebt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, beim Tanz um den Baum strahlen alle auch.\"",
+        "text": "Auf dem Boden liegt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, beim Tanz um den Baum strahlen alle auch.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3036,7 +3036,7 @@
       "type": "dialog",
       "group": "stauraum",
       "properties": {
-        "text": "Die Lichterkette funktioniert wieder! Draußen auf der Piazza leuchtet der Weihnachtsbaum.",
+        "text": "Die Lichterkette funktioniert wieder! Auf der Piazza leuchtet jetzt der Weihnachtsbaum.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3245,7 +3245,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Zwischen zwei Ordnern steckt ein winziges Blatt:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Kein Muss, kein Zwang, kein fremder Befehl, ich komm nur, wenn du selber willst.\"",
+        "text": "Vor dem Archivregal liegt ein winziges Blatt, als wäre es zwischen zwei Ordnern herausgerutscht:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Kein Muss, kein Zwang, kein fremder Befehl, ich komm nur, wenn du selber willst.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3533,7 +3533,7 @@
       "type": "play-scene",
       "group": "bauraum",
       "properties": {
-        "scene": "Ole und Finn sitzen am Lego-Tisch in der Konstruktionsecke, jeder vertieft in sein eigenes Fahrzeug. Zwischen den beiden liegt eine Kiste mit sortierten Bausteinen - doch der letzte blaue 2x4-Baustein liegt genau in der Mitte.[p]Als beide gleichzeitig danach greifen, ist Finn eine Sekunde schneller und hält ihn fest umklammert. Oles Gesicht verzieht sich, er zieht am anderen Ende des Steins.[p]\"Der ist meiner!\", ruft er, die Stimme kippt ins Weinerliche. Die anderen Kinder am Tisch schauen auf, ihr eigenes Bauen gerät kurz ins Stocken.",
+        "scene": "Ole und Finn sitzen am Lego-Tisch in der Bauecke, jeder vertieft in sein eigenes Fahrzeug. Zwischen den beiden liegt eine Kiste mit sortierten Bausteinen - doch der letzte blaue 2x4-Baustein liegt genau in der Mitte.[p]Als beide gleichzeitig danach greifen, ist Finn eine Sekunde schneller und hält ihn fest umklammert. Oles Gesicht verzieht sich, er zieht am anderen Ende des Steins.[p]\"Der ist meiner!\", ruft er, die Stimme kippt ins Weinerliche. Die anderen Kinder am Tisch schauen auf, ihr eigenes Bauen gerät kurz ins Stocken.",
         "question": "Wie reagierst du?",
         "option-count": 4,
         "correct": 1,
@@ -3896,7 +3896,7 @@
       "properties": {
         "title": "Fridolins Reim 1 von 4",
         "rhyme": "Ich bring ein Lachen, ein Kribbeln im Bauch,\nbeim Tanz um den Baum strahlen alle auch.\nWas fühlst du, wenn du ganz in mir steckst?",
-        "answers": "Freude|positive Emotionen|Emotion|Spaß",
+        "answers": "Freude|positive Emotionen|Emotion|Spaß|Glück|glücklich",
         "hint": "Denk an das Gefühl, das ein Kind hat, wenn es beim Spielen lacht und strahlt.",
         "choice-right": "Freude",
         "choice-wrong": "Langeweile",
@@ -4179,7 +4179,7 @@
       "properties": {
         "page-count": 5,
         "page-1": "Fridolin klatscht in die Hände. Das Geschenkpapier fliegt vom Sofa, die Türen springen auf, und der Baum leuchtet.",
-        "page-2": "Doch es ist längst nach vier. Im Turnraum sitzen die Kinder seit einer halben Ewigkeit auf ihren Jacken. Ole hat geweint, Karla ist auf dem Schoß ihrer Mama eingeschlafen.",
+        "page-2": "Doch es ist längst nach vier. Im Turnraum sitzen die Kinder seit einer halben Ewigkeit auf ihren Jacken. Viele Kinder haben geweint, die Kleinsten sind auf dem Schoß ihrer Eltern eingeschlafen.",
         "page-3": "Die Feier beginnt viel zu spät. Die Kinder zeigen ihre Spielbereiche, aber für das große Spielefest bleibt kaum noch Zeit.",
         "page-4": "Als die letzten Eltern gehen, sitzt Fridolin auf dem Sofa und sieht dich an. Du versprichst ihm: Nächstes Jahr machen wir es besser. Mit mehr Zeit zum Spielen. Für alle.",
         "page-5": "Fridolin nickt. \"Ich werde euch beobachten.\"\nFrohe Weihnachten.",
@@ -4312,7 +4312,7 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Halbzeit! Die ersten Eltern rufen an. Ole weint, weil er seinen Turm zeigen wollte.\"",
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Halbzeit! Die ersten Eltern rufen an. Im Turnraum fließen die ersten Tränen.\"",
         "translate": false,
         "audience": "Everyone"
       },
@@ -4534,7 +4534,7 @@
       "type": "dialog",
       "group": "archiv",
       "properties": {
-        "text": "Auf dem Tisch liegt das große Memory aus dem Kita-Fundus: Kreisel, Teddy, Eisenbahn, Bauklötze, Ball, Schaukelpferd, Trommel und Auto. Jemand hat alle Karten mit Glitzerband zugeklebt.[p]Daneben ein winziger Zettel: \"Heute wird nicht gesucht. Die Spielsachen liegen im Stauraum. - F.\"",
+        "text": "Auf dem Tisch liegt ein großes Memory aus dem Kita-Fundus. Jemand hat alle Karten mit Glitzerband zugeklebt.[p]Daneben ein winziger Zettel: \"Heute wird nicht gesucht. Die Spielsachen liegen im Stauraum. - F.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -5400,7 +5400,7 @@
       "group": "aufgaben",
       "properties": {
         "tab": "Laufzettel",
-        "text": "Konstruktion - Bauraum",
+        "text": "Konstruktion - Bauecke",
         "visible-flag": "auftrag",
         "done-flag": "stempel-konstruktion",
         "done-icon": "rooms/christmasKita/items/stamp_box.png"
@@ -5513,7 +5513,7 @@
       "group": "aufgaben",
       "properties": {
         "tab": "Tannbergs Liste",
-        "text": "Gruppenraum I aufschließen",
+        "text": "Gruppenraum I öffnen",
         "visible-flag": "auftrag",
         "done-flag": "gr1-offen"
       }
