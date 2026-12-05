@@ -639,6 +639,13 @@
       }
     },
     {
+      "type": "KitaCraftCart",
+      "position": {
+        "x": 11.2,
+        "y": 11.05
+      }
+    },
+    {
       "type": "KitaToyShelf",
       "position": {
         "x": 4.0,
@@ -2019,10 +2026,10 @@
       "group": "gruppenraum1",
       "properties": {
         "position": {
-          "x": 11.0,
-          "y": 12.0
+          "x": 11.4,
+          "y": 12.05
         },
-        "deco": "SheetBlank",
+        "deco": "KitaSheetOnTable",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2034,7 +2041,7 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Auf dem Boden liegt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, beim Tanz um den Baum strahlen alle auch.\"",
+        "text": "Oben auf dem Bastelwagen liegt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, beim Tanz um den Baum strahlen alle auch.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2087,8 +2094,8 @@
       "group": "gruppenraum1",
       "properties": {
         "position": {
-          "x": 10.0,
-          "y": 19.0
+          "x": 7.9,
+          "y": 22.25
         },
         "deco": "SheetWritten1",
         "scale": {
@@ -2102,7 +2109,7 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Ein Wunschzettel vom Brettspieltisch:[p]\"Wir spielen so gern Mensch ärgere dich nicht! Aber jemand hat unsere Würfel geklaut. - Ben und Lotta\"",
+        "text": "Neben dem Puppenhaus hängt ein Wunschzettel vom Brettspieltisch:[p]\"Wir spielen so gern Mensch ärgere dich nicht! Aber jemand hat unsere Würfel geklaut. - Ben und Lotta\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2307,10 +2314,10 @@
       "group": "theater",
       "properties": {
         "position": {
-          "x": 12.0,
-          "y": 2.0
+          "x": 10.4,
+          "y": 1.95
         },
-        "deco": "SheetWritten1",
+        "deco": "KitaNoteOnTable",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2322,7 +2329,7 @@
       "type": "dialog",
       "group": "theater",
       "properties": {
-        "text": "Ein Wunschzettel der Theatergruppe:[p]\"Wir wollen Könige, Zauberinnen und Piraten sein! Uns fehlt nur noch etwas für den Kopf.\"",
+        "text": "Auf der Hutkiste liegt ein Wunschzettel der Theatergruppe:[p]\"Wir wollen Könige, Zauberinnen und Piraten sein! Uns fehlt nur noch etwas für den Kopf.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2749,10 +2756,10 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 50.0,
-          "y": 19.0
+          "x": 46.9,
+          "y": 15.6
         },
-        "deco": "SheetWritten1",
+        "deco": "KitaNoteOnTable",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2764,7 +2771,7 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Ein Wunschzettel:[p]\"Auf unseren Podesten kann man klettern und Sachen runterrollen lassen. Wir hätten gern etwas, das richtig schön klackert!\"",
+        "text": "Auf dem Gruppentisch liegt ein Wunschzettel:[p]\"Auf unseren Podesten kann man klettern und Sachen runterrollen lassen. Wir hätten gern etwas, das richtig schön klackert!\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2893,8 +2900,8 @@
       "group": "bauraum",
       "properties": {
         "position": {
-          "x": 52.0,
-          "y": 8.0
+          "x": 51.6,
+          "y": 10.25
         },
         "deco": "SheetWritten1",
         "scale": {
@@ -2908,7 +2915,7 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Ein Wunschzettel der Bauecke:[p]\"Stöckchen und Tannenzapfen haben wir genug. Wir brauchen noch etwas Großes zum Bauen - am besten leer!\"",
+        "text": "Neben dem Whiteboard hängt ein Wunschzettel der Bauecke:[p]\"Stöckchen und Tannenzapfen haben wir genug. Wir brauchen noch etwas Großes zum Bauen - am besten leer!\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2961,10 +2968,10 @@
       "group": "bauraum",
       "properties": {
         "position": {
-          "x": 56.0,
-          "y": 2.0
+          "x": 56.1,
+          "y": 6.0
         },
-        "deco": "SheetBlank",
+        "deco": "KitaSheetOnTable",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2976,7 +2983,7 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Hinter einer Kiste mit Tannenzapfen liegt ein winziges Blatt:[p]\"Wichteltagebuch, 15. Dezember. Heute haben sie Ole von der Bauecke weggeholt. Er sollte erst sein Arbeitsblatt fertig machen. Sein Turm steht immer noch halb da.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ein Stock wird zum Schwert, ein Tuch zum Kleid, ich tu nur so - und schaff eine neue Zeit.\"",
+        "text": "Oben auf dem Bastelwagen der Bauecke liegt ein winziges Blatt:[p]\"Wichteltagebuch, 15. Dezember. Heute haben sie Ole von der Bauecke weggeholt. Er sollte erst sein Arbeitsblatt fertig machen. Sein Turm steht immer noch halb da.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ein Stock wird zum Schwert, ein Tuch zum Kleid, ich tu nur so - und schaff eine neue Zeit.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3236,10 +3243,10 @@
       "group": "service",
       "properties": {
         "position": {
-          "x": 33.2,
-          "y": 6.55
+          "x": 34.15,
+          "y": 6.75
         },
-        "deco": "SheetBlank",
+        "deco": "KitaSheetOnTable",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -3251,7 +3258,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Vor dem Archivregal liegt ein winziges Blatt, als wäre es zwischen zwei Ordnern herausgerutscht:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Kein Muss, kein Zwang, kein fremder Befehl, ich komm nur, wenn du selber willst.\"",
+        "text": "Auf dem Archivtisch liegt ein winziges Blatt, als wäre es zwischen zwei Ordnern herausgerutscht:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Kein Muss, kein Zwang, kein fremder Befehl, ich komm nur, wenn du selber willst.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3471,7 +3478,7 @@
           "x": 52.0,
           "y": 24.0
         },
-        "deco": "SheetBlank",
+        "deco": "KitaSheetInSnow",
         "scale": {
           "x": 1.0,
           "y": 1.0
