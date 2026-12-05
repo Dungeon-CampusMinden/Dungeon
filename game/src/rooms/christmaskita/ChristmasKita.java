@@ -15,6 +15,7 @@ import feature.components.Debugger;
 import feature.emote.EmoteSystem;
 import feature.entities.CharacterClass;
 import feature.entities.HeroController;
+import feature.questlog.QuestLogUI;
 import feature.systems.AttributeBarSystem;
 import feature.systems.DebugDrawSystem;
 import feature.systems.LevelEditorSystem;
@@ -49,6 +50,7 @@ public final class ChristmasKita {
    */
   public static void main(String[] args) {
     KitaPrefabs.register();
+    QuestLogUI.register();
     // The floors bring their own variants; the engine's checker tint would lay a grid over them.
     Game.enableCheckPattern(false);
     DungeonLoggerConfig.builder()
