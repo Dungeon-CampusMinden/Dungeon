@@ -65,9 +65,13 @@ public final class TorchPrefab extends Prefab {
           Toggleable.TOGGLEABLE.label,
           Arrays.stream(Toggleable.values()).map(value -> value.label).toList());
 
-  /** Spritesheet with an "off" and an "on" animation. */
+  /** PNG path or directory with a spritesheet that has an "off" and an "on" animation. */
   public static final PrefabProperty<String> TEXTURE =
-      PrefabProperty.string("texture", "Texture", "objects/torch", value -> !value.isBlank());
+      PrefabProperty.string(
+          "texture",
+          "Texture (PNG path or spritesheet directory)",
+          "objects/torch",
+          value -> !value.isBlank());
 
   /** Creates the torch definition. */
   public TorchPrefab() {
