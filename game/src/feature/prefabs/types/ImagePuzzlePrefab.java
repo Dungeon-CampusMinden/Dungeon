@@ -84,6 +84,10 @@ public final class ImagePuzzlePrefab extends Prefab {
           "A picture revealed after completing the puzzle.",
           value -> !value.isBlank());
 
+  /** Inventory dialog title of the decorations holding pieces; empty lets the dialog name them. */
+  public static final PrefabProperty<String> CONTAINER_TITLE =
+      PrefabProperty.string("containerTitle", "Container Title", "", value -> true);
+
   /** Raised when a player completed the puzzle, with the player as payload. */
   public static final PrefabEvent<Entity> COMPLETED =
       PrefabEvent.withPlayer("completed", "Completed");
@@ -102,7 +106,14 @@ public final class ImagePuzzlePrefab extends Prefab {
   public static final List<ArtifactOutput<ItemArtifact>> PIECES = pieceOutputs();
 
   private static final List<PrefabProperty<?>> PROPERTIES =
-      List.of(IMAGE, ITEM_NAME, ITEM_DESCRIPTION, HINT_ITEM_NAME, HINT_ITEM_DESCRIPTION, SETTINGS);
+      List.of(
+          IMAGE,
+          ITEM_NAME,
+          ITEM_DESCRIPTION,
+          HINT_ITEM_NAME,
+          HINT_ITEM_DESCRIPTION,
+          CONTAINER_TITLE,
+          SETTINGS);
 
   /** Creates the image-puzzle definition. */
   public ImagePuzzlePrefab() {
@@ -280,6 +291,7 @@ public final class ImagePuzzlePrefab extends Prefab {
                 createPieceContainer(
                     context,
                     instance.name(),
+                    value(instance, CONTAINER_TITLE),
                     pieceIndex,
                     placement.position(),
                     placement.deco(),
@@ -318,6 +330,7 @@ public final class ImagePuzzlePrefab extends Prefab {
   private static Entity createPieceContainer(
       PrefabCreationContext context,
       String instanceName,
+      String title,
       int pieceIndex,
       Point position,
       Deco deco,
@@ -327,7 +340,7 @@ public final class ImagePuzzlePrefab extends Prefab {
     InventoryComponent inventory = new InventoryComponent(4);
     content.forEach(inventory::add);
     container.add(inventory);
-    PrefabItems.addInventoryInteraction(container, "");
+    PrefabItems.addInventoryInteraction(container, title);
     return container;
   }
 
