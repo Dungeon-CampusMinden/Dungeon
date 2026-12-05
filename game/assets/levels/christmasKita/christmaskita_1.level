@@ -3851,6 +3851,27 @@
       }
     },
     {
+      "name": "finale-weiter",
+      "type": "flag-switch",
+      "group": "logik",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "sofa-bereit"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "stationen-fertig",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "lichterkette-fertig",
+            "port": "dialog-finished"
+          }
+        ]
+      }
+    },
+    {
       "name": "finale-ansage",
       "type": "dialog",
       "group": "logik",
@@ -3862,8 +3883,8 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "finale-check",
-            "port": "triggered"
+            "source": "finale-weiter",
+            "port": "flag-1"
           }
         ]
       }
@@ -5225,6 +5246,39 @@
       }
     },
     {
+      "name": "stationen-weiter",
+      "type": "flag-switch",
+      "group": "logik",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "stationen"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "station-regelspiel-text",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "station-rollenspiel-text",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "station-konstruktion-text",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "station-funktionsspiel-text",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "station-draussen-text",
+            "port": "dialog-finished"
+          }
+        ]
+      }
+    },
+    {
       "name": "stationen-fertig",
       "type": "dialog",
       "group": "logik",
@@ -5236,8 +5290,8 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "stationen-check",
-            "port": "triggered"
+            "source": "stationen-weiter",
+            "port": "flag-1"
           }
         ]
       }
