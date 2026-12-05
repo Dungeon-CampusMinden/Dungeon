@@ -1,4 +1,4 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Holzzarge für Türen in Nord- und Südwänden), per Skript gezeichnet
+- Quelle: Eigenes Christmas-Kita-Asset (schmale Holzzarge für Türen in Nord- und Südwänden, Durchgang 14 Pixel breit), per Skript gezeichnet
 - Author: amatutat
 - License: CC0 1.0
 
