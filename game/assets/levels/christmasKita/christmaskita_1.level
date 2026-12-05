@@ -3963,7 +3963,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Auf dem Sofa, mitten im Geschenkpapier, sitzt plötzlich jemand und kichert.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
+        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Vor dem Sofa, neben dem Geschenkpapier, steht plötzlich jemand und kichert.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
         "translate": false,
         "audience": "Everyone"
       },
@@ -4172,7 +4172,7 @@
       "type": "dialog",
       "group": "finale",
       "properties": {
-        "text": "Auf dem Sofa sitzt ein Wichtel, nicht größer als die Vorschulkinder, mit roter Zipfelmütze. Er kichert noch einmal, dann verschränkt er die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Auf eurem Laufzettel standen \"Zahlenland\" und \"Schwungübungen\". Keiner hat gefragt, was die Kinder SPIELEN wollen. Also hab ich ihn verbessert.[p]Du hast meine Stationen zum Laufen gebracht. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt euer Fest zurück.",
+        "text": "Vor dem Sofa steht ein Wichtel, nicht größer als die Vorschulkinder, mit roter Zipfelmütze. Er kichert noch einmal, dann verschränkt er die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Auf eurem Laufzettel standen \"Zahlenland\" und \"Schwungübungen\". Keiner hat gefragt, was die Kinder SPIELEN wollen. Also hab ich ihn verbessert.[p]Du hast meine Stationen zum Laufen gebracht. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt euer Fest zurück.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -4268,7 +4268,7 @@
         "page-1": "Fridolin klatscht in die Hände. Das Geschenkpapier fliegt vom Sofa, die Türen springen auf, und der Baum leuchtet.",
         "page-2": "Doch es ist längst nach vier. Im Turnraum sitzen die Kinder seit einer halben Ewigkeit auf ihren Jacken. Viele Kinder haben geweint, die Kleinsten sind auf dem Schoß ihrer Eltern eingeschlafen.",
         "page-3": "Die Feier beginnt viel zu spät. Die Kinder zeigen ihre Spielbereiche, aber für das große Spielefest bleibt kaum noch Zeit.",
-        "page-4": "Als die letzten Eltern gehen, sitzt Fridolin auf dem Sofa und sieht dich an. Du versprichst ihm: Nächstes Jahr machen wir es besser. Mit mehr Zeit zum Spielen. Für alle.",
+        "page-4": "Als die letzten Eltern gehen, steht Fridolin vor dem Sofa und sieht dich an. Du versprichst ihm: Nächstes Jahr machen wir es besser. Mit mehr Zeit zum Spielen. Für alle.",
         "page-5": "Fridolin nickt. \"Ich werde euch beobachten.\"\nFrohe Weihnachten.",
         "font-size": 28,
         "end-on-black": true
@@ -4567,7 +4567,7 @@
         "hint-8": "Frau Tannberg: \"Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Die Spielsachen liegen im Stauraum, die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
         "detail-8": "Frau Tannberg: \"Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können.\"",
         "flag-9": "fertig",
-        "hint-9": "Frau Tannberg: \"Fridolin wartet auf dem Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
+        "hint-9": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
         "detail-9": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
       }
     },
@@ -5523,7 +5523,7 @@
       "group": "aufgaben",
       "properties": {
         "tab": "Tannbergs Liste",
-        "text": "Fridolin auf dem Sofa besuchen",
+        "text": "Fridolin am Sofa besuchen",
         "visible-flag": "sofa-bereit",
         "done-flag": "fertig"
       }
