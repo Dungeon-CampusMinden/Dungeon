@@ -124,14 +124,14 @@
       "type": "Desk",
       "position": {
         "x": 27.0,
-        "y": 2.0
+        "y": 1.0
       }
     },
     {
       "type": "Chair",
       "position": {
-        "x": 28.0,
-        "y": 3.0
+        "x": 28.2,
+        "y": 2.3
       }
     },
     {
@@ -139,13 +139,6 @@
       "position": {
         "x": 32.0,
         "y": 2.0
-      }
-    },
-    {
-      "type": "BookshelfLarge",
-      "position": {
-        "x": 35.0,
-        "y": 7.0
       }
     },
     {
@@ -363,6 +356,90 @@
       "position": {
         "x": 21.05,
         "y": 10.03
+      }
+    },
+    {
+      "type": "KitaPrinter",
+      "position": {
+        "x": 25.05,
+        "y": 1.0
+      }
+    },
+    {
+      "type": "KitaOfficePlant",
+      "position": {
+        "x": 30.0,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaBinderShelf",
+      "position": {
+        "x": 25.1,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaCoffeeMachine",
+      "position": {
+        "x": 26.9,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaCertificate",
+      "position": {
+        "x": 25.1,
+        "y": 10.08
+      }
+    },
+    {
+      "type": "KitaWallCalendar",
+      "position": {
+        "x": 26.2,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaWallClock",
+      "position": {
+        "x": 27.4,
+        "y": 10.15
+      }
+    },
+    {
+      "type": "KitaArchiveShelf",
+      "position": {
+        "x": 34.2,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaArchiveBoxes",
+      "position": {
+        "x": 33.6,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaArchiveBoxes",
+      "position": {
+        "x": 32.05,
+        "y": 4.8
+      }
+    },
+    {
+      "type": "KitaFilingCabinet",
+      "position": {
+        "x": 35.2,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaOfficeWallShelf",
+      "position": {
+        "x": 34.5,
+        "y": 10.05
       }
     }
   ],
