@@ -5,6 +5,7 @@ import engine.components.PositionComponent;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
 import engine.utils.Vector2;
+import engine.utils.components.path.SimpleIPath;
 import feature.components.LeverComponent;
 import feature.entities.LeverFactory;
 import feature.prefabs.ActionContext;
@@ -64,9 +65,13 @@ public final class TorchPrefab extends Prefab {
           Toggleable.TOGGLEABLE.label,
           Arrays.stream(Toggleable.values()).map(value -> value.label).toList());
 
+  /** Spritesheet with an "off" and an "on" animation. */
+  public static final PrefabProperty<String> TEXTURE =
+      PrefabProperty.string("texture", "Texture", "objects/torch", value -> !value.isBlank());
+
   /** Creates the torch definition. */
   public TorchPrefab() {
-    super("torch", "Torch", PrefabSide.SERVER, List.of(POSITION, ON, TOGGLEABLE, SCALE));
+    super("torch", "Torch", PrefabSide.SERVER, List.of(POSITION, ON, TOGGLEABLE, SCALE, TEXTURE));
   }
 
   /**
@@ -77,7 +82,12 @@ public final class TorchPrefab extends Prefab {
    */
   public TorchPrefab(ILevel level, String name) {
     super(
-        "torch", "Torch", PrefabSide.SERVER, List.of(POSITION, ON, TOGGLEABLE, SCALE), level, name);
+        "torch",
+        "Torch",
+        PrefabSide.SERVER,
+        List.of(POSITION, ON, TOGGLEABLE, SCALE, TEXTURE),
+        level,
+        name);
   }
 
   /**
@@ -138,7 +148,8 @@ public final class TorchPrefab extends Prefab {
         },
         PrefabStateJson.leverOn(saved, value(instance, ON)),
         toggleable != Toggleable.NOT_TOGGLEABLE,
-        toggleable == Toggleable.TOGGLEABLE_ONCE);
+        toggleable == Toggleable.TOGGLEABLE_ONCE,
+        new SimpleIPath(value(instance, TEXTURE)));
     PrefabStateJson.restoreLeverLock(saved, torch);
     torch.fetch(PositionComponent.class).orElseThrow().scale(value(instance, SCALE));
     return List.of(torch);
