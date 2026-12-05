@@ -974,28 +974,32 @@ public enum Deco {
   /** Empty wooden sign for the motto of a group room, hung on the wall in the Christmas Kita. */
   KitaMottoSign(
       "rooms/christmasKita/deco/motto_sign.png",
-      new AnimationConfig().scaleX(2.6f),
+      new AnimationConfig().scaleX(1f),
       (Rectangle) null),
   /** Small brass hook that holds one wooden word on the wall in the Christmas Kita. */
   KitaWordHook(
       "rooms/christmasKita/deco/word_hook.png",
-      new AnimationConfig().scaleX(0.5f),
-      (Rectangle) null),
+      new AnimationConfig().scaleX(0.4f),
+      null,
+      DepthLayer.Ground.depth()),
   /** Wooden word LERNEN hanging on the motto sign in the Christmas Kita. */
   KitaWordLernen(
       "rooms/christmasKita/items/word_lernen.png",
-      new AnimationConfig().scaleX(0.7f),
-      (Rectangle) null),
+      new AnimationConfig().scaleX(0.55f),
+      null,
+      DepthLayer.Ground.depth()),
   /** Wooden word MIT hanging on the motto sign in the Christmas Kita. */
   KitaWordMit(
       "rooms/christmasKita/items/word_mit.png",
-      new AnimationConfig().scaleX(0.7f),
-      (Rectangle) null),
+      new AnimationConfig().scaleX(0.55f),
+      null,
+      DepthLayer.Ground.depth()),
   /** Wooden word FREUDE hanging on the motto sign in the Christmas Kita. */
   KitaWordFreude(
       "rooms/christmasKita/items/word_freude.png",
-      new AnimationConfig().scaleX(0.7f),
-      (Rectangle) null),
+      new AnimationConfig().scaleX(0.55f),
+      null,
+      DepthLayer.Ground.depth()),
   /** Yellow house phone with a coiled cord, hung on the wall in the Christmas Kita. */
   KitaWallPhone(
       "rooms/christmasKita/deco/wall_phone.png",

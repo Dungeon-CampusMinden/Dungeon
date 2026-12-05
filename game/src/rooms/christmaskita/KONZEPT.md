@@ -109,8 +109,8 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
    (`leitsatz-schild`) mit drei Haken. Fridolin hat die Holzwörter abgenommen und je eine Fälschung
    danebengelegt. Man nimmt das Wort, das zum Bild der Kinder passt, und hängt die drei Wörter an
    ihre Haken (`leitsatz-haken-lernen`, `-mit`, `-freude`) → „Lernen mit Freude“, `gr2-offen`.
-   Die Kita-Konzeption im Archiv (`archiv-regal-text`) sagt, dass über der Tür ein Satz aus drei
-   Wörtern steht, ohne ihn zu verraten.
+   Die Kita-Konzeption im Archiv (`archiv-regal-text`) nennt den Leitsatz und damit die
+   Reihenfolge; ein falsch gehängtes Wort verweist auf sie (`leitsatz-falsch`).
 
    | Fundort | Bild der Kinder | Holzwörter | Passend |
    | --- | --- | --- | --- |
@@ -332,7 +332,7 @@ Stauraums.
 | Sofa Piazza | `CouchOrange` | `KitaSofa` (`sofa.png`) |
 | Fotowand / Ausstellungsfläche | `Painting1` | `KitaPhotoWall` (`photo_wall.png`) |
 | Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` | `KitaPictureFrame` (`picture_frame.png`), `KitaPinboard` (`pinboard.png`) |
-| Leitsatz-Schild über Gruppenraum II, leer mit drei Haken | – | `KitaMottoSign` (`motto_sign.png`) |
+| Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken | – | `KitaMottoSign` (`motto_sign.png`) |
 | Haken und Holzwörter am Schild | – | `KitaWordHook` (`word_hook.png`); die aufgehängten Wörter `KitaWordLernen`, `KitaWordMit`, `KitaWordFreude` nutzen die Item-Bilder `items/word_*.png` |
 | Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` | `KitaBoardGameTable`, `KitaLegoTable`, `KitaTable` (`board_game_table.png`, `lego_table.png`, `kita_table.png`) |
 | Kleiderstange, Bühne | `LabLocker`, `ThinWallHorizontal` | `KitaClothesRack` (`clothes_rack.png`), `KitaStage` (`stage.png`) |
