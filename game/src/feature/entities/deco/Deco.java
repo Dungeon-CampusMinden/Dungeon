@@ -971,6 +971,16 @@ public enum Deco {
       "rooms/christmasKita/deco/door_frame_side.png",
       new AnimationConfig().scaleX(1f),
       (Rectangle) null),
+  /** Empty wooden sign for the motto of a group room, hung on the wall in the Christmas Kita. */
+  KitaMottoSign(
+      "rooms/christmasKita/deco/motto_sign.png",
+      new AnimationConfig().scaleX(2.6f),
+      (Rectangle) null),
+  /** Small brass hook that holds one wooden word on the wall in the Christmas Kita. */
+  KitaWordHook(
+      "rooms/christmasKita/deco/word_hook.png",
+      new AnimationConfig().scaleX(0.5f),
+      (Rectangle) null),
   ;
 
   private IPath path;
