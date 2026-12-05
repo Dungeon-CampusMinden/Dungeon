@@ -4,6 +4,7 @@ import engine.Entity;
 import engine.Game;
 import engine.components.VelocityComponent;
 import engine.level.elements.ILevel;
+import engine.level.elements.tile.DoorTile;
 import engine.utils.Direction;
 import engine.utils.Point;
 import engine.utils.Vector2;
@@ -44,7 +45,7 @@ public final class LeavingNpcPrefab extends Prefab {
   public static final int MAX_DIALOGS = 4;
 
   /** Highest number of waypoints. */
-  public static final int MAX_WAYPOINTS = 4;
+  public static final int MAX_WAYPOINTS = 5;
 
   static final String TYPE = "leaving-npc";
   private static final String DISPLAY_NAME = "Abgehende Figur";
@@ -257,9 +258,22 @@ public final class LeavingNpcPrefab extends Prefab {
       walk.npc = null;
       Game.remove(npc);
       fire(context, instance, LEFT, null);
+      walk.door.ifPresent(LeavingNpcPrefab::closeBehind);
       return;
     }
-    Vector2 offset = position.vectorTo(instance.get(WAYPOINTS.get(walk.next)));
+    Point target = instance.get(WAYPOINTS.get(walk.next));
+    // A closed door on the way opens for the character and closes again behind it.
+    if (walk.door.isEmpty()) {
+      walk.door =
+          context
+              .level()
+              .tileAt(target)
+              .filter(DoorTile.class::isInstance)
+              .map(DoorTile.class::cast)
+              .filter(door -> !door.isOpen());
+      walk.door.ifPresent(DoorTile::open);
+    }
+    Vector2 offset = position.vectorTo(target);
     if (offset.length() < WAYPOINT_REACHED) {
       walk.next++;
       npc.fetch(VelocityComponent.class).ifPresent(vc -> vc.currentVelocity(Vector2.ZERO));
@@ -267,6 +281,16 @@ public final class LeavingNpcPrefab extends Prefab {
     }
     npc.fetch(VelocityComponent.class)
         .ifPresent(vc -> vc.currentVelocity(offset.normalize().scale(vc.maxSpeed())));
+  }
+
+  // Waits until no player stands in the doorway, so nobody is shut in the door.
+  private static void closeBehind(DoorTile door) {
+    boolean blocked =
+        Game.allPlayers()
+            .map(EntityUtils::getPosition)
+            .anyMatch(hero -> door.coordinate().equals(hero.toCoordinate()));
+    if (blocked) EventScheduler.scheduleAction(() -> closeBehind(door), TICK_MS * 10);
+    else door.close();
   }
 
   private static boolean seen(Point position) {
@@ -315,5 +339,6 @@ public final class LeavingNpcPrefab extends Prefab {
     private boolean gone;
     private int next;
     private EventScheduler.ScheduledAction timer;
+    private Optional<DoorTile> door = Optional.empty();
   }
 }

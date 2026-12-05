@@ -1219,7 +1219,7 @@
         "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier kommen die Eltern zum Spielefest. Die Kinder haben wochenlang darauf hingefiebert ...",
         "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Die Kinder flüstern schon, das war Fridolin, unser Kita-Wichtel. Der schreibt ihnen jeden Advent Briefe ...[p]Hier ist Ihr Laufzettel. Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Dann stempeln Sie die Station ab. Um vier müssen fünf Stempel drauf sein. Meine Liste und den Laufzettel finden Sie im Questlog.",
         "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss mit den Kindern in den Turnraum, einer muss ja Aufsicht machen. Die Vorschulkinder dürfen bleiben und die Stationen testen, die Fangen-Gruppe ist mit meiner Kollegin draußen. Ich schreibe Ihnen, wenn es eng wird! Und wenn Sie nicht weiterkommen: Mit dem Haustelefon im Eingang erreichen Sie mich im Turnraum.",
-        "waypoint-count": 4,
+        "waypoint-count": 5,
         "waypoint-1": {
           "x": 22.5,
           "y": 6.5
@@ -1235,6 +1235,10 @@
         "waypoint-4": {
           "x": 24.5,
           "y": 21.0
+        },
+        "waypoint-5": {
+          "x": 24.5,
+          "y": 22.4
         }
       },
       "inputs": {
