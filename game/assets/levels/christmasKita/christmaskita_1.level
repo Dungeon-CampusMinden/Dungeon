@@ -835,10 +835,31 @@
       }
     },
     {
+      "type": "KitaPlayMat",
+      "position": {
+        "x": 51.3,
+        "y": 3.3
+      }
+    },
+    {
+      "type": "KitaPlayMat",
+      "position": {
+        "x": 52.74,
+        "y": 3.3
+      }
+    },
+    {
       "type": "KitaCraftCart",
       "position": {
         "x": 55.9,
         "y": 5.0
+      }
+    },
+    {
+      "type": "KitaBlockShelf",
+      "position": {
+        "x": 55.95,
+        "y": 6.9
       }
     },
     {
@@ -2825,7 +2846,7 @@
       "properties": {
         "position": {
           "x": 54.0,
-          "y": 7.0
+          "y": 8.6
         },
         "deco": "KitaNatureBoxes",
         "title": "Boxen mit Stöckchen und Tannenzapfen",
