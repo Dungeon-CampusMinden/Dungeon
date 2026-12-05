@@ -28,7 +28,7 @@ die Stationen Spielformen heißen und keine Lernziele.
 
 - **Fridolin ist Gegenspieler, kein Helfer.** Er erklärt nichts. Man hört ihn kichern und findet
   seinen Glitzer. Er meldet sich nur, um zu sticheln: bei falschen Antworten und wenn er grummelnd
-  zugeben muss, dass etwas geklappt hat. Zu sehen ist er erst im Finale, als Figur auf dem Sofa,
+  zugeben muss, dass etwas geklappt hat. Zu sehen ist er erst im Finale, als Figur vor dem Sofa,
   so groß wie die Vorschulkinder.
 - **Hinweise sind Spuren, keine Anweisungen.** Die Glitzerspur führt zum Adventskalender, die
   Mehlspur im Büro zum Schrank, die Wunschzettel verraten, was den Kindern fehlt.
@@ -51,7 +51,7 @@ die Stationen Spielformen heißen und keine Lernziele.
 | Spurensuche | Wichteltür mit Fridolins Regel, Glitzerspur, leere Fotowand | Neugier |
 | Räume zurückholen | Gruppenraum I, Büro, Stauraum, Garten, Gruppenraum II | Fortschritt, Aha |
 | Stationen | Spielsachen an ihren Platz, Szenen mit den Kindern, fünf Stempel | Mitgefühl, Fridolin verstehen |
-| Der Baum leuchtet | Lichterkette, Fridolin erscheint auf dem Sofa | Finale kündigt sich an |
+| Der Baum leuchtet | Lichterkette, Fridolin erscheint vor dem Sofa | Finale kündigt sich an |
 | Konfrontation | Fridolin erzählt sein Motiv, stellt vier Reime (Merkmale) | Höhepunkt |
 | Ende | Rechtzeitig: Tannberg hängt Fridolins Laufzettel auf, das Fest beginnt. Zu spät: Das Fest beginnt verspätet, du versprichst Fridolin, es nächstes Jahr besser zu machen. | Erleichterung oder Wehmut |
 
@@ -122,7 +122,7 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
    zusammen setzen `stationen`.
 9. **Stauraum, Lichterkette** (`cables`) → `lichterkette`, der Baum leuchtet.
 10. **Finale.** `stationen` und `lichterkette` setzen `sofa-bereit`: Ein Glöckchen klingelt, und
-    Fridolin (`kita-child` `fridolin`) sitzt auf dem Sofa. Er erzählt sein Motiv und stellt die
+    Fridolin (`kita-child` `fridolin`) steht vor dem Sofa. Er erzählt sein Motiv und stellt die
     vier Reime (`reim-1` … `reim-4`). Danach wählt `ende-check` den Schluss (`abschluss` oder
     `abschluss-spaet`), und das Spiel endet.
 
@@ -153,7 +153,7 @@ und wird abgehakt, sobald ein zweites gesetzt ist. Weil er nur den Flags folgt, 
 Spielstand dieselbe Liste wieder auf.
 
 - **Tannbergs Liste:** die fünf Räume, „Alle fünf Stationen abstempeln“, „Den Weihnachtsbaum zum
-  Leuchten bringen“ und, ab `sofa-bereit`, „Fridolin auf dem Sofa besuchen“.
+  Leuchten bringen“ und, ab `sofa-bereit`, „Fridolin am Sofa besuchen“.
 - **Laufzettel:** fünf Stationen. Statt des Häkchens zeigt ein erledigter Eintrag das Stempelmotiv.
 
 ### Spielszenen
@@ -173,7 +173,7 @@ Kommentar von Fridolin.
 
 ### Finale: Fridolins Reime (Merkmale des Spiels)
 
-Vor dem Finale liegt auf dem Sofa nur Geschenkpapier. Ab `sofa-bereit` sitzt Fridolin dort, mit
+Vor dem Finale liegt auf dem Sofa nur Geschenkpapier. Ab `sofa-bereit` steht Fridolin davor, mit
 einer kichernden Stehanimation. Beim ersten Ansprechen erzählt er sein Motiv, dann folgen die vier
 Reime (`rhyme-riddle`). Nach „Später“ setzt er beim ersten ungelösten Reim fort.
 
