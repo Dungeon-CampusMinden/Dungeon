@@ -76,8 +76,9 @@ umbauen.
 ### Ankunft und verschlossene Türen
 
 Nach dem Intro spricht Frau Tannberg dich im Eingang von selbst an (`leaving-npc`). Danach läuft
-sie Richtung Garten los, „die Kinder im Turnraum hinhalten“, und verschwindet, sobald sie nicht
-mehr im Bild ist. Nach dem Laden kommt sie nicht wieder.
+sie mittig durch die Nordtür und über die Piazza zur Gartentür los, „die Kinder im Turnraum
+hinhalten“, und verschwindet, sobald sie nicht mehr im Bild ist. Nach dem Laden kommt sie nicht
+wieder.
 
 - **Büro:** Anfangs abgeschlossen (`door-lock`). Der Büroschlüssel liegt in der Kuschelecke von
   Gruppenraum I. Das Büro wird also erst nach Gruppenraum I gebraucht: für den Brief an der
@@ -431,7 +432,8 @@ der Wand, dort verdeckt die Wand ihren Schatten.
 `KitaDoorFrameSide` in Seitenwänden). Die Engine zeichnet offene Türen nur als Lücke im
 Wandstreifen; die Zarge macht sie als Durchgang lesbar. Sie gleicht Pixel für Pixel der Zarge der
 geschlossenen Tür und liegt unter den Figuren, fällt auf einer geschlossenen Tür also nicht auf und
-bleibt, wenn die Tür im Spiel aufgeht.
+bleibt, wenn die Tür im Spiel aufgeht. In Nord- und Südwänden ist der Pfosten nur 1 Pixel breit,
+der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfosten.
 
 | Asset | Platzhalter | Umgesetzt |
 | --- | --- | --- |
