@@ -6,10 +6,12 @@ import engine.utils.Point;
 import engine.utils.components.path.SimpleIPath;
 import feature.entities.WorldItemBuilder;
 import feature.inventory.items.HintItem;
+import feature.prefabs.ActionContext;
 import feature.prefabs.ArtifactOutput;
 import feature.prefabs.ArtifactType;
 import feature.prefabs.ItemArtifact;
 import feature.prefabs.Prefab;
+import feature.prefabs.PrefabAction;
 import feature.prefabs.PrefabCreationContext;
 import feature.prefabs.PrefabEditorFeedback;
 import feature.prefabs.PrefabInstance;
@@ -27,13 +29,17 @@ import tools.jackson.databind.node.JsonNodeFactory;
  * a gift or a photo that opens a door.
  *
  * <p>The item lies at its position unless another prefab holds it through a holding slot, e.g. a
- * gift that hands it out when unwrapped. Using the item from the inventory shows its picture.
+ * gift that hands it out when unwrapped, or {@link #GIVE} is linked: then it goes straight into the
+ * inventory, e.g. when a character hands it over. Using the item from the inventory shows its
+ * picture.
  */
 public final class KitaItemPrefab extends Prefab {
 
   static final String TYPE = "kita-item";
   private static final String DISPLAY_NAME = "Kita-Gegenstand";
   private static final String STATE_TAKEN = "taken";
+  private static final String STATE_GIVEN = "given";
+  private static final InstanceState<boolean[]> GIVEN_STATE = new InstanceState<>();
 
   /** Position of the item while it lies in the level. */
   public static final PrefabProperty<Point> POSITION =
@@ -60,6 +66,10 @@ public final class KitaItemPrefab extends Prefab {
   public static final ArtifactOutput<ItemArtifact> ITEM =
       ArtifactOutput.of("item", "Gegenstand", ArtifactType.ITEM);
 
+  /** Puts the item into the inventory of the causing player, only the first time. */
+  public static final PrefabAction GIVE =
+      PrefabAction.of("give", "Übergeben", KitaItemPrefab::give);
+
   private static final List<PrefabProperty<?>> PROPERTIES =
       List.of(POSITION, NAME, DESCRIPTION, ICON, IMAGE);
 
@@ -81,7 +91,8 @@ public final class KitaItemPrefab extends Prefab {
   @Override
   public String description() {
     return "Ein Gegenstand mit eigenem Namen, Icon und Bild. Er liegt im Level, außer ein anderes"
-        + " Prefab hält ihn, z. B. ein Geschenk oder der Adventskalender.";
+        + " Prefab hält ihn, z. B. ein Geschenk oder der Adventskalender, oder \"Übergeben\" ist"
+        + " verbunden: Dann landet er direkt im Inventar.";
   }
 
   @Override
@@ -91,7 +102,7 @@ public final class KitaItemPrefab extends Prefab {
 
   @Override
   protected List<PrefabPort> declaredPorts() {
-    return List.of(ITEM);
+    return List.of(ITEM, GIVE);
   }
 
   @Override
@@ -107,17 +118,27 @@ public final class KitaItemPrefab extends Prefab {
     boolean held =
         PrefabWiring.heldOutputs(context.level().activePrefabs(), instance.name())
             .contains(ITEM.key());
-    boolean taken =
-        restoredState(context, instance).map(s -> s.path(STATE_TAKEN).asBoolean()).orElse(false);
-    if (held || taken) return List.of();
+    Optional<JsonNode> state = restoredState(context, instance);
+    boolean taken = state.map(s -> s.path(STATE_TAKEN).asBoolean()).orElse(false);
+    boolean given = state.map(s -> s.path(STATE_GIVEN).asBoolean()).orElse(false);
+    GIVEN_STATE.start(context.level(), instance.name(), new boolean[] {given});
+    boolean handedOver = !instance.links(GIVE).isEmpty();
+    if (held || taken || handedOver) return List.of();
     return List.of(WorldItemBuilder.buildWorldItem(item, value(instance, POSITION)));
+  }
+
+  @Override
+  public void onDespawn(PrefabCreationContext context, PrefabInstance instance) {
+    GIVEN_STATE.end(context.level(), instance.name());
   }
 
   @Override
   public Optional<JsonNode> captureState(
       PrefabCreationContext context, PrefabInstance instance, List<Entity> entities) {
     if (!entities.isEmpty()) return Optional.empty();
-    return Optional.of(JsonNodeFactory.instance.objectNode().put(STATE_TAKEN, true));
+    boolean given = GIVEN_STATE.get(context.level(), instance.name()).map(g -> g[0]).orElse(false);
+    return Optional.of(
+        JsonNodeFactory.instance.objectNode().put(STATE_TAKEN, true).put(STATE_GIVEN, given));
   }
 
   @Override
@@ -131,11 +152,19 @@ public final class KitaItemPrefab extends Prefab {
     feedback.point(value(instance, POSITION), instance.name());
   }
 
-  private HintItem item(PrefabInstance instance) {
+  private static void give(ActionContext context) {
+    boolean[] given = GIVEN_STATE.get(context.level(), context.instance().name()).orElse(null);
+    List<Entity> players = context.players();
+    if (given == null || given[0] || players.isEmpty()) return;
+    given[0] = true;
+    KitaPrefabs.give(players.getFirst(), item(context.instance()));
+  }
+
+  private static HintItem item(PrefabInstance instance) {
     return new HintItem(
-        new SimpleIPath(value(instance, IMAGE)),
-        new SimpleIPath(value(instance, ICON)),
-        value(instance, NAME),
-        value(instance, DESCRIPTION));
+        new SimpleIPath(instance.get(IMAGE)),
+        new SimpleIPath(instance.get(ICON)),
+        instance.get(NAME),
+        instance.get(DESCRIPTION));
   }
 }

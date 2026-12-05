@@ -34,11 +34,11 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
- * Server-side workshop where players play a form of play themselves in three rounds: a marble run
- * (functional play) or a cardboard bridge (constructive play).
+ * Server-side workshop where players play a form of play themselves in up to three rounds: a marble
+ * run (functional play) or a cardboard bridge (constructive play). Fewer rounds skip the easy ones.
  *
  * <p>The workshop opens once a game flag is set, e.g. after the toys are back in place. Finishing
- * the third round raises {@link #FINISHED}, e.g. to hand out a line of a rhyme.
+ * the last round raises {@link #FINISHED}, e.g. to stamp a station.
  */
 public final class WorkshopPrefab extends Prefab {
 
@@ -47,7 +47,7 @@ public final class WorkshopPrefab extends Prefab {
   static final String MARBLE = "Murmelbahn";
   static final String BRIDGE = "Kartonbrücke";
   private static final String STATE_DONE = "done";
-  private static final int ROUNDS = 3;
+  private static final int MAX_ROUNDS = 3;
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final InstanceState<boolean[]> DONE_STATE = new InstanceState<>();
 
@@ -66,6 +66,10 @@ public final class WorkshopPrefab extends Prefab {
   /** Game flag that opens the workshop; empty opens it right away. */
   public static final PrefabProperty<String> REQUIRED_FLAG = KitaPrefabs.requiredFlag();
 
+  /** Number of rounds; fewer rounds start with a harder one. */
+  public static final PrefabProperty<Integer> ROUNDS =
+      PrefabProperty.integer("rounds", "Runden", MAX_ROUNDS, 1, MAX_ROUNDS);
+
   /** Text while the workshop is closed. */
   public static final PrefabProperty<String> LOCKED_TEXT =
       KitaPrefabs.lockedText("Hier fehlt noch etwas.");
@@ -75,11 +79,11 @@ public final class WorkshopPrefab extends Prefab {
       PrefabProperty.string(
           "done-text", "Text nach der letzten Runde", "Geschafft!", v -> !v.isBlank());
 
-  /** Raised when a player finished the third round. */
+  /** Raised when a player finished the last round. */
   public static final PrefabEvent<Entity> FINISHED = PrefabEvent.withPlayer("finished", "Fertig");
 
   private static final List<PrefabProperty<?>> PROPERTIES =
-      List.of(POSITION, DECO, MODE, REQUIRED_FLAG, LOCKED_TEXT, DONE_TEXT);
+      List.of(POSITION, DECO, MODE, ROUNDS, REQUIRED_FLAG, LOCKED_TEXT, DONE_TEXT);
 
   /** Creates the workshop definition. */
   public WorkshopPrefab() {
@@ -98,8 +102,8 @@ public final class WorkshopPrefab extends Prefab {
 
   @Override
   public String description() {
-    return "Eine Werkstatt mit drei Runden: Murmelbahn (Rinnen drehen) oder Kartonbrücke (Bretter"
-        + " nach Länge und Tragkraft legen). Sie öffnet, sobald ein Flag gesetzt ist.";
+    return "Eine Werkstatt mit bis zu drei Runden: Murmelbahn (Rinnen drehen) oder Kartonbrücke"
+        + " (Bretter nach Länge und Tragkraft legen). Sie öffnet, sobald ein Flag gesetzt ist.";
   }
 
   @Override
@@ -135,7 +139,7 @@ public final class WorkshopPrefab extends Prefab {
                   if (done[0]) {
                     DialogFactory.showDialogDialog(value(instance, DONE_TEXT), () -> {}, who.id());
                   } else {
-                    round(context, instance, done, who, 1);
+                    round(context, instance, done, who, firstRound(value(instance, ROUNDS)));
                   }
                 },
                 INTERACTION_RADIUS)));
@@ -169,13 +173,15 @@ public final class WorkshopPrefab extends Prefab {
       Entity who,
       int round) {
     boolean marble = value(instance, MODE).equals(MARBLE);
+    int rounds = value(instance, ROUNDS);
     CanvasDefinition canvas = marble ? KitaCanvases.MARBLE : KitaCanvases.BRIDGE;
-    UIComponent ui = KitaCanvases.open(canvas, marble ? marble(round) : bridge(round), who);
+    List<CanvasNode> nodes = marble ? marble(round, rounds) : bridge(round, rounds);
+    UIComponent ui = KitaCanvases.open(canvas, nodes, who);
     ui.registerCallback(
         KitaCanvasNodes.EVENT_DONE,
         payload -> {
           UIUtils.closeDialog(ui, true);
-          if (round < ROUNDS) {
+          if (round < MAX_ROUNDS) {
             round(context, instance, done, who, round + 1);
             return;
           }
@@ -190,7 +196,31 @@ public final class WorkshopPrefab extends Prefab {
         });
   }
 
-  private static List<CanvasNode> marble(int round) {
+  /**
+   * Returns the round a workshop starts with: the last rounds are played, so one round is the
+   * hardest.
+   *
+   * @param rounds number of rounds to play
+   * @return number of the first round, counted from 1
+   */
+  static int firstRound(int rounds) {
+    return MAX_ROUNDS - rounds + 1;
+  }
+
+  /**
+   * Returns the progress shown before the task of a round, e.g. "Bahn 2 von 3: ".
+   *
+   * @param word name of a round
+   * @param round number of the round, counted from 1
+   * @param rounds number of rounds played
+   * @return the progress, empty for a single round
+   */
+  static String progress(String word, int round, int rounds) {
+    if (rounds == 1) return "";
+    return word + " " + (round - firstRound(rounds) + 1) + " von " + rounds + ": ";
+  }
+
+  private static List<CanvasNode> marble(int round, int rounds) {
     // Paths of the three runs; the marble enters on the left of the start row.
     String[] paths = {"RRDDR", "RRDDRRDDR", "RRDDRRRUURR"};
     int[][] grids = {{5, 3, 0}, {7, 5, 0}, {8, 5, 2}};
@@ -201,9 +231,7 @@ public final class WorkshopPrefab extends Prefab {
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ROOM,
-            "Bahn "
-                + round
-                + " von 3: "
+            progress("Bahn", round, rounds)
                 + names[round - 1]
                 + ". Klick eine Rinne, um sie zu drehen.",
             "Ausprobieren, rollen lassen, wieder ändern."));
@@ -226,7 +254,7 @@ public final class WorkshopPrefab extends Prefab {
    */
   private record Plank(int length, int strength) {}
 
-  private static List<CanvasNode> bridge(int round) {
+  private static List<CanvasNode> bridge(int round, int rounds) {
     int[][] gaps = {{2, 2}, {1, 3, 2}, {2, 2, 3, 2}};
     String[] loads = {
       "Kuscheltier (Gewicht 1)", "Bausteinkiste (Gewicht 2)", "Geschenkschlitten (Gewicht 3)"
@@ -256,9 +284,7 @@ public final class WorkshopPrefab extends Prefab {
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.SNOWFIELD,
-            "Fahrt "
-                + round
-                + " von 3: "
+            progress("Fahrt", round, rounds)
                 + loads[round - 1]
                 + ". Leg Kartons über den Fluss, dann testen.",
             "Jedes Teil braucht die richtige Länge und genug Tragkraft."));
