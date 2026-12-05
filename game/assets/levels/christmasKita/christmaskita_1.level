@@ -3386,6 +3386,23 @@
       }
     },
     {
+      "name": "pinnwand-gelesen-flag",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "pinnwand-gelesen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "pinnwand-richtig",
+            "port": "dialog-finished"
+          }
+        ]
+      }
+    },
+    {
       "name": "tuer-garten",
       "type": "door-control",
       "group": "garten",
@@ -5002,7 +5019,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Die Würfel liegen am Brettspieltisch bereit, und Ben und Lotta spielen in der freien Ecke weiter, ohne Theos Zapfenturm zu stören. Die Station Regelspiel läuft![p]Du drückst den Würfelstempel auf den Laufzettel.",
+        "text": "Die Würfel liegen am Brettspieltisch bereit, und Ben und Lotta spielen so, dass sie Theos Zapfenturm auf der Piazza nicht mehr stören. Die Station Regelspiel läuft![p]Du drückst den Würfelstempel auf den Laufzettel.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -5175,7 +5192,7 @@
       "group": "logik",
       "properties": {
         "flag-count": 2,
-        "flag-1": "garten-offen",
+        "flag-1": "pinnwand-gelesen",
         "flag-2": "szene-fangen",
         "when": "Are Active"
       }
