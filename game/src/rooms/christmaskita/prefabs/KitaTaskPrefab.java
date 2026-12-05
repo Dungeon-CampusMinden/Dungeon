@@ -12,24 +12,21 @@ import feature.prefabs.PrefabSide;
 import feature.questlog.QuestLogEntry;
 import feature.questlog.QuestLogUtil;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.WeakHashMap;
 import java.util.stream.Stream;
 
 /**
  * Server-side task in the quest log, e.g. "Open group room I" on Frau Tannberg's list.
  *
  * <p>The entry appears once its visible flag is set and gets a ticked box once its done flag is
- * set. Because it follows the flags, a loaded savegame rebuilds the same entries. Each level gets a
- * fresh quest log the first time one of its tasks spawns.
+ * set. Because it follows the flags, a loaded savegame rebuilds the same entries. The order of the
+ * tasks in the level file fixes their order in the tab; the quest log shows the last task on top.
  */
 public final class KitaTaskPrefab extends Prefab {
 
   static final String TYPE = "kita-task";
   private static final String DISPLAY_NAME = "Kita-Aufgabe";
   private static final InstanceState<Task> TASKS = new InstanceState<>();
-  private static final Map<ILevel, Entity> QUEST_LOGS = new WeakHashMap<>();
 
   /** Tab of the quest log. */
   public static final PrefabProperty<String> TAB =
@@ -94,21 +91,22 @@ public final class KitaTaskPrefab extends Prefab {
 
   @Override
   public List<Entity> create(PrefabCreationContext context, PrefabInstance instance) {
-    QUEST_LOGS.compute(
-        context.level(),
-        (level, log) -> {
-          if (log != null && QuestLogUtil.getQuestLog().orElse(null) == log) return log;
-          Entity fresh = QuestLogUtil.initServerQuestLog();
-          Game.add(fresh);
-          return fresh;
-        });
-    Task task = TASKS.start(context.level(), instance.name(), new Task(instance));
+    // The quest log entity of an earlier level stays referenced but is no longer in the game.
+    if (QuestLogUtil.getQuestLog().filter(Game::existInGame).isEmpty()) {
+      Game.add(QuestLogUtil.initServerQuestLog());
+    }
+    int order =
+        context.level().prefabs().stream()
+            .map(PrefabInstance::name)
+            .toList()
+            .indexOf(instance.name());
+    Task task = TASKS.start(context.level(), instance.name(), new Task(instance, order));
     List<String> flags =
         Stream.of(instance.get(VISIBLE_FLAG), instance.get(DONE_FLAG))
             .filter(flag -> !flag.isBlank())
             .toList();
-    task.unsubscribe = GameFlags.listen(flags, change -> task.sync());
-    task.sync();
+    task.unsubscribe = GameFlags.listen(flags, change -> task.sync(change.restored()));
+    task.sync(true);
     return List.of();
   }
 
@@ -130,14 +128,21 @@ public final class KitaTaskPrefab extends Prefab {
   /** The entry of one spawned task. */
   private static final class Task {
     private final PrefabInstance instance;
+    private final int order;
     private Runnable unsubscribe = () -> {};
     private QuestLogEntry entry;
 
-    private Task(PrefabInstance instance) {
+    private Task(PrefabInstance instance, int order) {
       this.instance = instance;
+      this.order = order;
     }
 
-    private void sync() {
+    /**
+     * Shows, ticks or removes the entry to match the flags.
+     *
+     * @param quiet {@code true} suppresses the new-entry sound, e.g. while a savegame is restored
+     */
+    private void sync(boolean quiet) {
       String doneFlag = instance.get(DONE_FLAG);
       String visibleFlag = instance.get(VISIBLE_FLAG);
       boolean done = !doneFlag.isBlank() && GameFlags.isSet(doneFlag);
@@ -148,13 +153,18 @@ public final class KitaTaskPrefab extends Prefab {
       String icon = instance.get(done ? DONE_ICON : OPEN_ICON);
       String text = "[img=" + icon + "] " + instance.get(TEXT);
       if (entry != null && entry.text().equals(text)) return;
-      // A replaced entry keeps its place in the tab.
-      int timestamp = entry != null ? entry.timestamp() : Game.currentTick();
+      boolean appears = entry == null && !done && !quiet;
       remove();
       QuestLogEntry next =
           new QuestLogEntry(
-              text, timestamp, false, QuestLogEntry.DEFAULT_OWNER, false, Optional.empty());
-      if (QuestLogUtil.add(instance.get(TAB), next)) entry = next;
+              text, order, false, QuestLogEntry.DEFAULT_OWNER, false, Optional.empty());
+      boolean added =
+          appears
+              ? QuestLogUtil.add(instance.get(TAB), next)
+              : QuestLogUtil.getQuestLogComponent()
+                  .map(log -> log.add(instance.get(TAB), next))
+                  .orElse(false);
+      if (added) entry = next;
     }
 
     private void remove() {
