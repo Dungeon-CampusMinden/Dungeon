@@ -39,15 +39,27 @@ public final class KitaChildPrefab extends Prefab {
   public static final PrefabProperty<Point> POSITION =
       PrefabProperty.point("position", "Position", new Point(0, 0));
 
-  /** Which child it is. */
+  /** Which child it is; Fridolin is the Kita elf, as small as a child. */
   public static final PrefabProperty<String> CHARACTER =
       PrefabProperty.selection(
           "character",
           "Kind",
           "Ben",
           List.of(
-              "Ben", "Elin", "Femi", "Finn", "Ida", "Jonas", "Karla", "Lotta", "Mira", "Noah",
-              "Ole", "Pia", "Theo"));
+              "Ben",
+              "Elin",
+              "Femi",
+              "Finn",
+              "Ida",
+              "Jonas",
+              "Karla",
+              "Lotta",
+              "Mira",
+              "Noah",
+              "Ole",
+              "Pia",
+              "Theo",
+              "Fridolin"));
 
   /** Direction the child looks at when it spawns. */
   public static final PrefabProperty<String> VIEW_DIRECTION =
