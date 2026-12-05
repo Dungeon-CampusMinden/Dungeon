@@ -1340,7 +1340,7 @@ public enum Deco {
   /** Basket full of balls in the Christmas Kita. */
   KitaBallBasket(
       "rooms/christmasKita/deco/ball_basket.png",
-      new AnimationConfig().scaleX(0.88f),
+      new AnimationConfig().scaleX(0.81f),
       new Rectangle(0.77f, 0.35f, 0.05f, 0.00f)),
   /** Children's workbench with toy tools in the Christmas Kita. */
   KitaWorkbench(
