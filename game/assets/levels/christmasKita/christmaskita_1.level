@@ -351,7 +351,7 @@
         "page-2": "Es ist deine letzte Woche als Praktikantin oder Praktikant. Heute feiert die Kita Weihnachten als Spielefest: Kinder und Eltern ziehen mit einem Laufzettel durch die Spielbereiche und holen sich an jeder Station einen Stempel.",
         "page-3": "Frau Tannberg, die Kita-Leiterin und deine Anleiterin, hat dir die Stationen als Praxisaufgabe übertragen. Um vier Uhr soll alles laufen.",
         "page-4": "Doch als du die Tür öffnest, ist es still in der Kita. Viel zu still.",
-        "page-5": "Noch 60 Minuten bis zur Feier.",
+        "page-5": "Noch 60 Minuten bis zum Spielefest.",
         "font-size": 32
       }
     },
@@ -4002,7 +4002,7 @@
           "y": 14.05
         },
         "deco": "KitaWordHook",
-        "title": "Der ersten Haken am Leitsatz-Schild",
+        "title": "Erster Haken am Leitsatz-Schild",
         "consume": true,
         "done-text": "Am ersten Haken hängt das Holzwort LERNEN."
       },
@@ -4101,7 +4101,7 @@
           "y": 14.05
         },
         "deco": "KitaWordHook",
-        "title": "Der zweiten Haken am Leitsatz-Schild",
+        "title": "Zweiter Haken am Leitsatz-Schild",
         "consume": true,
         "done-text": "Am zweiten Haken hängt das Holzwort MIT."
       },
@@ -4200,7 +4200,7 @@
           "y": 14.05
         },
         "deco": "KitaWordHook",
-        "title": "Der dritten Haken am Leitsatz-Schild",
+        "title": "Dritter Haken am Leitsatz-Schild",
         "consume": true,
         "done-text": "Am dritten Haken hängt das Holzwort FREUDE."
       },
@@ -4643,7 +4643,7 @@
         "give": [
           {
             "source": "tannberg",
-            "port": "left"
+            "port": "spoken"
           }
         ]
       }
@@ -4660,133 +4660,21 @@
         "apply": [
           {
             "source": "tannberg",
-            "port": "left"
+            "port": "spoken"
           }
         ]
       }
     },
     {
-      "name": "aufgabe-liste-gr1",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Gruppenraum I aufschließen",
-        "visible-flag": "auftrag",
-        "done-flag": "gr1-offen"
-      }
-    },
-    {
-      "name": "aufgabe-liste-buero",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Das Büro aufschließen",
-        "visible-flag": "auftrag",
-        "done-flag": "buero-offen"
-      }
-    },
-    {
-      "name": "aufgabe-liste-stauraum",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Den Stauraum öffnen",
-        "visible-flag": "auftrag",
-        "done-flag": "stauraum-offen"
-      }
-    },
-    {
-      "name": "aufgabe-liste-garten",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Die Gartentür öffnen",
-        "visible-flag": "auftrag",
-        "done-flag": "garten-offen"
-      }
-    },
-    {
-      "name": "aufgabe-liste-gr2",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Gruppenraum II öffnen",
-        "visible-flag": "auftrag",
-        "done-flag": "gr2-offen"
-      }
-    },
-    {
-      "name": "aufgabe-liste-stationen",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Alle fünf Stationen abstempeln (Laufzettel)",
-        "visible-flag": "auftrag",
-        "done-flag": "stationen"
-      }
-    },
-    {
-      "name": "aufgabe-liste-baum",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Den Weihnachtsbaum zum Leuchten bringen",
-        "visible-flag": "auftrag",
-        "done-flag": "lichterkette"
-      }
-    },
-    {
-      "name": "aufgabe-liste-fridolin",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Fridolin auf dem Sofa besuchen",
-        "visible-flag": "sofa-bereit",
-        "done-flag": "fertig"
-      }
-    },
-    {
-      "name": "aufgabe-stempel-regelspiel",
+      "name": "aufgabe-stempel-draussen",
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
         "tab": "Laufzettel",
-        "text": "Regelspiel - Gruppenraum I",
+        "text": "Draußen - Garten",
         "visible-flag": "auftrag",
-        "done-flag": "stempel-regelspiel",
-        "done-icon": "rooms/christmasKita/items/stamp_dice.png"
-      }
-    },
-    {
-      "name": "aufgabe-stempel-rollenspiel",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Laufzettel",
-        "text": "Rollenspiel - Theater",
-        "visible-flag": "auftrag",
-        "done-flag": "stempel-rollenspiel",
-        "done-icon": "rooms/christmasKita/items/stamp_crown.png"
-      }
-    },
-    {
-      "name": "aufgabe-stempel-konstruktion",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "Laufzettel",
-        "text": "Konstruktion - Bauraum",
-        "visible-flag": "auftrag",
-        "done-flag": "stempel-konstruktion",
-        "done-icon": "rooms/christmasKita/items/stamp_box.png"
+        "done-flag": "stempel-draussen",
+        "done-icon": "rooms/christmasKita/items/stamp_snowman.png"
       }
     },
     {
@@ -4802,15 +4690,127 @@
       }
     },
     {
-      "name": "aufgabe-stempel-draussen",
+      "name": "aufgabe-stempel-konstruktion",
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
         "tab": "Laufzettel",
-        "text": "Draußen - Garten",
+        "text": "Konstruktion - Bauraum",
         "visible-flag": "auftrag",
-        "done-flag": "stempel-draussen",
-        "done-icon": "rooms/christmasKita/items/stamp_snowman.png"
+        "done-flag": "stempel-konstruktion",
+        "done-icon": "rooms/christmasKita/items/stamp_box.png"
+      }
+    },
+    {
+      "name": "aufgabe-stempel-rollenspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Laufzettel",
+        "text": "Rollenspiel - Theater",
+        "visible-flag": "auftrag",
+        "done-flag": "stempel-rollenspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_crown.png"
+      }
+    },
+    {
+      "name": "aufgabe-stempel-regelspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Laufzettel",
+        "text": "Regelspiel - Gruppenraum I",
+        "visible-flag": "auftrag",
+        "done-flag": "stempel-regelspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_dice.png"
+      }
+    },
+    {
+      "name": "aufgabe-liste-fridolin",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Fridolin auf dem Sofa besuchen",
+        "visible-flag": "sofa-bereit",
+        "done-flag": "fertig"
+      }
+    },
+    {
+      "name": "aufgabe-liste-baum",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Den Weihnachtsbaum zum Leuchten bringen",
+        "visible-flag": "auftrag",
+        "done-flag": "lichterkette"
+      }
+    },
+    {
+      "name": "aufgabe-liste-stationen",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Alle fünf Stationen abstempeln (Laufzettel)",
+        "visible-flag": "auftrag",
+        "done-flag": "stationen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-gr2",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Gruppenraum II öffnen",
+        "visible-flag": "auftrag",
+        "done-flag": "gr2-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-garten",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Die Gartentür öffnen",
+        "visible-flag": "auftrag",
+        "done-flag": "garten-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-stauraum",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Den Stauraum öffnen",
+        "visible-flag": "auftrag",
+        "done-flag": "stauraum-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-buero",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Das Büro aufschließen",
+        "visible-flag": "auftrag",
+        "done-flag": "buero-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-gr1",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Gruppenraum I aufschließen",
+        "visible-flag": "auftrag",
+        "done-flag": "gr1-offen"
       }
     }
   ]

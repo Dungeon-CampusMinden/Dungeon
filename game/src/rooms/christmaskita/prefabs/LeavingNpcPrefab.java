@@ -58,6 +58,9 @@ public final class LeavingNpcPrefab extends Prefab {
   private static final String KITA_LEADER = "Kita-Leiterin";
   private static final InstanceState<Walk> WALKS = new InstanceState<>();
 
+  /** Raised once the first player read the last dialog, before the character walks off. */
+  public static final PrefabEvent<Void> SPOKEN = PrefabEvent.signal("spoken", "Ausgeredet");
+
   /** Raised once the character left. */
   public static final PrefabEvent<Void> LEFT = PrefabEvent.signal("left", "Gegangen");
 
@@ -126,7 +129,7 @@ public final class LeavingNpcPrefab extends Prefab {
 
   @Override
   protected List<PrefabPort> declaredPorts() {
-    return List.of(SPEAK, LEFT);
+    return List.of(SPEAK, SPOKEN, LEFT);
   }
 
   @Override
@@ -216,7 +219,8 @@ public final class LeavingNpcPrefab extends Prefab {
         () -> {
           if (index + 1 < instance.get(DIALOG_COUNT)) {
             say(context, instance, walk, who, index + 1);
-          } else {
+          } else if (!walk.walking) {
+            fire(context, instance, SPOKEN, null);
             leave(context, instance, walk);
           }
         },
