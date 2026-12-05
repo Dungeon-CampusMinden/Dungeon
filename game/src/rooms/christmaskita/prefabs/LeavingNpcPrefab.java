@@ -228,8 +228,9 @@ public final class LeavingNpcPrefab extends Prefab {
     walk.walking = true;
     Entity npc = walk.npc;
     npc.remove(InteractionComponent.class);
-    // Players must not block the way out.
-    npc.remove(CollideComponent.class);
+    // Players must not block the way out. The collider stays for the walls: without it, they are
+    // checked at the lower left corner of the sprite, which keeps a wide sprite out of doors.
+    npc.fetch(CollideComponent.class).ifPresent(cc -> cc.isSolid(false));
     npc.fetch(VelocityComponent.class).ifPresent(vc -> vc.kinematic(true));
     tick(context, instance, walk, npc);
   }
