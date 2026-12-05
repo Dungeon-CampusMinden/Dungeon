@@ -1010,6 +1010,28 @@ public enum Deco {
       "rooms/christmasKita/deco/sticky_note.png",
       new AnimationConfig().scaleX(0.50f),
       (Rectangle) null),
+  /**
+   * Blank sheet lying on a table or cart in the Christmas Kita, drawn above it without a shadow.
+   */
+  KitaSheetOnTable(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(211, 151, 1, 1, 10, 6)).scaleX(0.5f),
+      (Rectangle) null,
+      DepthLayer.Player.depth() + 1),
+  /**
+   * Written note lying on a table or cart in the Christmas Kita, drawn above it without a shadow.
+   */
+  KitaNoteOnTable(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(183, 107, 1, 1, 6, 8)).scaleX(0.5f),
+      (Rectangle) null,
+      DepthLayer.Player.depth() + 1),
+  /** Blank sheet lying flat in the snow of the Christmas Kita garden, without a shadow. */
+  KitaSheetInSnow(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(211, 151, 1, 1, 10, 6)).scaleX(0.5f),
+      (Rectangle) null,
+      DepthLayer.Ground.depth() + 2),
   /** Cork notice board with notes and flyers, hung on the wall in the Christmas Kita. */
   KitaNoticeBoard(
       "rooms/christmasKita/deco/notice_board.png",
