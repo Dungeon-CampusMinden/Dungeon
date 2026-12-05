@@ -854,6 +854,48 @@
         "x": 50.0,
         "y": 10.05
       }
+    },
+    {
+      "type": "KitaCubbies",
+      "position": {
+        "x": 17.1,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaShoeBench",
+      "position": {
+        "x": 19.2,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 27.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaHandprintsPoster",
+      "position": {
+        "x": 29.0,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaDrawingsPinned",
+      "position": {
+        "x": 30.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaGroupPhoto",
+      "position": {
+        "x": 31.5,
+        "y": 22.05
+      }
     }
   ],
   "prefabGroups": [
