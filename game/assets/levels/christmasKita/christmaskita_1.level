@@ -2096,7 +2096,7 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Ein Wunschzettel vom Brettspieltisch:[p]\"Wir spielen so gern Mensch-ärgere-dich-nicht! Aber jemand hat unsere Würfel geklaut. - Yusuf\"",
+        "text": "Ein Wunschzettel vom Brettspieltisch:[p]\"Wir spielen so gern Mensch ärgere dich nicht! Aber jemand hat unsere Würfel geklaut. - Ben und Lotta\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2121,7 +2121,7 @@
         "deco": "KitaBoardGameTable",
         "title": "Brettspieltisch",
         "consume": true,
-        "done-text": "Die Würfel liegen beim Brettspiel bereit. Yusuf kann gleich loslegen."
+        "done-text": "Die Würfel liegen beim Brettspiel bereit. Ben und Lotta können gleich loslegen."
       },
       "inputs": {
         "required-item": [
@@ -2137,7 +2137,7 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Die Würfel liegen jetzt beim Brettspiel. Regelspiel: Kinder halten sich an gemeinsame Regeln, warten, bis sie dran sind, gewinnen und verlieren.",
+        "text": "Die Würfel liegen jetzt beim Brettspiel. Regelspiel: Kinder halten sich an gemeinsame Regeln, warten, bis sie dran sind, gewinnen und verlieren.[p]Ben und Lotta spielen derweil auf der Piazza Karten. Erst wenn sie dort niemanden mehr stören, läuft die Station.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3671,34 +3671,34 @@
       "type": "play-scene",
       "group": "piazza",
       "properties": {
-        "scene": "An dem runden Tisch auf der Piazza würfeln Yusuf, Ben und Lotta bei \"Mensch ärgere dich nicht\". Bei jedem Wurf wird es lauter: Jubel, wenn jemand rausschmeißt, lautes Stöhnen bei Pech.[p]Direkt daneben sitzen Amelie und Theo über einem filigranen Bauwerk aus Zapfen und Stöckchen.[p]Der Nachbartisch wackelt mit, als Ben in seiner Begeisterung aufspringt - ein Turm aus Zapfen kippt um. \"Jetzt ist alles kaputt!\", ruft Theo. Amelie starrt auf die umgefallenen Zapfen, die Unterlippe zittert leicht.",
+        "scene": "Solange die Würfel fehlen, spielen Ben und Lotta am runden Tisch auf der Piazza Schnipp-Schnapp. Bei jeder Runde wird es lauter: Jubel, wer zuerst auf den Stapel haut, lautes Stöhnen, wer zu spät kommt.[p]Direkt daneben sitzt Theo über einem filigranen Bauwerk aus Zapfen und Stöckchen.[p]Der Nachbartisch wackelt mit, als Ben in seiner Begeisterung aufspringt - ein Turm aus Zapfen kippt um. \"Jetzt ist alles kaputt!\", ruft Theo. Er starrt auf die umgefallenen Zapfen, die Unterlippe zittert leicht.",
         "question": "Wie reagierst du?",
         "option-count": 4,
         "correct": 2,
-        "solved-text": "Am Nebentisch steht wieder ein Turm aus Zapfen. Vom anderen Ende der Piazza hört man: \"Raus bist du!\"",
+        "solved-text": "Am Nebentisch steht wieder ein Turm aus Zapfen. Vom anderen Ende der Piazza hört man: \"Schnapp!\"",
         "observation-count": 3,
-        "observation-task": "Am runden Tisch wird gewürfelt, gleich daneben gebaut. Was passiert hier?",
+        "observation-task": "Am runden Tisch wird Karten gespielt, gleich daneben gebaut. Was passiert hier?",
         "repeat-comments": "Das hattest du schon. Rumms, falsch!|Dieselbe Antwort nochmal? Dann kippt der Turm halt wieder. Hihi.",
         "option-1": "Ich verbiete der lauten Gruppe das Spiel.",
         "feedback-1": "Ein Verbot nimmt der Gruppe ihr Spiel weg. Lautes Regelspiel ist nicht falsch - nur am falschen Ort.",
-        "outcome-1": "Yusuf, Ben und Lotta brechen ihre Runde ab. An beiden Tischen wird es still.",
+        "outcome-1": "Ben und Lotta brechen ihre Runde ab. An beiden Tischen wird es still.",
         "option-2": "Ich bitte die Gruppe mit dem Regelspiel, an einem anderen Platz weiterzuspielen.",
         "feedback-2": "Richtig! Unterschiedliche Spielformen brauchen oft unterschiedliche Räume oder Bereiche, um nebeneinander gut zu funktionieren.",
-        "outcome-2": "Die Würfelgruppe zieht in die freie Ecke und spielt weiter. Amelie und Theo stapeln ihre Zapfen neu, ihr Tisch bleibt ruhig.",
+        "outcome-2": "Ben und Lotta ziehen in die freie Ecke und spielen weiter. Theo stapelt seine Zapfen neu, sein Tisch bleibt ruhig.",
         "option-3": "Ich unternehme nichts, beide spielen ja nur.",
-        "feedback-3": "Beide spielen, ja. Aber so stören sie sich gegenseitig, und Amelie und Theo verlieren ihr Bauwerk.",
-        "outcome-3": "Der nächste Wurf wird wieder laut bejubelt. Der neue Turm rutscht erneut um.",
-        "option-4": "Ich schicke Amelie und Theo weg.",
-        "feedback-4": "Amelie und Theo haben nichts falsch gemacht. Ihr ruhiges Bauspiel braucht Schutz, keinen Platzverweis.",
-        "outcome-4": "Amelie und Theo sammeln ihr ganzes Material ein und müssen auf dem Boden neu anfangen.",
-        "observation-title-1": "Yusuf, Ben und Lotta",
-        "observation-text-1": "Lotta würfelt eine Sechs. Ben springt vor Freude auf und stößt an den Tisch.",
+        "feedback-3": "Beide spielen, ja. Aber so stören sie sich gegenseitig, und Theo verliert sein Bauwerk.",
+        "outcome-3": "Das nächste \"Schnapp!\" wird wieder laut bejubelt. Der neue Turm rutscht erneut um.",
+        "option-4": "Ich schicke Theo weg.",
+        "feedback-4": "Theo hat nichts falsch gemacht. Sein ruhiges Bauspiel braucht Schutz, keinen Platzverweis.",
+        "outcome-4": "Theo sammelt sein ganzes Material ein und muss auf dem Boden neu anfangen.",
+        "observation-title-1": "Ben und Lotta",
+        "observation-text-1": "Lotta haut als Erste auf den Stapel. Ben springt vor Freude auf und stößt an den Tisch.",
         "observation-icon-1": "emotes/emote_exclamations.png",
         "observation-title-2": "Die beiden Tische",
         "observation-text-2": "Die Tischkanten berühren sich. Als Ben aufspringt, wackelt der Nachbartisch mit.",
         "observation-icon-2": "items/rpg/item_gem_quartz.png",
-        "observation-title-3": "Amelie und Theo",
-        "observation-text-3": "Ihr Turm aus Zapfen kippt. \"Jetzt ist alles kaputt!\", ruft Theo. Amelies Unterlippe zittert.",
+        "observation-title-3": "Theo",
+        "observation-text-3": "Sein Turm aus Zapfen kippt. \"Jetzt ist alles kaputt!\", ruft er. Seine Unterlippe zittert.",
         "observation-icon-3": "emotes/emote_faceSad.png"
       },
       "inputs": {
@@ -4980,7 +4980,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Die Würfel liegen am Brettspieltisch bereit, und die Würfelgruppe spielt wieder, ohne die Bauecke nebenan zu stören. Die Station Regelspiel läuft![p]Du drückst den Würfelstempel auf den Laufzettel.",
+        "text": "Die Würfel liegen am Brettspieltisch bereit, und Ben und Lotta spielen in der freien Ecke weiter, ohne Theos Zapfenturm zu stören. Die Station Regelspiel läuft![p]Du drückst den Würfelstempel auf den Laufzettel.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -5370,7 +5370,7 @@
       "group": "aufgaben",
       "properties": {
         "tab": "Laufzettel",
-        "text": "Regelspiel - Gruppenraum I",
+        "text": "Regelspiel - Piazza",
         "visible-flag": "auftrag",
         "done-flag": "stempel-regelspiel",
         "done-icon": "rooms/christmasKita/items/stamp_dice.png"

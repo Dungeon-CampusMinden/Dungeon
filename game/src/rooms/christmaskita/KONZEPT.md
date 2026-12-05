@@ -168,7 +168,7 @@ Kommentar von Fridolin.
 | --- | --- | --- | --- |
 | Der Lego-Stein | Bauraum, Lego-Tisch | Ole, Finn | Konstruktion |
 | Die Zauberschule | Theater, Kleiderstange | Elin, Noah, Pia, Mira | Rollenspiel |
-| Remmidemmi | Piazza, Tische | Yusuf, Ben, Lotta, Amelie, Theo | Regelspiel |
+| Remmidemmi | Piazza, Tische | Ben, Lotta (Schnipp-Schnapp), Theo (Zapfenturm) | Regelspiel |
 | Fangenspielen | Garten, Sandkasten | Jonas, Ida, Femi, Karla | Draußen |
 
 ### Finale: Fridolins Reime (Merkmale des Spiels)
