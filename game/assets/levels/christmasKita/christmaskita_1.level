@@ -588,6 +588,48 @@
         "x": 36.05,
         "y": 21.0
       }
+    },
+    {
+      "type": "KitaPuppetTheater",
+      "position": {
+        "x": 11.42,
+        "y": 7.5
+      }
+    },
+    {
+      "type": "KitaStandingMirror",
+      "position": {
+        "x": 1.05,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaHatCrate",
+      "position": {
+        "x": 10.3,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaChairStack",
+      "position": {
+        "x": 9.0,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 3.2,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaGroupPhoto",
+      "position": {
+        "x": 8.1,
+        "y": 10.05
+      }
     }
   ],
   "prefabGroups": [
@@ -3150,7 +3192,7 @@
                 "y": 2.0
               },
               "destination": "deco-inventory",
-              "deco": "Cabinet"
+              "deco": "KitaCostumeTrunk"
             },
             {
               "position": {
