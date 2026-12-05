@@ -197,21 +197,20 @@ public final class WorkshopPrefab extends Prefab {
   }
 
   /**
-   * Returns the round a workshop starts with: the last rounds are played, so one round is the
-   * hardest.
+   * Returns the first round played; fewer rounds skip the easy ones.
    *
-   * @param rounds number of rounds to play
-   * @return number of the first round, counted from 1
+   * @param rounds number of rounds played
+   * @return first round, counted from 1
    */
   static int firstRound(int rounds) {
     return MAX_ROUNDS - rounds + 1;
   }
 
   /**
-   * Returns the progress shown before the task of a round, e.g. "Bahn 2 von 3: ".
+   * Returns the progress before the task of a round, e.g. "Bahn 2 von 3: ".
    *
    * @param word name of a round
-   * @param round number of the round, counted from 1
+   * @param round round, counted from 1
    * @param rounds number of rounds played
    * @return the progress, empty for a single round
    */
