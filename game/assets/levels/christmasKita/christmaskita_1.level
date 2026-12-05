@@ -539,6 +539,55 @@
         "x": 41.35,
         "y": 16.9
       }
+    },
+    {
+      "type": "KitaHatHooks",
+      "position": {
+        "x": 36.75,
+        "y": 14.03
+      }
+    },
+    {
+      "type": "KitaHandprintsPoster",
+      "position": {
+        "x": 39.1,
+        "y": 14.03
+      }
+    },
+    {
+      "type": "KitaShoeBench",
+      "position": {
+        "x": 39.1,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaBootsYellow",
+      "position": {
+        "x": 41.2,
+        "y": 11.05
+      }
+    },
+    {
+      "type": "KitaStorageShelf",
+      "position": {
+        "x": 36.6,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaDecorationBoxes",
+      "position": {
+        "x": 37.95,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaBoxStack",
+      "position": {
+        "x": 36.05,
+        "y": 21.0
+      }
     }
   ],
   "prefabGroups": [
