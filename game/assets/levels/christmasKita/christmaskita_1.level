@@ -418,7 +418,7 @@
       "type": "KitaArchiveShelf",
       "position": {
         "x": 34.2,
-        "y": 7.5
+        "y": 8.6
       }
     },
     {
@@ -431,8 +431,8 @@
     {
       "type": "KitaArchiveBoxes",
       "position": {
-        "x": 32.05,
-        "y": 4.8
+        "x": 33.55,
+        "y": 2.0
       }
     },
     {
@@ -445,7 +445,7 @@
     {
       "type": "KitaOfficeWallShelf",
       "position": {
-        "x": 34.5,
+        "x": 36.05,
         "y": 10.05
       }
     },
@@ -3180,8 +3180,8 @@
       "group": "service",
       "properties": {
         "position": {
-          "x": 34.0,
-          "y": 3.0
+          "x": 32.3,
+          "y": 6.1
         },
         "deco": "TrashCanRed",
         "paper-count": 15,
@@ -3203,7 +3203,7 @@
       "properties": {
         "position": {
           "x": 32.0,
-          "y": 7.0
+          "y": 8.6
         },
         "deco": "BookshelfLarge",
         "scale": {
@@ -4543,8 +4543,8 @@
       "group": "archiv",
       "properties": {
         "position": {
-          "x": 34.5,
-          "y": 6.2
+          "x": 33.4,
+          "y": 5.9
         },
         "deco": "TableShort",
         "scale": {
