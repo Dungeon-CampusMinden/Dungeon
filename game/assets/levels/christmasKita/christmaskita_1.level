@@ -337,7 +337,8 @@
     "service",
     "garten",
     "logik",
-    "finale"
+    "finale",
+    "aufgaben"
   ],
   "prefabs": [
     {
@@ -347,8 +348,8 @@
       "properties": {
         "page-count": 5,
         "page-1": "Kita Sternschnuppe.\n23. Dezember, 15:00 Uhr.",
-        "page-2": "In einer Stunde beginnt die Weihnachtsfeier. Seit Wochen haben die Kinder dafür gebastelt, geprobt und ihre Spielbereiche geschmückt. Heute wollen sie sie ihren Eltern zeigen.",
-        "page-3": "Frau Tannberg, die Kita-Leiterin, hat dich als Spielexpertin eingeladen. Du sollst dir vor der Feier die Spielbereiche ansehen.",
+        "page-2": "Es ist deine letzte Woche als Praktikantin oder Praktikant. Heute feiert die Kita Weihnachten als Spielefest: Kinder und Eltern ziehen mit einem Laufzettel durch die Spielbereiche und holen sich an jeder Station einen Stempel.",
+        "page-3": "Frau Tannberg, die Kita-Leiterin und deine Anleiterin, hat dir die Stationen als Praxisaufgabe übertragen. Um vier Uhr soll alles laufen.",
         "page-4": "Doch als du die Tür öffnest, ist es still in der Kita. Viel zu still.",
         "page-5": "Noch 60 Minuten bis zur Feier.",
         "font-size": 32
@@ -564,9 +565,9 @@
         "character": "Kita-Leiterin",
         "speed": 4,
         "dialog-count": 3,
-        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier stehen 42 Kinder und ihre Eltern vor dieser Tür. Die Kinder haben wochenlang auf heute hingefiebert ...",
-        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Irgendjemand will nicht, dass diese Feier stattfindet. Ich verstehe nur nicht, wer. Und warum. Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg![p]Bitte sehen Sie sich um. Sie kennen sich mit Spielbereichen besser aus als jeder andere hier.",
-        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich halte die Kinder im Turnraum hin, so lange es geht. Sie haben bis vier Uhr. Ich schreibe Ihnen, wenn es eng wird!",
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier kommen die Eltern zum Spielefest. Die Kinder haben wochenlang darauf hingefiebert ...",
+        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Die Kinder flüstern schon, das war Fridolin, unser Kita-Wichtel. Der schreibt ihnen jeden Advent Briefe ...[p]Hier ist Ihr Laufzettel. Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Dann stempeln Sie sie ab. Um vier müssen fünf Stempel drauf sein. Meine Liste und den Laufzettel finden Sie im Questlog.",
+        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss mit den Kindern in den Turnraum, einer muss ja Aufsicht machen. Die Vorschulkinder dürfen bleiben und die Stationen testen, die Fangen-Gruppe ist mit meiner Kollegin draußen. Ich schreibe Ihnen, wenn es eng wird!",
         "waypoint-count": 4,
         "waypoint-1": {
           "x": 22.5,
@@ -670,7 +671,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Eine winzige Holztür in der Wand, kaum größer als deine Hand. Davor liegen Glitzer, Kekskrümel und ein Zettel in winziger, krakeliger Schrift:[p]\"Ihr Großen wollt eure Feier? Dann holt sie euch doch. Ich habe sie gut versteckt. Viel Glück. Ihr werdet es brauchen. - F.\"[p]Hinter der Tür kichert etwas. Dann ist es still.",
+        "text": "Eine winzige Holztür in der Wand, kaum größer als deine Hand. Davor liegen Glitzer, Kekskrümel und ein Brief in winziger, krakeliger Schrift:[p]\"Liebe Große! Ich bin Fridolin, der Wichtel dieser Kita. Eure Räume hab ich abgeschlossen und die Spielsachen versteckt. Und euren Laufzettel hab ich gleich mit verbessert.[p]Meine Regel: Einen Raum bekommt zurück, wer zeigt, wozu er da ist. - F.\"[p]Hinter der Tür kichert etwas. Dann ist es still.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -799,11 +800,11 @@
     {
       "name": "murmeln",
       "type": "kita-item",
-      "group": "piazza",
+      "group": "stauraum",
       "properties": {
         "position": {
-          "x": 0.0,
-          "y": 0.0
+          "x": 39.0,
+          "y": 20.6
         },
         "name": "Murmeln",
         "description": "Ein Säckchen bunter Murmeln. Wohin die wohl rollen wollen?",
@@ -814,14 +815,14 @@
     {
       "name": "huete",
       "type": "kita-item",
-      "group": "piazza",
+      "group": "stauraum",
       "properties": {
         "position": {
-          "x": 0.0,
-          "y": 0.0
+          "x": 38.0,
+          "y": 20.6
         },
         "name": "Hüte",
-        "description": "Krone, Zylinder und Zauberhut - zum Verkleiden.",
+        "description": "Krone, Zylinder und Zauberhut. Am Band hängt ein Etikett: \"Wer mich trägt, ist König, Zauberin oder Pirat - ganz wie es gefällt.\"",
         "icon": "rooms/christmasKita/items/hats.png",
         "image": "rooms/christmasKita/items/hats.png"
       }
@@ -829,11 +830,11 @@
     {
       "name": "wuerfel",
       "type": "kita-item",
-      "group": "piazza",
+      "group": "stauraum",
       "properties": {
         "position": {
-          "x": 0.0,
-          "y": 0.0
+          "x": 37.0,
+          "y": 20.6
         },
         "name": "Würfel",
         "description": "Zwei Holzwürfel. Ohne Spielregeln sind es nur Klötzchen.",
@@ -844,14 +845,14 @@
     {
       "name": "kartons",
       "type": "kita-item",
-      "group": "archiv",
+      "group": "stauraum",
       "properties": {
         "position": {
-          "x": 0.0,
-          "y": 0.0
+          "x": 40.0,
+          "y": 20.6
         },
         "name": "Leere Kartons",
-        "description": "Schachteln in allen Größen. Daraus lässt sich alles bauen!",
+        "description": "Schachteln in allen Größen. Auf der größten steht: \"Groß, leer und eckig - und trotzdem steckt in mir ein ganzes Schloss.\"",
         "icon": "rooms/christmasKita/items/boxes.png",
         "image": "rooms/christmasKita/items/boxes.png"
       }
@@ -866,7 +867,7 @@
           "y": 22.03
         },
         "deco": "KitaAdventCalendar",
-        "reward-count": 3,
+        "reward-count": 4,
         "reward-1-door": 5,
         "reward-text-1": "Ein Foto! Kinder falten ein Origami-Boot.",
         "reward-2-door": 9,
@@ -875,8 +876,6 @@
         "reward-text-3": "Ein Foto! Kinder würfeln bei einem Brettspiel.",
         "reward-4-door": 17,
         "reward-text-4": "Ein zerrissenes Bildstück!",
-        "reward-5-door": 21,
-        "reward-text-5": "Noch ein Bildstück!",
         "last-locked": true,
         "last-locked-text": "Türchen 24 klemmt. Jemand hat mit Glitzerstift \"Nö.\" draufgekritzelt.",
         "last-text": "Ein winziger Zettel: \"Na gut. Du hast es bis hierher geschafft. Mein Thron wartet. - F.\""
@@ -905,75 +904,11 @@
             "source": "finale-tuerchen",
             "port": "triggered"
           }
-        ]
-      }
-    },
-    {
-      "name": "geschenk-bildstueck",
-      "type": "gift",
-      "group": "piazza",
-      "properties": {
-        "position": {
-          "x": 27.0,
-          "y": 15.0
-        },
-        "deco": "KitaGiftBlue",
-        "papers": 18,
-        "tag": "Für die Kinder draußen. Zusammen ist man weniger allein!"
-      },
-      "inputs": {
-        "content": [
+        ],
+        "reward-4": [
           {
             "source": "bildpuzzle",
-            "port": "piece-5"
-          }
-        ]
-      }
-    },
-    {
-      "name": "memory",
-      "type": "memory",
-      "group": "stauraum",
-      "properties": {
-        "position": {
-          "x": 38.2,
-          "y": 22.07
-        },
-        "deco": "Board",
-        "pairs": 6,
-        "solved-text": "Alle Paare gefunden! Unter der letzten Karte lagen zwei Würfel.",
-        "required-flag": "gr1-offen",
-        "locked-text": "An der Pinnwand hängen Memory-Karten, alle zugeklebt. Auf dem Etikett steht: \"Für Gruppenraum I und das Theater.\" Darüber klebt ein Glitzerzettel: \"Finger weg, solange Gruppenraum I zu ist! - F.\""
-      },
-      "inputs": {
-        "prize": [
-          {
-            "source": "wuerfel",
-            "port": "item"
-          }
-        ]
-      }
-    },
-    {
-      "name": "geschenk-huete",
-      "type": "gift",
-      "group": "stauraum",
-      "properties": {
-        "position": {
-          "x": 39.3,
-          "y": 21.1
-        },
-        "deco": "KitaGiftGreen",
-        "papers": 16,
-        "tag": "Wer mich trägt, ist König, Zauberin oder Pirat - ganz wie es gefällt.",
-        "required-flag": "gr1-offen",
-        "locked-text": "Ein grünes Paket. Auf dem Etikett steht: \"Für Gruppenraum I und das Theater.\" Darüber klebt ein Glitzerzettel: \"Finger weg, solange Gruppenraum I zu ist! - F.\""
-      },
-      "inputs": {
-        "content": [
-          {
-            "source": "huete",
-            "port": "item"
+            "port": "piece-3"
           }
         ]
       }
@@ -1102,7 +1037,7 @@
       "type": "dialog",
       "group": "stauraum",
       "properties": {
-        "text": "Ein Schild an der Tür: \"Lager. Spielsachen für die Gruppenräume.\" Darunter in winziger Krakelschrift: \"Jetzt gehören sie mir. Aber vielleicht rück ich sie raus ... - F.\"",
+        "text": "Ein Schild an der Tür: \"Lager. Spielsachen für die Gruppenräume.\" Auf den Spielsachen kleben Etiketten, aber alle vertauscht: \"Für Gruppenraum I und das Theater\" klebt ausgerechnet auf den Kartons.[p]Darunter in winziger Krakelschrift: \"Wohin was gehört, wissen die Kinder. Lest ihre Wunschzettel! - F.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1111,62 +1046,6 @@
           {
             "source": "stauraum-schild",
             "port": "interacted"
-          }
-        ]
-      }
-    },
-    {
-      "name": "memory-murmeln",
-      "type": "memory",
-      "group": "archiv",
-      "properties": {
-        "position": {
-          "x": 34.5,
-          "y": 6.2
-        },
-        "deco": "TableShort",
-        "pairs": 8,
-        "image-1": "rooms/christmasKita/items/toy_top.png",
-        "image-2": "rooms/christmasKita/items/toy_teddy.png",
-        "image-3": "rooms/christmasKita/items/toy_train.png",
-        "image-4": "rooms/christmasKita/items/toy_blocks.png",
-        "image-5": "rooms/christmasKita/items/toy_ball.png",
-        "image-6": "rooms/christmasKita/items/toy_rocking_horse.png",
-        "image-7": "rooms/christmasKita/items/toy_drum.png",
-        "image-8": "rooms/christmasKita/items/toy_car.png",
-        "solved-text": "Alle Paare gefunden! Unter der letzten Karte klackern bunte Murmeln.",
-        "required-flag": "gr2-offen",
-        "locked-text": "Ein großes Memory-Spiel. Auf dem Etikett steht: \"Für Gruppenraum II und die Bauecke.\" Darüber klebt ein Glitzerzettel: \"Erst wenn Gruppenraum II offen ist. Hihi. - F.\""
-      },
-      "inputs": {
-        "prize": [
-          {
-            "source": "murmeln",
-            "port": "item"
-          }
-        ]
-      }
-    },
-    {
-      "name": "geschenk-kartons",
-      "type": "gift",
-      "group": "archiv",
-      "properties": {
-        "position": {
-          "x": 36.6,
-          "y": 1.4
-        },
-        "deco": "KitaGiftRed",
-        "papers": 18,
-        "tag": "Groß, leer und eckig - und trotzdem steckt in mir ein ganzes Schloss.",
-        "required-flag": "gr2-offen",
-        "locked-text": "Ein riesiges rotes Paket. Auf dem Etikett steht: \"Für Gruppenraum II und die Bauecke.\" Darüber klebt ein Glitzerzettel: \"Erst wenn Gruppenraum II offen ist. Hihi. - F.\""
-      },
-      "inputs": {
-        "content": [
-          {
-            "source": "kartons",
-            "port": "item"
           }
         ]
       }
@@ -1292,6 +1171,10 @@
         "check": [
           {
             "source": "sofa",
+            "port": "interacted"
+          },
+          {
+            "source": "fridolin",
             "port": "interacted"
           }
         ]
@@ -1465,8 +1348,8 @@
         "text-2": "Ein Wimmelbuch. Auf jeder Seite versteckt sich ein Wichtel. Auf der letzten Seite steht: \"Ich bin nicht im Buch. Ich bin hinter dir!\"",
         "title-3": "Bastelideen für den Advent",
         "text-3": "Seite 12: Sterne aus Butterbrotpapier. Seite 13: Origami-Boot nach Vorlage. Jemand hat \"Langweilig!\" an den Rand gekritzelt.",
-        "title-4": "Ein uraltes Buch",
-        "text-4": "Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat. Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum steht über der Tür von Gruppenraum II ein Satz aus drei Wörtern.",
+        "title-4": "Der kleine Bär baut einen Turm",
+        "text-4": "Der Turm fällt um. Der kleine Bär baut ihn wieder auf, diesmal mit den großen Steinen unten. Auf der letzten Seite steht er ganz oben und winkt.",
         "title-5": "Förderplan Dezember",
         "text-5": "Tabellen, Kästchen, Lernziele. Fridolin hat ein trauriges Gesicht daneben gemalt.",
         "title-6": "Lieder zum Advent",
@@ -1494,7 +1377,7 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Unter dem Brettspieltisch klebt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"",
+        "text": "Unter dem Brettspieltisch klebt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, beim Tanz um den Baum strahlen alle auch.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1621,7 +1504,7 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Das gehört nicht auf den Brettspieltisch. Hier wird nach Regeln gespielt - was braucht man dafür?",
+        "text": "Das gehört nicht auf den Brettspieltisch. Hier wird nach Regeln gespielt - was braucht man dafür?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. Damit würfelt aber keiner.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1731,7 +1614,7 @@
       "type": "dialog",
       "group": "theater",
       "properties": {
-        "text": "Das passt nicht an die Kleiderstange. Hier verkleiden sich Kinder und spielen Theater - was fehlt noch?",
+        "text": "Das passt nicht an die Kleiderstange. Hier verkleiden sich Kinder und spielen Theater - was fehlt noch?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pff. Als ob sich damit jemand verkleidet.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1852,71 +1735,6 @@
       }
     },
     {
-      "name": "tuercomputer",
-      "type": "text-keypad",
-      "group": "gruppenraum2",
-      "properties": {
-        "position": {
-          "x": 41.0,
-          "y": 14.0
-        },
-        "acceptedAnswers": "Lernen mit Freude|Lernenmitfreude",
-        "clearOnWrong": true
-      }
-    },
-    {
-      "name": "tuercomputer-schild",
-      "type": "deco-interaction",
-      "group": "gruppenraum2",
-      "properties": {
-        "position": {
-          "x": 40.0,
-          "y": 14.25
-        },
-        "deco": "Stickies",
-        "scale": {
-          "x": 1.0,
-          "y": 1.0
-        }
-      }
-    },
-    {
-      "name": "tuercomputer-schild-text",
-      "type": "dialog",
-      "group": "gruppenraum2",
-      "properties": {
-        "text": "Über der Tür zu Gruppenraum II stand ein Satz aus drei Wörtern. Jemand hat ihn abgekratzt, übrig sind nur Glitzer und drei leere Felder: _____ ___ ______[p]Am Türcomputer klebt ein Zettel: \"Passwort = der Satz über der Tür.\"[p]Neben der Tür hängt eine leere Halterung für drei Wortstempel.",
-        "translate": false,
-        "audience": "Triggering Player"
-      },
-      "inputs": {
-        "show-dialog": [
-          {
-            "source": "tuercomputer-schild",
-            "port": "interacted"
-          }
-        ]
-      }
-    },
-    {
-      "name": "tuercomputer-falsch",
-      "type": "dialog",
-      "group": "gruppenraum2",
-      "properties": {
-        "text": "Der Türcomputer piept. Hinter der Tür kichert es leise.",
-        "translate": false,
-        "audience": "Triggering Player"
-      },
-      "inputs": {
-        "show-dialog": [
-          {
-            "source": "tuercomputer",
-            "port": "wrong-answer"
-          }
-        ]
-      }
-    },
-    {
       "name": "zeugnis-tafel",
       "type": "deco-interaction",
       "group": "piazza",
@@ -1937,7 +1755,7 @@
       "type": "choice-dialog",
       "group": "piazza",
       "properties": {
-        "text": "Eine Tafel mit Kinderzeichnungen: Eine Mauer aus Bausteinen ist umgefallen. Auf dem nächsten Bild liegen breite Steine unten, die Mauer steht. Daneben steht: \"Beim zweiten Mal hat es gehalten!\"[p]Daneben liegen zwei Wortstempel. Welcher passt?",
+        "text": "Eine Tafel mit Kinderzeichnungen: Eine Mauer aus Bausteinen ist umgefallen. Auf dem nächsten Bild liegen breite Steine unten, die Mauer steht. Daneben steht: \"Beim zweiten Mal hat es gehalten!\"[p]Darunter liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "translate": false,
         "audience": "Triggering Player",
         "can-cancel": true,
@@ -1959,7 +1777,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Der Stempel LERNEN rastet in deiner Hand ein. Die Kinder haben etwas ausprobiert, verändert und aus dem ersten Versuch gelernt.",
+        "text": "Du nimmst das Holzwort LERNEN mit. Die Kinder haben etwas ausprobiert, verändert und aus dem ersten Versuch gelernt.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -1977,7 +1795,7 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Abgeschaut haben die Kinder nichts. Sie haben selbst etwas verändert, als die Mauer umfiel.",
+        "text": "Abgeschaut haben die Kinder nichts. Sie haben selbst etwas verändert, als die Mauer umfiel.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, auf meine Fälschung reingefallen!",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2011,7 +1829,7 @@
       "type": "choice-dialog",
       "group": "service",
       "properties": {
-        "text": "An Frau Tannbergs Pinnwand hängt ein Brief von Karla und Finn mit einem Bild von einer Hütte: \"Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.\"[p]Daneben liegen zwei Wortstempel. Welcher passt?",
+        "text": "An Frau Tannbergs Pinnwand hängt ein Brief von Karla und Finn mit einem Bild von einer Hütte: \"Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "translate": false,
         "audience": "Triggering Player",
         "can-cancel": true,
@@ -2033,7 +1851,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Der Stempel MIT passt. Karla und Finn bauen gemeinsam, keiner arbeitet für den anderen.",
+        "text": "Du nimmst das Holzwort MIT mit. Karla und Finn bauen gemeinsam, keiner arbeitet für den anderen.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2051,7 +1869,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "FÜR würde aus der Zusammenarbeit einen Auftrag machen. Die beiden bauen zusammen.",
+        "text": "FÜR würde aus der Zusammenarbeit einen Auftrag machen. Die beiden bauen zusammen.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder meine Fälschung. Ich bin einfach zu gut.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2085,7 +1903,7 @@
       "type": "choice-dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "An der Flurwand eine Kritzelei: Nuri erfindet einen Tanz, und die anderen Kinder machen lachend mit. Darunter in Kinderschrift: \"Nuri-Tanz!!!\"[p]Daneben liegen zwei Wortstempel. Welcher passt?",
+        "text": "An der Flurwand eine Kritzelei: Nuri erfindet einen Tanz, und die anderen Kinder machen lachend mit. Darunter in Kinderschrift: \"Nuri-Tanz!!!\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "translate": false,
         "audience": "Triggering Player",
         "can-cancel": true,
@@ -2107,7 +1925,7 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Der Stempel FREUDE passt zu diesem Moment. Niemand musste mittanzen, alle wollten.",
+        "text": "Du nimmst das Holzwort FREUDE mit. Niemand musste mittanzen, alle wollten.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2125,7 +1943,7 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Pflicht? Keiner musste mittanzen. Schau dir die Gesichter auf der Kritzelei an.",
+        "text": "Pflicht? Keiner musste mittanzen. Schau dir die Gesichter auf der Kritzelei an.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pflicht! Das Wort mag ich am allerwenigsten.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2152,43 +1970,8 @@
       "inputs": {
         "open": [
           {
-            "source": "tuercomputer",
-            "port": "correct-answer"
-          }
-        ]
-      }
-    },
-    {
-      "name": "tuercomputer-richtig",
-      "type": "dialog",
-      "group": "gruppenraum2",
-      "properties": {
-        "text": "Zugang gewährt. Lernen mit Freude: Im Spiel lernen Kinder, ganz ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.",
-        "translate": false,
-        "audience": "Triggering Player"
-      },
-      "inputs": {
-        "show-dialog": [
-          {
-            "source": "tuercomputer",
-            "port": "correct-answer"
-          }
-        ]
-      }
-    },
-    {
-      "name": "tuercomputer-flag",
-      "type": "flag-set",
-      "group": "gruppenraum2",
-      "properties": {
-        "flag": "gr2-offen",
-        "operation": "Set"
-      },
-      "inputs": {
-        "apply": [
-          {
-            "source": "tuercomputer",
-            "port": "correct-answer"
+            "source": "leitsatz-check",
+            "port": "triggered"
           }
         ]
       }
@@ -2239,7 +2022,7 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Das gehört nicht auf die Podeste. Hier wird geklettert, gerollt und ausprobiert - was rollt hier gern?",
+        "text": "Das gehört nicht auf die Podeste. Hier wird geklettert, gerollt und ausprobiert - was rollt hier gern?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Das rollt nicht, das rollt nicht! Hihi.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2280,9 +2063,10 @@
         },
         "deco": "KitaTable",
         "mode": "Murmelbahn",
-        "required-flag": "spielformen",
-        "locked-text": "Eine Werkbank mit Holzrinnen. Ein Schild: \"Murmelbahn - erst wenn alle Spielsachen wieder an ihrem Platz sind.\"",
-        "done-text": "Die Murmel klackert über die Bahn, wieder und wieder. Ausprobieren, scheitern, ändern: Das ist Funktionsspiel."
+        "required-flag": "murmeln",
+        "locked-text": "Eine Werkbank mit Holzrinnen. Ein Schild: \"Murmelbahn - erst wenn die Murmeln auf den Podesten liegen.\"",
+        "done-text": "Die Murmel klackert über die Bahn, wieder und wieder. Ausprobieren, scheitern, ändern: Das ist Funktionsspiel.",
+        "rounds": 1
       }
     },
     {
@@ -2416,7 +2200,7 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Das passt nicht in die Bauecke. Hier wird gebaut und konstruiert - womit geht das besonders gut?",
+        "text": "Das passt nicht in die Bauecke. Hier wird gebaut und konstruiert - womit geht das besonders gut?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Daraus baut doch keiner ein Schloss.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2481,39 +2265,6 @@
       }
     },
     {
-      "name": "kartonbruecke",
-      "type": "workshop",
-      "group": "bauraum",
-      "properties": {
-        "position": {
-          "x": 41.0,
-          "y": 7.0
-        },
-        "deco": "KitaTable",
-        "mode": "Kartonbrücke",
-        "required-flag": "spielformen",
-        "locked-text": "Ein Fluss aus blauen Tüchern, daneben ein Schlitten. Für eine Brücke fehlt das richtige Baumaterial.",
-        "done-text": "Der Geschenkschlitten rollt über deine Kartonbrücke. Gebaut, getestet, verbessert: Das ist Konstruktionsspiel."
-      }
-    },
-    {
-      "name": "kartonbruecke-flag",
-      "type": "flag-set",
-      "group": "bauraum",
-      "properties": {
-        "flag": "kartonbruecke",
-        "operation": "Set"
-      },
-      "inputs": {
-        "apply": [
-          {
-            "source": "kartonbruecke",
-            "port": "finished"
-          }
-        ]
-      }
-    },
-    {
       "name": "lego-tisch",
       "type": "deco-interaction",
       "group": "bauraum",
@@ -2568,7 +2319,7 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Hinter einer Kiste mit Tannenzapfen liegt ein winziges Blatt:[p]\"Wichteltagebuch, 15. Dezember. Heute haben sie Ole von der Bauecke weggeholt. Er sollte erst sein Arbeitsblatt fertig machen. Sein Turm steht immer noch halb da.\"",
+        "text": "Hinter einer Kiste mit Tannenzapfen liegt ein winziges Blatt:[p]\"Wichteltagebuch, 15. Dezember. Heute haben sie Ole von der Bauecke weggeholt. Er sollte erst sein Arbeitsblatt fertig machen. Sein Turm steht immer noch halb da.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ein Stock wird zum Schwert, ein Tuch zum Kleid, ich tu nur so - und schaff eine neue Zeit.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2776,14 +2527,14 @@
           "y": 3.0
         },
         "deco": "TrashCanRed",
-        "paper-count": 30,
+        "paper-count": 15,
         "reward": "Linked Item"
       },
       "inputs": {
         "reward-item": [
           {
             "source": "bildpuzzle",
-            "port": "piece-6"
+            "port": "piece-4"
           }
         ]
       }
@@ -2809,7 +2560,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Ordner voller Lernziel-Tabellen: \"Förderplan Bauecke\", \"Lernziel Rollenspiel\". Die Hälfte fehlt. Auf einem Ordnerrücken sind winzige, glitzernde Fingerabdrücke.",
+        "text": "Ordner voller Lernziel-Tabellen: \"Förderplan Bauecke\", \"Lernziel Rollenspiel\". Ganz hinten steht die alte Konzeption der Kita Sternschnuppe. Auf dem Rücken sind winzige, glitzernde Fingerabdrücke, eine Seite ist aufgeschlagen:[p]\"Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat.\"[p]\"Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum hängt neben der Tür von Gruppenraum II unser Leitsatz aus drei Wörtern.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2843,7 +2594,7 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Zwischen zwei Ordnern steckt ein winziges Blatt:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"",
+        "text": "Zwischen zwei Ordnern steckt ein winziges Blatt:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Kein Muss, kein Zwang, kein fremder Befehl, ich komm nur, wenn du selber willst.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -2867,7 +2618,7 @@
         "hintItemName": "Foto: Hüttenbau",
         "hintItemDescription": "Kinder bauen gemeinsam eine Hütte aus Ästen. Jeder hilft mit.",
         "settings": {
-          "pieceCount": 6,
+          "pieceCount": 4,
           "seed": 2312,
           "pieces": [
             {
@@ -2885,22 +2636,6 @@
               },
               "destination": "deco-inventory",
               "deco": "Cabinet"
-            },
-            {
-              "position": {
-                "x": 15.5,
-                "y": 12.5
-              },
-              "destination": "world-item",
-              "deco": "BookshelfLarge"
-            },
-            {
-              "position": {
-                "x": 33.5,
-                "y": 15.5
-              },
-              "destination": "world-item",
-              "deco": "BookshelfLarge"
             },
             {
               "position": {
@@ -2968,7 +2703,7 @@
       "type": "dialog",
       "group": "garten",
       "properties": {
-        "text": "Das gehört nicht an die Pinnwand. Hier fehlt ein Foto von Kindern, die draußen zusammen spielen.",
+        "text": "Das gehört nicht an die Pinnwand. Hier fehlt ein Foto von Kindern, die draußen zusammen spielen.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsches Foto! Wer spielt denn da draußen zusammen?",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3073,7 +2808,7 @@
       "type": "dialog",
       "group": "garten",
       "properties": {
-        "text": "Im Schnee unter dem großen Baum steckt ein nasses, winziges Blatt:[p]\"Wichteltagebuch, 22. Dezember. Morgen ist die Feier. Alle reden von Programmpunkten und Vorführungen. Keiner fragt die Kinder, was sie spielen wollen.[p]Wenn die Großen vergessen haben, warum Kinder spielen, dann erinnere ich sie eben. Auf meine Art.\"",
+        "text": "Im Schnee unter dem großen Baum steckt ein nasses, winziges Blatt:[p]\"Wichteltagebuch, 22. Dezember. Morgen ist die Feier. Alle reden von Programmpunkten und Vorführungen. Keiner fragt die Kinder, was sie spielen wollen.[p]Wenn die Großen vergessen haben, warum Kinder spielen, dann erinnere ich sie eben. Auf meine Art.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich frag nicht: Wann bist du fertig, sag an? Der Weg selbst ist's, der mich tragen kann.\"",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -3143,31 +2878,6 @@
       }
     },
     {
-      "name": "szene-lego-wiedergutmachung",
-      "type": "repair",
-      "group": "bauraum",
-      "properties": {
-        "stages": 3,
-        "mode-1": "Kistenetikett",
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi! Falsch eingegriffen! Zur Strafe hab ich das Etikett der Bausteinkiste zerschnitten. Viel Spaß beim Schieben!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]BAUSTEIN. Toll. Ole und Finn streiten trotzdem noch.",
-        "mode-2": "Fahrzeugskizze",
-        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder daneben! Und schwupps, hab ich die Fahrzeugskizze der beiden zerrissen!",
-        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. Wieder ganz. Dann überleg nochmal, wie man den beiden hilft.",
-        "mode-3": "Stein suchen",
-        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Immer noch falsch! Dann versteck ich den blauen Stein eben ganz. Dann hat ihn keiner!",
-        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden. Pff. Jetzt bleibt ja nicht mehr viel übrig."
-      },
-      "inputs": {
-        "start": [
-          {
-            "source": "szene-lego",
-            "port": "wrong-answer"
-          }
-        ]
-      }
-    },
-    {
       "name": "szene-lego",
       "type": "play-scene",
       "group": "bauraum",
@@ -3212,12 +2922,6 @@
             "source": "kind-lego-2",
             "port": "interacted"
           }
-        ],
-        "ask-again": [
-          {
-            "source": "szene-lego-wiedergutmachung",
-            "port": "done"
-          }
         ]
       }
     },
@@ -3234,31 +2938,6 @@
           {
             "source": "szene-lego",
             "port": "solved"
-          }
-        ]
-      }
-    },
-    {
-      "name": "szene-zauberschule-wiedergutmachung",
-      "type": "repair",
-      "group": "theater",
-      "properties": {
-        "stages": 3,
-        "mode-1": "Plakat",
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch! Und weil Mira sowieso keiner sieht, hab ich das Plakat der Zauberschule zerschnitten. Viel Spaß beim Puzzeln!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. ZAUBEREI. Na und? Mira steht trotzdem noch am Rand.",
-        "mode-2": "Einladung",
-        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder daneben! Siehste, Mira will ja doch keiner. Dann schreib ihr halt selbst eine Einladung, wenn du so schlau bist.",
-        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Eine Einladung? Pah. Na los, versuch es nochmal.",
-        "mode-3": "Umhang suchen",
-        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, und noch mal falsch! Jetzt hab ich Miras Umhang versteckt. Ohne Umhang keine Zauberschülerin!",
-        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden. Langweilig. Jetzt weißt du ja, was übrig bleibt."
-      },
-      "inputs": {
-        "start": [
-          {
-            "source": "szene-zauberschule",
-            "port": "wrong-answer"
           }
         ]
       }
@@ -3316,12 +2995,6 @@
             "source": "kind-zauberschule-4",
             "port": "interacted"
           }
-        ],
-        "ask-again": [
-          {
-            "source": "szene-zauberschule-wiedergutmachung",
-            "port": "done"
-          }
         ]
       }
     },
@@ -3338,31 +3011,6 @@
           {
             "source": "szene-zauberschule",
             "port": "solved"
-          }
-        ]
-      }
-    },
-    {
-      "name": "szene-remmidemmi-wiedergutmachung",
-      "type": "repair",
-      "group": "piazza",
-      "properties": {
-        "stages": 3,
-        "mode-1": "Zapfenturm",
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Rumms! Ich hab den Zapfenturm gleich ganz umgestoßen. Das kommt davon! Am ruhigen Tisch kannst du ihn ja neu bauen. Teil für Teil, hihi.",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Steht wieder. Langweilig. Und jetzt?",
-        "mode-2": "Spielbrett",
-        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch, falsch, falsch! Jetzt hab ich auch noch das Spielbrett umgekippt. Alle Figuren liegen durcheinander!",
-        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na gut, die Figuren stehen wieder. Laut ist es trotzdem noch.",
-        "mode-3": "Würfel suchen",
-        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Und nochmal falsch! Den Würfel hab ich weggekickt. Ohne Würfel kein Remmidemmi!",
-        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Da war er. Schade. Dann überleg halt nochmal."
-      },
-      "inputs": {
-        "start": [
-          {
-            "source": "szene-remmidemmi",
-            "port": "wrong-answer"
           }
         ]
       }
@@ -3416,12 +3064,6 @@
             "source": "kind-remmidemmi-3",
             "port": "interacted"
           }
-        ],
-        "ask-again": [
-          {
-            "source": "szene-remmidemmi-wiedergutmachung",
-            "port": "done"
-          }
         ]
       }
     },
@@ -3438,31 +3080,6 @@
           {
             "source": "szene-remmidemmi",
             "port": "solved"
-          }
-        ]
-      }
-    },
-    {
-      "name": "szene-fangen-wiedergutmachung",
-      "type": "repair",
-      "group": "garten",
-      "properties": {
-        "stages": 3,
-        "mode-1": "Laufbahn-Schild",
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch! Und das Schild an der Laufbahn hab ich auch gleich verdreht. Jetzt findet keiner mehr hin!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]LAUFBAHN. Steht wieder. Karla steht aber immer noch am Rand.",
-        "mode-2": "Rundkurs",
-        "intro-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder falsch! Ich hab die Laufbahn im Schnee verwischt. Jetzt kann erst recht keiner mehr mitspielen!",
-        "done-text-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na gut, die Bahn ist wieder da. Versuch es halt nochmal.",
-        "mode-3": "Mütze suchen",
-        "intro-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, und nochmal daneben! Jetzt hab ich Karlas Mütze im Schnee versteckt.",
-        "done-text-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden. Langweilig. Jetzt weißt du ja, was übrig bleibt."
-      },
-      "inputs": {
-        "start": [
-          {
-            "source": "szene-fangen",
-            "port": "wrong-answer"
           }
         ]
       }
@@ -3520,12 +3137,6 @@
             "source": "kind-fangen-4",
             "port": "interacted"
           }
-        ],
-        "ask-again": [
-          {
-            "source": "szene-fangen-wiedergutmachung",
-            "port": "done"
-          }
         ]
       }
     },
@@ -3547,115 +3158,14 @@
       }
     },
     {
-      "name": "spielformen-check",
-      "type": "flag-and-trigger",
-      "group": "logik",
-      "properties": {
-        "flag-count": 4,
-        "flag-1": "murmeln",
-        "flag-2": "huete",
-        "flag-3": "wuerfel",
-        "flag-4": "kartons",
-        "when": "Are Active"
-      }
-    },
-    {
-      "name": "spielformen-flag",
-      "type": "flag-set",
-      "group": "logik",
-      "properties": {
-        "flag": "spielformen",
-        "operation": "Set"
-      },
-      "inputs": {
-        "apply": [
-          {
-            "source": "spielformen-check",
-            "port": "triggered"
-          }
-        ]
-      }
-    },
-    {
-      "name": "spielformen-fertig",
-      "type": "dialog",
-      "group": "logik",
-      "properties": {
-        "text": "Irgendwo hinter den Wänden scheppert es, als würde jemand vor Wut gegen eine Kiste treten.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Murmeln, Hüte, Würfel, Kartons ... alles wieder da, wo es hingehört. Hmpf. Glück gehabt.",
-        "translate": false,
-        "audience": "Triggering Player"
-      },
-      "inputs": {
-        "show-dialog": [
-          {
-            "source": "spielformen-check",
-            "port": "triggered"
-          }
-        ]
-      }
-    },
-    {
-      "name": "szenen-check",
-      "type": "flag-and-trigger",
-      "group": "logik",
-      "properties": {
-        "flag-count": 4,
-        "flag-1": "szene-lego",
-        "flag-2": "szene-zauberschule",
-        "flag-3": "szene-remmidemmi",
-        "flag-4": "szene-fangen",
-        "when": "Are Active"
-      }
-    },
-    {
-      "name": "szenen-flag",
-      "type": "flag-set",
-      "group": "logik",
-      "properties": {
-        "flag": "szenen",
-        "operation": "Set"
-      },
-      "inputs": {
-        "apply": [
-          {
-            "source": "szenen-check",
-            "port": "triggered"
-          }
-        ]
-      }
-    },
-    {
-      "name": "szenen-fertig",
-      "type": "dialog",
-      "group": "logik",
-      "properties": {
-        "text": "Überall in der Kita wird wieder gelacht, gebaut und getobt.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pff. Die Kinder spielen wieder, als wäre nichts gewesen. Na und? Die Feier gehört trotzdem noch mir!",
-        "translate": false,
-        "audience": "Triggering Player"
-      },
-      "inputs": {
-        "show-dialog": [
-          {
-            "source": "szenen-check",
-            "port": "triggered"
-          }
-        ]
-      }
-    },
-    {
       "name": "finale-check",
       "type": "flag-and-trigger",
       "group": "logik",
       "properties": {
-        "flag-count": 7,
-        "flag-1": "gr1-offen",
-        "flag-2": "garten-offen",
-        "flag-3": "gr2-offen",
-        "flag-4": "spielformen",
-        "flag-5": "szenen",
-        "flag-6": "lichterkette",
-        "flag-7": "reime-komplett",
-        "when": "Are Active"
+        "when": "Are Active",
+        "flag-count": 2,
+        "flag-1": "stationen",
+        "flag-2": "lichterkette"
       }
     },
     {
@@ -3694,7 +3204,7 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Das Geschenkpapier auf dem Sofa raschelt, und eine kleine, beleidigte Stimme ruft:[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
+        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Auf dem Sofa, mitten im Geschenkpapier, sitzt plötzlich jemand und kichert.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
         "translate": false,
         "audience": "Everyone"
       },
@@ -3729,12 +3239,6 @@
           {
             "source": "reim-fortschritt",
             "port": "flag-4"
-          }
-        ],
-        "ask-again": [
-          {
-            "source": "fridolins-streich",
-            "port": "done"
           }
         ]
       }
@@ -3779,12 +3283,6 @@
             "source": "reim-fortschritt",
             "port": "flag-3"
           }
-        ],
-        "ask-again": [
-          {
-            "source": "fridolins-streich",
-            "port": "done"
-          }
         ]
       }
     },
@@ -3827,12 +3325,6 @@
           {
             "source": "reim-fortschritt",
             "port": "flag-2"
-          }
-        ],
-        "ask-again": [
-          {
-            "source": "fridolins-streich",
-            "port": "done"
           }
         ]
       }
@@ -3877,170 +3369,12 @@
             "source": "reim-fortschritt",
             "port": "flag-1"
           }
-        ],
-        "ask-again": [
-          {
-            "source": "fridolins-streich",
-            "port": "done"
-          }
-        ]
-      }
-    },
-    {
-      "name": "reimzeile-1-1",
-      "type": "rhyme-line",
-      "group": "gruppenraum1",
-      "properties": {
-        "position": {
-          "x": 3.0,
-          "y": 13.0
-        },
-        "visible": true,
-        "deco": "SheetWritten2",
-        "rhyme": 1,
-        "line": 1,
-        "text": "Ich bring ein Lachen, ein Kribbeln im Bauch,",
-        "find-text": "Zwischen den Kissen der Kuschelecke steckt ein Zettel:"
-      }
-    },
-    {
-      "name": "reimzeile-1-2",
-      "type": "rhyme-line",
-      "group": "finale",
-      "properties": {
-        "position": {
-          "x": 0.0,
-          "y": 0.0
-        },
-        "visible": false,
-        "deco": "SheetWritten2",
-        "rhyme": 1,
-        "line": 2,
-        "text": "beim Tanz um den Baum strahlen alle auch.",
-        "find-text": "Unter der Murmelbahn klebt ein Zettel:"
-      },
-      "inputs": {
-        "find": [
-          {
-            "source": "murmelbahn",
-            "port": "finished"
-          }
-        ]
-      }
-    },
-    {
-      "name": "reimzeile-2-1",
-      "type": "rhyme-line",
-      "group": "piazza",
-      "properties": {
-        "position": {
-          "x": 24.0,
-          "y": 18.0
-        },
-        "visible": true,
-        "deco": "SheetWritten2",
-        "rhyme": 2,
-        "line": 1,
-        "text": "Kein Muss, kein Zwang, kein fremder Befehl,",
-        "find-text": "Zwischen den Wunschzetteln am Baum hängt einer ohne Namen:"
-      }
-    },
-    {
-      "name": "reimzeile-2-2",
-      "type": "rhyme-line",
-      "group": "garten",
-      "properties": {
-        "position": {
-          "x": 17.0,
-          "y": 27.0
-        },
-        "visible": true,
-        "deco": "SheetWritten2",
-        "rhyme": 2,
-        "line": 2,
-        "text": "ich komm nur, wenn du selber willst.",
-        "find-text": "An einem Baumstamm im Garten klemmt ein Zettel:"
-      }
-    },
-    {
-      "name": "reimzeile-3-1",
-      "type": "rhyme-line",
-      "group": "theater",
-      "properties": {
-        "position": {
-          "x": 8.0,
-          "y": 8.0
-        },
-        "visible": true,
-        "deco": "SheetWritten2",
-        "rhyme": 3,
-        "line": 1,
-        "text": "Ein Stock wird zum Schwert, ein Tuch zum Kleid,",
-        "find-text": "Zwischen den Umhängen an der Kleiderstange steckt ein Zettel:"
-      }
-    },
-    {
-      "name": "reimzeile-3-2",
-      "type": "rhyme-line",
-      "group": "piazza",
-      "properties": {
-        "position": {
-          "x": 26.6,
-          "y": 11.2
-        },
-        "visible": true,
-        "deco": "SheetWritten2",
-        "rhyme": 3,
-        "line": 2,
-        "text": "ich tu nur so - und schaff eine neue Zeit.",
-        "find-text": "Unter dem Würfeltisch klebt ein Zettel:"
-      }
-    },
-    {
-      "name": "reimzeile-4-1",
-      "type": "rhyme-line",
-      "group": "bauraum",
-      "properties": {
-        "position": {
-          "x": 55.0,
-          "y": 3.0
-        },
-        "visible": true,
-        "deco": "SheetWritten2",
-        "rhyme": 4,
-        "line": 1,
-        "text": "Ich frag nicht: Wann bist du fertig, sag an?",
-        "find-text": "Im Holzvorrat der Bauecke liegt ein Zettel:"
-      }
-    },
-    {
-      "name": "reimzeile-4-2",
-      "type": "rhyme-line",
-      "group": "finale",
-      "properties": {
-        "position": {
-          "x": 0.0,
-          "y": 0.0
-        },
-        "visible": false,
-        "deco": "SheetWritten2",
-        "rhyme": 4,
-        "line": 2,
-        "text": "Der Weg selbst ist's, der mich tragen kann.",
-        "find-text": "Unter dem letzten Karton der Brücke liegt ein Zettel:"
-      },
-      "inputs": {
-        "find": [
-          {
-            "source": "kartonbruecke",
-            "port": "finished"
-          }
         ]
       }
     },
     {
       "name": "reimbuch",
-      "type": "rhyme-book",
+      "type": "deco-interaction",
       "group": "piazza",
       "properties": {
         "position": {
@@ -4048,43 +3382,10 @@
           "y": 20.5
         },
         "deco": "KitaWritingTable",
-        "flag": "reime-komplett",
-        "empty-text": "Ein Buch mit grünem Einband. Auf dem Deckel in Krakelschrift: \"Fridolins Reime. FINGER WEG!\" Alle Seiten sind herausgerissen."
-      }
-    },
-    {
-      "name": "reimbuch-flag",
-      "type": "flag-set",
-      "group": "finale",
-      "properties": {
-        "flag": "reime-komplett",
-        "operation": "Set"
-      },
-      "inputs": {
-        "apply": [
-          {
-            "source": "reimbuch",
-            "port": "completed"
-          }
-        ]
-      }
-    },
-    {
-      "name": "reimbuch-fertig",
-      "type": "dialog",
-      "group": "finale",
-      "properties": {
-        "text": "Vier Reime, wieder ganz. Unter dem Geschenkpapier auf dem Sofa raschelt es empört.",
-        "translate": false,
-        "audience": "Triggering Player"
-      },
-      "inputs": {
-        "show-dialog": [
-          {
-            "source": "reimbuch",
-            "port": "completed"
-          }
-        ]
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
       }
     },
     {
@@ -4112,7 +3413,7 @@
       "type": "dialog",
       "group": "finale",
       "properties": {
-        "text": "Du ziehst das Geschenkpapier vom Sofa. Darunter sitzt ein Wichtel, nicht größer als eine Kaffeetasse, und verschränkt die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Heute wolltet ihr den Eltern zeigen, was die Kinder alles \"gelernt\" haben. Keiner hat gefragt, was die Kinder SPIELEN wollen.[p]Du hast meine Räume aufgeschlossen. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt eure Feier zurück.",
+        "text": "Auf dem Sofa sitzt ein Wichtel, nicht größer als die Vorschulkinder, mit roter Zipfelmütze. Er kichert noch einmal, dann verschränkt er die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Auf eurem Laufzettel standen \"Zahlenland\" und \"Schwungübungen\". Keiner hat gefragt, was die Kinder SPIELEN wollen. Also hab ich ihn verbessert.[p]Du hast meine Stationen zum Laufen gebracht. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt euer Fest zurück.",
         "translate": false,
         "audience": "Triggering Player"
       },
@@ -4182,11 +3483,11 @@
       "group": "finale",
       "properties": {
         "page-count": 5,
-        "page-1": "15:58 Uhr. Fridolin klatscht in die Hände. Das Geschenkpapier fliegt vom Sofa, die Türen springen auf, und der Baum leuchtet. Draußen klingeln 42 Kinder.",
-        "page-2": "Eine Mail von Frau Tannberg:\n\"Liebe Spielexpertin, vielen Dank für Ihren Besuch! Sie haben uns die Weihnachtsfeier gerettet - und Fridolin hat uns ganz schön zum Nachdenken gebracht.\"",
-        "page-3": "\"Wir haben verstanden: Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
-        "page-4": "\"Im neuen Jahr schaffen wir mehr Gelegenheiten für freies, zweckfreies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele.\"",
-        "page-5": "\"Frohe Weihnachten!\nIhre Petra Tannberg - und Fridolin\"",
+        "page-1": "15:58 Uhr. Fridolin klatscht in die Hände. Die Türen springen auf, der Baum leuchtet, und aus dem Turnraum stürmen die Kinder zu ihren Stationen.",
+        "page-2": "Frau Tannberg sieht sich den Laufzettel an: fünf Stempel. Sie liest Fridolins Stationen und lächelt: \"Regelspiel, Rollenspiel, Konstruktion, Funktionsspiel, Draußen. Keine Lernziele. Nur Spiel.\"",
+        "page-3": "Sie hängt Fridolins Laufzettel an die Pinnwand im Eingang: \"Der bleibt hier. Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
+        "page-4": "\"Im neuen Jahr schaffen wir mehr Zeit für freies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele. Und Ihre Praxisaufgabe haben Sie mit Bravour bestanden.\"",
+        "page-5": "Hinter der kleinen Tür auf der Piazza kichert es.\nFrohe Weihnachten!",
         "font-size": 28,
         "end-on-black": true
       },
@@ -4206,7 +3507,7 @@
       "properties": {
         "page-count": 5,
         "page-1": "Fridolin klatscht in die Hände. Das Geschenkpapier fliegt vom Sofa, die Türen springen auf, und der Baum leuchtet.",
-        "page-2": "Doch es ist längst nach vier. Draußen sitzen die Kinder seit einer halben Ewigkeit auf ihren Jacken. Ole hat geweint, Karla ist auf dem Schoß ihrer Mama eingeschlafen.",
+        "page-2": "Doch es ist längst nach vier. Im Turnraum sitzen die Kinder seit einer halben Ewigkeit auf ihren Jacken. Ole hat geweint, Karla ist auf dem Schoß ihrer Mama eingeschlafen.",
         "page-3": "Die Feier beginnt viel zu spät. Die Kinder zeigen ihre Spielbereiche, aber für das große Spielefest bleibt kaum noch Zeit.",
         "page-4": "Als die letzten Eltern gehen, sitzt Fridolin auf dem Sofa und sieht dich an. Du versprichst ihm: Nächstes Jahr machen wir es besser. Mit mehr Zeit zum Spielen. Für alle.",
         "page-5": "Fridolin nickt. \"Ich werde euch beobachten.\"\nFrohe Weihnachten.",
@@ -4298,7 +3599,7 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen noch eine Geschichte vor. Wie weit sind Sie?\"",
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen im Turnraum noch eine Geschichte vor. Wie viele Stempel haben Sie schon?\"",
         "translate": false,
         "audience": "Everyone"
       },
@@ -4421,7 +3722,7 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Fünf Minuten! Ich höre die Kinder im Flur schon singen ...\"",
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Fünf Minuten! Ich höre die Kinder im Turnraum schon singen ...\"",
         "translate": false,
         "audience": "Everyone"
       },
@@ -4470,83 +3771,17 @@
       }
     },
     {
-      "name": "fridolins-streich",
-      "type": "wichtel-prank",
-      "group": "logik",
-      "properties": {
-        "mode": "Abwechselnd",
-        "chaos-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch geraten! Hihi! Wer falsch rät, dem spiel ich einen Streich. Zur Strafe hab ich die Spielkisten ausgekippt.[p]Räum erst mal auf, dann darfst du es noch einmal versuchen!",
-        "catch-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Daneben! Die richtige Antwort hab ich mir geschnappt.[p]Fang mich doch, wenn du kannst!",
-        "toys": 6,
-        "catches": 3,
-        "growth": 1,
-        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pah. Na gut, versuch es halt nochmal. Aber diesmal richtig!"
-      },
-      "inputs": {
-        "start": [
-          {
-            "source": "brettspieltisch-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "kleiderstange-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "zeugnis-tafel-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "zeugnis-brief-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "zeugnis-kritzelei-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "podeste-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "boxen-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "pinnwand-falsch",
-            "port": "dialog-finished"
-          },
-          {
-            "source": "reim-1",
-            "port": "wrong-answer"
-          },
-          {
-            "source": "reim-2",
-            "port": "wrong-answer"
-          },
-          {
-            "source": "reim-3",
-            "port": "wrong-answer"
-          },
-          {
-            "source": "reim-4",
-            "port": "wrong-answer"
-          }
-        ]
-      }
-    },
-    {
       "name": "hinweis-telefon",
       "type": "hint-phone",
       "group": "spiel",
       "properties": {
         "position": {
-          "x": 17.5,
-          "y": 13.0
+          "x": 21.1,
+          "y": 3.2
         },
         "deco": "Phone",
-        "steps": 12,
-        "question": "Das Kita-Telefon. Du könntest Frau Tannberg anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
+        "steps": 9,
+        "question": "Das Haustelefon. Du könntest Frau Tannberg im Turnraum anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
         "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
         "flag-1": "gr1-offen",
         "hint-1": "Frau Tannberg: \"Haben Sie sich die Fotowand in der Ecke bei Gruppenraum I angesehen? Die Fotos fehlen. Vielleicht hat der Glitzer etwas damit zu tun?\"",
@@ -4557,33 +3792,24 @@
         "flag-3": "buero-offen",
         "hint-3": "Frau Tannberg: \"Mein Büroschlüssel ist weg. Fridolin war bestimmt in Gruppenraum I, da glitzert es am meisten.\"",
         "detail-3": "Frau Tannberg: \"Schauen Sie in der Kuschelecke von Gruppenraum I nach, zwischen den Kissen.\"",
-        "flag-4": "gr2-offen",
-        "hint-4": "Frau Tannberg: \"Über der Tür zu Gruppenraum II stand ein Satz aus drei Wörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
-        "detail-4": "Frau Tannberg: \"Suchen Sie die Tafel auf der Piazza, den Brief in meinem Büro und die Kritzelei im Flur. Jeder passende Wortstempel ist ein Wort des Satzes, in dieser Reihenfolge.\"",
-        "flag-5": "spielformen",
-        "hint-5": "Frau Tannberg: \"Den Kindern fehlen ihre Spielsachen. Die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
-        "detail-5": "Frau Tannberg: \"Die Spielsachen liegen in den Lagerräumen: im Stauraum neben der Piazza und im Archiv. Fridolin rückt sie erst heraus, wenn der passende Raum offen ist. Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke.\"",
-        "flag-6": "garten-offen",
-        "hint-6": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
-        "detail-6": "Frau Tannberg: \"Bildstücke liegen auf der Piazza, im blauen Geschenk, in der Kostümkiste im Theater, in meinem Büroschrank und im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
-        "flag-7": "lichterkette",
-        "hint-7": "Frau Tannberg: \"Der Baum ist noch dunkel. Wo bewahren wir wohl die Lichterkette auf?\"",
-        "detail-7": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
-        "flag-8": "murmelbahn",
-        "hint-8": "Frau Tannberg: \"Auf den Podesten in Gruppenraum II steht eine Murmelbahn. Die wollte heute noch keiner ausprobieren.\"",
-        "detail-8": "Frau Tannberg: \"Drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen Sie die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne.\"",
-        "flag-9": "kartonbruecke",
-        "hint-9": "Frau Tannberg: \"In der Bauecke wollten die Kinder eine Brücke aus Kartons bauen.\"",
-        "detail-9": "Frau Tannberg: \"Jede Lücke braucht einen Karton mit genau ihrer Länge. Wenn etwas einbricht, tauschen Sie nur dieses Teil gegen eines mit mehr Tragkraft.\"",
-        "flag-10": "szenen",
-        "hint-10": "Frau Tannberg: \"Die Kinder brauchen Sie! Im Bauraum, im Theater, auf der Piazza und im Garten gibt es gerade Ärger.\"",
-        "detail-10": "Frau Tannberg: \"Schauen Sie erst genau hin. Am besten hilft immer die Reaktion, bei der die Kinder ihr Spiel selbst weiterführen können.\"",
-        "flag-11": "reime-komplett",
-        "hint-11": "Frau Tannberg: \"Kennen Sie Fridolins Reimbuch auf der Piazza? Die Seiten fehlen. Vielleicht liegen sie irgendwo herum.\"",
-        "detail-11": "Frau Tannberg: \"Acht Zettel: Kuschelecke, Wunschbaum, Baumstamm im Garten, Kleiderstange, Würfeltisch, Holzvorrat im Bauraum, und je einer bei Murmelbahn und Kartonbrücke.\"",
-        "flag-12": "fertig",
-        "hint-12": "Frau Tannberg: \"Fridolin wartet auf dem Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
-        "detail-12": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess.\""
+        "flag-4": "garten-offen",
+        "hint-4": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
+        "detail-4": "Frau Tannberg: \"Das Foto ist in vier Stücke gerissen: eins in meinem Büroschrank, eins in der Kostümkiste im Theater, eins hinter Türchen 17 des Adventskalenders und eins im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
+        "flag-5": "gr2-offen",
+        "hint-5": "Frau Tannberg: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
+        "detail-5": "Frau Tannberg: \"Die Tafel auf der Piazza, der Brief in meinem Büro und die Kritzelei im Flur: Nehmen Sie jeweils das Holzwort, das zum Bild passt, und hängen Sie alle drei in der richtigen Reihenfolge an die Haken am Schild.\"",
+        "flag-6": "lichterkette",
+        "hint-6": "Frau Tannberg: \"Der Baum ist noch dunkel. Wo bewahren wir wohl die Lichterkette auf?\"",
+        "detail-6": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
+        "flag-7": "murmelbahn",
+        "hint-7": "Frau Tannberg: \"In Gruppenraum II steht eine Murmelbahn. Die läuft, sobald die Murmeln auf den Podesten liegen.\"",
+        "detail-7": "Frau Tannberg: \"Drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen Sie die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne.\"",
+        "flag-8": "stationen",
+        "hint-8": "Frau Tannberg: \"Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Die Spielsachen liegen im Stauraum, die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
+        "detail-8": "Frau Tannberg: \"Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können.\"",
+        "flag-9": "fertig",
+        "hint-9": "Frau Tannberg: \"Fridolin wartet auf dem Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
+        "detail-9": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
       }
     },
     {
@@ -4595,6 +3821,996 @@
         "volume": 2.0,
         "pitch": 1.0,
         "playing": true
+      }
+    },
+    {
+      "name": "reimbuch-text",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "Ein Buch mit grünem Einband. Auf dem Deckel in Krakelschrift: \"Fridolins Reime. FINGER WEG!\" Alle Seiten sind herausgerissen.[p]Auf der Innenseite steht: \"Meine Reime klebe ich ab jetzt in mein Tagebuch. Da sucht sie keiner. - F.\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "reimbuch",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "archiv-tisch",
+      "type": "deco-interaction",
+      "group": "archiv",
+      "properties": {
+        "position": {
+          "x": 34.5,
+          "y": 6.2
+        },
+        "deco": "TableShort",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "archiv-tisch-text",
+      "type": "dialog",
+      "group": "archiv",
+      "properties": {
+        "text": "Auf dem Tisch liegt das große Memory aus dem Kita-Fundus: Kreisel, Teddy, Eisenbahn, Bauklötze, Ball, Schaukelpferd, Trommel und Auto. Jemand hat alle Karten mit Glitzerband zugeklebt.[p]Daneben ein winziger Zettel: \"Heute wird nicht gesucht. Die Spielsachen liegen im Stauraum. - F.\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "archiv-tisch",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bauecke-fluss",
+      "type": "deco-interaction",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 41.0,
+          "y": 7.0
+        },
+        "deco": "KitaTable",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "bauecke-fluss-text",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "Ein Fluss aus blauen Tüchern, daneben ein Schlitten. Gestern haben die Kinder hier eine Brücke gebaut. Sie ist dreimal eingestürzt, beim vierten Mal hat sie gehalten.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "bauecke-fluss",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 39.2,
+          "y": 14.4
+        },
+        "deco": "KitaMottoSign",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "leitsatz-schild-text",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Ein Holzschild neben der Tür zu Gruppenraum II. Hier hing der Leitsatz der Kita, drei Wörter aus Holz. Jetzt hängen darunter nur drei leere Haken.[p]Am Schild klebt ein Glitzerzettel: \"Die Wörter hab ich abgehängt und neben jedes eine Fälschung gelegt. Welches echt ist, zeigen euch die Bilder der Kinder. Hängt den Satz wieder auf, dann geht die Tür auf. - F.\"",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "leitsatz-schild",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-falsch",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Das Wort hängt schief am Haken. Der Leitsatz besteht aus drei Wörtern, die zusammen einen Satz ergeben.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. So ergibt das aber keinen Sinn.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "leitsatz-haken-lernen",
+            "port": "other-item-placed"
+          },
+          {
+            "source": "leitsatz-haken-mit",
+            "port": "other-item-placed"
+          },
+          {
+            "source": "leitsatz-haken-freude",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-lernen",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Holzwort LERNEN",
+        "description": "Ein Wort aus Holz mit einer Öse: LERNEN. Es gehört an das Schild neben der Tür zu Gruppenraum II.",
+        "icon": "rooms/christmasKita/items/word_lernen.png",
+        "image": "rooms/christmasKita/items/word_lernen.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "zeugnis-tafel-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-lernen",
+      "type": "item-receptacle",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 39.45,
+          "y": 14.05
+        },
+        "deco": "KitaWordHook",
+        "title": "Der ersten Haken am Leitsatz-Schild",
+        "consume": true,
+        "done-text": "Am ersten Haken hängt das Holzwort LERNEN."
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "holzwort-lernen",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-lernen-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "holzwort-lernen-haengt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-haken-lernen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-lernen-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 39.35,
+          "y": 14.55
+        },
+        "deco": "KitaWordLernen",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "holzwort-lernen-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-lernen-zeigen",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "holzwort-lernen-haengt",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "holzwort-mit",
+      "type": "kita-item",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Holzwort MIT",
+        "description": "Ein Wort aus Holz mit einer Öse: MIT. Es gehört an das Schild neben der Tür zu Gruppenraum II.",
+        "icon": "rooms/christmasKita/items/word_mit.png",
+        "image": "rooms/christmasKita/items/word_mit.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "zeugnis-brief-frage",
+            "port": "option-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-mit",
+      "type": "item-receptacle",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 40.25,
+          "y": 14.05
+        },
+        "deco": "KitaWordHook",
+        "title": "Der zweiten Haken am Leitsatz-Schild",
+        "consume": true,
+        "done-text": "Am zweiten Haken hängt das Holzwort MIT."
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "holzwort-mit",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-mit-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "holzwort-mit-haengt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-haken-mit",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-mit-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 40.15,
+          "y": 14.55
+        },
+        "deco": "KitaWordMit",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "holzwort-mit-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-mit-zeigen",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "holzwort-mit-haengt",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "holzwort-freude",
+      "type": "kita-item",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Holzwort FREUDE",
+        "description": "Ein Wort aus Holz mit einer Öse: FREUDE. Es gehört an das Schild neben der Tür zu Gruppenraum II.",
+        "icon": "rooms/christmasKita/items/word_freude.png",
+        "image": "rooms/christmasKita/items/word_freude.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "zeugnis-kritzelei-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-freude",
+      "type": "item-receptacle",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 41.050000000000004,
+          "y": 14.05
+        },
+        "deco": "KitaWordHook",
+        "title": "Der dritten Haken am Leitsatz-Schild",
+        "consume": true,
+        "done-text": "Am dritten Haken hängt das Holzwort FREUDE."
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "holzwort-freude",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-freude-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "holzwort-freude-haengt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-haken-freude",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-freude-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 40.95,
+          "y": 14.55
+        },
+        "deco": "KitaWordFreude",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "holzwort-freude-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-freude-zeigen",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "holzwort-freude-haengt",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "leitsatz-check",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 3,
+        "flag-1": "holzwort-lernen-haengt",
+        "flag-2": "holzwort-mit-haengt",
+        "flag-3": "holzwort-freude-haengt",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "leitsatz-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "gr2-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-fertig",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "Die drei Wörter hängen: LERNEN MIT FREUDE. Im Spiel lernen Kinder, ganz ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.[p]Mit einem Klicken springt die Tür zu Gruppenraum II auf.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "leitsatz-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-regelspiel",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "wuerfel",
+        "flag-2": "szene-remmidemmi",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-regelspiel-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "Die Würfel liegen am Brettspieltisch bereit, und die Würfelgruppe spielt wieder, ohne die Bauecke nebenan zu stören. Die Station Regelspiel läuft![p]Du drückst den Würfelstempel auf den Laufzettel.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-regelspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-regelspiel-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "stempel-regelspiel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-regelspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-rollenspiel",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "huete",
+        "flag-2": "szene-zauberschule",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-rollenspiel-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "Die Hüte hängen an der Kleiderstange, und in der Zauberschule zaubert jetzt auch Mira mit. Die Station Rollenspiel läuft![p]Du drückst den Kronenstempel auf den Laufzettel.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-rollenspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-rollenspiel-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "stempel-rollenspiel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-rollenspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-konstruktion",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "kartons",
+        "flag-2": "szene-lego",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-konstruktion-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "Die Kartons stehen in der Bauecke, und Ole und Finn bauen wieder gemeinsam. Gebaut, getestet, verbessert: Das ist Konstruktionsspiel. Die Station Konstruktion läuft![p]Du drückst den Kartonstempel auf den Laufzettel.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-konstruktion",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-konstruktion-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "stempel-konstruktion",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-konstruktion",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-funktionsspiel",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "murmelbahn",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-funktionsspiel-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "Die Murmeln rollen, und die Bahn hält. Die Station Funktionsspiel läuft![p]Du drückst den Murmelstempel auf den Laufzettel.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-funktionsspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-funktionsspiel-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "stempel-funktionsspiel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-funktionsspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-draussen",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "garten-offen",
+        "flag-2": "szene-fangen",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-draussen-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "Im Garten rennt Karla mit den anderen um den Sandkasten. Zusammen ist man weniger allein! Die Station Draußen läuft![p]Du drückst den Schneemannstempel auf den Laufzettel.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-draussen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-draussen-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "stempel-draussen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-draussen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stationen-check",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 5,
+        "flag-1": "stempel-regelspiel",
+        "flag-2": "stempel-rollenspiel",
+        "flag-3": "stempel-konstruktion",
+        "flag-4": "stempel-funktionsspiel",
+        "flag-5": "stempel-draussen",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "stationen-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "stationen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "stationen-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stationen-fertig",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "Der Laufzettel ist voll: fünf Stationen, fünf Stempel. Irgendwo hinter den Wänden scheppert es, als würde jemand vor Wut gegen eine Kiste treten.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. Die Kinder spielen wieder überall, als wäre nichts gewesen.",
+        "translate": false,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "stationen-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fridolin",
+      "type": "kita-child",
+      "group": "finale",
+      "properties": {
+        "position": {
+          "x": 30.35,
+          "y": 19.3
+        },
+        "character": "Fridolin",
+        "view-direction": "Down",
+        "face-interactor": false
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "fridolin-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fridolin-zeigen",
+      "type": "flag-and-trigger",
+      "group": "finale",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "sofa-bereit",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "laufzettel",
+      "type": "kita-item",
+      "group": "eingang",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "Laufzettel",
+        "description": "Frau Tannbergs Laufzettel fürs Spielefest, fünf Felder für Stempel. Die alten Stationen \"Zahlenland\" und \"Schwungübungen\" hat jemand mit Glitzerstift durchgestrichen und darübergeschrieben: Regelspiel, Rollenspiel, Konstruktion, Funktionsspiel, Draußen.",
+        "icon": "rooms/christmasKita/items/laufzettel.png",
+        "image": "rooms/christmasKita/items/laufzettel.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "tannberg",
+            "port": "left"
+          }
+        ]
+      }
+    },
+    {
+      "name": "auftrag-flag",
+      "type": "flag-set",
+      "group": "eingang",
+      "properties": {
+        "flag": "auftrag",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "tannberg",
+            "port": "left"
+          }
+        ]
+      }
+    },
+    {
+      "name": "aufgabe-liste-gr1",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Gruppenraum I aufschließen",
+        "visible-flag": "auftrag",
+        "done-flag": "gr1-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-buero",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Das Büro aufschließen",
+        "visible-flag": "auftrag",
+        "done-flag": "buero-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-stauraum",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Den Stauraum öffnen",
+        "visible-flag": "auftrag",
+        "done-flag": "stauraum-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-garten",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Die Gartentür öffnen",
+        "visible-flag": "auftrag",
+        "done-flag": "garten-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-gr2",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Gruppenraum II öffnen",
+        "visible-flag": "auftrag",
+        "done-flag": "gr2-offen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-stationen",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Alle fünf Stationen abstempeln (Laufzettel)",
+        "visible-flag": "auftrag",
+        "done-flag": "stationen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-baum",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Den Weihnachtsbaum zum Leuchten bringen",
+        "visible-flag": "auftrag",
+        "done-flag": "lichterkette"
+      }
+    },
+    {
+      "name": "aufgabe-liste-fridolin",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Tannbergs Liste",
+        "text": "Fridolin auf dem Sofa besuchen",
+        "visible-flag": "sofa-bereit",
+        "done-flag": "fertig"
+      }
+    },
+    {
+      "name": "aufgabe-stempel-regelspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Laufzettel",
+        "text": "Regelspiel - Gruppenraum I",
+        "visible-flag": "auftrag",
+        "done-flag": "stempel-regelspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_dice.png"
+      }
+    },
+    {
+      "name": "aufgabe-stempel-rollenspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Laufzettel",
+        "text": "Rollenspiel - Theater",
+        "visible-flag": "auftrag",
+        "done-flag": "stempel-rollenspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_crown.png"
+      }
+    },
+    {
+      "name": "aufgabe-stempel-konstruktion",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Laufzettel",
+        "text": "Konstruktion - Bauraum",
+        "visible-flag": "auftrag",
+        "done-flag": "stempel-konstruktion",
+        "done-icon": "rooms/christmasKita/items/stamp_box.png"
+      }
+    },
+    {
+      "name": "aufgabe-stempel-funktionsspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Laufzettel",
+        "text": "Funktionsspiel - Gruppenraum II",
+        "visible-flag": "auftrag",
+        "done-flag": "stempel-funktionsspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_marble.png"
+      }
+    },
+    {
+      "name": "aufgabe-stempel-draussen",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "Laufzettel",
+        "text": "Draußen - Garten",
+        "visible-flag": "auftrag",
+        "done-flag": "stempel-draussen",
+        "done-icon": "rooms/christmasKita/items/stamp_snowman.png"
       }
     }
   ]
