@@ -124,14 +124,21 @@
       "type": "Desk",
       "position": {
         "x": 27.0,
-        "y": 2.0
+        "y": 1.0
       }
     },
     {
       "type": "Chair",
       "position": {
-        "x": 28.0,
-        "y": 3.0
+        "x": 28.2,
+        "y": 2.3
+      }
+    },
+    {
+      "type": "Chair",
+      "position": {
+        "x": 27.3,
+        "y": 6.25
       }
     },
     {
@@ -139,13 +146,6 @@
       "position": {
         "x": 32.0,
         "y": 2.0
-      }
-    },
-    {
-      "type": "BookshelfLarge",
-      "position": {
-        "x": 35.0,
-        "y": 7.0
       }
     },
     {
@@ -321,6 +321,664 @@
       "position": {
         "x": 24.0,
         "y": 4.0
+      }
+    },
+    {
+      "type": "KitaDoormat",
+      "position": {
+        "x": 22.08,
+        "y": 8.95
+      }
+    },
+    {
+      "type": "KitaShoeBenchSide",
+      "position": {
+        "x": 21.05,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaCoatRackSide",
+      "position": {
+        "x": 21.02,
+        "y": 4.15
+      }
+    },
+    {
+      "type": "KitaBootsRed",
+      "position": {
+        "x": 21.15,
+        "y": 2.95
+      }
+    },
+    {
+      "type": "KitaBootsYellow",
+      "position": {
+        "x": 21.15,
+        "y": 3.55
+      }
+    },
+    {
+      "type": "KitaNoticeBoard",
+      "position": {
+        "x": 21.05,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaPrinter",
+      "position": {
+        "x": 25.05,
+        "y": 1.0
+      }
+    },
+    {
+      "type": "KitaOfficePlant",
+      "position": {
+        "x": 30.0,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaBinderShelf",
+      "position": {
+        "x": 25.1,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaCoffeeMachine",
+      "position": {
+        "x": 26.9,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaCertificate",
+      "position": {
+        "x": 25.1,
+        "y": 10.08
+      }
+    },
+    {
+      "type": "KitaWallCalendar",
+      "position": {
+        "x": 26.2,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaWallClock",
+      "position": {
+        "x": 27.4,
+        "y": 10.15
+      }
+    },
+    {
+      "type": "KitaArchiveShelf",
+      "position": {
+        "x": 34.2,
+        "y": 7.5
+      }
+    },
+    {
+      "type": "KitaArchiveBoxes",
+      "position": {
+        "x": 33.6,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaArchiveBoxes",
+      "position": {
+        "x": 32.05,
+        "y": 4.8
+      }
+    },
+    {
+      "type": "KitaFilingCabinet",
+      "position": {
+        "x": 35.2,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaOfficeWallShelf",
+      "position": {
+        "x": 34.5,
+        "y": 10.05
+      }
+    },
+    {
+      "type": "KitaToilets",
+      "position": {
+        "x": 14.05,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaToilets",
+      "position": {
+        "x": 16.1,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaChangingTable",
+      "position": {
+        "x": 18.2,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaTowelHooks",
+      "position": {
+        "x": 14.15,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaPaperTowelDispenser",
+      "position": {
+        "x": 17.25,
+        "y": 10.1
+      }
+    },
+    {
+      "type": "KitaToothbrushShelf",
+      "position": {
+        "x": 18.4,
+        "y": 10.08
+      }
+    },
+    {
+      "type": "KitaTrashBin",
+      "position": {
+        "x": 19.3,
+        "y": 6.6
+      }
+    },
+    {
+      "type": "KitaStepStool",
+      "position": {
+        "x": 18.4,
+        "y": 7.45
+      }
+    },
+    {
+      "type": "KitaKidsSink",
+      "position": {
+        "x": 36.05,
+        "y": 16.35
+      }
+    },
+    {
+      "type": "KitaMirrorSquare",
+      "position": {
+        "x": 36.65,
+        "y": 18.1
+      }
+    },
+    {
+      "type": "KitaPaperTowelDispenser",
+      "position": {
+        "x": 38.0,
+        "y": 18.1
+      }
+    },
+    {
+      "type": "KitaTowelHooks",
+      "position": {
+        "x": 38.8,
+        "y": 18.03
+      }
+    },
+    {
+      "type": "KitaToilets",
+      "position": {
+        "x": 40.05,
+        "y": 15.05
+      }
+    },
+    {
+      "type": "KitaTrashBin",
+      "position": {
+        "x": 41.35,
+        "y": 16.9
+      }
+    },
+    {
+      "type": "KitaHatHooks",
+      "position": {
+        "x": 36.75,
+        "y": 14.03
+      }
+    },
+    {
+      "type": "KitaHandprintsPoster",
+      "position": {
+        "x": 39.1,
+        "y": 14.03
+      }
+    },
+    {
+      "type": "KitaShoeBench",
+      "position": {
+        "x": 39.1,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaBootsYellow",
+      "position": {
+        "x": 41.2,
+        "y": 11.05
+      }
+    },
+    {
+      "type": "KitaStorageShelf",
+      "position": {
+        "x": 36.6,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaDecorationBoxes",
+      "position": {
+        "x": 37.95,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaBoxStack",
+      "position": {
+        "x": 39.05,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaPuppetTheater",
+      "position": {
+        "x": 11.42,
+        "y": 7.5
+      }
+    },
+    {
+      "type": "KitaStandingMirror",
+      "position": {
+        "x": 1.05,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaHatCrate",
+      "position": {
+        "x": 10.3,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaChairStack",
+      "position": {
+        "x": 11.0,
+        "y": 3.05
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 3.2,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaGroupPhoto",
+      "position": {
+        "x": 8.1,
+        "y": 10.05
+      }
+    },
+    {
+      "type": "KitaPlayRug",
+      "position": {
+        "x": 1.2,
+        "y": 11.1
+      }
+    },
+    {
+      "type": "KitaToyShelf",
+      "position": {
+        "x": 4.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaDollHouse",
+      "position": {
+        "x": 5.9,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaCubbies",
+      "position": {
+        "x": 11.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaRockingHorse",
+      "position": {
+        "x": 9.8,
+        "y": 16.8
+      }
+    },
+    {
+      "type": "KitaBeanbag",
+      "position": {
+        "x": 11.4,
+        "y": 17.6
+      }
+    },
+    {
+      "type": "KitaStuffedAnimals",
+      "position": {
+        "x": 1.1,
+        "y": 13.9
+      }
+    },
+    {
+      "type": "KitaDrawingsGarland",
+      "position": {
+        "x": 1.3,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaAlphabetPoster",
+      "position": {
+        "x": 4.4,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaHandprintsPoster",
+      "position": {
+        "x": 6.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaDrawingsPinned",
+      "position": {
+        "x": 10.6,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaDishShelf",
+      "position": {
+        "x": 46.6,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaTipi",
+      "position": {
+        "x": 55.1,
+        "y": 16.8
+      }
+    },
+    {
+      "type": "KitaPlayMat",
+      "position": {
+        "x": 52.9,
+        "y": 17.4
+      }
+    },
+    {
+      "type": "KitaFoamBlocks",
+      "position": {
+        "x": 53.3,
+        "y": 17.6
+      }
+    },
+    {
+      "type": "KitaEasel",
+      "position": {
+        "x": 43.05,
+        "y": 15.6
+      }
+    },
+    {
+      "type": "KitaBallBasket",
+      "position": {
+        "x": 54.95,
+        "y": 11.05
+      }
+    },
+    {
+      "type": "KitaWallClock",
+      "position": {
+        "x": 46.4,
+        "y": 22.15
+      }
+    },
+    {
+      "type": "KitaBirthdayTrainPoster",
+      "position": {
+        "x": 48.6,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaWeatherPoster",
+      "position": {
+        "x": 50.0,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaPaintingSnowman",
+      "position": {
+        "x": 51.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaPaintingHouse",
+      "position": {
+        "x": 52.4,
+        "y": 22.1
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 54.4,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaWorkbench",
+      "position": {
+        "x": 39.1,
+        "y": 4.5
+      }
+    },
+    {
+      "type": "KitaWoodPile",
+      "position": {
+        "x": 39.1,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaBlockShelf",
+      "position": {
+        "x": 39.1,
+        "y": 3.0
+      }
+    },
+    {
+      "type": "KitaCraftBoxes",
+      "position": {
+        "x": 41.1,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaBrickBin",
+      "position": {
+        "x": 50.1,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaCraftCart",
+      "position": {
+        "x": 55.9,
+        "y": 5.0
+      }
+    },
+    {
+      "type": "KitaToolRack",
+      "position": {
+        "x": 40.0,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaDrawingsPinned",
+      "position": {
+        "x": 44.5,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaWhiteboard",
+      "position": {
+        "x": 50.0,
+        "y": 10.05
+      }
+    },
+    {
+      "type": "KitaCubbies",
+      "position": {
+        "x": 18.0,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaShoeBench",
+      "position": {
+        "x": 19.7,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 27.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaHandprintsPoster",
+      "position": {
+        "x": 29.0,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaDrawingsPinned",
+      "position": {
+        "x": 30.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaGroupPhoto",
+      "position": {
+        "x": 31.5,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaPlayhouse",
+      "position": {
+        "x": 1.2,
+        "y": 23.4
+      }
+    },
+    {
+      "type": "KitaBirdhouse",
+      "position": {
+        "x": 7.2,
+        "y": 25.0
+      }
+    },
+    {
+      "type": "KitaSlide",
+      "position": {
+        "x": 9.5,
+        "y": 23.6
+      }
+    },
+    {
+      "type": "KitaSwingSet",
+      "position": {
+        "x": 11.35,
+        "y": 26.3
+      }
+    },
+    {
+      "type": "KitaSpringRider",
+      "position": {
+        "x": 12.3,
+        "y": 23.6
+      }
+    },
+    {
+      "type": "KitaTricycle",
+      "position": {
+        "x": 40.5,
+        "y": 25.3
+      }
+    },
+    {
+      "type": "KitaBobbyCar",
+      "position": {
+        "x": 41.8,
+        "y": 25.4
+      }
+    },
+    {
+      "type": "KitaSeesaw",
+      "position": {
+        "x": 44.06,
+        "y": 26.0
+      }
+    },
+    {
+      "type": "KitaClimbingFrame",
+      "position": {
+        "x": 46.7,
+        "y": 27.5
+      }
+    },
+    {
+      "type": "KitaWheelbarrow",
+      "position": {
+        "x": 54.5,
+        "y": 25.5
+      }
+    },
+    {
+      "type": "KitaGardenBench",
+      "position": {
+        "x": 38.0,
+        "y": 29.0
       }
     }
   ],
@@ -575,11 +1233,11 @@
         },
         "waypoint-2": {
           "x": 22.5,
-          "y": 12.0
+          "y": 20.0
         },
         "waypoint-3": {
-          "x": 22.5,
-          "y": 19.0
+          "x": 24.5,
+          "y": 20.0
         },
         "waypoint-4": {
           "x": 24.5,
@@ -973,7 +1631,7 @@
           "x": 33.55,
           "y": 22.2
         },
-        "deco": "Stickies",
+        "deco": "KitaStickyNote",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -1025,7 +1683,7 @@
           "x": 37.2,
           "y": 22.25
         },
-        "deco": "Stickies",
+        "deco": "KitaStickyNote",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -1891,7 +2549,7 @@
           "x": 36.2,
           "y": 14.25
         },
-        "deco": "Stickies",
+        "deco": "KitaStickyNote",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2421,10 +3079,10 @@
       "group": "service",
       "properties": {
         "position": {
-          "x": 40.0,
+          "x": 39.85,
           "y": 18.25
         },
-        "deco": "Stickies",
+        "deco": "KitaStickyNote",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -2455,13 +3113,13 @@
       "group": "service",
       "properties": {
         "position": {
-          "x": 15.0,
-          "y": 7.0
+          "x": 17.95,
+          "y": 8.45
         },
-        "deco": "Sink",
+        "deco": "KitaWashbasins",
         "scale": {
-          "x": 0.6,
-          "y": 0.6
+          "x": 1.0,
+          "y": 1.0
         }
       }
     },
@@ -2579,8 +3237,8 @@
       "group": "service",
       "properties": {
         "position": {
-          "x": 33.0,
-          "y": 8.0
+          "x": 33.2,
+          "y": 6.55
         },
         "deco": "SheetBlank",
         "scale": {
@@ -2635,7 +3293,7 @@
                 "y": 2.0
               },
               "destination": "deco-inventory",
-              "deco": "Cabinet"
+              "deco": "KitaCostumeTrunk"
             },
             {
               "position": {
@@ -3776,10 +4434,10 @@
       "group": "spiel",
       "properties": {
         "position": {
-          "x": 21.1,
-          "y": 3.2
+          "x": 23.25,
+          "y": 10.03
         },
-        "deco": "Phone",
+        "deco": "KitaWallPhone",
         "steps": 9,
         "question": "Das Haustelefon. Du könntest Frau Tannberg im Turnraum anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
         "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
