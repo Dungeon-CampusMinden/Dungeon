@@ -322,6 +322,48 @@
         "x": 24.0,
         "y": 4.0
       }
+    },
+    {
+      "type": "KitaDoormat",
+      "position": {
+        "x": 22.05,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaShoeBenchSide",
+      "position": {
+        "x": 21.05,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaCoatRackSide",
+      "position": {
+        "x": 21.02,
+        "y": 3.2
+      }
+    },
+    {
+      "type": "KitaBootsRed",
+      "position": {
+        "x": 21.15,
+        "y": 4.3
+      }
+    },
+    {
+      "type": "KitaBootsYellow",
+      "position": {
+        "x": 21.2,
+        "y": 8.2
+      }
+    },
+    {
+      "type": "KitaNoticeBoard",
+      "position": {
+        "x": 21.05,
+        "y": 10.03
+      }
     }
   ],
   "prefabGroups": [
@@ -4541,10 +4583,10 @@
       "group": "spiel",
       "properties": {
         "position": {
-          "x": 17.5,
-          "y": 13.0
+          "x": 23.25,
+          "y": 10.03
         },
-        "deco": "Phone",
+        "deco": "KitaWallPhone",
         "steps": 12,
         "question": "Das Kita-Telefon. Du könntest Frau Tannberg anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
         "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
