@@ -51,6 +51,7 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new WichtelPrankPrefab(), WichtelPrankPrefab::new);
     PrefabRegistry.register(new RepairPrefab(), RepairPrefab::new);
     PrefabRegistry.register(new WorkshopPrefab(), WorkshopPrefab::new);
+    PrefabRegistry.register(new KitaTaskPrefab(), KitaTaskPrefab::new);
     PrefabRegistry.register(new RhymeLinePrefab(), RhymeLinePrefab::new);
     PrefabRegistry.register(new RhymeBookPrefab(), RhymeBookPrefab::new);
     PrefabRegistry.register(new HintPhonePrefab(), HintPhonePrefab::new);
