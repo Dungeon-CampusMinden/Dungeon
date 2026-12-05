@@ -364,7 +364,7 @@ Stauraums.
 | Laufzettel | `items/laufzettel.png` |
 | Stempel Würfel, Krone, Karton, Murmel, Schneemann (Questlog, Tab „Laufzettel“) | `items/stamp_dice.png`, `items/stamp_crown.png`, `items/stamp_box.png`, `items/stamp_marble.png`, `items/stamp_snowman.png` |
 | Kästchen offen und abgehakt (Questlog) | `menu/task_open.png`, `menu/task_done.png` |
-| Holzwörter LERNEN, MIT, FREUDE | `items/word_lernen.png`, `items/word_mit.png`, `items/word_freude.png` |
+| Holzwörter LERNEN, MIT, FREUDE (Brettchen mit Pixelschrift in Rot, Grün und Blau) | `items/word_lernen.png`, `items/word_mit.png`, `items/word_freude.png` |
 | Murmeln, Hüte, Würfel, leere Kartons | `items/marbles.png`, `items/hats.png`, `items/dice.png`, `items/boxes.png` |
 | Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
