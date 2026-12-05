@@ -1,7 +1,7 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Item-Icon Holzwort MIT), Brettchen mit Pixelschrift, per Skript gezeichnet
+- Quelle: Eigenes Christmas-Kita-Asset (Item-Icon Holzwort MIT), Brettchen mit Pixelschrift, per Skript (Python, PIL) gezeichnet
 - Author: amatutat
 - License: CC0 1.0
-- Hinweis: KI-generiertes Asset.
+- Hinweis: Nicht KI-generiert, sondern per Skript gezeichnet.
 
 <details>
 
