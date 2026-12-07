@@ -1,7 +1,6 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Item-Icon Schlüssel für den Lichterschrank), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Christmas-Kita-Asset (Item-Icon Schlüssel für den Lichterschrank, Reide mit vier Lichterketten-Birnen), per Skript (Python, PIL) gezeichnet
 - Author: amatutat
 - License: CC0 1.0
-- Hinweis: KI-generiertes Asset.
 
 <details>
 

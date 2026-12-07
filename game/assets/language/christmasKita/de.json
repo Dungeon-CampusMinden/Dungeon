@@ -186,7 +186,7 @@
         "bench-wrong": "Die Bank gehört unten in die Mitte."
       },
       "den": {
-        "help": "„Ihr Großen wisst gar nicht mehr, wie freies Spiel geht!“, kichert Fridolin. Bau selbst eine Höhle aus dem Material. Ganz ohne Vorlage.",
+        "help": "„Ihr Großen wisst gar nicht mehr, wie freies Spiel geht!“, kichert Fridolin. Bau selbst etwas aus dem Material, was du willst. Ganz ohne Vorlage.",
         "branch": "Ast",
         "cloth": "Tuch",
         "pillow": "Kissen",
@@ -709,7 +709,7 @@
         "hint-10": "Frau Tannberg: \"Fridolin hat eine Seite aus seinem Reimbuch zerschnippelt. Das Buch liegt auf dem Schreibtisch auf der Piazza.\"",
         "detail-10": "Frau Tannberg: \"Es sind acht Zettel. Fünf liegen offen herum: in Gruppenraum I, auf der Piazza, im Garten, im Theater und im Bauraum. Drei gibt es als Belohnung für das Memory im Archiv, die Kartonbrücke und die Murmelbahn. Zwei Zeilen, die sich reimen, gehören auf dieselbe Seite.\"",
         "hint-11": "Frau Tannberg: \"Fridolins Tür auf der Piazza hat ein winziges Schlüsselloch. Schauen Sie mal in die Kartonburg in der Bauecke.\"",
-        "detail-11": "Frau Tannberg: \"Die Kartons gehören in die Boxen in der Bauecke. Dann bauen Sie die Brücke über den Tücherfluss am Boden, ganz wie Sie wollen. Wo es beim Testen knackt, war der Karton zu schwach: Dicke Kartons tragen immer, dünne nur über ein kurzes Stück. Und spielen die Kinder am Lego-Tisch wieder zusammen, finden sie den Goldschlüssel. Fridolin nimmt ihn erst, wenn auch Garten, Baum und Reimbuch fertig sind.\"",
+        "detail-11": "Frau Tannberg: \"Die leeren Kartons gehören in die Bauecke zu den Stöckchen und Zapfen. Dann bauen Sie die Brücke über den Tücherfluss am Boden, ganz wie Sie wollen. Wo es beim Testen knackt, war der Karton zu schwach: Dicke Kartons tragen immer, dünne nur über ein kurzes Stück. Und spielen die Kinder am Lego-Tisch wieder zusammen, finden sie den Goldschlüssel. Fridolin nimmt ihn erst, wenn auch Garten, Baum und Reimbuch fertig sind.\"",
         "hint-12": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
         "detail-12": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
       },
