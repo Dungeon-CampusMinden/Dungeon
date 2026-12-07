@@ -12,6 +12,7 @@ import engine.input.KeyboardFocus;
 import engine.input.UiActions;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
+import feature.interaction.keypad.KeypadUI;
 import feature.interaction.phone.Dialer;
 import feature.inventory.ui.InventoryGUI;
 import java.util.HashMap;
@@ -32,6 +33,8 @@ public final class DialogInput {
     register(DialogType.DefaultTypes.CONTROLS, UiActions.CONTROLS);
     register(DialogType.DefaultTypes.IMAGE, UiActions.IMAGE);
     register(DialogType.DefaultTypes.PHONE, Dialer.INPUT);
+    register(DialogType.DefaultTypes.KEYPAD, KeypadUI.INPUT);
+    register(DialogType.DefaultTypes.TEXT_CUTSCENE, UiActions.modal("cutscene", UiActions.CONFIRM));
   }
 
   private DialogInput() {}
@@ -92,7 +95,7 @@ public final class DialogInput {
         .onPress(UiActions.CONFIRM, () -> confirm(ui, focus))
         .onPress(UiActions.FOCUS_NEXT, () -> focus.move(1))
         .onPress(UiActions.FOCUS_PREVIOUS, () -> focus.move(-1))
-        .onPress(UiActions.PRESS, focus::press)
+        .onPress(UiActions.PRESS, () -> press(ui, focus))
         .onPress(UiActions.NAV_UP, () -> navigate(ui, spec, UiActions.NAV_UP, 0, 1))
         .onPress(UiActions.NAV_DOWN, () -> navigate(ui, spec, UiActions.NAV_DOWN, 0, -1))
         .onPress(UiActions.NAV_LEFT, () -> navigate(ui, spec, UiActions.NAV_LEFT, -1, 0))
@@ -127,6 +130,13 @@ public final class DialogInput {
     DialogCallbackResolver.createButtonCallback(
             ui.dialogContext().dialogId(), DialogContextKeys.ON_CONFIRM)
         .accept(null);
+  }
+
+  // Dialogs without a focused button may press themselves, e.g. a canvas whose nodes are no
+  // buttons; otherwise the press shows or presses the keyboard focus.
+  private static void press(UIComponent ui, KeyboardFocus focus) {
+    if (focus.pressFocused() || fire(ui, UiActions.PRESS)) return;
+    focus.press();
   }
 
   private static boolean fire(UIComponent ui, ActionId action) {
