@@ -309,7 +309,8 @@ in den Seitenwänden, etwa 0,33×0,87. Ebenso das Zahlenschloss des Stauraums (`
 an der Wand direkt nördlich der Stauraumtür und wirft keinen Schatten; der Zettel dazu klebt gleich
 daneben an der Nordwand.
 Kinderstühle (`KitaChair<Farbe>`) sind etwa 0,5×1, der Tisch mit dem Reimbuch (`KitaWritingTable`)
-etwa 1,4×1,3. Beide nutzen die Büro-Sprites, die Büro-Einträge selbst bleiben unverändert.
+etwa 1,4×1,3. Die Kinderstühle sind von der Seite gezeichnet und schauen nach rechts, sie stehen
+links vom Tisch; rechts vom Tisch steht die gespiegelte Fassung (`KitaChair<Farbe>FacingLeft`). Beide nutzen die Büro-Sprites, die Büro-Einträge selbst bleiben unverändert.
 Adventskalender, Wichteltür, Fotowand, Bilderrahmen, Pinnwand und Leitsatz-Schild haben keinen
 Collider: Sie hängen an der Wand und werfen keinen Schatten auf den Boden. Kleine Wandobjekte mit
 Büro-Sprites hängen an der Wand, dort verdeckt die Wand ihren Schatten.
@@ -318,7 +319,11 @@ Büro-Sprites hängen an der Wand, dort verdeckt die Wand ihren Schatten.
 Wandstreifen; die Zarge macht sie als Durchgang lesbar. Sie gleicht Pixel für Pixel der Zarge der
 geschlossenen Tür und liegt unter den Figuren, fällt auf einer geschlossenen Tür also nicht auf und
 bleibt, wenn die Tür im Spiel aufgeht. In Nord- und Südwänden ist der Pfosten nur 1 Pixel breit,
-der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfosten.
+der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfosten. Die Zarge
+in Seitenwänden ist zwei Kacheln hoch: Unten liegt nur die Schwelle, oben, auf der Wandkachel über der
+Tür, das Wandende aus dem Wandatlas. Die Engine verbindet die Wand durch die Tür hindurch,
+ohne dieses Wandende liefe die Wand über der offenen Tür ohne Abschluss weiter, und eine Leiste
+quer über der Öffnung läge unter der Figur.
 
 Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,
