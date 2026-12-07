@@ -496,7 +496,7 @@
         "pieceItemDescription": "Ein Stück eines Fotos. Benutze es, um es mit anderen Stücken zusammenzusetzen.",
         "hintItemName": "Foto: Hüttenbau",
         "hintItemDescription": "Kinder bauen gemeinsam eine Hütte aus Ästen. Jeder hilft mit.",
-        "containerTitle": "Fridolins Versteck"
+        "containerTitle": "Kostümkiste"
       },
       "pinnwand": {
         "title": "Pinnwand an der Gartentür",
@@ -889,6 +889,9 @@
       },
       "lichterschrank-auf": {
         "text": "Der Schlüssel passt. Im Schrank liegt die Lichterkette, die Stecker wild durcheinander."
+      },
+      "lichterschrank-falsch": {
+        "text": "Das passt nicht ins Schloss. Der Lichterschrank braucht seinen eigenen kleinen Schlüssel."
       },
       "messingschild-text": {
         "text": "Ein Messingschild über dem Bilderrahmen. Eingraviert steht dort:[p]\"Gruppenraum I - Hier entscheiden die Kinder selbst, was und wie sie spielen.\"[p]Darunter klebt ein Glitzerzettel: \"Häng ein Foto davon auf, dann geht die Tür auf. - F.\""

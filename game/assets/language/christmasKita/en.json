@@ -496,7 +496,7 @@
         "pieceItemDescription": "A piece of a photo. Use it to put it together with other pieces.",
         "hintItemName": "Photo: hut building",
         "hintItemDescription": "Children build a hut out of branches together. Everyone helps.",
-        "containerTitle": "Fridolin's hiding place"
+        "containerTitle": "Costume chest"
       },
       "pinnwand": {
         "title": "Pinboard at the garden door",
@@ -889,6 +889,9 @@
       },
       "lichterschrank-auf": {
         "text": "The key fits. The fairy lights are inside the cupboard, the plugs all in a tangle."
+      },
+      "lichterschrank-falsch": {
+        "text": "That doesn't fit the lock. The lights cupboard needs its own little key."
       },
       "messingschild-text": {
         "text": "A brass sign above the picture frame. Engraved on it:[p]\"Group Room I - Here the children decide for themselves what they play and how.\"[p]Below it a glittery note is stuck: \"Hang up a photo of that, and the door will open. - F.\""
