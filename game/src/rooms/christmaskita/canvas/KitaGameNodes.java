@@ -170,7 +170,7 @@ public final class KitaGameNodes {
       boolean active = active();
       boolean showOptions = active && phase == Phase.OPTIONS;
       questionLabel.setText(
-          KitaCanvasNodes.local(active ? question : KitaText.text("canvas.look-first")));
+          active ? KitaCanvasNodes.local(question) : KitaText.text("canvas.look-first"));
       for (int i = 0; i < optionLabels.size(); i++) {
         optionLabels.get(i).setVisible(showOptions);
         optionLabels.get(i).setColor(tried.contains(i) ? MUTED : INK);
@@ -616,7 +616,7 @@ public final class KitaGameNodes {
       for (int i = 0; i < tiles.length; i++) {
         if (tiles[i] == GAP) continue;
         // The tile keeps the color of its place on the finished poster: night sky to gold.
-        int home = word.indexOf(tiles[i]);
+        int home = KitaCanvasNodes.local(word).indexOf(tiles[i]);
         float cx = x + (i % SIDE) * CELL;
         float cy = y + (SIDE - 1 - i / SIDE) * CELL;
         Color color = NIGHT.cpy().lerp(NIGHT_LIGHT, home / 7f);
