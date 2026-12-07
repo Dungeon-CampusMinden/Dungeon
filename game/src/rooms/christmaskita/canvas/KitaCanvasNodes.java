@@ -157,6 +157,7 @@ public final class KitaCanvasNodes {
     private String help = "";
     private String message = "";
     private Mood mood = Mood.NEUTRAL;
+    private float noteY = 14f;
     private Label helpLabel;
     private Label messageLabel;
 
@@ -181,6 +182,17 @@ public final class KitaCanvasNodes {
       board.position(0f, 0f);
       board.z(-1000);
       return board;
+    }
+
+    /**
+     * Moves the message note up from the bottom edge, e.g. above an answer field.
+     *
+     * @param y bottom edge of the note
+     * @return this board
+     */
+    public BoardNode noteAt(float y) {
+      noteY = y;
+      return this;
     }
 
     void feedback(String text, Mood newMood) {
@@ -219,7 +231,7 @@ public final class KitaCanvasNodes {
       if (style == Style.SHELF) {
         messageLabel.setBounds(w * 0.6f + 30f, 92f, w * 0.4f - 74f, h - 200f);
       } else {
-        messageLabel.setBounds(60f, 20f, w - 120f, 44f);
+        messageLabel.setBounds(60f, noteY + 6f, w - 120f, 44f);
       }
     }
 
@@ -239,11 +251,11 @@ public final class KitaCanvasNodes {
     }
 
     private void drawMessageNote(Batch batch, float alpha, float x, float y, float w) {
-      KitaArt.panel(batch, CARD, alpha, x + 40f, y + 14f, w - 80f, 56f);
+      KitaArt.panel(batch, CARD, alpha, x + 40f, y + noteY, w - 80f, 56f);
       if (mood != Mood.NEUTRAL && !message.isEmpty()) {
         Color tint = mood == Mood.GOOD ? GO : STOP;
-        KitaArt.fill(batch, tint, alpha * 0.22f, x + 42f, y + 16f, w - 84f, 52f);
-        KitaArt.fill(batch, tint, alpha, x + 42f, y + 16f, 8f, 52f);
+        KitaArt.fill(batch, tint, alpha * 0.22f, x + 42f, y + noteY + 2f, w - 84f, 52f);
+        KitaArt.fill(batch, tint, alpha, x + 42f, y + noteY + 2f, 8f, 52f);
       }
     }
 
@@ -336,6 +348,7 @@ public final class KitaCanvasNodes {
       props.put("style", style.name());
       props.put("help", help);
       props.put("message", message);
+      props.put("note-y", noteY);
     }
 
     @Override
@@ -343,6 +356,7 @@ public final class KitaCanvasNodes {
       style = Style.valueOf(state.prop("style", Style.ROOM.name()));
       help = state.prop("help", "");
       message = state.prop("message", "");
+      noteY = state.floatProp("note-y", 14f);
       rebuildContent();
     }
   }

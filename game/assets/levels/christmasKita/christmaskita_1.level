@@ -1120,6 +1120,27 @@
         "x": 29.3,
         "y": 18.0
       }
+    },
+    {
+      "type": "KitaWordHook",
+      "position": {
+        "x": 39.72,
+        "y": 14.55
+      }
+    },
+    {
+      "type": "KitaWordHook",
+      "position": {
+        "x": 40.32,
+        "y": 14.55
+      }
+    },
+    {
+      "type": "KitaWordHook",
+      "position": {
+        "x": 40.92,
+        "y": 14.55
+      }
     }
   ],
   "prefabGroups": [
@@ -2581,6 +2602,23 @@
       }
     },
     {
+      "name": "zeugnis-tafel-check",
+      "type": "flag-switch",
+      "group": "piazza",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "zeugnis-tafel-erledigt"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "zeugnis-tafel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
       "name": "zeugnis-tafel-frage",
       "type": "choice-dialog",
       "group": "piazza",
@@ -2596,8 +2634,43 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "zeugnis-tafel",
-            "port": "interacted"
+            "source": "zeugnis-tafel-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-tafel-flag",
+      "type": "flag-set",
+      "group": "piazza",
+      "properties": {
+        "flag": "zeugnis-tafel-erledigt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "zeugnis-tafel-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-tafel-leer",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-tafel-leer.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-tafel-check",
+            "port": "flag-1"
           }
         ]
       }
@@ -2655,6 +2728,23 @@
       }
     },
     {
+      "name": "zeugnis-brief-check",
+      "type": "flag-switch",
+      "group": "service",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "zeugnis-brief-erledigt"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "zeugnis-brief",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
       "name": "zeugnis-brief-frage",
       "type": "choice-dialog",
       "group": "service",
@@ -2670,8 +2760,43 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "zeugnis-brief",
-            "port": "interacted"
+            "source": "zeugnis-brief-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief-flag",
+      "type": "flag-set",
+      "group": "service",
+      "properties": {
+        "flag": "zeugnis-brief-erledigt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "zeugnis-brief-frage",
+            "port": "option-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief-leer",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-brief-leer.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-brief-check",
+            "port": "flag-1"
           }
         ]
       }
@@ -2729,6 +2854,23 @@
       }
     },
     {
+      "name": "zeugnis-kritzelei-check",
+      "type": "flag-switch",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "zeugnis-kritzelei-erledigt"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "zeugnis-kritzelei",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
       "name": "zeugnis-kritzelei-frage",
       "type": "choice-dialog",
       "group": "gruppenraum2",
@@ -2744,8 +2886,43 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "zeugnis-kritzelei",
-            "port": "interacted"
+            "source": "zeugnis-kritzelei-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "zeugnis-kritzelei-erledigt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "zeugnis-kritzelei-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-leer",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-kritzelei-leer.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-kritzelei-check",
+            "port": "flag-1"
           }
         ]
       }
@@ -4779,7 +4956,7 @@
     },
     {
       "name": "leitsatz-schild",
-      "type": "deco-interaction",
+      "type": "kita-motto-sign",
       "group": "gruppenraum2",
       "properties": {
         "position": {
@@ -4787,26 +4964,27 @@
           "y": 14.0
         },
         "deco": "KitaMottoSign",
-        "scale": {
-          "x": 1.0,
-          "y": 1.0
-        }
-      }
-    },
-    {
-      "name": "leitsatz-schild-text",
-      "type": "dialog",
-      "group": "gruppenraum2",
-      "properties": {
-        "text": "christmasKita.level.leitsatz-schild-text.text",
-        "translate": true,
-        "audience": "Triggering Player"
+        "title": "christmasKita.level.leitsatz-schild.title",
+        "intro-text": "christmasKita.level.leitsatz-schild-text.text",
+        "done-text": "christmasKita.level.leitsatz-schild.done-text"
       },
       "inputs": {
-        "show-dialog": [
+        "word-1": [
           {
-            "source": "leitsatz-schild",
-            "port": "interacted"
+            "source": "holzwort-lernen",
+            "port": "item"
+          }
+        ],
+        "word-2": [
+          {
+            "source": "holzwort-mit",
+            "port": "item"
+          }
+        ],
+        "word-3": [
+          {
+            "source": "holzwort-freude",
+            "port": "item"
           }
         ]
       }
@@ -4823,16 +5001,8 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "leitsatz-haken-lernen",
-            "port": "other-item-placed"
-          },
-          {
-            "source": "leitsatz-haken-mit",
-            "port": "other-item-placed"
-          },
-          {
-            "source": "leitsatz-haken-freude",
-            "port": "other-item-placed"
+            "source": "leitsatz-schild",
+            "port": "wrong-item"
           }
         ]
       }
@@ -4861,29 +5031,6 @@
       }
     },
     {
-      "name": "leitsatz-haken-lernen",
-      "type": "item-receptacle",
-      "group": "gruppenraum2",
-      "properties": {
-        "position": {
-          "x": 39.72,
-          "y": 14.55
-        },
-        "deco": "KitaWordHook",
-        "title": "christmasKita.level.leitsatz-haken-lernen.title",
-        "consume": true,
-        "done-text": "christmasKita.level.leitsatz-haken-lernen.done-text"
-      },
-      "inputs": {
-        "required-item": [
-          {
-            "source": "holzwort-lernen",
-            "port": "item"
-          }
-        ]
-      }
-    },
-    {
       "name": "leitsatz-haken-lernen-flag",
       "type": "flag-set",
       "group": "gruppenraum2",
@@ -4894,8 +5041,8 @@
       "inputs": {
         "apply": [
           {
-            "source": "leitsatz-haken-lernen",
-            "port": "required-item-placed"
+            "source": "leitsatz-schild",
+            "port": "word-1-placed"
           }
         ]
       }
@@ -4960,29 +5107,6 @@
       }
     },
     {
-      "name": "leitsatz-haken-mit",
-      "type": "item-receptacle",
-      "group": "gruppenraum2",
-      "properties": {
-        "position": {
-          "x": 40.32,
-          "y": 14.55
-        },
-        "deco": "KitaWordHook",
-        "title": "christmasKita.level.leitsatz-haken-mit.title",
-        "consume": true,
-        "done-text": "christmasKita.level.leitsatz-haken-mit.done-text"
-      },
-      "inputs": {
-        "required-item": [
-          {
-            "source": "holzwort-mit",
-            "port": "item"
-          }
-        ]
-      }
-    },
-    {
       "name": "leitsatz-haken-mit-flag",
       "type": "flag-set",
       "group": "gruppenraum2",
@@ -4993,8 +5117,8 @@
       "inputs": {
         "apply": [
           {
-            "source": "leitsatz-haken-mit",
-            "port": "required-item-placed"
+            "source": "leitsatz-schild",
+            "port": "word-2-placed"
           }
         ]
       }
@@ -5059,29 +5183,6 @@
       }
     },
     {
-      "name": "leitsatz-haken-freude",
-      "type": "item-receptacle",
-      "group": "gruppenraum2",
-      "properties": {
-        "position": {
-          "x": 40.92,
-          "y": 14.55
-        },
-        "deco": "KitaWordHook",
-        "title": "christmasKita.level.leitsatz-haken-freude.title",
-        "consume": true,
-        "done-text": "christmasKita.level.leitsatz-haken-freude.done-text"
-      },
-      "inputs": {
-        "required-item": [
-          {
-            "source": "holzwort-freude",
-            "port": "item"
-          }
-        ]
-      }
-    },
-    {
       "name": "leitsatz-haken-freude-flag",
       "type": "flag-set",
       "group": "gruppenraum2",
@@ -5092,8 +5193,8 @@
       "inputs": {
         "apply": [
           {
-            "source": "leitsatz-haken-freude",
-            "port": "required-item-placed"
+            "source": "leitsatz-schild",
+            "port": "word-3-placed"
           }
         ]
       }

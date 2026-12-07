@@ -277,9 +277,10 @@ public final class PlayScenePrefab extends Prefab {
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
-            KitaCanvasNodes.Style.ROOM,
-            count > 0 ? instance.get(OBSERVATION_TASK) : instance.get(QUESTION),
-            count > 0 && !seen ? KitaText.key("canvas.look-closer") : ""));
+                KitaCanvasNodes.Style.ROOM,
+                count > 0 ? instance.get(OBSERVATION_TASK) : instance.get(QUESTION),
+                count > 0 && !seen ? KitaText.key("canvas.look-closer") : "")
+            .noteAt(262f));
     float width = 230f;
     float gap = 30f;
     float left = (KitaCanvasNodes.BOARD_WIDTH - count * width - (count - 1) * gap) / 2f;
@@ -292,7 +293,7 @@ public final class PlayScenePrefab extends Prefab {
                   instance.get(OBSERVATION_ICONS.get(i)))
               .seen(seen)
               .size(width, 170f)
-              .position(left + i * (width + gap), 312f));
+              .position(left + i * (width + gap), 326f));
     }
     List<String> options = new ArrayList<>();
     List<String> results = new ArrayList<>();
@@ -310,7 +311,7 @@ public final class PlayScenePrefab extends Prefab {
                 instance.get(CORRECT) - 1,
                 tried,
                 instance.get(REPEAT_COMMENTS))
-            .position((KitaCanvasNodes.BOARD_WIDTH - 780f) / 2f, 76f));
+            .position((KitaCanvasNodes.BOARD_WIDTH - 780f) / 2f, 20f));
     UIComponent ui = KitaCanvases.open(KitaCanvases.SCENE, nodes, player);
     ui.registerCallback(
         KitaCanvasNodes.EVENT_ANSWER,
