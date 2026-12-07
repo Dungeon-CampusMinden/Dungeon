@@ -45,7 +45,7 @@ public final class LeavingNpcPrefab extends Prefab {
   public static final int MAX_DIALOGS = 4;
 
   /** Highest number of waypoints. */
-  public static final int MAX_WAYPOINTS = 5;
+  public static final int MAX_WAYPOINTS = 7;
 
   static final String TYPE = "leaving-npc";
   private static final String DISPLAY_NAME = "Abgehende Figur";

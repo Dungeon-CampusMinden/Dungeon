@@ -625,30 +625,30 @@
       }
     },
     {
-      "type": "KitaChairRed",
+      "type": "KitaChairBackRed",
       "position": {
-        "x": 10.1,
+        "x": 10.2,
         "y": 4.2
       }
     },
     {
-      "type": "KitaChairYellow",
+      "type": "KitaChairBackYellow",
       "position": {
-        "x": 10.75,
+        "x": 10.9,
         "y": 4.2
       }
     },
     {
-      "type": "KitaChairGreen",
+      "type": "KitaChairBackGreen",
       "position": {
-        "x": 11.4,
+        "x": 11.6,
         "y": 4.2
       }
     },
     {
-      "type": "KitaChairBlue",
+      "type": "KitaChairBackBlue",
       "position": {
-        "x": 12.05,
+        "x": 12.3,
         "y": 4.2
       }
     },
@@ -898,6 +898,27 @@
       }
     },
     {
+      "type": "KitaBlockRug",
+      "position": {
+        "x": 43.0,
+        "y": 6.0
+      }
+    },
+    {
+      "type": "KitaBlockCastle",
+      "position": {
+        "x": 43.2,
+        "y": 6.95
+      }
+    },
+    {
+      "type": "KitaFoamBlocks",
+      "position": {
+        "x": 41.6,
+        "y": 3.2
+      }
+    },
+    {
       "type": "KitaToolRack",
       "position": {
         "x": 40.0,
@@ -1036,6 +1057,13 @@
         "x": 38.0,
         "y": 29.0
       }
+    },
+    {
+      "type": "KitaWrappingPaper",
+      "position": {
+        "x": 29.55,
+        "y": 18.45
+      }
     }
   ],
   "prefabGroups": [
@@ -1121,6 +1149,24 @@
           }
         },
         "designLabel": "SNOW_PATH"
+      }
+    },
+    {
+      "name": "design-gartentuer",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 24.0,
+            "y": 22.0
+          },
+          "topRight": {
+            "x": 25.0,
+            "y": 23.0
+          }
+        },
+        "designLabel": "KITA_GARDEN_DOOR"
       }
     },
     {
@@ -1282,7 +1328,7 @@
         "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier kommen die Eltern zum Spielefest. Die Kinder haben wochenlang darauf hingefiebert ...",
         "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Die Kinder flüstern schon, das war Fridolin, unser Kita-Wichtel. Der schreibt ihnen jeden Advent Briefe ...[p]Hier ist Ihr Laufzettel. Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Dann stempeln Sie die Station ab. Um vier müssen fünf Stempel drauf sein. Meine Liste und den Laufzettel finden Sie im Questlog.",
         "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss mit den Kindern in den Turnraum, einer muss ja Aufsicht machen. Die Vorschulkinder dürfen bleiben und die Stationen testen, die Fangen-Gruppe ist mit meiner Kollegin draußen. Ich schreibe Ihnen, wenn es eng wird! Und wenn Sie nicht weiterkommen: Mit dem Haustelefon im Eingang erreichen Sie mich im Turnraum.",
-        "waypoint-count": 5,
+        "waypoint-count": 7,
         "waypoint-1": {
           "x": 22.5,
           "y": 6.5
@@ -1302,6 +1348,14 @@
         "waypoint-5": {
           "x": 24.5,
           "y": 22.4
+        },
+        "waypoint-6": {
+          "x": 24.5,
+          "y": 24.8
+        },
+        "waypoint-7": {
+          "x": 31.0,
+          "y": 24.8
         }
       },
       "inputs": {

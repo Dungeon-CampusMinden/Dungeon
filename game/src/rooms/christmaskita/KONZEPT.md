@@ -88,8 +88,9 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
 1. **Eingang, Frau Tannberg** (`leaving-npc` `tannberg`). Sie spricht dich von selbst an. Nach dem
    letzten Dialog (Event *Ausgeredet*) gibt sie dir den Laufzettel (`laufzettel`) und setzt
    `auftrag`: Das Questlog zeigt ihre Liste und den Laufzettel. Dann läuft sie mittig durch die
-   Nordtür und über die Piazza zur Gartentür, „die Kinder im Turnraum hinhalten“, und verschwindet,
-   sobald sie nicht mehr im Bild ist. Nach dem Laden kommt sie nicht wieder.
+   Nordtür und über die Piazza durch die Gartentür und ein Stück den verschneiten Gartenweg entlang,
+   „die Kinder im Turnraum hinhalten“, und verschwindet, sobald sie nicht mehr im Bild ist. Nach dem
+   Laden kommt sie nicht wieder.
 2. **Piazza, Wichteltür** (`wichteltuer-text`): Fridolins Brief mit seiner Regel.
 3. **Gruppenraum I (Funktion Freiheit).** Die Fotowand ist leer, die Fotos stecken im
    Adventskalender (Türchen 5, 9, 14). Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
@@ -264,7 +265,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen), bis zu drei Stufen, nicht schließbar; im Level nur die Höhle | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
 | `workshop` (Werkstatt) | Murmelbahn oder Kartonbrücke mit einstellbarer Zahl an Runden (1–3), öffnet ab einem Flag | Event *Fertig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
-| `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 5 Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
+| `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 7 Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
 | `gift`, `memory`, `wichtel-prank`, `rhyme-line`, `rhyme-book` | aus der ersten Fassung; im Level nicht mehr verwendet | – |
@@ -320,8 +321,8 @@ der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfos
 Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,
 Haftnotizen) haben keinen Collider; Möbel am Boden haben einen flachen Collider an ihrer Unterkante.
-Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ihr letzter
-Wegpunkt liegt in der Gartentür, die dafür kurz aufgeht) bleibt frei
+Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ein Wegpunkt
+liegt in der Gartentür, die dafür kurz aufgeht, die letzten auf dem Gartenweg) bleibt frei
 von Möbeln und Collidern, ebenso der Gang vor der Bürotür und die Felder vor dem Zahlenschloss des
 Stauraums.
 
@@ -375,7 +376,7 @@ Stauraums.
 | Minigame-Sprites Fridolin, Schleife, Stern | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/bow.png`, `items/star.png` |
 | Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | `menu/menu_background.png`; die Akzentfarbe des Menüs (Spieltitel) ist Goldgelb |
 | Memory-Motive, Spielzeug-Motive, altes Buch | `items/memory_*.png`, `items/toy_*.png`, `items/old_book.png`; im Level nicht mehr verwendet (nur `memory` bzw. gar nicht eingebunden) |
-| Floor-Design „Kita“ (Holzboden) und Schnee draußen | `KITA` als Grunddesign (Eichendielen, Putzwände mit Holzsockel, Holztüren mit Fenster (Nord/Süd füllen die ganze Wandkachel, in den Seitenwänden sind sie ein Durchgang mit Schwelle, geschlossen mit Türblatt von oben)); per `design-label-region` `KITA_CARPET` in den Gruppenräumen, `KITA_TILES` in den WCs und der Küchenecke, `KITA_LINOLEUM` in Büro und Archiv, `SNOW` im Garten mit Holzzaun, `SNOW_PATH` als Weg; Böden mit Varianten, Schachbrettmuster aus |
+| Floor-Design „Kita“ (Holzboden) und Schnee draußen | `KITA` als Grunddesign (Eichendielen, Putzwände mit Holzsockel, Holztüren mit Fenster (Nord/Süd füllen die ganze Wandkachel, in den Seitenwänden sind sie ein Durchgang mit Schwelle, geschlossen mit Türblatt von oben)); per `design-label-region` `KITA_CARPET` in den Gruppenräumen, `KITA_TILES` in den WCs und der Küchenecke, `KITA_LINOLEUM` in Büro und Archiv, `SNOW` im Garten mit Holzzaun, `SNOW_PATH` als Weg, `KITA_GARDEN_DOOR` für die Gartentür (Kita-Tür, offen mit Pflaster und Schnee wie `SNOW_PATH`); Böden mit Varianten, Schachbrettmuster aus |
 
 **Musik**: nur im Spiel (nicht im Hauptmenü): „Stille Nacht“ (Gruber, gemeinfrei) als Instrumental der Concert Band der United States Air Force Band of the Rockies, Aufnahme gemeinfrei (US-Regierungswerk). Als Mono-WAV `game/assets/sounds/kita_silent_night.wav` (Quelle und Lizenz in `kita_silent_night.license.md`), gespielt vom Prefab `background-music` (Instanz `music` im Level, Schleife, folgt den Lautstärke-Einstellungen).
 
