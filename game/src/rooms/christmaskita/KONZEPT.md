@@ -6,35 +6,36 @@ um.
 
 ## Story
 
-**Kita Sternschnuppe, 23. Dezember, 15:00 Uhr. Um vier beginnt das Spielefest.**
-Du bist Praktikantin oder Praktikant, in deiner letzten Praxiswoche. Die Kita feiert Weihnachten
-als **Spielefest**: Kinder und Eltern ziehen mit einem **Laufzettel** durch die Spielbereiche und
-holen sich an jeder Station einen Stempel. Frau Tannberg, Leiterin und deine Anleiterin, hat dir die
-Stationen als Praxisaufgabe übertragen. Doch als du ankommst, ist die Kita verschlossen, der Baum
-dunkel, überall liegt Glitzer.
+**Kita Sternschnuppe, 23. Dezember, 15:00 Uhr. Um vier beginnt die Weihnachtsfeier.**
+Du bist Praktikantin oder Praktikant, in deiner letzten Praxiswoche. Zur Feier kommen Kinder, Eltern
+und zum ersten Mal der Träger: Sie soll zeigen, wofür die Kita das Fördergeld braucht. Frau
+Tannberg, Leiterin und deine Anleiterin, hat Vorführstationen geplant („Zahlenland“,
+„Schwungübungen“). Doch als du ankommst, ist die Kita verschlossen, der Baum dunkel, überall liegt
+Glitzer.
 
-Tannberg drückt dir den Laufzettel in die Hand: Eine Station läuft, wenn ihr Spielzeug am Platz ist
-und die Kinder dort spielen. Dann stempelst du sie ab, um vier müssen fünf Stempel drauf sein. Sie
-selbst muss mit den Kindern in den Turnraum, die Vorschulkinder dürfen bleiben und die Stationen
-testen. Hinter der Wichteltür auf der Piazza liegt ein Brief von **Fridolin**, dem Kita-Wichtel. Er
-hat Räume und Spielsachen versteckt und den Laufzettel „verbessert“. Seine Regel: **Einen Raum
-bekommt zurück, wer zeigt, wozu er da ist.**
+Im Eingang steht **Fridolin**, der Kita-Wichtel, mit allen Schlüsseln und Tannbergs Ordner
+„Förderantrag Weihnachtsfeier“. Sein Motiv sagt er gleich: Heute zählt nur, was Geld bringt, sogar
+die Feier ist eine Vorführung für den Träger, und gespielt wird nicht mehr. Also fällt die Feier
+aus, außer du zeigst ihm, wozu die Räume da sind. Seine Regel: **Einen Raum bekommt zurück, wer
+zeigt, wozu er da ist.** Jeder Raum, in dem wieder gespielt wird, bringt den nächsten Schlüssel.
+Dazu gibt er dir seinen ersten Reim als Frage mit, dann verschwindet er hinter seiner Tür auf der
+Piazza. Erst danach spricht Frau Tannberg: Sie muss mit den Kindern in den Turnraum, du holst die
+Räume zurück.
 
-Sein Motiv steht in seinem Tagebuch und kommt im Finale heraus: Förderpläne und Lernziele
-verdrängen das freie Spiel. Am Ende hängt Tannberg Fridolins Laufzettel an die Pinnwand, auf dem
-die Stationen Spielformen heißen und keine Lernziele.
+Im Finale legt Tannberg das Vorführprogramm weg und hängt Fridolins Festplan auf: „In jedem Raum:
+spielen“. Der Träger sieht spielende Kinder.
 
 ### Grundsätze
 
 - **Fridolin ist Gegenspieler, kein Helfer.** Er erklärt nichts. Man hört ihn kichern und findet
   seinen Glitzer. Er meldet sich nur, um zu sticheln: bei falschen Antworten und wenn er grummelnd
-  zugeben muss, dass etwas geklappt hat. Zu sehen ist er erst im Finale, als Figur vor dem Sofa,
-  so groß wie die Vorschulkinder.
+  zugeben muss, dass etwas geklappt hat. Zu sehen ist er beim Spielstart im Eingang und im
+  Finale vor dem Sofa, so groß wie die Vorschulkinder.
 - **Hinweise sind Spuren, keine Anweisungen.** Die Glitzerspur führt zum Adventskalender, die
   Mehlspur im Büro zum Schrank, die Wunschzettel verraten, was den Kindern fehlt.
-- **Stempel sind Stationsstempel.** Man bekommt sie nicht für eine richtige Antwort, man setzt sie,
-  wenn eine Station wirklich läuft: Material am Platz und die Kinder spielen. Sie zeigen den
-  Fortschritt und schalten das Finale frei.
+- **Spiel bringt Schlüssel.** Einen Schlüssel gibt es nicht für eine richtige Antwort, sondern
+  wenn ein Spiel wirklich läuft: Material am Platz und die Kinder spielen. Jeder Schlüssel öffnet den
+  nächsten Raum, der letzte Fridolins Tür.
 - **Fehler kosten Zeit, keine Strafe.** Falsch abgelegt oder falsch geantwortet gibt es Feedback und
   einen Satz von Fridolin, dann sofort einen neuen Versuch.
 - **Die Zeit drängt.** Über der Piazza läuft ein Countdown von 60 Minuten. Frau Tannberg schreibt
@@ -47,13 +48,13 @@ die Stationen Spielformen heißen und keine Lernziele.
 
 | Akt | Inhalt | Gefühl |
 | --- | --- | --- |
-| Ankunft (15:00) | Intro, Frau Tannberg gibt den Laufzettel, „Noch 60 Minuten“ | Dringlichkeit |
-| Spurensuche | Wichteltür mit Fridolins Regel, Glitzerspur, leere Fotowand | Neugier |
-| Räume zurückholen | Gruppenraum I, Büro, Stauraum, Garten, Gruppenraum II | Fortschritt, Aha |
-| Stationen | Spielsachen an ihren Platz, Szenen mit den Kindern, fünf Stempel | Mitgefühl, Fridolin verstehen |
-| Der Baum leuchtet | Lichterkette, Fridolin erscheint vor dem Sofa | Finale kündigt sich an |
-| Konfrontation | Fridolin erzählt sein Motiv, stellt vier Reime (Merkmale) | Höhepunkt |
-| Ende | Rechtzeitig: Tannberg hängt Fridolins Laufzettel auf, das Fest beginnt. Zu spät: Das Fest beginnt verspätet, du versprichst Fridolin, es nächstes Jahr besser zu machen. | Erleichterung oder Wehmut |
+| Ankunft (15:00) | Intro, Fridolin mit Motiv und Reim 1, Frau Tannberg, „Noch 60 Minuten“ | Dringlichkeit |
+| Spurensuche | Wichteltür mit Fridolins Brief, Glitzerspur, leere Fotowand | Neugier |
+| Räume zurückholen | Gruppenraum I, Büro, Stauraum, Theater, Archiv, Garten, Gruppenraum II, Bauecke | Fortschritt, Aha |
+| Spiele in Gang bringen | Spielsachen an ihren Platz, Szenen mit den Kindern, fünf Schlüssel | Mitgefühl, Fridolin verstehen |
+| Der Baum leuchtet, Fridolins Tür | Lichterkette, Goldschlüssel in die Wichteltür, Fridolin erscheint vor dem Sofa | Finale kündigt sich an |
+| Konfrontation | Fridolin stellt seine Frage vom Anfang und drei weitere Reime (Merkmale) | Höhepunkt |
+| Ende | Rechtzeitig: Tannberg legt das Vorführprogramm weg, die Feier beginnt. Zu spät: Das Fest beginnt verspätet, du versprichst Fridolin, es nächstes Jahr besser zu machen. | Erleichterung oder Wehmut |
 
 ## Raumplan
 
@@ -85,26 +86,35 @@ umbauen.
 
 Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten bleiben.
 
-1. **Eingang, Frau Tannberg** (`leaving-npc` `tannberg`). Sie spricht dich von selbst an. Nach dem
-   letzten Dialog (Event *Ausgeredet*) gibt sie dir den Laufzettel (`laufzettel`) und setzt
-   `auftrag`: Das Questlog zeigt ihre Liste und den Laufzettel. Dann läuft sie mittig durch die
+1. **Eingang, Fridolin und Frau Tannberg.** Nach dem Intro spricht dich Fridolin an
+   (`leaving-npc` `fridolin-intro`, Figur „Fridolin“): wer er ist, warum die Türen zu sind, was er
+   will, dazu Reim 1. Dann läuft er über die Piazza zur Wichteltür und verschwindet. Sein Event
+   *Ausgeredet* startet Frau Tannberg (`leaving-npc` `tannberg`). Nach ihrem letzten Dialog setzt
+   sie `auftrag`: Das Questlog zeigt den Tab „Die Feier retten“. Dann läuft sie mittig durch die
    Nordtür und über die Piazza durch die Gartentür, die hinter ihr wieder zugeht, und den
    verschneiten Gartenweg nach Osten entlang, „die Kinder im Turnraum hinhalten“. Am Ende des Wegs
    verschwindet sie, sobald sie niemand mehr sieht. Nach dem Laden kommt sie nicht wieder.
-2. **Piazza, Wichteltür** (`wichteltuer-text`): Fridolins Brief mit seiner Regel.
+2. **Piazza, Wichteltür** (`wichteltuer`, Prefab `kita-elf-door`): Fridolins Brief mit Regel und
+   Motiv zum Nachlesen, darunter ein winziges Schlüsselloch (siehe Schritt 11).
 3. **Gruppenraum I (Funktion Freiheit).** Die Fotowand ist leer, die Fotos stecken im
    Adventskalender (Türchen 5, 9, 14). Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
-   auf dem Kinder ohne Ziel und Vorlage spielen (Naturmaterial). Ein falsches Foto führt zur Höhle
+   auf dem Kinder ohne Ziel und Vorlage spielen (Naturmaterial). Das Messingschild darüber
+   (`messingschild`) nennt die Funktion: „Hier entscheiden die Kinder selbst, was und wie sie
+   spielen.“ Ein falsches Foto führt zur Höhle
    (`hoehle`, `repair` im Modus *Höhle*): auf einer leeren Wiese frei bauen, dann neu wählen. Danach
    `gr1-offen`. Im Gruppenraum liegt der Büroschlüssel.
 4. **Büro** (`door-lock`, Schlüssel): Tannbergs Notiz, Mehlspur zum Schrank mit einem Bildstück.
-5. **Stauraum** (`kita-wall-keypad`, Code `5914` = die Foto-Türchen, kleinste zuerst; der Zettel
-   daneben verrät das). Vor dem Regal stehen drei Wichtelpäckchen (`paket-wuerfel`, `paket-huete`,
+5. **Stauraum** (`kita-wall-keypad`, Code `591417` = alle Türchen mit etwas zum Mitnehmen,
+   kleinste zuerst; der Zettel daneben verrät das). Vor dem Regal stehen drei Wichtelpäckchen (`paket-wuerfel`, `paket-huete`,
    `paket-kartons`, Prefab `gift`): Fridolin hat Würfel, Hüte und Kartons als Geschenke verpackt.
    Der Anhänger jedes Päckchens beschreibt die Spielform seines Inhalts. Die Murmeln stecken im
    zugeklebten Memory im Archiv (`archiv-memory`, Prefab `memory`, 6 Paare mit je einem Satz zur
    Spielform). Fridolin hat die Gruppen-Etiketten vertauscht (`stauraum-schild-text`), nur die
-   Wunschzettel in den Räumen zeigen, was wohin gehört. Außerdem hängt hier die Lichterkette.
+   Wunschzettel in den Räumen zeigen, was wohin gehört. Außerdem steht hier der abgeschlossene
+   Lichterschrank (`lichterschrank`).
+   **Theater** und **Archiv** sind ebenfalls zu (`door-lock` `theater-schloss`,
+   `archiv-schloss`): Der Theaterschlüssel kommt aus dem Regelspiel, der Archivschlüssel aus
+   dem Rollenspiel.
 6. **Garten (Funktion Interaktion und Integration).** Das Foto „Hüttenbau“ ist in vier Stücke
    zerrissen: Büroschrank, Kostümkiste im Theater, Adventskalender (Türchen 17), Papierkorb im
    Archiv (15 Blätter). Zusammengesetzt (`image-puzzle`) kommt es an die Pinnwand an der Gartentür
@@ -124,33 +134,42 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
    | Brief an der Pinnwand im Büro (`zeugnis-brief`) | „Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.“ | MIT / FÜR | MIT |
    | Kritzelei im Flur (`zeugnis-kritzelei`) | Nuri erfindet einen Tanz, die anderen machen lachend mit. | FREUDE / PFLICHT | FREUDE |
 
-8. **Fünf Stationen**, in beliebiger Reihenfolge (siehe unten). Jede setzt `stempel-…`, alle fünf
-   zusammen setzen `stationen`.
-9. **Stauraum, Lichterkette** (`cables`) → `lichterkette`, der Baum leuchtet.
+8. **Fünf Spiele in Gang bringen** (siehe unten). Jedes setzt `spiel-…` und gibt einen Schlüssel.
+   Die **Bauecke** (`door-lock` `bauecke-schloss`) öffnet der Schlüssel aus dem Funktionsspiel.
+9. **Stauraum, Lichterkette.** Der Schlüssel aus dem Spiel draußen kommt in den Lichterschrank
+   (`item-receptacle`, ein Feld). Dann tauscht `lichterschrank-tausch` den Schrank gegen die Kabel
+   (`cables`) → `lichterkette`, der Baum leuchtet.
 10. **Fridolins Reimbuch** (`fridolins-reimbuch`, Prefab `rhyme-book`, Piazza): Fridolin hat die
     Seite „Wie Große mitspielen“ in acht Zeilen zerschnippelt (`reimzeile-1-1` … `reimzeile-4-2`,
     Prefab `rhyme-line`). Fünf liegen offen in Gruppenraum I, auf der Piazza, im Garten, im Theater
     und im Bauraum, drei gibt es nach dem Memory, der Kartonbrücke und der Murmelbahn. Zwei Zeilen,
     die sich reimen, gehören auf eine Seite; vier Reimpaare zur Rolle der Fachkraft (zuschauen,
     Zeit und Material geben, auf Einladung mitspielen, einbeziehen) → `reime-komplett`.
-11. **Finale.** `stationen`, `lichterkette` und `reime-komplett` setzen `sofa-bereit`: Ein Glöckchen klingelt, und
-    Fridolin (`kita-child` `fridolin`) steht vor dem Sofa. Er erzählt sein Motiv und stellt die
-    vier Reime (`reim-1` … `reim-4`). Danach wählt `ende-check` den Schluss (`abschluss` oder
+11. **Wichteltür.** Der Goldschlüssel aus dem Konstruktionsspiel kommt ins Schlüsselloch
+    (`kita-elf-door`, ein Feld). Fehlt noch der Garten, der Baum oder das Reimbuch, gibt Fridolin
+    den Schlüssel mit einer Antwort durch die Tür zurück; jeder andere Gegenstand kommt sofort
+    zurück. Sonst klingelt ein Glöckchen, die Tür geht auf → `wichteltuer-offen`.
+12. **Finale.** `finale-check` wartet auf alle acht Räume (`raeume-offen`), `lichterkette`,
+    `reime-komplett` und `wichteltuer-offen` und setzt `sofa-bereit`: Fridolin (`kita-child`
+    `fridolin`) steht vor dem Sofa. Er stellt seine Frage vom Anfang und die weiteren Reime
+    (`reim-1` … `reim-4`). Danach wählt `ende-check` den Schluss (`abschluss` oder
     `abschluss-spaet`), und das Spiel endet.
 
-### Stationen und Stempel
+### Spiele und Schlüssel
 
-Eine Station ist ein `flag-and-trigger` (`station-regelspiel` usw.). Er feuert, sobald das Material
-am Platz ist und die Kinder spielen. Dann zeigt er den Stempeltext (`station-…-text`) und setzt
-das Flag des Stempels.
+Ein Spiel ist ein `flag-and-trigger` (`station-regelspiel` usw.). Er feuert, sobald das Material
+am Platz ist und die Kinder spielen. Dann zeigt er den Fundtext (`station-…-text`), setzt das Flag
+und übergibt den Schlüssel (`kita-item`, Aktion *Übergeben*).
 
-| Station (Stempelmotiv) | Material → Ablage | Kinder | Flag |
-| --- | --- | --- | --- |
-| Regelspiel (Würfel) | Würfel → Brettspieltisch, Gruppenraum I | Szene Remmidemmi | `stempel-regelspiel` |
-| Rollenspiel (Krone) | Hüte → Kleiderstange, Theater | Szene Zauberschule | `stempel-rollenspiel` |
-| Konstruktion (Karton) | Kartons → Boxen, Bauecke | Kartonbrücke (`kartonbruecke`, `workshop`, frei bauen) und Szene Lego-Stein | `stempel-konstruktion` |
-| Funktionsspiel (Murmel) | Murmeln → Podeste, Gruppenraum II | eine Murmelbahn (`workshop`, eine Runde) | `stempel-funktionsspiel` |
-| Draußen (Schneemann) | Garten offen | Szene Fangenspielen | `stempel-draussen` |
+| Spiel (Erledigt-Icon) | Material → Ablage | Kinder | Flag | Schlüssel → öffnet |
+| --- | --- | --- | --- | --- |
+| Regelspiel (Würfel) | Würfel → Brettspieltisch, Gruppenraum I | Szene Remmidemmi | `spiel-regelspiel` | `theaterschluessel` → Theater |
+| Rollenspiel (Krone) | Hüte → Kleiderstange, Theater | Szene Zauberschule | `spiel-rollenspiel` | `archivschluessel` → Archiv |
+| Funktionsspiel (Murmel) | Murmeln → Podeste, Gruppenraum II | eine Murmelbahn (`workshop`, eine Runde) | `spiel-funktionsspiel` | `baueckeschluessel` → Bauecke |
+| Draußen (Schneemann) | Garten offen | Szene Fangenspielen | `spiel-draussen` | `lichterschrankschluessel` → Lichterschrank |
+| Konstruktion (Karton) | Kartons → Boxen, Bauecke | Kartonbrücke (`kartonbruecke`, `workshop`, frei bauen) und Szene Lego-Stein | `spiel-konstruktion` | `goldschluessel` → Wichteltür |
+
+Die Schlösser verbrauchen ihren Schlüssel.
 
 Richtig abgelegt erscheint ein Satz zur Spielform, falsch abgelegt Feedback und ein Satz von
 Fridolin (`brettspieltisch-falsch`, `kleiderstange-falsch`, `boxen-falsch`, `podeste-falsch`). Jede
@@ -160,14 +179,12 @@ oder Pirat - ganz wie es gefällt.“
 
 ### Questlog
 
-Das Questlog besteht aus `kita-task`-Einträgen in zwei Tabs. Ein Eintrag erscheint ab einem Flag
-und wird abgehakt, sobald ein zweites gesetzt ist. Weil er nur den Flags folgt, baut ein geladener
-Spielstand dieselbe Liste wieder auf.
-
-- **Tannbergs Liste:** die fünf Räume, „Alle fünf Stationen abstempeln“, „Fridolins Reimbuch
-  zusammenkleben“ (ab `auftrag`, erledigt bei `reime-komplett`), „Den Weihnachtsbaum zum Leuchten
-  bringen“ und, ab `sofa-bereit`, „Fridolin am Sofa besuchen“.
-- **Laufzettel:** fünf Stationen. Statt des Häkchens zeigt ein erledigter Eintrag das Stempelmotiv.
+Das Questlog besteht aus `kita-task`-Einträgen in einem Tab, „Die Feier retten“. Ein Eintrag
+erscheint ab einem Flag und wird abgehakt, sobald ein zweites gesetzt ist. Weil er nur den Flags
+folgt, baut ein geladener Spielstand dieselbe Liste wieder auf. Ab `auftrag`: die Räume (Theater ab
+`gr1-offen`, Archiv ab `theater-offen`, Bauecke ab `gr2-offen`), die fünf Spiele („… in Gang
+bringen (bringt einen Schlüssel)“, erledigt mit dem Spielmotiv statt Häkchen), der Baum, das
+Reimbuch und „Fridolins Tür öffnen“; ab `sofa-bereit` „Fridolin antworten“.
 
 ### Spielszenen
 
@@ -210,9 +227,9 @@ auf der Piazza steht nur die zerschnippelte Seite „Wie Große mitspielen“ (s
 Im Eingang hängt ein Telefon an der Wand, rechts neben der Tür zur Piazza (`hint-phone`
 `hinweis-telefon`). Es fragt zuerst: *„Möchtest du wirklich einen Hinweis? Oder knobelst du lieber
 selbst weiter?“* Erst bei „Ja“ gibt Frau Tannberg einen Tipp zum ersten offenen Schritt, auf Wunsch
-einen genaueren. Hinweise kosten keine Zeit. Die Schritte sind Flags in Spielreihenfolge:
-`gr1-offen`, `stauraum-offen`, `buero-offen`, `garten-offen`, `gr2-offen`, `lichterkette`,
-`murmelbahn`, `kartonbruecke`, `stationen`, `reime-komplett`, `fertig`.
+einen genaueren. Hinweise kosten keine Zeit. Die zwölf Schritte sind Flags in Spielreihenfolge:
+`gr1-offen`, `buero-offen`, `stauraum-offen`, `theater-offen`, `archiv-offen`, `garten-offen`,
+`gr2-offen`, `bauecke-offen`, `lichterkette`, `reime-komplett`, `wichteltuer-offen`, `fertig`.
 
 ### Zeit abgelaufen: der traurige Schluss
 
@@ -226,13 +243,13 @@ Geschätzt für eine Gruppe, die den Raum nicht kennt.
 
 | Phase | Inhalt | Dauer |
 | --- | --- | --- |
-| Ankunft, Spurensuche | Intro, Frau Tannberg, Wichteltür, Glitzerspur | 3–5 min |
+| Ankunft, Spurensuche | Intro, Fridolin, Frau Tannberg, Wichteltür, Glitzerspur | 3–5 min |
 | Gruppenraum I, Büro, Stauraum | Adventskalender, Bilderrahmen, Schlüssel, Zahlenschloss | 6–9 min |
 | Garten | vier Bildstücke, Papierkorb, Puzzle, Pinnwand | 5–7 min |
 | Gruppenraum II | drei Holzwörter, Leitsatz-Schild | 4–6 min |
-| Stationen | drei Päckchen, Memory, vier Ablagen, vier Szenen, Murmelbahn, Kartonbrücke | 15–20 min |
+| Spiele und Schlüssel | drei Päckchen, Memory, vier Ablagen, vier Szenen, Murmelbahn, Kartonbrücke, drei Schlösser | 15–20 min |
 | Reimbuch | acht Zeilen finden (nebenbei), einkleben | 2–3 min |
-| Lichterkette | Kabel-Minigame | 1–2 min |
+| Lichterkette, Wichteltür | Lichterschrank, Kabel-Minigame, Goldschlüssel | 2–3 min |
 | Finale | Fridolins Motiv, vier Reime | 4–6 min |
 | **Summe** | | **etwa 42–58 min** |
 
@@ -279,8 +296,9 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 
 | Prefab | Zweck | Wichtige Ports |
 | --- | --- | --- |
-| `kita-item` (Kita-Gegenstand) | Gegenstand mit eigenem Namen, Text, Icon und Bild (beim Benutzen). Liegt in der Welt, wird von einem anderen Prefab gehalten oder direkt übergeben (Laufzettel). | Aktion *Übergeben*, Ausgang *Gegenstand* |
-| `kita-task` (Kita-Aufgabe) | Eintrag im Questlog, sichtbar ab einem Flag, abgehakt ab einem zweiten, mit eigenem Icon für offen und erledigt (z. B. Stempelmotiv) | – |
+| `kita-item` (Kita-Gegenstand) | Gegenstand mit eigenem Namen, Text, Icon und Bild (beim Benutzen). Liegt in der Welt, wird von einem anderen Prefab gehalten oder direkt übergeben (Schlüssel aus den Spielen). | Aktion *Übergeben*, Ausgang *Gegenstand* |
+| `kita-task` (Kita-Aufgabe) | Eintrag im Questlog, sichtbar ab einem Flag, abgehakt ab einem zweiten, mit eigenem Icon für offen und erledigt (z. B. Spielmotiv) | – |
+| `kita-elf-door` (Wichteltür) | Tür mit einem Schlüsselloch für einen Gegenstand; nimmt ihn erst, wenn bis zu 8 Flags gesetzt sind, sonst kommt er mit der Antwort zur ersten fehlenden Bedingung zurück | Slot *Schlüssel*, Events *Geöffnet*, *Falscher Gegenstand* |
 | `advent-calendar` | Adventskalender mit bis zu 6 Belohnungen an frei wählbaren Türchen | Slots *Belohnung 1–6*, Aktion *Türchen 24 freigeben*, Events *Belohnung gefunden*, *Türchen 24 geöffnet* |
 | `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
 | `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback, Kommentare bei wiederholter Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
@@ -372,6 +390,7 @@ Stauraums.
 | Sofa Piazza, Geschenkpapier daneben | `CouchOrange` | `KitaSofa` (`sofa.png`), `KitaWrappingPaper` (`wrapping_paper.png`, ohne Collider) |
 | Fotowand / Ausstellungsfläche | `Painting1` | `KitaPhotoWall` (`photo_wall.png`) |
 | Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` | `KitaPictureFrame` (`picture_frame.png`), `KitaPinboard` (`pinboard.png`) |
+| Messingschild über dem Bilderrahmen (PixelLab, Seitenansicht ohne Schatten) | – | `KitaBrassSign` (`brass_sign.png`) |
 | Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken, an zwei Nägeln | – | `KitaMottoSign` (`motto_sign.png`) |
 | Tagebuchseiten und Wunschzettel | `SheetBlank`, `SheetWritten1` | flach auf Tisch, Wagen oder Hutkiste `KitaSheetOnTable`, `KitaNoteOnTable` (ohne Schatten, über der Figur gezeichnet); im Schnee `KitaSheetInSnow`; an der Wand weiter `SheetWritten1` |
 | Morgenkreis auf der Piazza (Teppich mit zwölf Sitzkissen) | – | `KitaMorningCircle` (`morning_circle.png`) |
@@ -406,8 +425,8 @@ Stauraums.
 
 | Asset | Stand |
 | --- | --- |
-| Laufzettel | `items/laufzettel.png` |
-| Stempel Würfel, Krone, Karton, Murmel, Schneemann (Questlog, Tab „Laufzettel“) | `items/stamp_dice.png`, `items/stamp_crown.png`, `items/stamp_box.png`, `items/stamp_marble.png`, `items/stamp_snowman.png` |
+| Theater-, Archiv-, Bauecke- und Lichterschrank-Schlüssel, Goldschlüssel (PixelLab) | `items/key_theater.png`, `items/key_archive.png`, `items/key_bauecke.png`, `items/key_lights.png`, `items/key_gold.png` |
+| Spielmotive Würfel, Krone, Karton, Murmel, Schneemann (Questlog, Erledigt-Icons) | `items/stamp_dice.png`, `items/stamp_crown.png`, `items/stamp_box.png`, `items/stamp_marble.png`, `items/stamp_snowman.png` |
 | Kästchen offen und abgehakt (Questlog) | `menu/task_open.png`, `menu/task_done.png` |
 | Holzwörter LERNEN, MIT, FREUDE (Brettchen mit Pixelschrift in Rot, Grün und Blau) | `items/word_lernen.png`, `items/word_mit.png`, `items/word_freude.png` |
 | Murmeln, Hüte, Würfel, leere Kartons | `items/marbles.png`, `items/hats.png`, `items/dice.png`, `items/boxes.png` |

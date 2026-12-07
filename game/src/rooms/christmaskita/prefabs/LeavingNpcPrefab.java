@@ -33,7 +33,7 @@ import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
  * Server-side character that speaks to the players once and then leaves, e.g. the head of the Kita
- * greeting the player after the intro.
+ * greeting the player after the intro or Fridolin running off to his elf door.
  *
  * <p>{@link #SPEAK} (or talking to the character) shows its dialogs one after another. Once the
  * first player read the last one, the character walks along its waypoints and is removed at the
@@ -58,6 +58,7 @@ public final class LeavingNpcPrefab extends Prefab {
   private static final float VIEW_HALF_HEIGHT = 8.5f;
   private static final String STATE_GONE = "gone";
   private static final String KITA_LEADER = "Kita-Leiterin";
+  private static final String FRIDOLIN = "Fridolin";
   private static final InstanceState<Walk> WALKS = new InstanceState<>();
 
   /** Raised once the first player read the last dialog, before the character walks off. */
@@ -80,7 +81,7 @@ public final class LeavingNpcPrefab extends Prefab {
           "character",
           "Figur",
           "Wizard",
-          List.of("Wizard", "Knight", "Villager", "Rogue", KITA_LEADER));
+          List.of("Wizard", "Knight", "Villager", "Rogue", KITA_LEADER, FRIDOLIN));
 
   /** Walking speed in tiles per second. */
   public static final PrefabProperty<Integer> SPEED =
@@ -150,8 +151,8 @@ public final class LeavingNpcPrefab extends Prefab {
     Entity npc = context.createEntity(instance.name());
     String character = value(instance, CHARACTER);
     NPCFactory.createNPC(npc, value(instance, POSITION), sprite(character));
-    // The head of the Kita stands in the middle of a 1.6 tiles wide sprite, the others fill one.
-    float left = character.equals(KITA_LEADER) ? 0.4f : 0.1f;
+    // The Kita characters stand in the middle of a 1.6 tiles wide sprite, the others fill one.
+    float left = character.equals(KITA_LEADER) || character.equals(FRIDOLIN) ? 0.4f : 0.1f;
     npc.remove(CollideComponent.class);
     npc.add(new CollideComponent(Vector2.of(left, 0.1f), Vector2.of(0.8f, 0.8f)).isSolid(true));
     npc.add(new VelocityComponent(value(instance, SPEED)));
@@ -316,6 +317,7 @@ public final class LeavingNpcPrefab extends Prefab {
       case "Villager" -> "character/char03";
       case "Rogue" -> "character/rogue";
       case KITA_LEADER -> "character/kita_tannberg";
+      case FRIDOLIN -> "character/kita_fridolin";
       default -> "character/wizard";
     };
   }

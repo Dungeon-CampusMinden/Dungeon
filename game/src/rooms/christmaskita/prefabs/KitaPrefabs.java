@@ -58,6 +58,7 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new KitaChildPrefab(), KitaChildPrefab::new);
     PrefabRegistry.register(new WallKeypadPrefab(), WallKeypadPrefab::new);
     PrefabRegistry.register(new MottoSignPrefab(), MottoSignPrefab::new);
+    PrefabRegistry.register(new ElfDoorPrefab(), ElfDoorPrefab::new);
   }
 
   /**

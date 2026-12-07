@@ -876,6 +876,11 @@ public enum Deco {
       "rooms/christmasKita/deco/picture_frame.png",
       new AnimationConfig().scaleX(0.33f),
       (Rectangle) null),
+  /** Engraved brass sign above the picture frame on a side wall in the Christmas Kita. */
+  KitaBrassSign(
+      "rooms/christmasKita/deco/brass_sign.png",
+      new AnimationConfig().scaleX(0.33f),
+      (Rectangle) null),
   /** Pinboard with children's drawings and notes in the Christmas Kita. */
   KitaPinboard(
       "rooms/christmasKita/deco/pinboard.png",
