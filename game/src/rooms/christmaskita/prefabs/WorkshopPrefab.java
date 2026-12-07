@@ -1,8 +1,10 @@
 package rooms.christmaskita.prefabs;
 
+import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
+import feature.canvas.CanvasDefinition;
 import feature.canvas.CanvasNode;
 import feature.components.UIComponent;
 import feature.entities.deco.Deco;
@@ -27,12 +29,15 @@ import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.MarbleNode;
+import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
+import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
- * Server-side workshop where players build a marble run themselves in up to three rounds. Fewer
- * rounds skip the easy ones.
+ * Server-side workshop where players play a form of play themselves: a marble run (functional play)
+ * in up to three rounds, fewer rounds skipping the easy ones, or a cardboard bridge (constructive
+ * play) built freely in one go.
  *
  * <p>The workshop opens once a game flag is set, e.g. after the toys are back in place. Finishing
  * the last round raises {@link #FINISHED}, e.g. to stamp a station.
@@ -41,8 +46,11 @@ public final class WorkshopPrefab extends Prefab {
 
   static final String TYPE = "workshop";
   private static final String DISPLAY_NAME = "Werkstatt";
+  static final String MARBLE = "Murmelbahn";
+  static final String BRIDGE = "Kartonbrücke";
   private static final String STATE_DONE = "done";
   private static final int MAX_ROUNDS = 3;
+  private static final int BRIDGE_LOAD = 3;
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final InstanceState<boolean[]> DONE_STATE = new InstanceState<>();
 
@@ -54,10 +62,14 @@ public final class WorkshopPrefab extends Prefab {
   public static final PrefabProperty<String> DECO =
       PrefabProperty.decoration("deco", "Decoration", Deco.TableLong);
 
+  /** Which workshop it is. */
+  public static final PrefabProperty<String> MODE =
+      PrefabProperty.selection("mode", "Werkstatt", MARBLE, List.of(MARBLE, BRIDGE));
+
   /** Game flag that opens the workshop; empty opens it right away. */
   public static final PrefabProperty<String> REQUIRED_FLAG = KitaPrefabs.requiredFlag();
 
-  /** Number of rounds; fewer rounds start with a harder one. */
+  /** Number of marble runs; fewer rounds start with a harder one. The bridge has one build. */
   public static final PrefabProperty<Integer> ROUNDS =
       PrefabProperty.integer("rounds", "Runden", MAX_ROUNDS, 1, MAX_ROUNDS);
 
@@ -74,7 +86,7 @@ public final class WorkshopPrefab extends Prefab {
   public static final PrefabEvent<Entity> FINISHED = PrefabEvent.withPlayer("finished", "Fertig");
 
   private static final List<PrefabProperty<?>> PROPERTIES =
-      List.of(POSITION, DECO, ROUNDS, REQUIRED_FLAG, LOCKED_TEXT, DONE_TEXT);
+      List.of(POSITION, DECO, MODE, ROUNDS, REQUIRED_FLAG, LOCKED_TEXT, DONE_TEXT);
 
   /** Creates the workshop definition. */
   public WorkshopPrefab() {
@@ -93,13 +105,13 @@ public final class WorkshopPrefab extends Prefab {
 
   @Override
   public String description() {
-    return "Eine Murmelbahn-Werkstatt mit bis zu drei Runden: Rinnen drehen, bis die Murmel"
-        + " durchrollt. Sie öffnet, sobald ein Flag gesetzt ist.";
+    return "Eine Werkstatt: Murmelbahn mit bis zu drei Runden (Rinnen drehen) oder Kartonbrücke"
+        + " (frei aus Kartons bauen und testen). Sie öffnet, sobald ein Flag gesetzt ist.";
   }
 
   @Override
   public List<String> aliases() {
-    return List.of("workshop", "werkstatt", "murmelbahn", "minigame");
+    return List.of("workshop", "werkstatt", "murmelbahn", "brücke", "minigame");
   }
 
   @Override
@@ -163,13 +175,16 @@ public final class WorkshopPrefab extends Prefab {
       boolean[] done,
       Entity who,
       int round) {
-    List<CanvasNode> nodes = marble(round, value(instance, ROUNDS));
-    UIComponent ui = KitaCanvases.open(KitaCanvases.MARBLE, nodes, who);
+    boolean marble = value(instance, MODE).equals(MARBLE);
+    int rounds = value(instance, ROUNDS);
+    CanvasDefinition canvas = marble ? KitaCanvases.MARBLE : KitaCanvases.BRIDGE;
+    List<CanvasNode> nodes = marble ? marble(round, rounds) : bridge();
+    UIComponent ui = KitaCanvases.open(canvas, nodes, who);
     ui.registerCallback(
         KitaCanvasNodes.EVENT_DONE,
         payload -> {
           UIUtils.closeDialog(ui, true);
-          if (round < MAX_ROUNDS) {
+          if (marble && round < MAX_ROUNDS) {
             round(context, instance, done, who, round + 1);
             return;
           }
@@ -223,7 +238,67 @@ public final class WorkshopPrefab extends Prefab {
         MarbleNode.of(paths[round - 1], grid[0], grid[1], grid[2], 2412L * round)
             .position((KitaCanvasNodes.BOARD_WIDTH - width) / 2f + 45f, 100f));
     // Left of the grid, where the marble waits at the entry.
-    nodes.add(ButtonNode.of(KitaText.key("workshop.release")).size(118f, 70f).position(14f, 250f));
+    nodes.add(
+        ButtonNode.of(ButtonNode.MODE_MARBLE, KitaText.key("workshop.release"), 0)
+            .size(118f, 70f)
+            .position(14f, 250f));
+    return nodes;
+  }
+
+  /**
+   * A cardboard box of the bridge.
+   *
+   * @param length length in cells of the river
+   * @param thick whether it is a sturdy box; a thin one only carries the load over one cell
+   */
+  private record Box(int length, boolean thick) {}
+
+  // One free build: no gaps given, any boxes that hold make a bridge, so many builds are right.
+  private static List<CanvasNode> bridge() {
+    int cells = 7;
+    float unit = 70f;
+    List<Box> boxes =
+        List.of(
+            new Box(3, false),
+            new Box(2, true),
+            new Box(1, false),
+            new Box(3, true),
+            new Box(2, false),
+            new Box(1, true),
+            new Box(2, false),
+            new Box(1, false));
+    List<CanvasNode> nodes = new ArrayList<>();
+    nodes.add(
+        KitaCanvasNodes.BoardNode.of(
+            KitaCanvasNodes.Style.SNOWFIELD,
+            KitaText.key("workshop.bridge-help"),
+            KitaText.key("workshop.bridge-message")));
+    float x = (KitaCanvasNodes.BOARD_WIDTH - cells * unit) / 2f;
+    for (int i = 0; i < cells; i++) {
+      nodes.add(SlotNode.cell(i, unit, 66f, true).position(x + i * unit, 330f));
+    }
+    float px = 40f;
+    float py = 220f;
+    for (int i = 0; i < boxes.size(); i++) {
+      Box box = boxes.get(i);
+      float width = box.length() * unit - 10f;
+      if (px + width > KitaCanvasNodes.BOARD_WIDTH - 40f) {
+        px = 40f;
+        py -= 80f;
+      }
+      // Sturdy boxes are darker and higher; the test shows which ones carry.
+      Color color = Color.valueOf(box.thick() ? "a8682fff" : "dcb27aff");
+      float height = box.thick() ? 56f : 34f;
+      int strength = box.thick() || box.length() == 1 ? BRIDGE_LOAD : BRIDGE_LOAD - 2;
+      nodes.add(
+          PieceNode.of(i, "", "", "", color, width, height)
+              .box(box.length(), strength)
+              .position(px, py + (56f - height) / 2f));
+      px += width + 16f;
+    }
+    nodes.add(
+        ButtonNode.of(ButtonNode.MODE_BRIDGE, KitaText.key("workshop.test"), BRIDGE_LOAD)
+            .position(600f, 420f));
     return nodes;
   }
 }

@@ -43,6 +43,8 @@ final class KitaArt {
   static final Color SNOW_SHADE = Color.valueOf("c9d8ecff");
   static final Color WOOD = Color.valueOf("9a6a3fff");
   static final Color WOOD_DARK = Color.valueOf("5f3d22ff");
+  static final Color FELT = Color.valueOf("2d6a4fff");
+  static final Color FELT_DARK = Color.valueOf("1f4d39ff");
 
   private static final Color SHADOW = new Color(0f, 0f, 0f, 0.28f);
   private static final long FRAME_MILLIS = 120;
@@ -73,6 +75,9 @@ final class KitaArt {
   /** Fridolin, a giggling gnome with a pointed hat and a beard; six frames of 26x32 pixels. */
   static final Sprite WICHTEL =
       new Sprite("rooms/christmasKita/items/wichtel.png", 16f * 26 / 32, 16, 6);
+
+  /** A bow for gifts; the picture is 26x22 pixels. */
+  static final Sprite BOW = new Sprite("rooms/christmasKita/items/bow.png", 11, 11f * 22 / 26);
 
   /** A five-pointed star; the picture is square. */
   static final Sprite STAR = new Sprite("rooms/christmasKita/items/star.png", 8, 8);
