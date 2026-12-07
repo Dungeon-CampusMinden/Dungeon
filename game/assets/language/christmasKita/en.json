@@ -50,7 +50,24 @@
       "title-scene": "Observe",
       "title-repair": "Fridolin's task",
       "title-marble": "Workshop: marble run",
-      "look-closer": "Click the cards to take a closer look."
+      "look-closer": "Click the cards to take a closer look.",
+      "memory-pair": "A pair!",
+      "memory-done": "All pairs found!",
+      "memory-miss": "Not a pair. Remember the pictures!",
+      "gift-empty": "The parcel is empty.",
+      "bridge-gap": "The sledge can't get across: there is still a gap.",
+      "bridge-broken": "Crack! A box buckles under the sledge. Try something else.",
+      "bridge-holds": "The sledge rolls safely across!",
+      "build-more": "That's not much yet. Keep building!",
+      "page-full": "This page is already full.",
+      "no-rhyme": "That doesn't rhyme. Try another line.",
+      "rhymes-done": "All four rhymes are whole again!",
+      "rhyme-whole": "A rhyme is whole again!",
+      "rhyme-next": "Which line rhymes with it?",
+      "title-memory": "Toy memory",
+      "title-gift": "Elf's parcel",
+      "title-bridge": "Workshop: cardboard bridge",
+      "title-rhymes": "Fridolin's rhyme book"
     },
     "repair": {
       "lay-message": "Drag the pieces into place.",
@@ -172,13 +189,11 @@
       },
       "den": {
         "help": "\"You grown-ups have forgotten how free play works!\" Fridolin giggles. Build a den yourself out of the material. Without any template.",
-        "roof": "Roof",
         "branch": "Branch",
-        "inside": "inside",
         "cloth": "Cloth",
         "pillow": "Cushion",
-        "template": "Craft template",
-        "template-wrong": "You don't need a template. Just build!"
+        "message": "Put the material wherever you like.",
+        "done": "Done building"
       },
       "sketch": {
         "help": "Fridolin tore up Ole and Finn's vehicle sketch! Put it back together: cab on the left, loading platform on the right, wheels at the bottom.",
@@ -221,7 +236,10 @@
       "run-2": "Round the snow pile",
       "run-3": "Uphill to the star",
       "message": "Try it, let it roll, change it again.",
-      "release": "Release the marble"
+      "release": "Release the marble",
+      "bridge-help": "Build a bridge across the river that the gift sledge can cross. Use whichever boxes you like.",
+      "bridge-message": "Build, test, rebuild: as often as you like.",
+      "test": "Test the sledge"
     },
     "quest-tab": {
       "list": "Tannberg's list",
@@ -276,7 +294,7 @@
       },
       "huete": {
         "name": "Hats",
-        "description": "A crown, a top hat and a wizard's hat. A label hangs from the ribbon: \"Whoever wears me is a king, a sorceress or a pirate - just as they like.\""
+        "description": "A crown, a top hat and a wizard's hat."
       },
       "wuerfel": {
         "name": "Dice",
@@ -284,7 +302,7 @@
       },
       "kartons": {
         "name": "Empty boxes",
-        "description": "Boxes of all sizes. The biggest one says: \"Big, empty and square - and yet there's a whole castle inside me.\""
+        "description": "Boxes of all sizes."
       },
       "adventskalender": {
         "reward-text-1": "A photo! Children fold an origami boat.",
@@ -680,19 +698,14 @@
         "detail-6": "Ms Tannberg: \"There is a cupboard in the storeroom next to the piazza. Each plug goes into the socket with the same name.\"",
         "hint-7": "Ms Tannberg: \"There is a marble run in Group Room II. It works as soon as the marbles are on the platforms.\"",
         "detail-7": "Ms Tannberg: \"Turn the chutes until an unbroken path leads to the star, and let the marble roll. Where it gets stuck, that's the wrong chute.\"",
-        "hint-8": "Ms Tannberg: \"A station is running when its toys are in place and the children are playing there. The toys are in the storeroom, and the wish lists in the rooms tell you what goes where.\"",
-        "detail-8": "Ms Tannberg: \"Dice on the board game table, hats on the clothes rail, marbles on the platforms, boxes in the building corner. And if children argue or someone is standing at the edge: help in a way that lets the children carry on their game themselves.\"",
-        "hint-9": "Ms Tannberg: \"Fridolin is waiting at the sofa. Listen carefully to what his rhymes describe.\"",
-        "detail-9": "Ms Tannberg: \"His rhymes tell of four features of play: joy, free choice, imagination and the process. Fridolin also wrote the rhymes in his diary.\""
-      },
-      "reimbuch-text": {
-        "text": "A book with a green cover. On the front, in scrawly writing: \"Fridolin's rhymes. HANDS OFF!\" All the pages have been torn out.[p]On the inside it says: \"From now on I'll stick my rhymes into my diary. Nobody will look for them there. - F.\""
-      },
-      "archiv-tisch-text": {
-        "text": "On the table lies a big memory game from the daycare's collection. Someone has taped up all the cards with glitter tape.[p]Next to it, a tiny note: \"No searching today. The toys are in the storeroom. - F.\""
-      },
-      "bauecke-fluss-text": {
-        "text": "A river of blue cloths, with a sledge next to it. Yesterday the children built a bridge here. It collapsed three times, and the fourth time it held."
+        "hint-8": "Ms Tannberg: \"In the building corner the children want to build the bridge over the cloth river again. They need the boxes for that.\"",
+        "detail-8": "Ms Tannberg: \"Take the boxes to the building corner and build a bridge at the table with the river, however you like. Where it cracks during the test, the box was too weak: thick boxes always hold, thin ones only over a short stretch.\"",
+        "hint-9": "Ms Tannberg: \"A station is running when its toys are in place and the children are playing there. Fridolin has wrapped up the toys: as parcels in the storeroom, and under the memory game in the archive. The wish lists in the rooms tell you what goes where.\"",
+        "detail-9": "Ms Tannberg: \"Dice on the board game table, hats on the clothes rail, marbles on the platforms, boxes in the building corner. And if children argue or someone is standing at the edge: help in a way that lets the children carry on their game themselves.\"",
+        "hint-10": "Ms Tannberg: \"Fridolin has cut a page of his rhyme book to pieces. The book is on the desk on the piazza.\"",
+        "detail-10": "Ms Tannberg: \"There are eight notes. Five are lying around in the open: in Group Room I, on the piazza, in the garden, in the theatre and in the building room. You get three as a reward for the memory game in the archive, the cardboard bridge and the marble run. Two lines that rhyme go on the same page.\"",
+        "hint-11": "Ms Tannberg: \"Fridolin is waiting at the sofa. Listen carefully to what his rhymes describe.\"",
+        "detail-11": "Ms Tannberg: \"His rhymes tell of four features of play: joy, free choice, imagination and the process. Fridolin also wrote the rhymes in his diary.\""
       },
       "leitsatz-schild-text": {
         "text": "A wooden sign next to the door to Group Room II. The daycare's guiding principle used to hang here, three words made of wood. Now there are only three empty hooks below it.[p]A glitter note is stuck to the sign: \"I took the words down and put a fake next to each one. The children's pictures will show you which one is real. Hang the sentence back up, and the door will open. - F.\""
@@ -734,7 +747,7 @@
         "text": "The hats hang on the clothes rail, and Mira is doing magic in the school of magic now too. The role play station is running![p]You press the crown stamp onto the stamp card."
       },
       "station-konstruktion-text": {
-        "text": "The boxes are in the building corner, and Ole and Finn are building together again. Built, tested, improved: that is construction play. The construction station is running![p]You press the box stamp onto the stamp card."
+        "text": "The cardboard bridge is standing, and Ole and Finn are building together again. The construction station is running!"
       },
       "station-funktionsspiel-text": {
         "text": "The marbles roll, and the run holds. The functional play station is running![p]You press the marble stamp onto the stamp card."
@@ -787,7 +800,111 @@
       },
       "aufgabe-liste-gr1": {
         "text": "Open Group Room I"
+      },
+      "paket-leer": {
+        "text": "Only crumpled wrapping paper is left."
+      },
+      "archiv-memory": {
+        "solved-text": "Four kinds of play, one memory game. And memory itself? A rule-based game.",
+        "info-1": "Spinning top: spin it, watch it, again. That is functional play.",
+        "info-2": "Drum: how does it sound loud, how quiet? Trying things out is functional play.",
+        "info-3": "Teddy: fed and put to bed. That is role play.",
+        "info-4": "Rocking horse: today it is a real horse. That is role play.",
+        "info-5": "Building blocks: tower, bridge, castle. That is construction play.",
+        "info-6": "Dice: roll, move, keep to the rules. That is a rule-based game."
+      },
+      "kartonbruecke": {
+        "locked-text": "A river of blue cloths, with a sledge next to it. Yesterday the children built a bridge here. It collapsed three times, and the fourth time it held.[p]The boxes to build it again are still missing.",
+        "done-text": "The sledge rolls over the bridge, and the children cheer. Build, test, improve until it holds: that is construction play."
+      },
+      "fridolins-reimbuch": {
+        "empty-text": "A book with a green cover. On the front, in scrawly writing: \"Fridolin's rhymes. HANDS OFF!\" The page \"How grown-ups join in\" has been cut to pieces.[p]On the inside it says: \"I stick my rhymes about play into my diary. I scattered the lines for the grown-ups around the daycare. Whoever sticks them back together may join me on the sofa. - F.\""
+      },
+      "reimbuch-fertig": {
+        "text": "The page \"How grown-ups join in\" is whole again: watch, give time and materials, play along when the children invite you, and include everyone.[p]At the bottom of the page it says: \"A deal is a deal. Once everything else is done too, I'll see you at the sofa. - F.\""
+      },
+      "aufgabe-liste-reimbuch": {
+        "text": "Glue Fridolin's rhyme book back together"
+      },
+      "paket-wuerfel": {
+        "tag": "Roll first, then move, and everyone sticks to it. With me come rules that everyone knows.",
+        "found-text": "Dice for rule-based games"
+      },
+      "paket-huete": {
+        "tag": "Whoever wears me is a king, a sorceress or a pirate, just as they like.",
+        "found-text": "Hats for role play"
+      },
+      "paket-kartons": {
+        "tag": "Big, empty and square, and yet there's a whole castle inside me.",
+        "found-text": "Boxes for construction play"
+      },
+      "reimzeile-1-1": {
+        "text": "First I watch and first I hear,",
+        "find-text": "A note in Fridolin's scrawl, cut out like a snowflake:"
+      },
+      "reimzeile-1-2": {
+        "text": "then what you're playing becomes clear.",
+        "find-text": "A note is stuck under the last card:"
+      },
+      "reimzeile-2-1": {
+        "text": "I give you room and toys and days,",
+        "find-text": "A note in Fridolin's scrawl lies under the wish tree:"
+      },
+      "reimzeile-2-2": {
+        "text": "you choose the game and all its ways.",
+        "find-text": "A note in Fridolin's scrawl lies among the building blocks:"
+      },
+      "reimzeile-3-1": {
+        "text": "I play along when you invite,",
+        "find-text": "In the theatre lies a note, covered all over in glitter:"
+      },
+      "reimzeile-3-2": {
+        "text": "and let you lead me, as is right.",
+        "find-text": "A note is tucked under the bridge:"
+      },
+      "reimzeile-4-1": {
+        "text": "If someone stands outside alone,",
+        "find-text": "A damp note lies in the snow. The writing can still be read:"
+      },
+      "reimzeile-4-2": {
+        "text": "I help them make the game their own.",
+        "find-text": "The marble has pushed a note out of the last chute:"
+      },
+      "streich-lego": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]You just decide who gets the brick? Then I get to decide something too: the last blue brick is gone! How does it feel when someone else decides about your game?",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]There it is again. Ole and Finn don't need anyone to hand out the brick or take it away. A teacher watches first and lets the two of them work out for themselves how to use it."
+      },
+      "streich-zauberschule": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Mira has to wait, or gets a role handed to her from outside? Then the whole school of magic can wait now: I've hidden Mira's cape!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]The cape is back. A teacher doesn't sort out the game from outside. She gets the children talking, so that Elin offers Mira a role herself."
+      },
+      "streich-remmidemmi": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Forbid it, send someone away or do nothing at all? Then I'll join in too: the dice is gone, and nobody is playing any more!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Found it! Loud and quiet both work, just not in the same spot. A teacher gives each kind of play its own area."
+      },
+      "streich-fangen": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla stays outside the game? Then her hat stays outside too, hidden in the snow! Let's see what it's like when you don't belong.",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla has her hat back. Someone standing at the edge doesn't need a substitute game away from the group. A teacher helps the group find a rule that lets Karla join in."
       }
+    },
+    "gift": {
+      "help": "Pull the wrapping paper away, out of the golden frame!",
+      "message": "What could be inside? Read the tag.",
+      "tag": "Tag: \"$1\"",
+      "content": "In the parcel: $1!"
+    },
+    "memory": {
+      "help": "Find all the pairs! Each pair names its kind of play.",
+      "message": "Turn over two cards, remember the pairs."
+    },
+    "rhyme-line": {
+      "found": "$1[p]\"$2\"[p]You put the note in your pocket.",
+      "again": "You already have this note:[p]\"$1\""
+    },
+    "rhyme-book": {
+      "help": "Put two lines that rhyme on one page. Found: $1 of $2.",
+      "done": "All four rhymes are whole again.",
+      "message": "Which lines belong together?"
     }
   }
 }
