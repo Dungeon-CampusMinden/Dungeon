@@ -58,7 +58,6 @@
       "bridge-gap": "The sledge can't get across: there is still a gap.",
       "bridge-broken": "Crack! A box buckles under the sledge. Try something else.",
       "bridge-holds": "The sledge rolls safely across!",
-      "build-more": "That's not much yet. Keep building!",
       "page-full": "This page is already full.",
       "no-rhyme": "That doesn't rhyme. Try another line.",
       "rhymes-done": "All four rhymes are whole again!",
@@ -806,8 +805,8 @@
       },
       "archiv-memory": {
         "solved-text": "Four kinds of play, one memory game. And memory itself? A rule-based game.",
-        "info-1": "Spinning top: spin it, watch it, again. That is functional play.",
-        "info-2": "Drum: how does it sound loud, how quiet? Trying things out is functional play.",
+        "info-1": "Spinning top: spin it, marvel at it, spin it again. That is functional play.",
+        "info-2": "Drum: how loud can it sound, how quiet? Trying things out is functional play.",
         "info-3": "Teddy: fed and put to bed. That is role play.",
         "info-4": "Rocking horse: today it is a real horse. That is role play.",
         "info-5": "Building blocks: tower, bridge, castle. That is construction play.",
@@ -879,7 +878,7 @@
         "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]The cape is back. A teacher doesn't sort out the game from outside. She gets the children talking, so that Elin offers Mira a role herself."
       },
       "streich-remmidemmi": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Forbid it, send someone away or do nothing at all? Then I'll join in too: the dice is gone, and nobody is playing any more!",
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Forbid it, send someone away or do nothing at all? Then I'll join in too: the die is gone, and nobody is playing any more!",
         "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Found it! Loud and quiet both work, just not in the same spot. A teacher gives each kind of play its own area."
       },
       "streich-fangen": {
@@ -888,7 +887,8 @@
       }
     },
     "gift": {
-      "help": "Pull the wrapping paper away, out of the golden frame!",
+      "help": "Push the wrapping paper off the parcel until none is left on it!",
+      "opened": "Unwrapped! Look what's inside.",
       "message": "What could be inside? Read the tag.",
       "tag": "Tag: \"$1\"",
       "content": "In the parcel: $1!"

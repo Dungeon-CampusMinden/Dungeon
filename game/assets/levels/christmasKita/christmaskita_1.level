@@ -632,23 +632,30 @@
       }
     },
     {
+      "type": "KitaMemoryBox",
+      "position": {
+        "x": 34.75,
+        "y": 6.4
+      }
+    },
+    {
       "type": "KitaStorageShelf",
       "position": {
-        "x": 36.6,
+        "x": 36.0,
         "y": 19.0
       }
     },
     {
-      "type": "KitaDecorationBoxes",
+      "type": "KitaArchiveBoxes",
       "position": {
-        "x": 37.95,
+        "x": 37.6,
         "y": 19.0
       }
     },
     {
       "type": "KitaBoxStack",
       "position": {
-        "x": 39.05,
+        "x": 39.25,
         "y": 19.0
       }
     },
@@ -1646,8 +1653,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 38.0,
-          "y": 20.6
+          "x": 37.25,
+          "y": 19.0
         },
         "name": "christmasKita.level.huete.name",
         "description": "christmasKita.level.huete.description",
@@ -1661,8 +1668,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 37.0,
-          "y": 20.6
+          "x": 36.15,
+          "y": 19.0
         },
         "name": "christmasKita.level.wuerfel.name",
         "description": "christmasKita.level.wuerfel.description",
@@ -1676,8 +1683,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 40.0,
-          "y": 20.6
+          "x": 39.5,
+          "y": 19.0
         },
         "name": "christmasKita.level.kartons.name",
         "description": "christmasKita.level.kartons.description",
@@ -1691,8 +1698,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 37.0,
-          "y": 20.6
+          "x": 36.15,
+          "y": 19.0
         },
         "deco": "KitaGiftRed",
         "tag": "christmasKita.level.paket-wuerfel.tag",
@@ -1715,8 +1722,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 38.0,
-          "y": 20.6
+          "x": 37.25,
+          "y": 19.0
         },
         "deco": "KitaGiftGreen",
         "tag": "christmasKita.level.paket-huete.tag",
@@ -1739,8 +1746,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 40.0,
-          "y": 20.6
+          "x": 39.5,
+          "y": 19.0
         },
         "deco": "KitaGiftBlue",
         "tag": "christmasKita.level.paket-kartons.tag",
@@ -3481,7 +3488,7 @@
       "group": "service",
       "properties": {
         "position": {
-          "x": 34.15,
+          "x": 33.7,
           "y": 6.75
         },
         "deco": "KitaSheetOnTable",
@@ -4623,7 +4630,7 @@
       "group": "piazza",
       "properties": {
         "position": {
-          "x": 24.3,
+          "x": 24.0,
           "y": 18.4
         },
         "rhyme": 2,
@@ -5240,10 +5247,10 @@
       "group": "bauraum",
       "properties": {
         "position": {
-          "x": 41.0,
+          "x": 40.0,
           "y": 7.0
         },
-        "deco": "KitaTable",
+        "deco": "KitaCardboardBridge",
         "mode": "Kartonbrücke",
         "rounds": 1,
         "required-flag": "kartons",

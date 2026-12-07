@@ -44,7 +44,7 @@ public final class RhymeBookPrefab extends Prefab {
   private static final String DISPLAY_NAME = "Reimbuch";
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final float PAGE_W = 260f;
-  private static final float PAGE_H = 130f;
+  private static final float PAGE_H = 150f;
   private static final float LINE_W = 240f;
   private static final float LINE_H = 48f;
 

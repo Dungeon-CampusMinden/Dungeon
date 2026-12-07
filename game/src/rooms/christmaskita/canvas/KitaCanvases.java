@@ -83,7 +83,8 @@ public final class KitaCanvases {
 
   /** The cardboard bridge workshop. */
   public static final CanvasDefinition BRIDGE =
-      define("kita-bridge", KitaText.key("canvas.title-bridge"), true, KitaCanvases::layPrototypes);
+      define(
+          "kita-bridge", KitaText.key("canvas.title-bridge"), true, KitaCanvases::bridgePrototypes);
 
   /** The marble run workshop. */
   public static final CanvasDefinition MARBLE =
@@ -155,7 +156,7 @@ public final class KitaCanvases {
     CanvasStore.clear(context.canvasId());
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(new KitaCanvasNodes.BoardNode(KitaCanvasNodes.BOARD_ID));
-    nodes.add(new KitaKeysNode(KitaKeysNode.ID));
+    nodes.add(KitaKeysNode.of());
     return prototypes.apply(nodes);
   }
 
@@ -213,6 +214,12 @@ public final class KitaCanvases {
       nodes.add(new KitaPuzzleNodes.PieceNode("piece-" + index));
     }
     nodes.add(new KitaPuzzleNodes.ButtonNode("button"));
+    return nodes;
+  }
+
+  private static List<CanvasNode> bridgePrototypes(List<CanvasNode> nodes) {
+    layPrototypes(nodes);
+    nodes.add(new KitaPuzzleNodes.SledNode("sled"));
     return nodes;
   }
 

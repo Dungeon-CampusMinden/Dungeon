@@ -42,8 +42,8 @@ import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
  */
 public final class KitaKeysNode extends CanvasNode {
 
-  /** Id of the node on every Kita canvas. */
-  public static final String ID = "keys";
+  // Id of the node on every Kita canvas.
+  static final String ID = "keys";
 
   static final String TYPE = "kita.keys";
 
@@ -62,7 +62,7 @@ public final class KitaKeysNode extends CanvasNode {
    *
    * @return the node, above every other node
    */
-  public static KitaKeysNode of() {
+  static KitaKeysNode of() {
     KitaKeysNode keys = KitaCanvasNodes.fixed(new KitaKeysNode(ID));
     keys.z(1000);
     return keys;
@@ -175,7 +175,7 @@ public final class KitaKeysNode extends CanvasNode {
             case PaperNode paper -> covered != null && paper.bounds().overlaps(covered);
             case PieceNode piece -> piece.movable();
             case LineNode line -> line.movable();
-            case ButtonNode button -> true;
+            case ButtonNode button -> button.shown();
             case SpotNode spot -> !spot.searched();
             default -> false;
           };
@@ -199,12 +199,15 @@ public final class KitaKeysNode extends CanvasNode {
 
   // The target nearest to the frame, or to the held piece.
   private CanvasNode nearest(List<CanvasNode> targets) {
+    if (targets.isEmpty()) return null;
     CanvasNode from = held != null ? held : focus;
-    if (from == null || targets.isEmpty()) return targets.isEmpty() ? null : targets.getFirst();
+    if (from == null || targets.size() == 1) return targets.getFirst();
     return targets.stream()
-        .filter(node -> node != from || targets.size() == 1)
-        .min(Comparator.comparingDouble(node -> distance(from, node, 0f, 0f)))
-        .orElse(targets.getFirst());
+        .filter(node -> node != from)
+        .min(
+            Comparator.comparingDouble(node ->
+                Math.hypot(node.centerX() - from.centerX(), node.centerY() - from.centerY())))
+        .orElseThrow();
   }
 
   // The nearest target in a direction; the frame stays where nothing lies that way.
@@ -223,7 +226,6 @@ public final class KitaKeysNode extends CanvasNode {
     float y = to.centerY() - from.centerY();
     float along = x * dx + y * dy;
     float across = x * dy - y * dx;
-    if (dx == 0f && dy == 0f) return Math.hypot(x, y);
     return Math.hypot(along, 2f * across);
   }
 

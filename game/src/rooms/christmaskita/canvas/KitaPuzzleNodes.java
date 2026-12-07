@@ -1,14 +1,20 @@
 package rooms.christmaskita.canvas;
 
 import static rooms.christmaskita.canvas.KitaArt.CARD;
+import static rooms.christmaskita.canvas.KitaArt.CARTON;
+import static rooms.christmaskita.canvas.KitaArt.CARTON_STURDY;
 import static rooms.christmaskita.canvas.KitaArt.GO;
 import static rooms.christmaskita.canvas.KitaArt.GOLD;
 import static rooms.christmaskita.canvas.KitaArt.INK;
+import static rooms.christmaskita.canvas.KitaArt.MEADOW;
 import static rooms.christmaskita.canvas.KitaArt.MUTED;
+import static rooms.christmaskita.canvas.KitaArt.PAGE;
+import static rooms.christmaskita.canvas.KitaArt.PAPER;
 import static rooms.christmaskita.canvas.KitaArt.RED;
 import static rooms.christmaskita.canvas.KitaArt.SNOW;
 import static rooms.christmaskita.canvas.KitaArt.SNOW_SHADE;
 import static rooms.christmaskita.canvas.KitaArt.STOP;
+import static rooms.christmaskita.canvas.KitaArt.WATER;
 import static rooms.christmaskita.canvas.KitaArt.WOOD;
 import static rooms.christmaskita.canvas.KitaArt.WOOD_DARK;
 
@@ -44,6 +50,7 @@ public final class KitaPuzzleNodes {
     CanvasNodeType.register(SlotNode.TYPE, state -> new SlotNode(state.id()));
     CanvasNodeType.register(PieceNode.TYPE, state -> new PieceNode(state.id()));
     CanvasNodeType.register(ButtonNode.TYPE, state -> new ButtonNode(state.id()));
+    CanvasNodeType.register(SledNode.TYPE, state -> new SledNode(state.id()));
     CanvasNodeType.register(ObservationNode.TYPE, state -> new ObservationNode(state.id()));
     CanvasNodeType.register(MarbleNode.TYPE, state -> new MarbleNode(state.id()));
     CanvasNodeType.register(LineNode.TYPE, state -> new LineNode(state.id()));
@@ -165,8 +172,7 @@ public final class KitaPuzzleNodes {
      * @return the cell
      */
     public static SlotNode cell(int index, float width, float height, boolean water) {
-      SlotNode slot =
-          of(index, "", "", width, height, Color.valueOf(water ? "4f8fc0ff" : "8fbf6fff"));
+      SlotNode slot = of(index, "", "", width, height, water ? WATER : MEADOW);
       slot.free = true;
       slot.water = water;
       return slot;
@@ -259,6 +265,7 @@ public final class KitaPuzzleNodes {
     private String label = "";
     private String icon = "";
     private Color color = CARD;
+    private Color rib = CARD;
     private int length;
     private int strength;
     private String wrongText = "";
@@ -288,11 +295,30 @@ public final class KitaPuzzleNodes {
       piece.kind = kind;
       piece.label = label;
       piece.icon = icon;
-      piece.color = color;
+      piece.fill(color);
       piece.size(width, height);
       piece.selectable(true);
       piece.deletable(false);
       return piece;
+    }
+
+    /**
+     * Creates a cardboard box of a bridge; sturdy boxes are darker.
+     *
+     * @param index index of the piece, also its id
+     * @param sturdy whether it is a sturdy box
+     * @param width width
+     * @param height height
+     * @return the piece, still without length and strength, see {@link #box(int, int)}
+     */
+    public static PieceNode carton(int index, boolean sturdy, float width, float height) {
+      return of(index, "", "", "", sturdy ? CARTON_STURDY : CARTON, width, height);
+    }
+
+    // Corrugated cardboard shows darker ribs across the box.
+    private void fill(Color newColor) {
+      color = newColor;
+      rib = newColor.cpy().mul(0.85f, 0.85f, 0.85f, 1f);
     }
 
     /**
@@ -453,8 +479,6 @@ public final class KitaPuzzleNodes {
       KitaArt.shadow(batch, alpha, x, y, w, h, selected() ? 7f : 3f);
       KitaArt.fill(batch, color, alpha, x, y, w, h);
       if (length > 0) {
-        // Corrugated cardboard: darker ribs across the box.
-        Color rib = color.cpy().mul(0.85f, 0.85f, 0.85f, 1f);
         for (float rx = x + 6f; rx < x + w - 4f; rx += 10f) {
           KitaArt.fill(batch, rib, alpha, rx, y + 3f, 3f, h - 6f);
         }
@@ -482,7 +506,7 @@ public final class KitaPuzzleNodes {
       kind = state.prop("kind", "");
       label = state.prop("label", "");
       icon = state.prop("icon", "");
-      color = Color.valueOf(state.prop("fill", CARD.toString()));
+      fill(Color.valueOf(state.prop("fill", CARD.toString())));
       length = state.intProp("length", 0);
       strength = state.intProp("strength", 0);
       wrongText = state.prop("wrong", "");
@@ -513,11 +537,21 @@ public final class KitaPuzzleNodes {
     }
 
     /**
-     * Creates the button.
+     * Creates the button of the marble run.
      *
-     * @param mode what it does
      * @param label text on the button
-     * @param load load of the bridge test, or the pieces a free build needs at least
+     * @return the button
+     */
+    public static ButtonNode of(String label) {
+      return of(MODE_MARBLE, label, 0);
+    }
+
+    /**
+     * Creates a button that tests a bridge or ends a free build.
+     *
+     * @param mode what it does, {@link #MODE_BRIDGE} or {@link #MODE_BUILT}
+     * @param label text on the button
+     * @param load load of the bridge test, or the pieces a free build needs before the button shows
      * @return the button
      */
     public static ButtonNode of(String mode, String label, int load) {
@@ -548,12 +582,37 @@ public final class KitaPuzzleNodes {
       return TYPE;
     }
 
+    /**
+     * Whether the button shows: the button of a free build waits for enough pieces on the field.
+     *
+     * @return whether it shows and takes presses
+     */
+    boolean shown() {
+      return !mode.equals(MODE_BUILT) || built() >= load;
+    }
+
+    private long built() {
+      return KitaCanvasNodes.all(this, SlotNode.class).stream()
+          .map(cell -> cell.piece)
+          .filter(piece -> piece != null)
+          .distinct()
+          .count();
+    }
+
+    @Override
+    public void act(float delta) {
+      super.act(delta);
+      if (canvas() != null) setVisible(shown());
+    }
+
     @Override
     public void onClick(float localX, float localY, int button) {
+      // The canvas finds nodes under the mouse also while they are hidden.
+      if (!shown()) return;
       switch (mode) {
         case MODE_MARBLE ->
             KitaCanvasNodes.all(this, MarbleNode.class).forEach(MarbleNode::release);
-        case MODE_BUILT -> finishBuild();
+        case MODE_BUILT -> done(this);
         default -> testBridge();
       }
     }
@@ -577,21 +636,10 @@ public final class KitaPuzzleNodes {
         }
       }
       KitaCanvasNodes.say(this, KitaText.text("canvas.bridge-holds"), Mood.GOOD);
-      done(this);
-    }
-
-    private void finishBuild() {
-      long built =
-          KitaCanvasNodes.all(this, SlotNode.class).stream()
-              .map(cell -> cell.piece)
-              .filter(piece -> piece != null)
-              .distinct()
-              .count();
-      if (built < load) {
-        KitaCanvasNodes.say(this, KitaText.text("canvas.build-more"), Mood.NEUTRAL);
-        return;
-      }
-      done(this);
+      // The sled crosses the finished bridge before the board closes.
+      KitaCanvasNodes.all(this, SledNode.class).stream()
+          .findFirst()
+          .ifPresentOrElse(sled -> sled.cross(river), () -> done(this));
     }
 
     @Override
@@ -616,6 +664,66 @@ public final class KitaPuzzleNodes {
       label = state.prop("label", "");
       load = state.intProp("load", 0);
       rebuildContent();
+    }
+  }
+
+  /** The sled waiting on the bank, the load of the bridge; it crosses a bridge that holds. */
+  public static final class SledNode extends CanvasNode {
+
+    static final String TYPE = "kita.sled";
+    private static final float PIXEL = 3f;
+    private static final float SPEED = 260f;
+
+    private float goal = Float.NaN;
+
+    SledNode(String id) {
+      super(id, KitaArt.spriteWidth(KitaArt.SLED, PIXEL), KitaArt.SLED.height() * PIXEL);
+      setTouchable(Touchable.disabled);
+    }
+
+    /**
+     * Creates the sled.
+     *
+     * @return the sled, above the boxes
+     */
+    public static SledNode of() {
+      SledNode sled = KitaCanvasNodes.fixed(new SledNode("sled"));
+      sled.z(100);
+      return sled;
+    }
+
+    // Lets the sled ride over the river; the board closes once it reached the far bank.
+    void cross(List<SlotNode> river) {
+      SlotNode last = river.getLast();
+      goal = last.x() + last.getWidth() + 10f;
+      // Dragged boxes were raised above the sled; it rides on top of them.
+      canvas().bringToFront(this);
+    }
+
+    @Override
+    public void act(float delta) {
+      super.act(delta);
+      if (Float.isNaN(goal)) return;
+      position(Math.min(goal, x() + SPEED * delta), y());
+      if (x() >= goal) {
+        goal = Float.NaN;
+        done(this);
+      }
+    }
+
+    @Override
+    public String typeId() {
+      return TYPE;
+    }
+
+    @Override
+    protected void buildContent() {
+      // The sled shows no text.
+    }
+
+    @Override
+    protected void drawBackground(Batch batch, float alpha) {
+      KitaArt.sprite(batch, KitaArt.SLED, alpha, getX(), getY(), PIXEL);
     }
   }
 
@@ -1045,7 +1153,7 @@ public final class KitaPuzzleNodes {
 
     @Override
     int fontSize() {
-      return 12;
+      return 14;
     }
 
     @Override
@@ -1112,7 +1220,7 @@ public final class KitaPuzzleNodes {
       float x = getX();
       float y = getY();
       KitaArt.shadow(batch, alpha, x, y, getWidth(), getHeight(), selected() ? 7f : 3f);
-      KitaArt.fill(batch, Color.valueOf("fffaf0ff"), alpha, x, y, getWidth(), getHeight());
+      KitaArt.fill(batch, PAPER, alpha, x, y, getWidth(), getHeight());
       KitaArt.fill(batch, RED, alpha, x, y, 6f, getHeight());
       KitaArt.outline(batch, INK, alpha * 0.7f, x, y, getWidth(), getHeight(), 1f);
     }
@@ -1175,11 +1283,12 @@ public final class KitaPuzzleNodes {
       float w = getWidth();
       float h = getHeight();
       boolean full = complete || lines.size() == 2;
-      KitaArt.panel(batch, Color.valueOf("f6eedcff"), alpha, x, y, w, h);
-      for (float line = y + 22f; line < y + h - 10f; line += 22f) {
+      KitaArt.panel(batch, PAGE, alpha, x, y, w, h);
+      for (float line = y + 30f; line < y + h - 10f; line += 30f) {
         KitaArt.fill(batch, SNOW_SHADE, alpha * 0.6f, x + 14f, line, w - 28f, 1f);
       }
-      if (full) KitaArt.sprite(batch, KitaArt.STAR, alpha, x + w - 34f, y + 8f, 3f);
+      // Bottom right, where a page high enough leaves room below the second line.
+      if (full) KitaArt.sprite(batch, KitaArt.STAR, alpha, x + w - 34f, y + 6f, 3f);
       KitaArt.outline(batch, full ? GO : INK, alpha, x, y, w, h, full ? 3f : 2f);
     }
 

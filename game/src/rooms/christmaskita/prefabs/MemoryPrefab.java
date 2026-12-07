@@ -228,7 +228,8 @@ public final class MemoryPrefab extends Prefab {
                   value(instance, IMAGES.get(pair)),
                   value(instance, INFOS.get(pair)),
                   solved)
-              .position(left + (index % columns) * 104f, 350f - (index / columns) * 104f));
+              // Low on the board: the note of the prize appears above the top row.
+              .position(left + (index % columns) * 104f, 300f - (index / columns) * 104f));
     }
     return nodes;
   }

@@ -45,6 +45,12 @@ final class KitaArt {
   static final Color WOOD_DARK = Color.valueOf("5f3d22ff");
   static final Color FELT = Color.valueOf("2d6a4fff");
   static final Color FELT_DARK = Color.valueOf("1f4d39ff");
+  static final Color WATER = Color.valueOf("4f8fc0ff");
+  static final Color MEADOW = Color.valueOf("8fbf6fff");
+  static final Color CARTON = Color.valueOf("dcb27aff");
+  static final Color CARTON_STURDY = Color.valueOf("a8682fff");
+  static final Color PAPER = Color.valueOf("fffaf0ff");
+  static final Color PAGE = Color.valueOf("f6eedcff");
 
   private static final Color SHADOW = new Color(0f, 0f, 0f, 0.28f);
   private static final long FRAME_MILLIS = 120;
@@ -78,6 +84,9 @@ final class KitaArt {
 
   /** A bow for gifts; the picture is 26x22 pixels. */
   static final Sprite BOW = new Sprite("rooms/christmasKita/items/bow.png", 11, 11f * 22 / 26);
+
+  /** A sled seen from the side, the load of the cardboard bridge; the picture is 42x20 pixels. */
+  static final Sprite SLED = new Sprite("rooms/christmasKita/items/sled.png", 21, 10);
 
   /** A five-pointed star; the picture is square. */
   static final Sprite STAR = new Sprite("rooms/christmasKita/items/star.png", 8, 8);
