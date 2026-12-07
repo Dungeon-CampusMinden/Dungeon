@@ -1061,11 +1061,11 @@
       "group": "spiel",
       "properties": {
         "page-count": 5,
-        "page-1": "Kita Sternschnuppe.\n23. Dezember, 15:00 Uhr.",
-        "page-2": "Es ist deine letzte Woche als Praktikantin oder Praktikant. Heute feiert die Kita Weihnachten als Spielefest: Kinder und Eltern ziehen mit einem Laufzettel durch die Spielbereiche und holen sich an jeder Station einen Stempel.",
-        "page-3": "Frau Tannberg, die Kita-Leiterin und deine Anleiterin, hat dir die Stationen als Praxisaufgabe übertragen. Um vier Uhr soll alles laufen.",
-        "page-4": "Doch als du die Tür öffnest, ist es still in der Kita. Viel zu still.",
-        "page-5": "Noch 60 Minuten bis zum Spielefest.",
+        "page-1": "christmasKita.level.intro.page-1",
+        "page-2": "christmasKita.level.intro.page-2",
+        "page-3": "christmasKita.level.intro.page-3",
+        "page-4": "christmasKita.level.intro.page-4",
+        "page-5": "christmasKita.level.intro.page-5",
         "font-size": 32
       }
     },
@@ -1279,9 +1279,9 @@
         "character": "Kita-Leiterin",
         "speed": 4,
         "dialog-count": 3,
-        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier kommen die Eltern zum Spielefest. Die Kinder haben wochenlang darauf hingefiebert ...",
-        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Die Kinder flüstern schon, das war Fridolin, unser Kita-Wichtel. Der schreibt ihnen jeden Advent Briefe ...[p]Hier ist Ihr Laufzettel. Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Dann stempeln Sie die Station ab. Um vier müssen fünf Stempel drauf sein. Meine Liste und den Laufzettel finden Sie im Questlog.",
-        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss mit den Kindern in den Turnraum, einer muss ja Aufsicht machen. Die Vorschulkinder dürfen bleiben und die Stationen testen, die Fangen-Gruppe ist mit meiner Kollegin draußen. Ich schreibe Ihnen, wenn es eng wird! Und wenn Sie nicht weiterkommen: Mit dem Haustelefon im Eingang erreichen Sie mich im Turnraum.",
+        "dialog-1": "christmasKita.level.tannberg.dialog-1",
+        "dialog-2": "christmasKita.level.tannberg.dialog-2",
+        "dialog-3": "christmasKita.level.tannberg.dialog-3",
         "waypoint-count": 5,
         "waypoint-1": {
           "x": 22.5,
@@ -1322,8 +1322,8 @@
           "x": 3.6,
           "y": 11.3
         },
-        "name": "Büroschlüssel",
-        "description": "Ein Schlüssel mit einem Anhänger: \"Büro P. Tannberg\". Er riecht nach Lebkuchen.",
+        "name": "christmasKita.level.bueroschluessel.name",
+        "description": "christmasKita.level.bueroschluessel.description",
         "icon": "rooms/christmasKita/items/office_key_world.png",
         "image": "rooms/christmasKita/items/office_key.png"
       }
@@ -1337,9 +1337,9 @@
           "x": 24.0,
           "y": 4.0
         },
-        "locked-dialog": "Frau Tannbergs Büro. Abgeschlossen. Am Türknauf klebt Glitzer.",
-        "key-title": "Büro",
-        "key-question": "Möchtest du das Büro mit dem {key} aufschließen?",
+        "locked-dialog": "christmasKita.level.buero-schloss.locked-dialog",
+        "key-title": "christmasKita.level.buero-schloss.key-title",
+        "key-question": "christmasKita.level.buero-schloss.key-question",
         "consume-key": true
       },
       "inputs": {
@@ -1389,8 +1389,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Eine winzige Holztür in der Wand, kaum größer als deine Hand. Davor liegen Glitzer, Kekskrümel und ein Brief in winziger, krakeliger Schrift:[p]\"Liebe Große! Ich bin Fridolin, der Wichtel dieser Kita. Eure Räume hab ich abgeschlossen und die Spielsachen versteckt. Und euren Laufzettel hab ich gleich mit verbessert.[p]Meine Regel: Einen Raum bekommt zurück, wer zeigt, wozu er da ist. - F.\"[p]Hinter der Tür kichert etwas. Dann ist es still.",
-        "translate": false,
+        "text": "christmasKita.level.wichteltuer-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1423,8 +1423,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Die Ausstellungsfläche in der Ecke bei Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Drüben an der Tür von Gruppenraum I hängt ein leerer Bilderrahmen. Über dem Rahmen steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p]Auf dem Boden glitzert eine dünne Spur. Sie führt an der Wand entlang zum Adventskalender.",
-        "translate": false,
+        "text": "christmasKita.level.fotowand-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1457,8 +1457,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Am Weihnachtsbaum hängen die Wunschzettel der Kinder, in krakeliger Schrift:[p]\"Dass Mira beim Zaubern mitmachen darf.\" - \"Mehr Zeit zum Bauen. Ole\" - \"Dass ich beim Fangen mitspielen darf. Karla\"[p]Ganz unten, mit vielen Ausrufezeichen: \"Dass die Feier schön wird!!!\"",
-        "translate": false,
+        "text": "christmasKita.level.wunschbaum-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1479,8 +1479,8 @@
           "x": 0.0,
           "y": 0.0
         },
-        "name": "Foto: Naturmaterial",
-        "description": "Beschriftung: \"Kinder bauen mit Naturmaterialien ohne vorgegebenes Ziel\". Es steckte hinter Türchen 9.",
+        "name": "christmasKita.level.foto-natur.name",
+        "description": "christmasKita.level.foto-natur.description",
         "icon": "rooms/christmasKita/items/photo_nature.png",
         "image": "rooms/christmasKita/images/photo_nature.png"
       }
@@ -1494,8 +1494,8 @@
           "x": 0.0,
           "y": 0.0
         },
-        "name": "Foto: Origami-Boot",
-        "description": "Beschriftung: \"Kinder falten nach Bastelvorlage ein Origami-Boot\". Es steckte hinter Türchen 5.",
+        "name": "christmasKita.level.foto-origami.name",
+        "description": "christmasKita.level.foto-origami.description",
         "icon": "rooms/christmasKita/items/photo_origami.png",
         "image": "rooms/christmasKita/images/photo_origami.png"
       }
@@ -1509,8 +1509,8 @@
           "x": 0.0,
           "y": 0.0
         },
-        "name": "Foto: Brettspiel",
-        "description": "Beschriftung: \"Kinder würfeln reihum bei einem Brettspiel\". Es steckte hinter Türchen 14.",
+        "name": "christmasKita.level.foto-brettspiel.name",
+        "description": "christmasKita.level.foto-brettspiel.description",
         "icon": "rooms/christmasKita/items/photo_board_game.png",
         "image": "rooms/christmasKita/images/photo_board_game.png"
       }
@@ -1524,8 +1524,8 @@
           "x": 39.0,
           "y": 20.6
         },
-        "name": "Murmeln",
-        "description": "Ein Säckchen bunter Murmeln. Wohin die wohl rollen wollen?",
+        "name": "christmasKita.level.murmeln.name",
+        "description": "christmasKita.level.murmeln.description",
         "icon": "rooms/christmasKita/items/marbles.png",
         "image": "rooms/christmasKita/items/marbles.png"
       }
@@ -1539,8 +1539,8 @@
           "x": 38.0,
           "y": 20.6
         },
-        "name": "Hüte",
-        "description": "Krone, Zylinder und Zauberhut. Am Band hängt ein Etikett: \"Wer mich trägt, ist König, Zauberin oder Pirat - ganz wie es gefällt.\"",
+        "name": "christmasKita.level.huete.name",
+        "description": "christmasKita.level.huete.description",
         "icon": "rooms/christmasKita/items/hats.png",
         "image": "rooms/christmasKita/items/hats.png"
       }
@@ -1554,8 +1554,8 @@
           "x": 37.0,
           "y": 20.6
         },
-        "name": "Würfel",
-        "description": "Zwei Holzwürfel. Ohne Spielregeln sind es nur Klötzchen.",
+        "name": "christmasKita.level.wuerfel.name",
+        "description": "christmasKita.level.wuerfel.description",
         "icon": "rooms/christmasKita/items/dice.png",
         "image": "rooms/christmasKita/items/dice.png"
       }
@@ -1569,8 +1569,8 @@
           "x": 40.0,
           "y": 20.6
         },
-        "name": "Leere Kartons",
-        "description": "Schachteln in allen Größen. Auf der größten steht: \"Groß, leer und eckig - und trotzdem steckt in mir ein ganzes Schloss.\"",
+        "name": "christmasKita.level.kartons.name",
+        "description": "christmasKita.level.kartons.description",
         "icon": "rooms/christmasKita/items/boxes.png",
         "image": "rooms/christmasKita/items/boxes.png"
       }
@@ -1587,16 +1587,16 @@
         "deco": "KitaAdventCalendar",
         "reward-count": 4,
         "reward-1-door": 5,
-        "reward-text-1": "Ein Foto! Kinder falten ein Origami-Boot.",
+        "reward-text-1": "christmasKita.level.adventskalender.reward-text-1",
         "reward-2-door": 9,
-        "reward-text-2": "Ein Foto! Kinder bauen mit Ästen und Zapfen.",
+        "reward-text-2": "christmasKita.level.adventskalender.reward-text-2",
         "reward-3-door": 14,
-        "reward-text-3": "Ein Foto! Kinder würfeln bei einem Brettspiel.",
+        "reward-text-3": "christmasKita.level.adventskalender.reward-text-3",
         "reward-4-door": 17,
-        "reward-text-4": "Ein zerrissenes Bildstück!",
+        "reward-text-4": "christmasKita.level.adventskalender.reward-text-4",
         "last-locked": true,
-        "last-locked-text": "Türchen 24 klemmt. Jemand hat mit Glitzerstift \"Nö.\" draufgekritzelt.",
-        "last-text": "Ein winziger Zettel: \"Na gut. Du hast es bis hierher geschafft. Mein Thron wartet. - F.\""
+        "last-locked-text": "christmasKita.level.adventskalender.last-locked-text",
+        "last-text": "christmasKita.level.adventskalender.last-text"
       },
       "inputs": {
         "reward-1": [
@@ -1703,8 +1703,8 @@
       "type": "dialog",
       "group": "stauraum",
       "properties": {
-        "text": "Neben dem Zahlenschloss der Stauraumtür klebt ein Glitzerzettel an der Wand:[p]\"Mein Code? Steckt in meinem Adventskalender! Die drei Türchen mit den Fotos, die kleinste Zahl zuerst. - F.\"",
-        "translate": false,
+        "text": "christmasKita.level.stauraum-zettel-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1721,8 +1721,8 @@
       "type": "dialog",
       "group": "stauraum",
       "properties": {
-        "text": "Piep! Das Schloss bleibt zu. Hinter der Tür kichert jemand.",
-        "translate": false,
+        "text": "christmasKita.level.stauraum-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1755,8 +1755,8 @@
       "type": "dialog",
       "group": "stauraum",
       "properties": {
-        "text": "Ein Schild an der Tür: \"Lager. Spielsachen für die Gruppenräume.\" Auf den Spielsachen kleben Etiketten, aber alle vertauscht: \"Für Gruppenraum I und das Theater\" klebt ausgerechnet auf den Kartons.[p]Darunter in winziger Krakelschrift: \"Wohin was gehört, wissen die Kinder. Lest ihre Wunschzettel! - F.\"",
-        "translate": false,
+        "text": "christmasKita.level.stauraum-schild-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1905,8 +1905,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Das Sofa ist unter Bergen von Geschenkpapier begraben. Obendrauf steckt ein Schild aus Pappe: \"Thron des Wichtelkönigs. Betreten verboten, bis die Kita wieder spielt.\"[p]Unter dem Papier raschelt es. Als du hinsiehst, ist alles still.",
-        "translate": false,
+        "text": "christmasKita.level.sofa-noch-nicht.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1923,8 +1923,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Ein gemütliches Sofa. Frohe Weihnachten!",
-        "translate": false,
+        "text": "christmasKita.level.sofa-fertig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1946,9 +1946,9 @@
           "y": 16.0
         },
         "deco": "KitaPictureFrame",
-        "title": "Bilderrahmen an der Tür",
+        "title": "christmasKita.level.bilderrahmen.title",
         "consume": true,
-        "done-text": "Im Rahmen hängt das Foto: Kinder bauen mit Ästen und Zapfen, ganz ohne Vorlage."
+        "done-text": "christmasKita.level.bilderrahmen.done-text"
       },
       "inputs": {
         "required-item": [
@@ -1964,8 +1964,8 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Das Foto passt in den Rahmen: Kinder bauen mit Naturmaterialien - ohne Ziel, ohne Vorlage. Genau das ist freies, zweckfreies Spiel: Freiheit und Selbstentfaltung.[p]Klick! Die Tür zu Gruppenraum I springt auf.",
-        "translate": false,
+        "text": "christmasKita.level.bilderrahmen-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -1982,8 +1982,8 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Das passt nicht in den Rahmen. Origami nach Bastelvorlage oder Würfeln nach Spielregeln: Da geben Vorlage oder Regeln das Ziel vor.[p]Gesucht ist Spiel, bei dem Kinder ganz frei und ohne Zweck entscheiden, was sie tun.",
-        "translate": false,
+        "text": "christmasKita.level.bilderrahmen-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2039,8 +2039,8 @@
       "properties": {
         "stages": 1,
         "mode-1": "Höhle",
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsch! Ihr Großen wisst gar nicht mehr, wie freies Spiel aussieht. Bau doch selbst mal was - ganz ohne Vorlage!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na? Hat dein Bau ein Ziel gebraucht? Eine Vorlage? Genau so spielen Kinder, wenn man sie lässt."
+        "intro-1": "christmasKita.level.hoehle.intro-1",
+        "done-text-1": "christmasKita.level.hoehle.done-text-1"
       },
       "inputs": {
         "start": [
@@ -2062,18 +2062,18 @@
         },
         "deco": "KitaBookshelf",
         "books": 6,
-        "title-1": "Die kleine Raupe Nimmersatt",
-        "text-1": "Am Montag fraß sie sich durch einen Apfel. Aber satt war sie noch immer nicht ...",
-        "title-2": "Wo ist Fridolin?",
-        "text-2": "Ein Wimmelbuch. Auf jeder Seite versteckt sich ein Wichtel. Auf der letzten Seite steht: \"Ich bin nicht im Buch. Ich bin hinter dir!\"",
-        "title-3": "Bastelideen für den Advent",
-        "text-3": "Seite 12: Sterne aus Butterbrotpapier. Seite 13: Origami-Boot nach Vorlage. Jemand hat \"Langweilig!\" an den Rand gekritzelt.",
-        "title-4": "Der kleine Bär baut einen Turm",
-        "text-4": "Der Turm fällt um. Der kleine Bär baut ihn wieder auf, diesmal mit den großen Steinen unten. Auf der letzten Seite steht er ganz oben und winkt.",
-        "title-5": "Förderplan Dezember",
-        "text-5": "Tabellen, Kästchen, Lernziele. Fridolin hat ein trauriges Gesicht daneben gemalt.",
-        "title-6": "Lieder zum Advent",
-        "text-6": "Lasst uns froh und munter sein und uns recht von Herzen freun ..."
+        "title-1": "christmasKita.level.buecherregal.title-1",
+        "text-1": "christmasKita.level.buecherregal.text-1",
+        "title-2": "christmasKita.level.buecherregal.title-2",
+        "text-2": "christmasKita.level.buecherregal.text-2",
+        "title-3": "christmasKita.level.buecherregal.title-3",
+        "text-3": "christmasKita.level.buecherregal.text-3",
+        "title-4": "christmasKita.level.buecherregal.title-4",
+        "text-4": "christmasKita.level.buecherregal.text-4",
+        "title-5": "christmasKita.level.buecherregal.title-5",
+        "text-5": "christmasKita.level.buecherregal.text-5",
+        "title-6": "christmasKita.level.buecherregal.title-6",
+        "text-6": "christmasKita.level.buecherregal.text-6"
       }
     },
     {
@@ -2097,8 +2097,8 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Oben auf dem Bastelwagen liegt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, beim Tanz um den Baum strahlen alle auch.\"",
-        "translate": false,
+        "text": "christmasKita.level.tagebuch-1-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2131,8 +2131,8 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Die Kuschelecke. Zwischen den Kissen liegen Kastanien, Bänder und ein Tannenzapfen-Igel. Hier hat niemand eine Aufgabe gestellt, und trotzdem ist etwas entstanden.",
-        "translate": false,
+        "text": "christmasKita.level.kuschelecke-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2165,8 +2165,8 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Neben dem Puppenhaus hängt ein Wunschzettel vom Brettspieltisch:[p]\"Wir spielen so gern Mensch ärgere dich nicht! Aber jemand hat unsere Würfel geklaut. - Ben und Lotta\"",
-        "translate": false,
+        "text": "christmasKita.level.wunschzettel-gr1-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2188,9 +2188,9 @@
           "y": 15.0
         },
         "deco": "KitaBoardGameTable",
-        "title": "Brettspieltisch",
+        "title": "christmasKita.level.brettspieltisch.title",
         "consume": true,
-        "done-text": "Die Würfel liegen beim Brettspiel bereit. Ben und Lotta können gleich loslegen."
+        "done-text": "christmasKita.level.brettspieltisch.done-text"
       },
       "inputs": {
         "required-item": [
@@ -2206,8 +2206,8 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Die Würfel liegen jetzt beim Brettspiel. Regelspiel: Kinder halten sich an gemeinsame Regeln, warten, bis sie dran sind, gewinnen und verlieren.[p]Ben und Lotta spielen derweil auf der Piazza Karten. Erst wenn sie dort niemanden mehr stören, läuft die Station.",
-        "translate": false,
+        "text": "christmasKita.level.brettspieltisch-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2224,8 +2224,8 @@
       "type": "dialog",
       "group": "gruppenraum1",
       "properties": {
-        "text": "Das gehört nicht auf den Brettspieltisch. Hier wird nach Regeln gespielt - was braucht man dafür?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. Damit würfelt aber keiner.",
-        "translate": false,
+        "text": "christmasKita.level.brettspieltisch-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2275,8 +2275,8 @@
       "type": "dialog",
       "group": "theater",
       "properties": {
-        "text": "Die Bühne. Ein Vorhang aus roten Tüchern, ein Stern aus Pappe. Hier wird jeden Tag ein anderes Stück gespielt.",
-        "translate": false,
+        "text": "christmasKita.level.buehne-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2298,9 +2298,9 @@
           "y": 7.0
         },
         "deco": "KitaClothesRack",
-        "title": "Kleiderstange",
+        "title": "christmasKita.level.kleiderstange.title",
         "consume": true,
-        "done-text": "Krone, Zylinder und Zauberhut hängen an der Kleiderstange. Bühne frei!"
+        "done-text": "christmasKita.level.kleiderstange.done-text"
       },
       "inputs": {
         "required-item": [
@@ -2316,8 +2316,8 @@
       "type": "dialog",
       "group": "theater",
       "properties": {
-        "text": "Die Hüte hängen an der Kleiderstange. Fantasie- und Rollenspiel: Mit Verkleidung schlüpfen Kinder in andere Rollen und tun so, als ob.",
-        "translate": false,
+        "text": "christmasKita.level.kleiderstange-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2334,8 +2334,8 @@
       "type": "dialog",
       "group": "theater",
       "properties": {
-        "text": "Das passt nicht an die Kleiderstange. Hier verkleiden sich Kinder und spielen Theater - was fehlt noch?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pff. Als ob sich damit jemand verkleidet.",
-        "translate": false,
+        "text": "christmasKita.level.kleiderstange-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2385,8 +2385,8 @@
       "type": "dialog",
       "group": "theater",
       "properties": {
-        "text": "Auf der Hutkiste liegt ein Wunschzettel der Theatergruppe:[p]\"Wir wollen Könige, Zauberinnen und Piraten sein! Uns fehlt nur noch etwas für den Kopf.\"",
-        "translate": false,
+        "text": "christmasKita.level.wunschzettel-theater-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2475,13 +2475,13 @@
       "type": "choice-dialog",
       "group": "piazza",
       "properties": {
-        "text": "Eine Tafel mit Kinderzeichnungen: Eine Mauer aus Bausteinen ist umgefallen. Auf dem nächsten Bild liegen breite Steine unten, die Mauer steht. Daneben steht: \"Beim zweiten Mal hat es gehalten!\"[p]Darunter liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-tafel-frage.text",
+        "translate": true,
         "audience": "Triggering Player",
         "can-cancel": true,
         "option-count": 2,
-        "option-1": "KOPIEREN",
-        "option-2": "LERNEN"
+        "option-1": "christmasKita.level.zeugnis-tafel-frage.option-1",
+        "option-2": "christmasKita.level.zeugnis-tafel-frage.option-2"
       },
       "inputs": {
         "show-dialog": [
@@ -2497,8 +2497,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Du nimmst das Holzwort LERNEN mit. Die Kinder haben etwas ausprobiert, verändert und aus dem ersten Versuch gelernt.",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-tafel-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2515,8 +2515,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Abgeschaut haben die Kinder nichts. Sie haben selbst etwas verändert, als die Mauer umfiel.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, auf meine Fälschung reingefallen!",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-tafel-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2549,13 +2549,13 @@
       "type": "choice-dialog",
       "group": "service",
       "properties": {
-        "text": "An Frau Tannbergs Pinnwand hängt ein Brief von Karla und Finn mit einem Bild von einer Hütte: \"Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-brief-frage.text",
+        "translate": true,
         "audience": "Triggering Player",
         "can-cancel": true,
         "option-count": 2,
-        "option-1": "MIT",
-        "option-2": "FÜR"
+        "option-1": "christmasKita.level.zeugnis-brief-frage.option-1",
+        "option-2": "christmasKita.level.zeugnis-brief-frage.option-2"
       },
       "inputs": {
         "show-dialog": [
@@ -2571,8 +2571,8 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Du nimmst das Holzwort MIT mit. Karla und Finn bauen gemeinsam, keiner arbeitet für den anderen.",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-brief-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2589,8 +2589,8 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "FÜR würde aus der Zusammenarbeit einen Auftrag machen. Die beiden bauen zusammen.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder meine Fälschung. Ich bin einfach zu gut.",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-brief-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2623,13 +2623,13 @@
       "type": "choice-dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "An der Flurwand eine Kritzelei: Nuri erfindet einen Tanz, und die anderen Kinder machen lachend mit. Darunter in Kinderschrift: \"Nuri-Tanz!!!\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-kritzelei-frage.text",
+        "translate": true,
         "audience": "Triggering Player",
         "can-cancel": true,
         "option-count": 2,
-        "option-1": "PFLICHT",
-        "option-2": "FREUDE"
+        "option-1": "christmasKita.level.zeugnis-kritzelei-frage.option-1",
+        "option-2": "christmasKita.level.zeugnis-kritzelei-frage.option-2"
       },
       "inputs": {
         "show-dialog": [
@@ -2645,8 +2645,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Du nimmst das Holzwort FREUDE mit. Niemand musste mittanzen, alle wollten.",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-kritzelei-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2663,8 +2663,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Pflicht? Keiner musste mittanzen. Schau dir die Gesichter auf der Kritzelei an.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pflicht! Das Wort mag ich am allerwenigsten.",
-        "translate": false,
+        "text": "christmasKita.level.zeugnis-kritzelei-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2706,9 +2706,9 @@
           "y": 15.0
         },
         "deco": "KitaPodiums",
-        "title": "Podeste in verschiedenen Höhen",
+        "title": "christmasKita.level.podeste.title",
         "consume": true,
-        "done-text": "Die Murmeln liegen auf den Podesten und warten aufs Rollen."
+        "done-text": "christmasKita.level.podeste.done-text"
       },
       "inputs": {
         "required-item": [
@@ -2724,8 +2724,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Die Murmeln rollen über die Podeste, hoch und runter, immer wieder. Funktionsspiel: Kinder erproben ihren Körper und die Dinge - aus Freude an Bewegung und Wirkung.",
-        "translate": false,
+        "text": "christmasKita.level.podeste-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2742,8 +2742,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Das gehört nicht auf die Podeste. Hier wird geklettert, gerollt und ausprobiert - was rollt hier gern?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Das rollt nicht, das rollt nicht! Hihi.",
-        "translate": false,
+        "text": "christmasKita.level.podeste-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2783,8 +2783,8 @@
         },
         "deco": "KitaTable",
         "required-flag": "murmeln",
-        "locked-text": "Eine Werkbank mit Holzrinnen. Ein Schild: \"Murmelbahn - erst wenn die Murmeln auf den Podesten liegen.\"",
-        "done-text": "Die Murmel klackert über die Bahn, wieder und wieder. Ausprobieren, scheitern, ändern: Das ist Funktionsspiel.",
+        "locked-text": "christmasKita.level.murmelbahn.locked-text",
+        "done-text": "christmasKita.level.murmelbahn.done-text",
         "rounds": 1
       }
     },
@@ -2826,8 +2826,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Auf dem Gruppentisch liegt ein Wunschzettel:[p]\"Auf unseren Podesten kann man klettern und Sachen runterrollen lassen. Wir hätten gern etwas, das richtig schön klackert!\"",
-        "translate": false,
+        "text": "christmasKita.level.wunschzettel-gr2-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2860,8 +2860,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Die kleine Küche. Es riecht nach Zimt. Auf einem Teller liegt ein angebissener Lebkuchen - mit winzigen Zahnabdrücken.",
-        "translate": false,
+        "text": "christmasKita.level.kueche-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2883,9 +2883,9 @@
           "y": 8.6
         },
         "deco": "KitaNatureBoxes",
-        "title": "Boxen mit Stöckchen und Tannenzapfen",
+        "title": "christmasKita.level.boxen.title",
         "consume": true,
-        "done-text": "Die Kartons stehen bei den Stöckchen und Zapfen. Hier kann gebaut werden."
+        "done-text": "christmasKita.level.boxen.done-text"
       },
       "inputs": {
         "required-item": [
@@ -2901,8 +2901,8 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Die Kartons kommen zu den Stöckchen und Tannenzapfen. Konstruktionsspiel: Kinder bauen, gestalten und erschaffen etwas Neues.",
-        "translate": false,
+        "text": "christmasKita.level.boxen-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2919,8 +2919,8 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Das passt nicht in die Bauecke. Hier wird gebaut und konstruiert - womit geht das besonders gut?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Daraus baut doch keiner ein Schloss.",
-        "translate": false,
+        "text": "christmasKita.level.boxen-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -2970,8 +2970,8 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Neben dem Whiteboard hängt ein Wunschzettel der Bauecke:[p]\"Stöckchen und Tannenzapfen haben wir genug. Wir brauchen noch etwas Großes zum Bauen - am besten leer!\"",
-        "translate": false,
+        "text": "christmasKita.level.wunschzettel-bauraum-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3004,8 +3004,8 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Der Lego-Tisch. Zwei halbfertige Fahrzeuge, eine Kiste mit sortierten Steinen.",
-        "translate": false,
+        "text": "christmasKita.level.lego-tisch-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3038,8 +3038,8 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Oben auf dem Bastelwagen der Bauecke liegt ein winziges Blatt:[p]\"Wichteltagebuch, 15. Dezember. Heute haben sie Ole von der Bauecke weggeholt. Er sollte erst sein Arbeitsblatt fertig machen. Sein Turm steht immer noch halb da.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ein Stock wird zum Schwert, ein Tuch zum Kleid, ich tu nur so - und schaff eine neue Zeit.\"",
-        "translate": false,
+        "text": "christmasKita.level.tagebuch-3-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3089,14 +3089,14 @@
           "y": 20.2
         },
         "deco": "LabLocker",
-        "title": "Lichterkette",
-        "help": "Steck jeden Stecker in die passende Buchse!",
+        "title": "christmasKita.level.lichterkette.title",
+        "help": "christmasKita.level.lichterkette.help",
         "shuffle": true,
         "stays-solved": true,
         "cable-count": 3,
-        "cable-1": "Sternenlicht",
-        "cable-2": "Kugelkette",
-        "cable-3": "Lichterschlauch"
+        "cable-1": "christmasKita.level.lichterkette.cable-1",
+        "cable-2": "christmasKita.level.lichterkette.cable-2",
+        "cable-3": "christmasKita.level.lichterkette.cable-3"
       }
     },
     {
@@ -3104,8 +3104,8 @@
       "type": "dialog",
       "group": "stauraum",
       "properties": {
-        "text": "Die Lichterkette funktioniert wieder! Auf der Piazza leuchtet jetzt der Weihnachtsbaum.",
-        "translate": false,
+        "text": "christmasKita.level.lichterkette-fertig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3155,8 +3155,8 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Neben dem Handtuch hängt ein zweites, winziges Handtuch. Kaum größer als eine Briefmarke. Es ist noch feucht.",
-        "translate": false,
+        "text": "christmasKita.level.wc2-zettel-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3189,8 +3189,8 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Ein Waschbecken auf Kinderhöhe. Im Becken liegt Glitzer. Viel Glitzer.",
-        "translate": false,
+        "text": "christmasKita.level.wc1-zettel-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3223,8 +3223,8 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Frau Tannbergs Schreibtisch. Ein Stapel Förderpläne, darauf eine Liste in ihrer Handschrift: \"Für die Feier: Foto vom Hüttenbau an die Gartentür hängen (liegt im Schrank).\"[p]Über die Liste läuft eine Spur winziger Fußabdrücke aus Mehl. Sie endet am Schrank.",
-        "translate": false,
+        "text": "christmasKita.level.buero-zettel-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3279,8 +3279,8 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Ordner voller Lernziel-Tabellen: \"Förderplan Bauecke\", \"Lernziel Rollenspiel\". Ganz hinten steht die alte Konzeption der Kita Sternschnuppe. Auf dem Rücken sind winzige, glitzernde Fingerabdrücke, eine Seite ist aufgeschlagen:[p]\"Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat.\"[p]\"Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum hängt neben der Tür von Gruppenraum II unser Leitsatz: Lernen mit Freude.\"",
-        "translate": false,
+        "text": "christmasKita.level.archiv-regal-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3313,8 +3313,8 @@
       "type": "dialog",
       "group": "service",
       "properties": {
-        "text": "Auf dem Archivtisch liegt ein winziges Blatt, als wäre es zwischen zwei Ordnern herausgerutscht:[p]\"Wichteltagebuch, 8. Dezember. Neue Ordner. 'Förderplan Bauecke'. 'Lernziel Rollenspiel'. Seit wann muss Spielen ein Ziel haben?\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Kein Muss, kein Zwang, kein fremder Befehl, ich komm nur, wenn du selber willst.\"",
-        "translate": false,
+        "text": "christmasKita.level.tagebuch-2-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3332,11 +3332,11 @@
       "group": "garten",
       "properties": {
         "image": "rooms/christmasKita/images/picture_hut.png",
-        "pieceItemName": "Bildstück",
-        "pieceItemDescription": "Ein Stück eines Fotos. Benutze es, um es mit anderen Stücken zusammenzusetzen.",
-        "hintItemName": "Foto: Hüttenbau",
-        "hintItemDescription": "Kinder bauen gemeinsam eine Hütte aus Ästen. Jeder hilft mit.",
-        "containerTitle": "Fridolins Versteck",
+        "pieceItemName": "christmasKita.level.bildpuzzle.pieceItemName",
+        "pieceItemDescription": "christmasKita.level.bildpuzzle.pieceItemDescription",
+        "hintItemName": "christmasKita.level.bildpuzzle.hintItemName",
+        "hintItemDescription": "christmasKita.level.bildpuzzle.hintItemDescription",
+        "containerTitle": "christmasKita.level.bildpuzzle.containerTitle",
         "settings": {
           "pieceCount": 4,
           "seed": 2312,
@@ -3387,9 +3387,9 @@
           "y": 22.03
         },
         "deco": "KitaPinboard",
-        "title": "Pinnwand an der Gartentür",
+        "title": "christmasKita.level.pinnwand.title",
         "consume": true,
-        "done-text": "An der Pinnwand hängt das Foto vom Hüttenbau. Die Gartentür steht offen."
+        "done-text": "christmasKita.level.pinnwand.done-text"
       },
       "inputs": {
         "required-item": [
@@ -3405,8 +3405,8 @@
       "type": "dialog",
       "group": "garten",
       "properties": {
-        "text": "Das Foto hängt an der Pinnwand: Kinder bauen gemeinsam eine Hütte. Interaktion und Integration: Im Spiel kommen Kinder zusammen, handeln aus, helfen sich und gehören dazu.[p]Die Gartentür geht auf!",
-        "translate": false,
+        "text": "christmasKita.level.pinnwand-richtig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3423,8 +3423,8 @@
       "type": "dialog",
       "group": "garten",
       "properties": {
-        "text": "Das gehört nicht an die Pinnwand. Hier fehlt ein Foto von Kindern, die draußen zusammen spielen.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Falsches Foto! Wer spielt denn da draußen zusammen?",
-        "translate": false,
+        "text": "christmasKita.level.pinnwand-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3511,8 +3511,8 @@
       "type": "dialog",
       "group": "garten",
       "properties": {
-        "text": "Der Sandkasten, heute unter einer Schneedecke. Jemand hat eine Burg aus Schnee gebaut.",
-        "translate": false,
+        "text": "christmasKita.level.sandkasten-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3545,8 +3545,8 @@
       "type": "dialog",
       "group": "garten",
       "properties": {
-        "text": "Im Schnee unter dem großen Baum steckt ein nasses, winziges Blatt:[p]\"Wichteltagebuch, 22. Dezember. Morgen ist die Feier. Alle reden von Programmpunkten und Vorführungen. Keiner fragt die Kinder, was sie spielen wollen.[p]Wenn die Großen vergessen haben, warum Kinder spielen, dann erinnere ich sie eben. Auf meine Art.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich frag nicht: Wann bist du fertig, sag an? Der Weg selbst ist's, der mich tragen kann.\"",
-        "translate": false,
+        "text": "christmasKita.level.tagebuch-4-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -3619,34 +3619,34 @@
       "type": "play-scene",
       "group": "bauraum",
       "properties": {
-        "scene": "Ole und Finn sitzen am Lego-Tisch in der Bauecke, jeder vertieft in sein eigenes Fahrzeug. Zwischen den beiden liegt eine Kiste mit sortierten Bausteinen - doch der letzte blaue 2x4-Baustein liegt genau in der Mitte.[p]Als beide gleichzeitig danach greifen, ist Finn eine Sekunde schneller und hält ihn fest umklammert. Oles Gesicht verzieht sich, er zieht am anderen Ende des Steins.[p]\"Der ist meiner!\", ruft er, die Stimme kippt ins Weinerliche. Die anderen Kinder am Tisch schauen auf, ihr eigenes Bauen gerät kurz ins Stocken.",
-        "question": "Wie reagierst du?",
+        "scene": "christmasKita.level.szene-lego.scene",
+        "question": "christmasKita.level.szene-lego.question",
         "option-count": 4,
         "correct": 1,
-        "solved-text": "\"Wir haben den blauen Stein in die Mitte gebaut - als Brücke zwischen unseren Autos!\"",
+        "solved-text": "christmasKita.level.szene-lego.solved-text",
         "observation-count": 3,
-        "observation-task": "Am Lego-Tisch greifen zwei Hände gleichzeitig in die Kiste. Was passiert hier?",
-        "repeat-comments": "Das hattest du schon. Der Stein wird davon auch nicht blauer.|Nochmal dasselbe? Ole weint gleich wieder. Hihi.",
-        "option-1": "Ich schlage vor, dass beide gemeinsam überlegen, wie sie den Stein nutzen.",
-        "feedback-1": "Richtig! Konflikte im Spiel bieten Kindern die Chance, selbst Aushandlungsprozesse zu erleben und Kompromisse zu finden.",
-        "outcome-1": "Ole schlägt vor, zuerst Finns Ladefläche zu testen. Danach wandert der Stein zu Oles Auto. Finn baut eine zweite Ladefläche aus zwei kürzeren Steinen.",
-        "option-2": "Ich entscheide, wer den Stein bekommt.",
-        "feedback-2": "Dann ist der Streit zwar vorbei - aber Ole und Finn lernen nicht, selbst eine Lösung auszuhandeln.",
-        "outcome-2": "Ole setzt den Stein auf sein Autodach. Finn schiebt sein Fahrzeug weg. Er konnte seine Idee nicht ausprobieren.",
-        "option-3": "Ich nehme den Stein weg, damit keiner ihn hat.",
-        "feedback-3": "Wegnehmen beendet den Streit, aber beide verlieren. Und die Chance auf einen Kompromiss ist auch weg.",
-        "outcome-3": "Die Kiste ist zu. Beide Fahrzeuge bleiben unfertig auf dem Teppich stehen.",
-        "option-4": "Ich lenke beide auf ein anderes Spiel um.",
-        "feedback-4": "Ablenken vertagt den Konflikt nur. Dabei steckt im Streit eine echte Lernchance.",
-        "outcome-4": "Der Stein liegt wieder in der Kiste. Finn fragt, wann er weiterbauen darf.",
-        "observation-title-1": "Ole",
-        "observation-text-1": "Oles Gesicht verzieht sich. Er zieht am anderen Ende des Steins. \"Der ist meiner!\", ruft er, die Stimme kippt ins Weinerliche.",
+        "observation-task": "christmasKita.level.szene-lego.observation-task",
+        "repeat-comments": "christmasKita.level.szene-lego.repeat-comments",
+        "option-1": "christmasKita.level.szene-lego.option-1",
+        "feedback-1": "christmasKita.level.szene-lego.feedback-1",
+        "outcome-1": "christmasKita.level.szene-lego.outcome-1",
+        "option-2": "christmasKita.level.szene-lego.option-2",
+        "feedback-2": "christmasKita.level.szene-lego.feedback-2",
+        "outcome-2": "christmasKita.level.szene-lego.outcome-2",
+        "option-3": "christmasKita.level.szene-lego.option-3",
+        "feedback-3": "christmasKita.level.szene-lego.feedback-3",
+        "outcome-3": "christmasKita.level.szene-lego.outcome-3",
+        "option-4": "christmasKita.level.szene-lego.option-4",
+        "feedback-4": "christmasKita.level.szene-lego.feedback-4",
+        "outcome-4": "christmasKita.level.szene-lego.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-lego.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-lego.observation-text-1",
         "observation-icon-1": "emotes/emote_faceSad.png",
-        "observation-title-2": "Die Bausteinkiste",
-        "observation-text-2": "Es ist der letzte blaue 2x4-Stein. Beide brauchen ihn für ihr Fahrzeug. Die anderen Kinder hören auf zu bauen.",
+        "observation-title-2": "christmasKita.level.szene-lego.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-lego.observation-text-2",
         "observation-icon-2": "items/rpg/item_gem_sapphire.png",
-        "observation-title-3": "Finn",
-        "observation-text-3": "Finn war eine Sekunde schneller und hält den Stein fest umklammert. Auch er braucht ihn für seine Ladefläche.",
+        "observation-title-3": "christmasKita.level.szene-lego.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-lego.observation-text-3",
         "observation-icon-3": "emotes/emote_faceAngry.png"
       },
       "inputs": {
@@ -3684,34 +3684,34 @@
       "type": "play-scene",
       "group": "theater",
       "properties": {
-        "scene": "Im Rollenspielbereich ist gerade eine \"Zauberschule\" in vollem Gange: Elin, Noah und Pia schwingen imaginäre Zauberstäbe, rufen sich Sprüche zu, lachen.[p]Am Rand, direkt vor der Kleiderstange, steht Mira. Sie greift nach einem der Umhänge, zögert, hängt ihn zurück. Wieder greift sie danach.[p]Ihr Blick wandert immer wieder zu den anderen, aber sie sagt nichts, tritt nicht näher. Die drei sind so in ihr Spiel vertieft, dass sie Mira gar nicht bemerken.",
-        "question": "Wie reagierst du?",
+        "scene": "christmasKita.level.szene-zauberschule.scene",
+        "question": "christmasKita.level.szene-zauberschule.question",
         "option-count": 4,
         "correct": 3,
-        "solved-text": "Mira trägt jetzt einen Umhang. \"Ich bin die neue Zauberschülerin! Simsalabim!\"",
+        "solved-text": "christmasKita.level.szene-zauberschule.solved-text",
         "observation-count": 3,
-        "observation-task": "Im Theater läuft eine Zauberschule. Am Rand steht ein Kind. Was passiert hier?",
-        "repeat-comments": "Das hattest du doch schon. Mira steht immer noch am Rand.|Gleiche Antwort, gleicher Quatsch. Simsalabim, falsch bleibt falsch!",
-        "option-1": "Ich sage Mira, sie soll warten, bis die anderen fertig sind.",
-        "feedback-1": "Warten lässt Mira allein am Rand stehen - und so ein Spiel kann noch lange dauern.",
-        "outcome-1": "Mira wartet am Rand. Die drei spielen weiter und haben ihren Wunsch nie gehört.",
-        "option-2": "Ich gebe Mira selbst eine feste Rolle.",
-        "feedback-2": "Eine von außen zugewiesene Rolle wirkt aufgesetzt. Die Kinder steuern ihr Spiel lieber selbst.",
-        "outcome-2": "Die drei schauen auf: In ihrem Spiel gibt es diese Rolle gar nicht. Mira steht mit Umhang auf der Bühne und weiß nicht, was sie tun soll.",
-        "option-3": "Ich schlage Elin vor, Mira eine Rolle im Spiel anzubieten.",
-        "feedback-3": "Richtig! Kinder geben sich im Rollenspiel oft gegenseitig Regieanweisungen - das lässt sich nutzen, um neue Mitspieler:innen einzubinden.",
-        "outcome-3": "Elin fragt: \"Magst du unsere Sternenzauberin sein?\" Noah und Pia machen Platz, Mira nimmt den Umhang mit auf die Bühne.",
-        "option-4": "Ich unterbreche das Spiel und teile alle neu ein.",
-        "feedback-4": "Unterbrechen reißt alle aus ihrem Spiel. Das Spiel gehört den Kindern.",
-        "outcome-4": "Noah bricht den Spruch ab. Pia fragt, was jetzt mit ihrer Geschichte ist. Alle müssen erst wieder ins Spiel finden.",
-        "observation-title-1": "Elin, Noah und Pia",
-        "observation-text-1": "Elin ruft den nächsten Zauberspruch, Noah und Pia spielen vertieft mit. Sie bemerken Mira nicht.",
+        "observation-task": "christmasKita.level.szene-zauberschule.observation-task",
+        "repeat-comments": "christmasKita.level.szene-zauberschule.repeat-comments",
+        "option-1": "christmasKita.level.szene-zauberschule.option-1",
+        "feedback-1": "christmasKita.level.szene-zauberschule.feedback-1",
+        "outcome-1": "christmasKita.level.szene-zauberschule.outcome-1",
+        "option-2": "christmasKita.level.szene-zauberschule.option-2",
+        "feedback-2": "christmasKita.level.szene-zauberschule.feedback-2",
+        "outcome-2": "christmasKita.level.szene-zauberschule.outcome-2",
+        "option-3": "christmasKita.level.szene-zauberschule.option-3",
+        "feedback-3": "christmasKita.level.szene-zauberschule.feedback-3",
+        "outcome-3": "christmasKita.level.szene-zauberschule.outcome-3",
+        "option-4": "christmasKita.level.szene-zauberschule.option-4",
+        "feedback-4": "christmasKita.level.szene-zauberschule.feedback-4",
+        "outcome-4": "christmasKita.level.szene-zauberschule.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-zauberschule.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-zauberschule.observation-text-1",
         "observation-icon-1": "emotes/emote_laugh.png",
-        "observation-title-2": "Die Kleiderstange",
-        "observation-text-2": "Mira nimmt einen Umhang, zögert, hängt ihn zurück. Kurz darauf greift sie erneut danach.",
+        "observation-title-2": "christmasKita.level.szene-zauberschule.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-zauberschule.observation-text-2",
         "observation-icon-2": "items/rpg/armor_chest_gold.png",
-        "observation-title-3": "Mira",
-        "observation-text-3": "Ihr Blick wandert immer wieder zu den anderen. Sie sagt nichts und tritt nicht näher.",
+        "observation-title-3": "christmasKita.level.szene-zauberschule.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-zauberschule.observation-text-3",
         "observation-icon-3": "emotes/emote_question.png"
       },
       "inputs": {
@@ -3757,34 +3757,34 @@
       "type": "play-scene",
       "group": "piazza",
       "properties": {
-        "scene": "Solange die Würfel fehlen, spielen Ben und Lotta am runden Tisch auf der Piazza Schnipp-Schnapp. Bei jeder Runde wird es lauter: Jubel, wer zuerst auf den Stapel haut, lautes Stöhnen, wer zu spät kommt.[p]Direkt daneben sitzt Theo über einem filigranen Bauwerk aus Zapfen und Stöckchen.[p]Der Nachbartisch wackelt mit, als Ben in seiner Begeisterung aufspringt - ein Turm aus Zapfen kippt um. \"Jetzt ist alles kaputt!\", ruft Theo. Er starrt auf die umgefallenen Zapfen, die Unterlippe zittert leicht.",
-        "question": "Wie reagierst du?",
+        "scene": "christmasKita.level.szene-remmidemmi.scene",
+        "question": "christmasKita.level.szene-remmidemmi.question",
         "option-count": 4,
         "correct": 2,
-        "solved-text": "Am Nebentisch steht wieder ein Turm aus Zapfen. Vom anderen Ende der Piazza hört man: \"Schnapp!\"",
+        "solved-text": "christmasKita.level.szene-remmidemmi.solved-text",
         "observation-count": 3,
-        "observation-task": "Am runden Tisch wird Karten gespielt, gleich daneben gebaut. Was passiert hier?",
-        "repeat-comments": "Das hattest du schon. Rumms, falsch!|Dieselbe Antwort nochmal? Dann kippt der Turm halt wieder. Hihi.",
-        "option-1": "Ich verbiete der lauten Gruppe das Spiel.",
-        "feedback-1": "Ein Verbot nimmt der Gruppe ihr Spiel weg. Lautes Regelspiel ist nicht falsch - nur am falschen Ort.",
-        "outcome-1": "Ben und Lotta brechen ihre Runde ab. An beiden Tischen wird es still.",
-        "option-2": "Ich bitte die Gruppe mit dem Regelspiel, an einem anderen Platz weiterzuspielen.",
-        "feedback-2": "Richtig! Unterschiedliche Spielformen brauchen oft unterschiedliche Räume oder Bereiche, um nebeneinander gut zu funktionieren.",
-        "outcome-2": "Ben und Lotta ziehen in die freie Ecke und spielen weiter. Theo stapelt seine Zapfen neu, sein Tisch bleibt ruhig.",
-        "option-3": "Ich unternehme nichts, beide spielen ja nur.",
-        "feedback-3": "Beide spielen, ja. Aber so stören sie sich gegenseitig, und Theo verliert sein Bauwerk.",
-        "outcome-3": "Das nächste \"Schnapp!\" wird wieder laut bejubelt. Der neue Turm rutscht erneut um.",
-        "option-4": "Ich schicke Theo weg.",
-        "feedback-4": "Theo hat nichts falsch gemacht. Sein ruhiges Bauspiel braucht Schutz, keinen Platzverweis.",
-        "outcome-4": "Theo sammelt sein ganzes Material ein und muss auf dem Boden neu anfangen.",
-        "observation-title-1": "Ben und Lotta",
-        "observation-text-1": "Lotta haut als Erste auf den Stapel. Ben springt vor Freude auf und stößt an den Tisch.",
+        "observation-task": "christmasKita.level.szene-remmidemmi.observation-task",
+        "repeat-comments": "christmasKita.level.szene-remmidemmi.repeat-comments",
+        "option-1": "christmasKita.level.szene-remmidemmi.option-1",
+        "feedback-1": "christmasKita.level.szene-remmidemmi.feedback-1",
+        "outcome-1": "christmasKita.level.szene-remmidemmi.outcome-1",
+        "option-2": "christmasKita.level.szene-remmidemmi.option-2",
+        "feedback-2": "christmasKita.level.szene-remmidemmi.feedback-2",
+        "outcome-2": "christmasKita.level.szene-remmidemmi.outcome-2",
+        "option-3": "christmasKita.level.szene-remmidemmi.option-3",
+        "feedback-3": "christmasKita.level.szene-remmidemmi.feedback-3",
+        "outcome-3": "christmasKita.level.szene-remmidemmi.outcome-3",
+        "option-4": "christmasKita.level.szene-remmidemmi.option-4",
+        "feedback-4": "christmasKita.level.szene-remmidemmi.feedback-4",
+        "outcome-4": "christmasKita.level.szene-remmidemmi.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-remmidemmi.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-remmidemmi.observation-text-1",
         "observation-icon-1": "emotes/emote_exclamations.png",
-        "observation-title-2": "Die beiden Tische",
-        "observation-text-2": "Die Tischkanten berühren sich. Als Ben aufspringt, wackelt der Nachbartisch mit.",
+        "observation-title-2": "christmasKita.level.szene-remmidemmi.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-remmidemmi.observation-text-2",
         "observation-icon-2": "items/rpg/item_gem_quartz.png",
-        "observation-title-3": "Theo",
-        "observation-text-3": "Sein Turm aus Zapfen kippt. \"Jetzt ist alles kaputt!\", ruft er. Seine Unterlippe zittert.",
+        "observation-title-3": "christmasKita.level.szene-remmidemmi.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-remmidemmi.observation-text-3",
         "observation-icon-3": "emotes/emote_faceSad.png"
       },
       "inputs": {
@@ -3826,34 +3826,34 @@
       "type": "play-scene",
       "group": "garten",
       "properties": {
-        "scene": "Auf der Rasenfläche neben dem Sandkasten jagen sich Jonas, Ida und Femi in einem selbst erfundenen Fangenspiel, immer wieder unterbrochen von neuen, spontan ausgehandelten Regeln.[p]Karla steht am Rand, die Hände in den Taschen ihrer Jacke vergraben, und beobachtet. \"Kann ich mitspielen?\", fragt sie schließlich leise.[p]Jonas bleibt kurz stehen, mustert sie. \"Du bist noch zu langsam, dich fangen wir sofort\", sagt er und rennt schon weiter. Karla bleibt stehen, wo sie ist, und schaut den anderen hinterher.",
-        "question": "Wie reagierst du?",
+        "scene": "christmasKita.level.szene-fangen.scene",
+        "question": "christmasKita.level.szene-fangen.question",
         "option-count": 4,
         "correct": 4,
-        "solved-text": "\"Karla hat drei Leben!\", ruft Jonas. Karla lacht und rennt los.",
+        "solved-text": "christmasKita.level.szene-fangen.solved-text",
         "observation-count": 3,
-        "observation-task": "Im Schnee wird Fangen gespielt. Ein Kind steht am Rand. Was passiert hier?",
-        "repeat-comments": "Das hattest du schon. Karla friert inzwischen fest.|Nochmal? Du bist ja noch langsamer als Karla. Hihi.",
-        "option-1": "Ich sage Karla, sie soll es einfach noch mal versuchen.",
-        "feedback-1": "Noch mal fragen ändert nichts - die Gruppe hat sie gerade abgewiesen.",
-        "outcome-1": "Karla fragt noch einmal. Jonas antwortet wieder zuerst, alles bleibt, wie es war.",
-        "option-2": "Ich sage den älteren Kindern, sie sollen ein leichteres Spiel spielen.",
-        "feedback-2": "Ein anderes Spiel vorzuschreiben nimmt den Großen ihr selbst erfundenes Spiel weg.",
-        "outcome-2": "Die drei brechen ihr Spiel ab. Ida hätte gern weiter Fangen gespielt, Karla steht trotzdem daneben.",
-        "option-3": "Ich spiele selbst mit Karla abseits der Gruppe.",
-        "feedback-3": "Das ist lieb gemeint, aber Karla bleibt außerhalb der Gruppe.",
-        "outcome-3": "Am Sandkasten entstehen zwei getrennte Spiele. Karla wäre lieber bei den anderen.",
-        "option-4": "Ich schlage eine Sonderregel vor, die Karla einbezieht.",
-        "feedback-4": "Richtig! Sonder- und Metaregeln ermöglichen es, jüngere oder ungeübte Kinder fair in ein Spiel zu integrieren.",
-        "outcome-4": "Ida schlägt eine sichere Zone an der Sandkastenkante vor. Alle stimmen zu, und Karla darf den Startpunkt bestimmen.",
-        "observation-title-1": "Jonas, Ida und Femi",
-        "observation-text-1": "Sie rennen um den Sandkasten und erfinden ständig neue Regeln.",
+        "observation-task": "christmasKita.level.szene-fangen.observation-task",
+        "repeat-comments": "christmasKita.level.szene-fangen.repeat-comments",
+        "option-1": "christmasKita.level.szene-fangen.option-1",
+        "feedback-1": "christmasKita.level.szene-fangen.feedback-1",
+        "outcome-1": "christmasKita.level.szene-fangen.outcome-1",
+        "option-2": "christmasKita.level.szene-fangen.option-2",
+        "feedback-2": "christmasKita.level.szene-fangen.feedback-2",
+        "outcome-2": "christmasKita.level.szene-fangen.outcome-2",
+        "option-3": "christmasKita.level.szene-fangen.option-3",
+        "feedback-3": "christmasKita.level.szene-fangen.feedback-3",
+        "outcome-3": "christmasKita.level.szene-fangen.outcome-3",
+        "option-4": "christmasKita.level.szene-fangen.option-4",
+        "feedback-4": "christmasKita.level.szene-fangen.feedback-4",
+        "outcome-4": "christmasKita.level.szene-fangen.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-fangen.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-fangen.observation-text-1",
         "observation-icon-1": "emotes/emote_laugh.png",
-        "observation-title-2": "Der Sandkasten",
-        "observation-text-2": "Um ihn herum ist Platz für eine Laufstrecke und eine kleine Pause an der Kante.",
+        "observation-title-2": "christmasKita.level.szene-fangen.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-fangen.observation-text-2",
         "observation-icon-2": "items/rpg/item_flower_daisy.png",
-        "observation-title-3": "Karla",
-        "observation-text-3": "\"Kann ich mitspielen?\", fragt sie leise. Jonas: \"Du bist noch zu langsam, dich fangen wir sofort.\" Karla vergräbt die Hände in den Jackentaschen.",
+        "observation-title-3": "christmasKita.level.szene-fangen.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-fangen.observation-text-3",
         "observation-icon-3": "emotes/emote_faceSad.png"
       },
       "inputs": {
@@ -3962,8 +3962,8 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Vor dem Sofa, neben dem Geschenkpapier, steht plötzlich jemand und kichert.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig.",
-        "translate": false,
+        "text": "christmasKita.level.finale-ansage.text",
+        "translate": true,
         "audience": "Everyone"
       },
       "inputs": {
@@ -3980,13 +3980,13 @@
       "type": "rhyme-riddle",
       "group": "finale",
       "properties": {
-        "title": "Fridolins Reim 1 von 4",
-        "rhyme": "Ich bring ein Lachen, ein Kribbeln im Bauch,\nbeim Tanz um den Baum strahlen alle auch.\nWas fühlst du, wenn du ganz in mir steckst?",
-        "answers": "Freude|positive Emotionen|Emotion|Spaß|Glück|glücklich",
-        "hint": "Denk an das Gefühl, das ein Kind hat, wenn es beim Spielen lacht und strahlt.",
-        "choice-right": "Freude",
-        "choice-wrong": "Langeweile",
-        "solved-text": "Freude! Spielen geht mit positiven Gefühlen einher - Kinder spielen, weil es Spaß macht."
+        "title": "christmasKita.level.reim-1.title",
+        "rhyme": "christmasKita.level.reim-1.rhyme",
+        "answers": "christmasKita.level.reim-1.answers",
+        "hint": "christmasKita.level.reim-1.hint",
+        "choice-right": "christmasKita.level.reim-1.choice-right",
+        "choice-wrong": "christmasKita.level.reim-1.choice-wrong",
+        "solved-text": "christmasKita.level.reim-1.solved-text"
       },
       "inputs": {
         "show": [
@@ -4023,13 +4023,13 @@
       "type": "rhyme-riddle",
       "group": "finale",
       "properties": {
-        "title": "Fridolins Reim 2 von 4",
-        "rhyme": "Kein Muss, kein Zwang, kein fremder Befehl,\nich komm nur, wenn du selber willst.\nWie nennt man's, wenn niemand dich treibt?",
-        "answers": "Freiwilligkeit|freiwillig|kein Zwang",
-        "hint": "Denk an den Unterschied zwischen 'ich will' und 'ich muss'.",
-        "choice-right": "Freiwilligkeit",
-        "choice-wrong": "Verpflichtung",
-        "solved-text": "Freiwilligkeit! Echtes Spiel lässt sich nicht verordnen."
+        "title": "christmasKita.level.reim-2.title",
+        "rhyme": "christmasKita.level.reim-2.rhyme",
+        "answers": "christmasKita.level.reim-2.answers",
+        "hint": "christmasKita.level.reim-2.hint",
+        "choice-right": "christmasKita.level.reim-2.choice-right",
+        "choice-wrong": "christmasKita.level.reim-2.choice-wrong",
+        "solved-text": "christmasKita.level.reim-2.solved-text"
       },
       "inputs": {
         "show": [
@@ -4066,13 +4066,13 @@
       "type": "rhyme-riddle",
       "group": "finale",
       "properties": {
-        "title": "Fridolins Reim 3 von 4",
-        "rhyme": "Ein Stock wird zum Schwert, ein Tuch zum Kleid,\nich tu nur so - und schaff eine neue Zeit.\nWie heißt es, wenn Dinge zu anderem werden?",
-        "answers": "Symbolhaftigkeit|Fantasie|Phantasie|Als-ob|So-tun-als-ob|Symbolspiel",
-        "hint": "Denk an das Kind, das aus einem Stock ein Schwert macht oder aus einem Tuch einen Umhang.",
-        "choice-right": "Fantasie",
-        "choice-wrong": "Nachahmung",
-        "solved-text": "Fantasie! Im Als-ob-Spiel werden Dinge zu Symbolen für etwas anderes."
+        "title": "christmasKita.level.reim-3.title",
+        "rhyme": "christmasKita.level.reim-3.rhyme",
+        "answers": "christmasKita.level.reim-3.answers",
+        "hint": "christmasKita.level.reim-3.hint",
+        "choice-right": "christmasKita.level.reim-3.choice-right",
+        "choice-wrong": "christmasKita.level.reim-3.choice-wrong",
+        "solved-text": "christmasKita.level.reim-3.solved-text"
       },
       "inputs": {
         "show": [
@@ -4109,13 +4109,13 @@
       "type": "rhyme-riddle",
       "group": "finale",
       "properties": {
-        "title": "Fridolins Reim 4 von 4",
-        "rhyme": "Ich frag nicht: Wann bist du fertig, sag an?\nDer Weg selbst ist's, der mich tragen kann.\nWie nennt man's, wenn nicht das Ziel, sondern das Tun zählt?",
-        "answers": "Prozess|Prozesscharakter|Weg statt Ziel",
-        "hint": "Denk daran, dass es beim Bauen eines Turms nicht nur um den fertigen Turm geht, sondern ums Bauen selbst.",
-        "choice-right": "Prozess",
-        "choice-wrong": "Ergebnis",
-        "solved-text": "Prozess! Beim Spielen zählt das Tun, nicht das fertige Ergebnis."
+        "title": "christmasKita.level.reim-4.title",
+        "rhyme": "christmasKita.level.reim-4.rhyme",
+        "answers": "christmasKita.level.reim-4.answers",
+        "hint": "christmasKita.level.reim-4.hint",
+        "choice-right": "christmasKita.level.reim-4.choice-right",
+        "choice-wrong": "christmasKita.level.reim-4.choice-wrong",
+        "solved-text": "christmasKita.level.reim-4.solved-text"
       },
       "inputs": {
         "show": [
@@ -4171,8 +4171,8 @@
       "type": "dialog",
       "group": "finale",
       "properties": {
-        "text": "Vor dem Sofa steht ein Wichtel, nicht größer als die Vorschulkinder, mit roter Zipfelmütze. Er kichert noch einmal, dann verschränkt er die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Auf eurem Laufzettel standen \"Zahlenland\" und \"Schwungübungen\". Keiner hat gefragt, was die Kinder SPIELEN wollen. Also hab ich ihn verbessert.[p]Du hast meine Stationen zum Laufen gebracht. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt euer Fest zurück.",
-        "translate": false,
+        "text": "christmasKita.level.begegnung.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -4241,11 +4241,11 @@
       "group": "finale",
       "properties": {
         "page-count": 5,
-        "page-1": "15:58 Uhr. Fridolin klatscht in die Hände. Die Türen springen auf, der Baum leuchtet, und aus dem Turnraum stürmen die Kinder zu ihren Stationen.",
-        "page-2": "Frau Tannberg sieht sich den Laufzettel an: fünf Stempel. Sie liest Fridolins Stationen und lächelt: \"Regelspiel, Rollenspiel, Konstruktion, Funktionsspiel, Draußen. Keine Lernziele. Nur Spiel.\"",
-        "page-3": "Sie hängt Fridolins Laufzettel an die Pinnwand im Eingang: \"Der bleibt hier. Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
-        "page-4": "\"Im neuen Jahr schaffen wir mehr Zeit für freies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele. Und Ihre Praxisaufgabe haben Sie mit Bravour bestanden.\"",
-        "page-5": "Hinter der kleinen Tür auf der Piazza kichert es.\nFrohe Weihnachten!",
+        "page-1": "christmasKita.level.abschluss.page-1",
+        "page-2": "christmasKita.level.abschluss.page-2",
+        "page-3": "christmasKita.level.abschluss.page-3",
+        "page-4": "christmasKita.level.abschluss.page-4",
+        "page-5": "christmasKita.level.abschluss.page-5",
         "font-size": 28,
         "end-on-black": true
       },
@@ -4264,11 +4264,11 @@
       "group": "finale",
       "properties": {
         "page-count": 5,
-        "page-1": "Fridolin klatscht in die Hände. Das Geschenkpapier fliegt vom Sofa, die Türen springen auf, und der Baum leuchtet.",
-        "page-2": "Doch es ist längst nach vier. Im Turnraum sitzen die Kinder seit einer halben Ewigkeit auf ihren Jacken. Viele Kinder haben geweint, die Kleinsten sind auf dem Schoß ihrer Eltern eingeschlafen.",
-        "page-3": "Die Feier beginnt viel zu spät. Die Kinder zeigen ihre Spielbereiche, aber für das große Spielefest bleibt kaum noch Zeit.",
-        "page-4": "Als die letzten Eltern gehen, steht Fridolin vor dem Sofa und sieht dich an. Du versprichst ihm: Nächstes Jahr machen wir es besser. Mit mehr Zeit zum Spielen. Für alle.",
-        "page-5": "Fridolin nickt. \"Ich werde euch beobachten.\"\nFrohe Weihnachten.",
+        "page-1": "christmasKita.level.abschluss-spaet.page-1",
+        "page-2": "christmasKita.level.abschluss-spaet.page-2",
+        "page-3": "christmasKita.level.abschluss-spaet.page-3",
+        "page-4": "christmasKita.level.abschluss-spaet.page-4",
+        "page-5": "christmasKita.level.abschluss-spaet.page-5",
         "font-size": 28,
         "end-on-black": true
       },
@@ -4357,8 +4357,8 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen im Turnraum noch eine Geschichte vor. Wie viele Stempel haben Sie schon?\"",
-        "translate": false,
+        "text": "christmasKita.level.nachricht-15.text",
+        "translate": true,
         "audience": "Everyone"
       },
       "inputs": {
@@ -4398,8 +4398,8 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Halbzeit! Die ersten Eltern rufen an. Im Turnraum fließen die ersten Tränen.\"",
-        "translate": false,
+        "text": "christmasKita.level.nachricht-30.text",
+        "translate": true,
         "audience": "Everyone"
       },
       "inputs": {
@@ -4439,8 +4439,8 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die ersten Autos parken vor der Tür! Noch 15 Minuten!\"",
-        "translate": false,
+        "text": "christmasKita.level.nachricht-45.text",
+        "translate": true,
         "audience": "Everyone"
       },
       "inputs": {
@@ -4480,8 +4480,8 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Fünf Minuten! Ich höre die Kinder im Turnraum schon singen ...\"",
-        "translate": false,
+        "text": "christmasKita.level.nachricht-55.text",
+        "translate": true,
         "audience": "Everyone"
       },
       "inputs": {
@@ -4498,8 +4498,8 @@
       "type": "dialog",
       "group": "spiel",
       "properties": {
-        "text": "16:00 Uhr. Draußen hupen die ersten Autos.[p]Dein Handy summt. Frau Tannberg:[p]\"Die Eltern sind da und die Kinder werden unruhig. Wir fangen später an. Bitte, beeilen Sie sich!\"",
-        "translate": false,
+        "text": "christmasKita.level.zu-spaet.text",
+        "translate": true,
         "audience": "Everyone"
       },
       "inputs": {
@@ -4539,35 +4539,35 @@
         },
         "deco": "KitaWallPhone",
         "steps": 9,
-        "question": "Das Haustelefon. Du könntest Frau Tannberg im Turnraum anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
-        "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
+        "question": "christmasKita.level.hinweis-telefon.question",
+        "all-done": "christmasKita.level.hinweis-telefon.all-done",
         "flag-1": "gr1-offen",
-        "hint-1": "Frau Tannberg: \"Haben Sie sich die Fotowand in der Ecke bei Gruppenraum I angesehen? Die Fotos fehlen. Vielleicht hat der Glitzer etwas damit zu tun?\"",
-        "detail-1": "Frau Tannberg: \"Folgen Sie der Glitzerspur zum Adventskalender. Hinter einigen Türchen liegen Fotos. In den Rahmen gehört das Bild, auf dem Kinder ganz ohne Ziel und Vorlage spielen.\"",
+        "hint-1": "christmasKita.level.hinweis-telefon.hint-1",
+        "detail-1": "christmasKita.level.hinweis-telefon.detail-1",
         "flag-2": "stauraum-offen",
-        "hint-2": "Frau Tannberg: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lesen Sie mal den Zettel daneben.\"",
-        "detail-2": "Frau Tannberg: \"Die Fotos lagen hinter den Türchen 5, 9 und 14 des Adventskalenders. Der Code ist 5914.\"",
+        "hint-2": "christmasKita.level.hinweis-telefon.hint-2",
+        "detail-2": "christmasKita.level.hinweis-telefon.detail-2",
         "flag-3": "buero-offen",
-        "hint-3": "Frau Tannberg: \"Mein Büroschlüssel ist weg. Fridolin war bestimmt in Gruppenraum I, da glitzert es am meisten.\"",
-        "detail-3": "Frau Tannberg: \"Schauen Sie in der Kuschelecke von Gruppenraum I nach, zwischen den Kissen.\"",
+        "hint-3": "christmasKita.level.hinweis-telefon.hint-3",
+        "detail-3": "christmasKita.level.hinweis-telefon.detail-3",
         "flag-4": "garten-offen",
-        "hint-4": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
-        "detail-4": "Frau Tannberg: \"Das Foto ist in vier Stücke gerissen: eins in meinem Büroschrank, eins in der Kostümkiste im Theater, eins hinter Türchen 17 des Adventskalenders und eins im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
+        "hint-4": "christmasKita.level.hinweis-telefon.hint-4",
+        "detail-4": "christmasKita.level.hinweis-telefon.detail-4",
         "flag-5": "gr2-offen",
-        "hint-5": "Frau Tannberg: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
-        "detail-5": "Frau Tannberg: \"Die Tafel auf der Piazza, der Brief in meinem Büro und die Kritzelei im Flur: Nehmen Sie jeweils das Holzwort, das zum Bild passt, und hängen Sie alle drei der Reihe nach an die Haken: Lernen mit Freude.\"",
+        "hint-5": "christmasKita.level.hinweis-telefon.hint-5",
+        "detail-5": "christmasKita.level.hinweis-telefon.detail-5",
         "flag-6": "lichterkette",
-        "hint-6": "Frau Tannberg: \"Der Baum ist noch dunkel. Wo bewahren wir wohl die Lichterkette auf?\"",
-        "detail-6": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
+        "hint-6": "christmasKita.level.hinweis-telefon.hint-6",
+        "detail-6": "christmasKita.level.hinweis-telefon.detail-6",
         "flag-7": "murmelbahn",
-        "hint-7": "Frau Tannberg: \"In Gruppenraum II steht eine Murmelbahn. Die läuft, sobald die Murmeln auf den Podesten liegen.\"",
-        "detail-7": "Frau Tannberg: \"Drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen Sie die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne.\"",
+        "hint-7": "christmasKita.level.hinweis-telefon.hint-7",
+        "detail-7": "christmasKita.level.hinweis-telefon.detail-7",
         "flag-8": "stationen",
-        "hint-8": "Frau Tannberg: \"Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Die Spielsachen liegen im Stauraum, die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
-        "detail-8": "Frau Tannberg: \"Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können.\"",
+        "hint-8": "christmasKita.level.hinweis-telefon.hint-8",
+        "detail-8": "christmasKita.level.hinweis-telefon.detail-8",
         "flag-9": "fertig",
-        "hint-9": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
-        "detail-9": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
+        "hint-9": "christmasKita.level.hinweis-telefon.hint-9",
+        "detail-9": "christmasKita.level.hinweis-telefon.detail-9"
       }
     },
     {
@@ -4586,8 +4586,8 @@
       "type": "dialog",
       "group": "piazza",
       "properties": {
-        "text": "Ein Buch mit grünem Einband. Auf dem Deckel in Krakelschrift: \"Fridolins Reime. FINGER WEG!\" Alle Seiten sind herausgerissen.[p]Auf der Innenseite steht: \"Meine Reime klebe ich ab jetzt in mein Tagebuch. Da sucht sie keiner. - F.\"",
-        "translate": false,
+        "text": "christmasKita.level.reimbuch-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -4620,8 +4620,8 @@
       "type": "dialog",
       "group": "archiv",
       "properties": {
-        "text": "Auf dem Tisch liegt ein großes Memory aus dem Kita-Fundus. Jemand hat alle Karten mit Glitzerband zugeklebt.[p]Daneben ein winziger Zettel: \"Heute wird nicht gesucht. Die Spielsachen liegen im Stauraum. - F.\"",
-        "translate": false,
+        "text": "christmasKita.level.archiv-tisch-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -4654,8 +4654,8 @@
       "type": "dialog",
       "group": "bauraum",
       "properties": {
-        "text": "Ein Fluss aus blauen Tüchern, daneben ein Schlitten. Gestern haben die Kinder hier eine Brücke gebaut. Sie ist dreimal eingestürzt, beim vierten Mal hat sie gehalten.",
-        "translate": false,
+        "text": "christmasKita.level.bauecke-fluss-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -4688,8 +4688,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Ein Holzschild neben der Tür zu Gruppenraum II. Hier hing der Leitsatz der Kita, drei Wörter aus Holz. Jetzt hängen darunter nur drei leere Haken.[p]Am Schild klebt ein Glitzerzettel: \"Die Wörter hab ich abgehängt und neben jedes eine Fälschung gelegt. Welches echt ist, zeigen euch die Bilder der Kinder. Hängt den Satz wieder auf, dann geht die Tür auf. - F.\"",
-        "translate": false,
+        "text": "christmasKita.level.leitsatz-schild-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -4706,8 +4706,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Das Wort hängt schief am Haken. Der Leitsatz besteht aus drei Wörtern, die zusammen einen Satz ergeben. Die Kita hat ihn in ihrer Konzeption im Archiv aufgeschrieben.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. So ergibt das aber keinen Sinn.",
-        "translate": false,
+        "text": "christmasKita.level.leitsatz-falsch.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -4736,8 +4736,8 @@
           "x": 0.0,
           "y": 0.0
         },
-        "name": "Holzwort LERNEN",
-        "description": "Ein Wort aus Holz mit einer Öse: LERNEN. Es gehört an das Schild neben der Tür zu Gruppenraum II.",
+        "name": "christmasKita.level.holzwort-lernen.name",
+        "description": "christmasKita.level.holzwort-lernen.description",
         "icon": "rooms/christmasKita/items/word_lernen.png",
         "image": "rooms/christmasKita/items/word_lernen.png"
       },
@@ -4760,9 +4760,9 @@
           "y": 14.55
         },
         "deco": "KitaWordHook",
-        "title": "Erster Haken am Leitsatz-Schild",
+        "title": "christmasKita.level.leitsatz-haken-lernen.title",
         "consume": true,
-        "done-text": "Am ersten Haken hängt das Holzwort LERNEN."
+        "done-text": "christmasKita.level.leitsatz-haken-lernen.done-text"
       },
       "inputs": {
         "required-item": [
@@ -4835,8 +4835,8 @@
           "x": 0.0,
           "y": 0.0
         },
-        "name": "Holzwort MIT",
-        "description": "Ein Wort aus Holz mit einer Öse: MIT. Es gehört an das Schild neben der Tür zu Gruppenraum II.",
+        "name": "christmasKita.level.holzwort-mit.name",
+        "description": "christmasKita.level.holzwort-mit.description",
         "icon": "rooms/christmasKita/items/word_mit.png",
         "image": "rooms/christmasKita/items/word_mit.png"
       },
@@ -4859,9 +4859,9 @@
           "y": 14.55
         },
         "deco": "KitaWordHook",
-        "title": "Zweiter Haken am Leitsatz-Schild",
+        "title": "christmasKita.level.leitsatz-haken-mit.title",
         "consume": true,
-        "done-text": "Am zweiten Haken hängt das Holzwort MIT."
+        "done-text": "christmasKita.level.leitsatz-haken-mit.done-text"
       },
       "inputs": {
         "required-item": [
@@ -4934,8 +4934,8 @@
           "x": 0.0,
           "y": 0.0
         },
-        "name": "Holzwort FREUDE",
-        "description": "Ein Wort aus Holz mit einer Öse: FREUDE. Es gehört an das Schild neben der Tür zu Gruppenraum II.",
+        "name": "christmasKita.level.holzwort-freude.name",
+        "description": "christmasKita.level.holzwort-freude.description",
         "icon": "rooms/christmasKita/items/word_freude.png",
         "image": "rooms/christmasKita/items/word_freude.png"
       },
@@ -4958,9 +4958,9 @@
           "y": 14.55
         },
         "deco": "KitaWordHook",
-        "title": "Dritter Haken am Leitsatz-Schild",
+        "title": "christmasKita.level.leitsatz-haken-freude.title",
         "consume": true,
-        "done-text": "Am dritten Haken hängt das Holzwort FREUDE."
+        "done-text": "christmasKita.level.leitsatz-haken-freude.done-text"
       },
       "inputs": {
         "required-item": [
@@ -5058,8 +5058,8 @@
       "type": "dialog",
       "group": "gruppenraum2",
       "properties": {
-        "text": "Die drei Wörter hängen: LERNEN MIT FREUDE. Im Spiel lernen Kinder, ganz ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.[p]Mit einem Klicken springt die Tür zu Gruppenraum II auf.",
-        "translate": false,
+        "text": "christmasKita.level.leitsatz-fertig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -5087,8 +5087,8 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Die Würfel liegen am Brettspieltisch bereit, und Ben und Lotta spielen so, dass sie Theos Zapfenturm auf der Piazza nicht mehr stören. Die Station Regelspiel läuft![p]Du drückst den Würfelstempel auf den Laufzettel.",
-        "translate": false,
+        "text": "christmasKita.level.station-regelspiel-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -5133,8 +5133,8 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Die Hüte hängen an der Kleiderstange, und in der Zauberschule zaubert jetzt auch Mira mit. Die Station Rollenspiel läuft![p]Du drückst den Kronenstempel auf den Laufzettel.",
-        "translate": false,
+        "text": "christmasKita.level.station-rollenspiel-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -5179,8 +5179,8 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Die Kartons stehen in der Bauecke, und Ole und Finn bauen wieder gemeinsam. Gebaut, getestet, verbessert: Das ist Konstruktionsspiel. Die Station Konstruktion läuft![p]Du drückst den Kartonstempel auf den Laufzettel.",
-        "translate": false,
+        "text": "christmasKita.level.station-konstruktion-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -5224,8 +5224,8 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Die Murmeln rollen, und die Bahn hält. Die Station Funktionsspiel läuft![p]Du drückst den Murmelstempel auf den Laufzettel.",
-        "translate": false,
+        "text": "christmasKita.level.station-funktionsspiel-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -5270,8 +5270,8 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Im Garten rennt Karla mit den anderen um den Sandkasten. Zusammen ist man weniger allein! Die Station Draußen läuft![p]Du drückst den Schneemannstempel auf den Laufzettel.",
-        "translate": false,
+        "text": "christmasKita.level.station-draussen-text.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -5369,8 +5369,8 @@
       "type": "dialog",
       "group": "logik",
       "properties": {
-        "text": "Der Laufzettel ist voll: fünf Stationen, fünf Stempel. Irgendwo hinter den Wänden scheppert es, als würde jemand vor Wut gegen eine Kiste treten.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. Die Kinder spielen wieder überall, als wäre nichts gewesen.",
-        "translate": false,
+        "text": "christmasKita.level.stationen-fertig.text",
+        "translate": true,
         "audience": "Triggering Player"
       },
       "inputs": {
@@ -5425,8 +5425,8 @@
           "x": 0.0,
           "y": 0.0
         },
-        "name": "Laufzettel",
-        "description": "Frau Tannbergs Laufzettel fürs Spielefest, fünf Felder für Stempel. Die alten Stationen \"Zahlenland\" und \"Schwungübungen\" hat jemand mit Glitzerstift durchgestrichen und darübergeschrieben: Regelspiel, Rollenspiel, Konstruktion, Funktionsspiel, Draußen.",
+        "name": "christmasKita.level.laufzettel.name",
+        "description": "christmasKita.level.laufzettel.description",
         "icon": "rooms/christmasKita/items/laufzettel.png",
         "image": "rooms/christmasKita/items/laufzettel.png"
       },
@@ -5461,8 +5461,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Laufzettel",
-        "text": "Draußen - Garten",
+        "tab": "christmasKita.quest-tab.stamp-card",
+        "text": "christmasKita.level.aufgabe-stempel-draussen.text",
         "visible-flag": "auftrag",
         "done-flag": "stempel-draussen",
         "done-icon": "rooms/christmasKita/items/stamp_snowman.png"
@@ -5473,8 +5473,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Laufzettel",
-        "text": "Funktionsspiel - Gruppenraum II",
+        "tab": "christmasKita.quest-tab.stamp-card",
+        "text": "christmasKita.level.aufgabe-stempel-funktionsspiel.text",
         "visible-flag": "auftrag",
         "done-flag": "stempel-funktionsspiel",
         "done-icon": "rooms/christmasKita/items/stamp_marble.png"
@@ -5485,8 +5485,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Laufzettel",
-        "text": "Konstruktion - Bauecke",
+        "tab": "christmasKita.quest-tab.stamp-card",
+        "text": "christmasKita.level.aufgabe-stempel-konstruktion.text",
         "visible-flag": "auftrag",
         "done-flag": "stempel-konstruktion",
         "done-icon": "rooms/christmasKita/items/stamp_box.png"
@@ -5497,8 +5497,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Laufzettel",
-        "text": "Rollenspiel - Theater",
+        "tab": "christmasKita.quest-tab.stamp-card",
+        "text": "christmasKita.level.aufgabe-stempel-rollenspiel.text",
         "visible-flag": "auftrag",
         "done-flag": "stempel-rollenspiel",
         "done-icon": "rooms/christmasKita/items/stamp_crown.png"
@@ -5509,8 +5509,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Laufzettel",
-        "text": "Regelspiel - Piazza",
+        "tab": "christmasKita.quest-tab.stamp-card",
+        "text": "christmasKita.level.aufgabe-stempel-regelspiel.text",
         "visible-flag": "auftrag",
         "done-flag": "stempel-regelspiel",
         "done-icon": "rooms/christmasKita/items/stamp_dice.png"
@@ -5521,8 +5521,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Fridolin am Sofa besuchen",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-fridolin.text",
         "visible-flag": "sofa-bereit",
         "done-flag": "fertig"
       }
@@ -5532,8 +5532,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Den Weihnachtsbaum zum Leuchten bringen",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-baum.text",
         "visible-flag": "auftrag",
         "done-flag": "lichterkette"
       }
@@ -5543,8 +5543,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Alle fünf Stationen abstempeln (Laufzettel)",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-stationen.text",
         "visible-flag": "auftrag",
         "done-flag": "stationen"
       }
@@ -5554,8 +5554,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Gruppenraum II öffnen",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-gr2.text",
         "visible-flag": "auftrag",
         "done-flag": "gr2-offen"
       }
@@ -5565,8 +5565,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Die Gartentür öffnen",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-garten.text",
         "visible-flag": "auftrag",
         "done-flag": "garten-offen"
       }
@@ -5576,8 +5576,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Den Stauraum öffnen",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-stauraum.text",
         "visible-flag": "auftrag",
         "done-flag": "stauraum-offen"
       }
@@ -5587,8 +5587,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Das Büro aufschließen",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-buero.text",
         "visible-flag": "auftrag",
         "done-flag": "buero-offen"
       }
@@ -5598,8 +5598,8 @@
       "type": "kita-task",
       "group": "aufgaben",
       "properties": {
-        "tab": "Tannbergs Liste",
-        "text": "Gruppenraum I öffnen",
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-gr1.text",
         "visible-flag": "auftrag",
         "done-flag": "gr1-offen"
       }

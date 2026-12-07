@@ -275,17 +275,18 @@ final class KitaArt {
   /**
    * Creates a label in the ink of the interaction dialogs that lets clicks pass through.
    *
-   * @param text label text
+   * @param text label text, may contain translation keys
    * @param size font size
    * @param color font color
    * @param bold whether to use the bold font
    * @return the label
    */
   static Label label(String text, int size, Color color, boolean bold) {
+    String shown = KitaCanvasNodes.local(text);
     Label label =
         bold
-            ? Scene2dElementFactory.createBoldLabel(text, size, color)
-            : Scene2dElementFactory.createLabel(text, size, color);
+            ? Scene2dElementFactory.createBoldLabel(shown, size, color)
+            : Scene2dElementFactory.createLabel(shown, size, color);
     label.setTouchable(Touchable.disabled);
     return label;
   }
