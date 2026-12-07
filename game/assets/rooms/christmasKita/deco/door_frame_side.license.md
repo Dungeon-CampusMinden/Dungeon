@@ -1,4 +1,5 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Holzzarge für Türen in Seitenwänden), per Skript gezeichnet
+- Quelle: Eigenes Christmas-Kita-Asset (Holzzarge für Türen in Seitenwänden), per Skript gezeichnet;
+  die obere Kachel ist das Wandende aus dem Kita-Wandatlas (`dungeon/kita/wall/walls.png`, Zelle 24)
 - Author: amatutat
 - License: CC0 1.0
 

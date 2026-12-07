@@ -876,30 +876,45 @@ public enum Deco {
       "rooms/christmasKita/deco/kita_table.png",
       new AnimationConfig().scaleX(1.333f),
       new Rectangle(1.70f, 0.60f, 0.15f, 0.00f)),
-  /** Red chair at children's size in the Christmas Kita. */
+  /** Red chair at children's size seen from the side, facing right, in the Christmas Kita. */
   KitaChairRed(
       "spritesheets/PixelOfficeAssets.png",
       new AnimationConfig(new SpritesheetConfig(6, 41, 1, 1, 11, 22)).scaleX(0.5f),
       new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
-  /** Yellow chair at children's size in the Christmas Kita. */
+  /** Yellow chair at children's size seen from the side, facing right, in the Christmas Kita. */
   KitaChairYellow(
       "spritesheets/PixelOfficeAssets.png",
       new AnimationConfig(new SpritesheetConfig(19, 41, 1, 1, 11, 22)).scaleX(0.5f),
       new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
-  /** Green chair at children's size in the Christmas Kita. */
+  /** Green chair at children's size seen from the side, facing right, in the Christmas Kita. */
   KitaChairGreen(
       "spritesheets/PixelOfficeAssets.png",
       new AnimationConfig(new SpritesheetConfig(32, 41, 1, 1, 11, 22)).scaleX(0.5f),
       new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
-  /** Blue chair at children's size in the Christmas Kita. */
+  /** Blue chair at children's size seen from the side, facing right, in the Christmas Kita. */
   KitaChairBlue(
       "spritesheets/PixelOfficeAssets.png",
       new AnimationConfig(new SpritesheetConfig(45, 41, 1, 1, 11, 22)).scaleX(0.5f),
       new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
-  /** White chair at children's size in the Christmas Kita. */
+  /** White chair at children's size seen from the side, facing right, in the Christmas Kita. */
   KitaChairWhite(
       "spritesheets/PixelOfficeAssets.png",
       new AnimationConfig(new SpritesheetConfig(58, 41, 1, 1, 11, 22)).scaleX(0.5f),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** {@link #KitaChairBlue} facing left, for the right side of a table. */
+  KitaChairBlueFacingLeft(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(45, 41, 1, 1, 11, 22)).scaleX(0.5f).mirrored(true),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** {@link #KitaChairGreen} facing left, for the right side of a table. */
+  KitaChairGreenFacingLeft(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(32, 41, 1, 1, 11, 22)).scaleX(0.5f).mirrored(true),
+      new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
+  /** {@link #KitaChairWhite} facing left, for the right side of a table. */
+  KitaChairWhiteFacingLeft(
+      "spritesheets/PixelOfficeAssets.png",
+      new AnimationConfig(new SpritesheetConfig(58, 41, 1, 1, 11, 22)).scaleX(0.5f).mirrored(true),
       new Rectangle(0.40f, 0.40f, 0.05f, 0.00f)),
   /** Red chair at children's size seen from behind, facing north, in the Christmas Kita. */
   KitaChairBackRed(
@@ -985,13 +1000,16 @@ public enum Deco {
   KitaSnowyBush(
       "rooms/christmasKita/deco/snowy_bush.png",
       new AnimationConfig().scaleX(1f),
-      (Rectangle) null),
+      new Rectangle(0.70f, 0.40f, 0.15f, 0.00f)),
   /** Wooden frame laid over a door tile, matching the closed door, so open doors show it too. */
   KitaDoorFrame(
       "rooms/christmasKita/deco/door_frame.png",
       new AnimationConfig().scaleX(1f),
       (Rectangle) null),
-  /** Wooden frame laid over a door tile in a side wall, see {@link #KitaDoorFrame}. */
+  /**
+   * Wooden threshold laid over a door tile in a side wall, with the end face of the wall above, so
+   * an open door shows no line across its top, see {@link #KitaDoorFrame}.
+   */
   KitaDoorFrameSide(
       "rooms/christmasKita/deco/door_frame_side.png",
       new AnimationConfig().scaleX(1f),
