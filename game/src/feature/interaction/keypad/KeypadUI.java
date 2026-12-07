@@ -32,8 +32,9 @@ import java.util.stream.Stream;
  * DialogContextKeys#ON_CONFIRM} response; the shown state comes from the {@link KeypadComponent} of
  * the keypad entity.
  *
- * <p>The numeric keypad also takes the digit keys and backspace through {@link #INPUT}; on both
- * keypads, {@link UiActions#PRESS} submits unless a button has the keyboard focus.
+ * <p>Through {@link #INPUT}, the digit keys and backspace press the matching buttons of the layout.
+ * On the numeric keypad, {@link UiActions#PRESS} also submits unless a button has the keyboard
+ * focus.
  */
 public class KeypadUI extends Group {
 
@@ -182,7 +183,10 @@ public class KeypadUI extends Group {
       }
     }
     UIUtils.onUiAction(this, Dialer.BACKSPACE, () -> press(ACTION_BACK));
-    UIUtils.onUiAction(this, UiActions.PRESS, () -> press(ACTION_SUBMIT));
+    // PRESS includes the space bar, which on the text keypad must not submit.
+    if (layout.equals(Layout.NUMERIC)) {
+      UIUtils.onUiAction(this, UiActions.PRESS, () -> press(ACTION_SUBMIT));
+    }
   }
 
   private void press(String action) {
