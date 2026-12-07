@@ -11,6 +11,7 @@ import engine.network.messages.s2c.DoorTileState;
 import engine.network.messages.s2c.EntityDelta;
 import engine.network.messages.s2c.EntityState;
 import engine.network.messages.s2c.EntityStateField;
+import engine.network.messages.s2c.InventorySlotState;
 import engine.network.messages.s2c.ItemState;
 import engine.network.messages.s2c.LevelState;
 import engine.network.messages.s2c.SnapshotMessage;
@@ -392,6 +393,36 @@ public class SnapshotDeltaCompressorTest {
     assertEquals(currentItem.itemData(), materializedItem.itemData());
   }
 
+  /** Verifies a delta carries only the changed inventory slots and keeps the others. */
+  @Test
+  void compressSendsOnlyChangedInventorySlots() {
+    Item kept = new ItemPotionHealth(HealthPotionType.WEAK);
+    Item added = new ItemPotionHealth(HealthPotionType.GREATER);
+    SnapshotMessage baseline = inventorySnapshot(10, kept, null, kept);
+    SnapshotMessage current = inventorySnapshot(11, kept, added, null);
+
+    DeltaSnapshotMessage delta = SnapshotDeltaCompressor.compress(baseline, current);
+
+    List<InventorySlotState> sent =
+        delta.entityDeltas().getFirst().changedState().inventory().orElseThrow();
+    assertEquals(List.of(1, 2), sent.stream().map(InventorySlotState::slotIndex).toList());
+    SnapshotMessage materialized = SnapshotDeltaCompressor.materializeSnapshot(baseline, delta);
+    assertEquals(entity(current, 1).inventory(), entity(materialized, 1).inventory());
+  }
+
+  /** Verifies an inventory that changed its size replaces the baseline slots. */
+  @Test
+  void compressReplacesInventoryWithAnotherSize() {
+    Item item = new ItemPotionHealth(HealthPotionType.WEAK);
+    SnapshotMessage baseline = inventorySnapshot(10, item, item, item);
+    SnapshotMessage current = inventorySnapshot(11, item);
+
+    DeltaSnapshotMessage delta = SnapshotDeltaCompressor.compress(baseline, current);
+    SnapshotMessage materialized = SnapshotDeltaCompressor.materializeSnapshot(baseline, delta);
+
+    assertEquals(entity(current, 1).inventory(), entity(materialized, 1).inventory());
+  }
+
   /** Verifies removed attributes clear the baseline before applying remaining values. */
   @Test
   void compressClearsAttributesWhenValuesDisappear() {
@@ -445,6 +476,13 @@ public class SnapshotDeltaCompressorTest {
         SnapshotDeltaCompressor.materializeSnapshot(materializedB, deltaBA);
 
     assertEquals(new Point(1, 1), entity(materializedA, 1).position().orElseThrow());
+  }
+
+  private static SnapshotMessage inventorySnapshot(int serverTick, Item... slots) {
+    return new SnapshotMessage(
+        serverTick,
+        List.of(EntityState.builder().entityId(1).inventory(slots).build()),
+        new LevelState(Set.of()));
   }
 
   private static EntityState entity(SnapshotMessage snapshot, int entityId) {

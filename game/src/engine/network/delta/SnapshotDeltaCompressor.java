@@ -209,14 +209,7 @@ public final class SnapshotDeltaCompressor {
             builder::tintColor,
             clearedFields,
             EntityStateField.TINT_COLOR);
-    hasChangedFields |=
-        diffOptional(
-            baseline.inventory(),
-            current.inventory(),
-            builder::inventorySlots,
-            clearedFields,
-            EntityStateField.INVENTORY,
-            Objects::equals);
+    hasChangedFields |= diffInventory(baseline, current, builder, clearedFields);
     hasChangedFields |= diffAttributes(baseline, current, builder, clearedFields);
     hasChangedFields |=
         diffOptional(
@@ -248,6 +241,29 @@ public final class SnapshotDeltaCompressor {
       builder.attributes(after.changedFrom(before));
     }
     return true;
+  }
+
+  private static boolean diffInventory(
+      EntityState baseline,
+      EntityState current,
+      EntityState.Builder builder,
+      Set<EntityStateField> clearedFields) {
+    Optional<List<InventorySlotState>> before = baseline.inventory();
+    Optional<List<InventorySlotState>> after = current.inventory();
+    if (before.isPresent() && after.isPresent()) {
+      if (before.get().size() == after.get().size()) {
+        // Only the changed slots: a whole inventory of items with data rarely fits a datagram.
+        List<InventorySlotState> changed =
+            after.get().stream().filter(slot -> !before.get().contains(slot)).toList();
+        if (changed.isEmpty()) return false;
+        builder.inventorySlots(changed);
+        return true;
+      }
+      // Reset before applying the new slots when the inventory changed its size.
+      clearedFields.add(EntityStateField.INVENTORY);
+    }
+    return diffOptional(
+        before, after, builder::inventorySlots, clearedFields, EntityStateField.INVENTORY);
   }
 
   private static <T> boolean diffOptional(
@@ -368,11 +384,21 @@ public final class SnapshotDeltaCompressor {
       state.maxMana().ifPresent(value -> maxMana = value);
       state.stateName().ifPresent(value -> stateName = value);
       state.tintColor().ifPresent(value -> tintColor = value);
-      state.inventory().ifPresent(items -> inventory = List.copyOf(items));
+      state.inventory().ifPresent(this::applyInventory);
       if (!state.attributes().isEmpty()) {
         attributes = Attributes.builder().putAll(attributes).putAll(state.attributes()).build();
       }
       state.shaderComponent().ifPresent(value -> shaderComponent = value);
+    }
+
+    private void applyInventory(List<InventorySlotState> slots) {
+      if (inventory == null) {
+        inventory = List.copyOf(slots);
+        return;
+      }
+      List<InventorySlotState> merged = new ArrayList<>(inventory);
+      slots.forEach(slot -> merged.set(slot.slotIndex(), slot));
+      inventory = List.copyOf(merged);
     }
 
     void clear(EntityStateField field) {
