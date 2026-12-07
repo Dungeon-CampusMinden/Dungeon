@@ -866,6 +866,11 @@ public enum Deco {
       "rooms/christmasKita/deco/elf_door.png",
       new AnimationConfig().scaleX(0.562f),
       (Rectangle) null),
+  /** Open elf door with warm light inside, hung on the wall in the Christmas Kita. */
+  KitaElfDoorOpen(
+      "rooms/christmasKita/deco/elf_door_open.png",
+      new AnimationConfig().scaleX(0.562f),
+      (Rectangle) null),
   /** Photo wall with children's photos under bunting in the Christmas Kita. */
   KitaPhotoWall(
       "rooms/christmasKita/deco/photo_wall.png",
@@ -874,6 +879,11 @@ public enum Deco {
   /** Empty wooden picture frame on a side wall in the Christmas Kita. */
   KitaPictureFrame(
       "rooms/christmasKita/deco/picture_frame.png",
+      new AnimationConfig().scaleX(0.33f),
+      (Rectangle) null),
+  /** Engraved brass sign above the picture frame on a side wall in the Christmas Kita. */
+  KitaBrassSign(
+      "rooms/christmasKita/deco/brass_sign.png",
       new AnimationConfig().scaleX(0.33f),
       (Rectangle) null),
   /** Pinboard with children's drawings and notes in the Christmas Kita. */

@@ -937,6 +937,8 @@ public final class KitaCanvasNodes {
     static final String TYPE = "kita.paper";
     // Just above the message line of the board.
     private static final float MESSAGE_TOP = 76f;
+    // Margin to the edge of the table.
+    private static final float EDGE = 16f;
     private static final Color[] PAPERS = {RED, GREEN, Color.valueOf("2e6da4ff"), GOLD_DARK};
 
     private int pattern;
@@ -973,13 +975,15 @@ public final class KitaCanvasNodes {
     @Override
     public void onDrop(float worldX, float worldY) {
       if (canvas() == null) return;
-      // Scraps stay clear of the message line and the gift tag.
-      position(x(), Math.max(y(), MESSAGE_TOP));
+      // Scraps stay clear of the gift tag, then on the table above the message line.
       canvas()
           .nodeById("tag")
           .map(CanvasNode::bounds)
           .filter(tag -> tag.overlaps(bounds()))
           .ifPresent(tag -> position(tag.x + tag.width + 8f, y()));
+      position(
+          Math.clamp(x(), EDGE, BOARD_WIDTH - EDGE - getWidth()),
+          Math.clamp(y(), MESSAGE_TOP, BOARD_HEIGHT - EDGE - getHeight()));
       canvas()
           .nodeById("box")
           .filter(BoxNode.class::isInstance)
