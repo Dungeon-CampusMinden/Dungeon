@@ -266,8 +266,13 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
 
-Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
-und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.
+Die Spieltexte liegen in `game/assets/language/christmasKita/{de,en}.json`; Level und Raumcode
+geben nur Schlüssel weiter, die `KitaText` baut und `KitaTranslator` erst auf dem anzeigenden
+Client auflöst. Reimrätsel nehmen die Antworten jeder Sprache an, und Holzwörter mit Schrift haben
+eine `_en`-Variante, die der Client nach seiner Sprache lädt.
+
+Die Spielschriften der Minigames kennen keine typografischen Zeichen: Sie ersetzen „“, – und …
+selbst durch `"`, `-` und `...`.
 
 Fortschritt läuft über die vorhandenen **Flags** (`flag-set`, `flag-and-trigger`,
 `flag-switch`). Die Prefab-Gruppen im Level heißen wie die Räume, so lassen sie sich im Editor
