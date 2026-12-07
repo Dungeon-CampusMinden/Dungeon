@@ -22,12 +22,14 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
+import engine.Game;
 import engine.network.messages.c2s.DialogResponseMessage;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
 import java.util.List;
+import rooms.christmaskita.KitaText;
 
 /**
  * Canvas node types of the Christmas Kita minigames.
@@ -93,13 +95,18 @@ public final class KitaCanvasNodes {
   }
 
   /**
-   * Replaces typographic characters the game fonts can not show, e.g. German quotes and dashes.
+   * Resolves the room's translation keys for this client, turns page breaks into line breaks and
+   * replaces typographic characters the game fonts can not show, e.g. German quotes and dashes.
    *
-   * @param text text to show on a canvas
-   * @return the text with plain quotes, hyphens and dots
+   * @param text text to show on a canvas, may contain translation keys
+   * @return the text in the language of this client with plain quotes, hyphens and dots
    */
-  public static String plain(String text) {
-    return text.replaceAll("[„“”]", "\"")
+  static String local(String text) {
+    return Game.localization()
+        .getCurrentTranslator()
+        .translate(text)
+        .replace("[p]", "\n")
+        .replaceAll("[„“”]", "\"")
         .replaceAll("[‚‘’]", "'")
         .replaceAll("[–—]", "-")
         .replace("…", "...");
@@ -169,17 +176,17 @@ public final class KitaCanvasNodes {
     public static BoardNode of(Style style, String help, String message) {
       BoardNode board = fixed(new BoardNode(BOARD_ID));
       board.style = style;
-      board.help = plain(help);
-      board.message = plain(message);
+      board.help = help;
+      board.message = message;
       board.position(0f, 0f);
       board.z(-1000);
       return board;
     }
 
     void feedback(String text, Mood newMood) {
-      message = plain(text);
+      message = text;
       mood = newMood;
-      if (messageLabel != null) messageLabel.setText(message);
+      if (messageLabel != null) messageLabel.setText(local(message));
     }
 
     private boolean dark() {
@@ -385,8 +392,8 @@ public final class KitaCanvasNodes {
       door.opened = opened;
       door.locked = locked;
       door.image = image;
-      door.text = plain(text);
-      door.lockedText = plain(lockedText);
+      door.text = text;
+      door.lockedText = lockedText;
       return door;
     }
 
@@ -407,7 +414,10 @@ public final class KitaCanvasNodes {
           canvas().fireServerEvent(EVENT_DOOR, new DialogResponseMessage.IntValue(number));
         }
       }
-      say(this, "Türchen " + number + ": " + text, image.isBlank() ? Mood.NEUTRAL : Mood.GOOD);
+      say(
+          this,
+          KitaText.text("advent.door", number, text),
+          image.isBlank() ? Mood.NEUTRAL : Mood.GOOD);
     }
 
     @Override
@@ -538,8 +548,8 @@ public final class KitaCanvasNodes {
     public static BookNode of(int index, String title, String text) {
       BookNode book = fixed(new BookNode("book-" + index));
       book.index = index;
-      book.title = plain(title);
-      book.text = plain(text);
+      book.title = title;
+      book.text = text;
       return book;
     }
 

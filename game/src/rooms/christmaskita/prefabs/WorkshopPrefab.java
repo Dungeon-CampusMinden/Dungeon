@@ -22,6 +22,7 @@ import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
@@ -196,36 +197,33 @@ public final class WorkshopPrefab extends Prefab {
   /**
    * Returns the progress before the task of a round, e.g. "Bahn 2 von 3: ".
    *
-   * @param word name of a round
    * @param round round, counted from 1
    * @param rounds number of rounds played
-   * @return the progress, empty for a single round
+   * @return transport key of the progress, empty for a single round
    */
-  static String progress(String word, int round, int rounds) {
+  static String progress(int round, int rounds) {
     if (rounds == 1) return "";
-    return word + " " + (round - firstRound(rounds) + 1) + " von " + rounds + ": ";
+    return KitaText.key("workshop.progress", round - firstRound(rounds) + 1, rounds);
   }
 
   private static List<CanvasNode> marble(int round, int rounds) {
     // Paths of the three runs; the marble enters on the left of the start row.
     String[] paths = {"RRDDR", "RRDDRRDDR", "RRDDRRRUURR"};
     int[][] grids = {{5, 3, 0}, {7, 5, 0}, {8, 5, 2}};
-    String[] names = {"Erste Kurve", "Um den Schneehaufen", "Bergauf zum Stern"};
     int[] grid = grids[round - 1];
     float width = grid[0] * 76f;
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ROOM,
-            progress("Bahn", round, rounds)
-                + names[round - 1]
-                + ". Klick eine Rinne, um sie zu drehen.",
-            "Ausprobieren, rollen lassen, wieder ändern."));
+            KitaText.key(
+                "workshop.help", progress(round, rounds), KitaText.key("workshop.run-" + round)),
+            KitaText.key("workshop.message")));
     nodes.add(
         MarbleNode.of(paths[round - 1], grid[0], grid[1], grid[2], 2412L * round)
             .position((KitaCanvasNodes.BOARD_WIDTH - width) / 2f + 45f, 100f));
     // Left of the grid, where the marble waits at the entry.
-    nodes.add(ButtonNode.of("Murmel loslassen").size(118f, 70f).position(14f, 250f));
+    nodes.add(ButtonNode.of(KitaText.key("workshop.release")).size(118f, 70f).position(14f, 250f));
     return nodes;
   }
 }

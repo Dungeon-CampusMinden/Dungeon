@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes.Mood;
 
 /**
@@ -99,7 +100,7 @@ public final class KitaPuzzleNodes {
 
     void refresh() {
       if (label != null) {
-        label.setText(text());
+        label.setText(KitaCanvasNodes.local(text()));
         label.setColor(fontColor());
       }
     }
@@ -138,7 +139,7 @@ public final class KitaPuzzleNodes {
         int index, String kind, String hint, float width, float height, Color tint) {
       SlotNode slot = KitaCanvasNodes.fixed(new SlotNode("slot-" + index));
       slot.kind = kind;
-      slot.hint = KitaCanvasNodes.plain(hint);
+      slot.hint = hint;
       slot.tint = tint;
       slot.size(width, height);
       slot.z(-300);
@@ -237,7 +238,7 @@ public final class KitaPuzzleNodes {
         int index, String kind, String label, String icon, Color color, float width, float height) {
       PieceNode piece = new PieceNode("piece-" + index);
       piece.kind = kind;
-      piece.label = KitaCanvasNodes.plain(label);
+      piece.label = label;
       piece.icon = icon;
       piece.color = color;
       piece.size(width, height);
@@ -253,7 +254,7 @@ public final class KitaPuzzleNodes {
      * @return this piece
      */
     public PieceNode wrongText(String text) {
-      wrongText = KitaCanvasNodes.plain(text);
+      wrongText = text;
       return this;
     }
 
@@ -316,8 +317,8 @@ public final class KitaPuzzleNodes {
         KitaCanvasNodes.say(
             this,
             target.piece != null
-                ? "Da liegt schon etwas."
-                : wrongText.isBlank() ? "Das passt hier nicht." : wrongText,
+                ? KitaText.text("canvas.occupied")
+                : wrongText.isBlank() ? KitaText.text("canvas.wrong-place") : wrongText,
             Mood.BAD);
         position(homeX, homeY);
         return;
@@ -331,10 +332,10 @@ public final class KitaPuzzleNodes {
       boolean full =
           KitaCanvasNodes.all(this, SlotNode.class).stream().allMatch(s -> s.piece != null);
       if (full) {
-        KitaCanvasNodes.say(this, "Geschafft!", Mood.GOOD);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.all-placed"), Mood.GOOD);
         done(this);
       } else {
-        KitaCanvasNodes.say(this, "Passt!", Mood.GOOD);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.placed"), Mood.GOOD);
       }
     }
 
@@ -392,7 +393,7 @@ public final class KitaPuzzleNodes {
      */
     public static ButtonNode of(String label) {
       ButtonNode button = KitaCanvasNodes.fixed(new ButtonNode("button"));
-      button.label = KitaCanvasNodes.plain(label);
+      button.label = label;
       return button;
     }
 
@@ -469,8 +470,8 @@ public final class KitaPuzzleNodes {
      */
     public static ObservationNode of(int index, String title, String text, String icon) {
       ObservationNode card = KitaCanvasNodes.fixed(new ObservationNode("observation-" + index));
-      card.title = KitaCanvasNodes.plain(title);
-      card.text = KitaCanvasNodes.plain(text);
+      card.title = title;
+      card.text = text;
       card.icon = icon;
       return card;
     }
@@ -719,7 +720,7 @@ public final class KitaPuzzleNodes {
         from = opposite(out);
       }
       rolled = 0f;
-      KitaCanvasNodes.say(this, "Die Murmel rollt los ...", Mood.NEUTRAL);
+      KitaCanvasNodes.say(this, KitaText.text("canvas.marble-rolling"), Mood.NEUTRAL);
     }
 
     @Override
@@ -732,12 +733,11 @@ public final class KitaPuzzleNodes {
           !route.isEmpty() && route.getLast()[1] * columns + route.getLast()[0] == goal;
       if (reached) {
         finished = true;
-        KitaCanvasNodes.say(this, "Klack! Die Murmel trifft den Stern.", Mood.GOOD);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.marble-hit"), Mood.GOOD);
         done(this);
       } else {
         rolled = -1f;
-        KitaCanvasNodes.say(
-            this, "Die Murmel bleibt stecken. Dreh die Rinne, an der sie hängt.", Mood.BAD);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.marble-stuck"), Mood.BAD);
       }
     }
 

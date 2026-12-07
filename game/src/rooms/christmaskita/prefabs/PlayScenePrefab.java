@@ -18,13 +18,13 @@ import feature.prefabs.PrefabProblem;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaGameNodes.ChoiceNode;
@@ -279,7 +279,7 @@ public final class PlayScenePrefab extends Prefab {
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ROOM,
             count > 0 ? instance.get(OBSERVATION_TASK) : instance.get(QUESTION),
-            count > 0 && !seen ? "Klick die Karten an, um genauer hinzusehen." : ""));
+            count > 0 && !seen ? KitaText.key("canvas.look-closer") : ""));
     float width = 230f;
     float gap = 30f;
     float left = (KitaCanvasNodes.BOARD_WIDTH - count * width - (count - 1) * gap) / 2f;
@@ -300,13 +300,8 @@ public final class PlayScenePrefab extends Prefab {
       options.add(instance.get(OPTIONS.get(index)));
       String outcome = instance.get(OUTCOMES.get(index));
       String feedback = instance.get(FEEDBACK.get(index));
-      results.add((outcome.isBlank() ? "" : outcome + "\n\n") + feedback.replace("[p]", "\n"));
+      results.add((outcome.isBlank() ? "" : outcome + "\n\n") + feedback);
     }
-    List<String> comments =
-        Arrays.stream(instance.get(REPEAT_COMMENTS).split("\\|"))
-            .map(String::strip)
-            .filter(comment -> !comment.isEmpty())
-            .toList();
     nodes.add(
         ChoiceNode.of(
                 instance.get(QUESTION),
@@ -314,7 +309,7 @@ public final class PlayScenePrefab extends Prefab {
                 results,
                 instance.get(CORRECT) - 1,
                 tried,
-                comments)
+                instance.get(REPEAT_COMMENTS))
             .position((KitaCanvasNodes.BOARD_WIDTH - 780f) / 2f, 76f));
     UIComponent ui = KitaCanvases.open(KitaCanvases.SCENE, nodes, player);
     ui.registerCallback(

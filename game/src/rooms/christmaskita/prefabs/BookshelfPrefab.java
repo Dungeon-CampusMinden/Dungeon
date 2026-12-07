@@ -20,6 +20,7 @@ import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 
@@ -142,8 +143,8 @@ public final class BookshelfPrefab extends Prefab {
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.SHELF,
-            "Klick ein Buch an, um darin zu blättern.",
-            "Welches Buch möchtest du lesen?"));
+            KitaText.key("bookshelf.help"),
+            KitaText.key("bookshelf.message")));
     for (int index = 0; index < value(instance, BOOKS); index++) {
       nodes.add(
           KitaCanvasNodes.BookNode.of(

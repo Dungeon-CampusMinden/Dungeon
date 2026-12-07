@@ -10,6 +10,7 @@ import feature.components.UIComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import rooms.christmaskita.KitaText;
 
 /**
  * Canvas definitions of the Christmas Kita minigames.
@@ -29,11 +30,16 @@ public final class KitaCanvases {
 
   /** Advent calendar with 24 doors. */
   public static final CanvasDefinition ADVENT =
-      define("kita-advent", "Fridolins Adventskalender", true, KitaCanvases::adventPrototypes);
+      define(
+          "kita-advent", KitaText.key("canvas.title-advent"), true, KitaCanvases::adventPrototypes);
 
   /** Bookshelf to browse. */
   public static final CanvasDefinition BOOKSHELF =
-      define("kita-bookshelf", "Bücherregal", true, KitaCanvases::bookshelfPrototypes);
+      define(
+          "kita-bookshelf",
+          KitaText.key("canvas.title-bookshelf"),
+          true,
+          KitaCanvases::bookshelfPrototypes);
 
   /** Highest number of slots and pieces of a laying puzzle. */
   public static final int MAX_PIECES = 12;
@@ -43,18 +49,23 @@ public final class KitaCanvases {
 
   /** A play scene: observe first, then choose how to react below the cards. */
   public static final CanvasDefinition SCENE =
-      define("kita-scene", "Beobachten", true, KitaCanvases::scenePrototypes);
+      define("kita-scene", KitaText.key("canvas.title-scene"), true, KitaCanvases::scenePrototypes);
 
   /** Highest number of places to search in a repair. */
   public static final int MAX_SPOTS = 8;
 
   /** Repairing what Fridolin broke after a wrong answer. Players can not close it. */
   public static final CanvasDefinition REPAIR =
-      define("kita-repair", "Fridolins Aufgabe", false, KitaCanvases::repairPrototypes);
+      define(
+          "kita-repair",
+          KitaText.key("canvas.title-repair"),
+          false,
+          KitaCanvases::repairPrototypes);
 
   /** The marble run workshop. */
   public static final CanvasDefinition MARBLE =
-      define("kita-marble", "Werkstatt: Murmelbahn", true, KitaCanvases::marblePrototypes);
+      define(
+          "kita-marble", KitaText.key("canvas.title-marble"), true, KitaCanvases::marblePrototypes);
 
   private KitaCanvases() {}
 
