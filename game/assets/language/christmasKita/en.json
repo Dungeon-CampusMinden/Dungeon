@@ -383,6 +383,9 @@
       "zeugnis-tafel-falsch": {
         "text": "The children didn't copy anything. They changed something themselves when the wall fell over.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee, you fell for my fake!"
       },
+      "zeugnis-tafel-leer": {
+        "text": "The board with the children's drawings. You already have the wooden word LEARNING, so you leave Fridolin's fake where it is."
+      },
       "zeugnis-brief-frage": {
         "text": "On Ms Tannberg's pinboard hangs a letter from Karla and Finn with a picture of a hut: \"Karla holds the roof, Finn builds the posts. Finn builds the roof ___ Karla.\"[p]Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "WITH",
@@ -394,6 +397,9 @@
       "zeugnis-brief-falsch": {
         "text": "FOR would turn working together into an order. The two of them build together.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]My fake again. I'm just too good."
       },
+      "zeugnis-brief-leer": {
+        "text": "Karla and Finn's letter. You already have the wooden word WITH, so you leave Fridolin's fake where it is."
+      },
       "zeugnis-kritzelei-frage": {
         "text": "A scribble on the hallway wall: Nuri makes up a dance, and the other children laugh and join in. Underneath, in a child's writing: \"Nuri dance!!!\"[p]Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "DUTY",
@@ -404,6 +410,9 @@
       },
       "zeugnis-kritzelei-falsch": {
         "text": "Duty? Nobody had to dance along. Look at the faces in the scribble.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Duty! That's the word I like least of all."
+      },
+      "zeugnis-kritzelei-leer": {
+        "text": "Nuri's dance scribble. You already have the wooden word JOY, so you leave Fridolin's fake where it is."
       },
       "podeste": {
         "title": "Platforms of different heights",
@@ -697,32 +706,24 @@
       "leitsatz-schild-text": {
         "text": "A wooden sign next to the door to Group Room II. The daycare's guiding principle used to hang here, three words made of wood. Now there are only three empty hooks below it.[p]A glitter note is stuck to the sign: \"I took the words down and put a fake next to each one. The children's pictures will show you which one is real. Hang the sentence back up, and the door will open. - F.\""
       },
+      "leitsatz-schild": {
+        "title": "Principle sign",
+        "done-text": "The daycare's guiding principle hangs on the sign: LEARNING WITH JOY."
+      },
       "leitsatz-falsch": {
-        "text": "The word hangs crooked on the hook. The guiding principle is made of three words that form a sentence together. The daycare wrote it down in its concept in the archive.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee. But that doesn't make any sense like that."
+        "text": "That doesn't fit on this hook, so you take it back. The guiding principle is made of three words that form a sentence together. The daycare wrote it down in its concept in the archive.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee. But that doesn't make any sense like that."
       },
       "holzwort-lernen": {
         "name": "Wooden word LEARNING",
         "description": "A word made of wood with an eyelet: LEARNING. It belongs on the sign next to the door to Group Room II."
       },
-      "leitsatz-haken-lernen": {
-        "title": "First hook on the principle sign",
-        "done-text": "The wooden word LEARNING hangs on the first hook."
-      },
       "holzwort-mit": {
         "name": "Wooden word WITH",
         "description": "A word made of wood with an eyelet: WITH. It belongs on the sign next to the door to Group Room II."
       },
-      "leitsatz-haken-mit": {
-        "title": "Second hook on the principle sign",
-        "done-text": "The wooden word WITH hangs on the second hook."
-      },
       "holzwort-freude": {
         "name": "Wooden word JOY",
         "description": "A word made of wood with an eyelet: JOY. It belongs on the sign next to the door to Group Room II."
-      },
-      "leitsatz-haken-freude": {
-        "title": "Third hook on the principle sign",
-        "done-text": "The wooden word JOY hangs on the third hook."
       },
       "leitsatz-fertig": {
         "text": "The three words are hanging: LEARNING WITH JOY. In play, children learn without anyone setting them a task. Play is their most important field of learning.[p]With a click, the door to Group Room II springs open."

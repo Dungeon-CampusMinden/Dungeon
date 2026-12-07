@@ -700,7 +700,8 @@ public class HeroController {
    *
    * <p>Both inventories must be shown in a dialog of the player, and the player must stand within
    * the interaction range of a container they name; a move that names another inventory, a slot
-   * outside its inventory or an empty source slot changes nothing.
+   * outside its inventory, a {@link InventoryComponent#lock locked} slot or an empty source slot
+   * changes nothing.
    *
    * @param player the player entity performing the item movement
    * @param fromEntityId the id of the entity that owns the source inventory
@@ -743,6 +744,11 @@ public class HeroController {
           player.id(),
           fromSlot,
           toSlot);
+      return false;
+    }
+
+    if (source.isLocked(fromSlot) || target.isLocked(toSlot)) {
+      LOGGER.debug("Slot {} or {} is locked for entity {}", fromSlot, toSlot, player.id());
       return false;
     }
 
