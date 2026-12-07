@@ -907,7 +907,7 @@
     {
       "type": "KitaBlockCastle",
       "position": {
-        "x": 43.2,
+        "x": 43.3,
         "y": 6.95
       }
     },
@@ -1061,8 +1061,8 @@
     {
       "type": "KitaWrappingPaper",
       "position": {
-        "x": 29.55,
-        "y": 18.45
+        "x": 29.3,
+        "y": 18.0
       }
     }
   ],

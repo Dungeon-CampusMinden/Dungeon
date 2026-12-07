@@ -811,10 +811,10 @@ public enum Deco {
       "rooms/christmasKita/deco/sofa.png",
       new AnimationConfig().scaleX(1.7f),
       new Rectangle(2.78f, 0.70f, 0.05f, 0.00f)),
-  /** Heap of torn wrapping paper with a paper roll, flat on the floor of the Christmas Kita. */
+  /** Roll of checkered wrapping paper, partly unrolled on the floor of the Christmas Kita. */
   KitaWrappingPaper(
       "rooms/christmasKita/deco/wrapping_paper.png",
-      new AnimationConfig().scaleX(0.8125f),
+      new AnimationConfig().scaleX(1.25f),
       (Rectangle) null),
   /** Red gift with a white ribbon in the Christmas Kita. */
   KitaGiftRed(
@@ -1400,8 +1400,8 @@ public enum Deco {
   /** Half-built castle of colourful toy blocks in the building corner of the Christmas Kita. */
   KitaBlockCastle(
       "rooms/christmasKita/deco/block_castle.png",
-      new AnimationConfig().scaleX(1.4375f),
-      new Rectangle(1.55f, 0.45f, 0.07f, 0.00f)),
+      new AnimationConfig().scaleX(1.25f),
+      new Rectangle(1.125f, 0.45f, 0.0625f, 0.00f)),
   /** Rolling cart with craft supplies in the Christmas Kita. */
   KitaCraftCart(
       "rooms/christmasKita/deco/craft_cart.png",
