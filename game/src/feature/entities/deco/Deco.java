@@ -814,7 +814,7 @@ public enum Deco {
   /** Roll of checkered wrapping paper, partly unrolled on the floor of the Christmas Kita. */
   KitaWrappingPaper(
       "rooms/christmasKita/deco/wrapping_paper.png",
-      new AnimationConfig().scaleX(1.25f),
+      new AnimationConfig().scaleX(0.4f),
       (Rectangle) null),
   /** Red gift with a white ribbon in the Christmas Kita. */
   KitaGiftRed(
@@ -1286,8 +1286,8 @@ public enum Deco {
   /** Metal storage shelf with plastic bins in the Christmas Kita. */
   KitaStorageShelf(
       "rooms/christmasKita/deco/storage_shelf.png",
-      new AnimationConfig().scaleX(1.556f),
-      new Rectangle(1.32f, 0.60f, 0.12f, 0.00f)),
+      new AnimationConfig().scaleX(1.3f),
+      new Rectangle(1.10f, 0.60f, 0.10f, 0.00f)),
   /** Stacked boxes of Christmas decorations in the Christmas Kita. */
   KitaDecorationBoxes(
       "rooms/christmasKita/deco/decoration_boxes.png",
@@ -1431,8 +1431,8 @@ public enum Deco {
   /** Red children's slide covered in snow in the Christmas Kita. */
   KitaSlide(
       "rooms/christmasKita/deco/slide.png",
-      new AnimationConfig().scaleX(2.125f),
-      new Rectangle(1.86f, 0.60f, 0.16f, 0.00f)),
+      new AnimationConfig().scaleX(1.25f),
+      new Rectangle(1.10f, 0.60f, 0.08f, 0.00f)),
   /** Wooden swing set covered in snow in the Christmas Kita. */
   KitaSwingSet(
       "rooms/christmasKita/deco/swing_set.png",
