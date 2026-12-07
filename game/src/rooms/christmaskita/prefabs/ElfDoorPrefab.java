@@ -2,12 +2,15 @@ package rooms.christmaskita.prefabs;
 
 import engine.Component;
 import engine.Entity;
+import engine.components.DrawComponent;
+import engine.components.PositionComponent;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
+import engine.utils.components.draw.state.State;
+import engine.utils.components.draw.state.StateMachine;
 import feature.components.InventoryComponent;
 import feature.components.UIComponent;
 import feature.entities.deco.Deco;
-import feature.entities.deco.DecoFactory;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
@@ -27,6 +30,7 @@ import feature.prefabs.PrefabInstance;
 import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
+import feature.prefabs.types.FlagReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -43,7 +47,7 @@ import tools.jackson.databind.node.JsonNodeFactory;
  * whose flag is still missing; once every flag is set, the door takes the key and raises {@link
  * #OPENED}. Any other item goes straight back.
  */
-public final class ElfDoorPrefab extends Prefab {
+public final class ElfDoorPrefab extends Prefab implements FlagReader {
 
   /** Highest number of conditions. */
   public static final int MAX_CONDITIONS = 8;
@@ -59,6 +63,10 @@ public final class ElfDoorPrefab extends Prefab {
   /** Decoration shown for the door. */
   public static final PrefabProperty<String> DECO =
       PrefabProperty.decoration("deco", "Dekoration", Deco.KitaElfDoor);
+
+  /** Decoration shown once the door is open. */
+  public static final PrefabProperty<String> OPEN_DECO =
+      PrefabProperty.decoration("open-deco", "Dekoration offen", Deco.KitaElfDoorOpen);
 
   /** Title of the keyhole in the inventory dialog. */
   public static final PrefabProperty<String> TITLE =
@@ -129,6 +137,13 @@ public final class ElfDoorPrefab extends Prefab {
   }
 
   @Override
+  public List<String> readFlags(PrefabInstance instance) {
+    return IntStream.range(0, instance.get(CONDITIONS))
+        .mapToObj(i -> instance.get(FLAGS.get(i)))
+        .toList();
+  }
+
+  @Override
   protected List<PrefabPort> declaredPorts() {
     return List.of(KEY, OPENED, WRONG_ITEM);
   }
@@ -141,10 +156,20 @@ public final class ElfDoorPrefab extends Prefab {
   @Override
   public List<Entity> create(PrefabCreationContext context, PrefabInstance instance) {
     Entity door = context.createEntity(instance.name());
-    DecoFactory.applyProp(door, value(instance, POSITION), Deco.valueOf(value(instance, DECO)));
+    Deco closed = Deco.valueOf(value(instance, DECO));
+    Deco opened = Deco.valueOf(value(instance, OPEN_DECO));
+    door.add(new PositionComponent(value(instance, POSITION)));
+    State closedLook = new State("closed", closed.path(), closed.config());
+    State openLook = new State(STATE_OPEN, opened.path(), opened.config());
+    StateMachine looks = new StateMachine(List.of(closedLook, openLook));
+    looks.addTransition(closedLook, STATE_OPEN, openLook);
+    DrawComponent draw = new DrawComponent(looks);
+    draw.depth(closed.defaultDepth());
+    door.add(draw);
     DoorState state = new DoorState();
     state.open =
         restoredState(context, instance).map(s -> s.path(STATE_OPEN).asBoolean()).orElse(false);
+    if (state.open) draw.sendSignal(STATE_OPEN);
     door.add(state);
     InventoryComponent keyhole = new InventoryComponent(1);
     door.add(keyhole);
@@ -169,6 +194,7 @@ public final class ElfDoorPrefab extends Prefab {
       }
       state.open = true;
       keyhole.remove(item);
+      draw.sendSignal(STATE_OPEN);
       fire(context, instance, OPENED, player);
     });
 
@@ -226,7 +252,7 @@ public final class ElfDoorPrefab extends Prefab {
 
   private static List<PrefabProperty<?>> propertyList() {
     List<PrefabProperty<?>> properties =
-        new ArrayList<>(List.of(POSITION, DECO, TITLE, TEXT, DONE_TEXT, CONDITIONS));
+        new ArrayList<>(List.of(POSITION, DECO, OPEN_DECO, TITLE, TEXT, DONE_TEXT, CONDITIONS));
     for (int i = 0; i < MAX_CONDITIONS; i++) {
       properties.add(FLAGS.get(i));
       properties.add(MISSING_TEXTS.get(i));

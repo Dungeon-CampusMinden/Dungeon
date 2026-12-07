@@ -1,7 +1,6 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Messingschild am Bilderrahmen), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Christmas-Kita-Asset (Messingschild am Bilderrahmen, Seitenansicht, 24 px je Kachel wie der Rahmen), per Skript (Python, PIL) gezeichnet
 - Author: amatutat
 - License: CC0 1.0
-- Hinweis: KI-generiertes Asset.
 
 <details>
 

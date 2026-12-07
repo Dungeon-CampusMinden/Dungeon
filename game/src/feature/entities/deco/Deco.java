@@ -866,6 +866,11 @@ public enum Deco {
       "rooms/christmasKita/deco/elf_door.png",
       new AnimationConfig().scaleX(0.562f),
       (Rectangle) null),
+  /** Open elf door with warm light inside, hung on the wall in the Christmas Kita. */
+  KitaElfDoorOpen(
+      "rooms/christmasKita/deco/elf_door_open.png",
+      new AnimationConfig().scaleX(0.562f),
+      (Rectangle) null),
   /** Photo wall with children's photos under bunting in the Christmas Kita. */
   KitaPhotoWall(
       "rooms/christmasKita/deco/photo_wall.png",

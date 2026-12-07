@@ -975,8 +975,7 @@ public final class KitaCanvasNodes {
     @Override
     public void onDrop(float worldX, float worldY) {
       if (canvas() == null) return;
-      // Scraps stay on the table, clear of the message line and the gift tag.
-      position(x(), Math.max(y(), MESSAGE_TOP));
+      // Scraps stay clear of the gift tag, then on the table above the message line.
       canvas()
           .nodeById("tag")
           .map(CanvasNode::bounds)

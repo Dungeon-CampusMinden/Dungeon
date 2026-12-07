@@ -100,8 +100,8 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
    Adventskalender (Türchen 5, 9, 14). Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
    auf dem Kinder ohne Ziel und Vorlage spielen (Naturmaterial). Das Messingschild darüber
    (`messingschild`) nennt die Funktion: „Hier entscheiden die Kinder selbst, was und wie sie
-   spielen.“ Ein falsches Foto führt zur Höhle
-   (`hoehle`, `repair` im Modus *Höhle*): auf einer leeren Wiese frei bauen, dann neu wählen. Danach
+   spielen.“ Ein falsches Foto führt zum freien Bauen
+   (`hoehle`, `repair` im Modus *Höhle*): auf einer leeren Wiese ohne Vorlage bauen, dann neu wählen. Danach
    `gr1-offen`. Im Gruppenraum liegt der Büroschlüssel.
 4. **Büro** (`door-lock`, Schlüssel): Tannbergs Notiz, Mehlspur zum Schrank mit einem Bildstück.
 5. **Stauraum** (`kita-wall-keypad`, Code `591417` = alle Türchen mit etwas zum Mitnehmen,
@@ -261,7 +261,7 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | Minigame | Prefab | Was man tut | Dauer |
 | --- | --- | --- | --- |
 | Adventskalender | `advent-calendar` | 24 Türchen in fester, gemischter Anordnung öffnen: drei Fotos, ein Bildstück, Wichtelsprüche, Spiel-Fakten. Türchen 24 öffnet erst im Finale. | 3–5 min |
-| Höhle | `repair` | nach einem falschen Foto auf einer leeren Wiese frei eine Höhle bauen: jedes Teil passt auf jedes Feld, der Knopf „Fertig gebaut“ erscheint erst ab drei Teilen. Früher legte man Begriffe in beschriftete Felder; der freie Bau ersetzt das, weil der Abschluss-Satz Bauen ohne Vorlage meint | 20–40 s |
+| Freies Bauen | `repair` | nach einem falschen Foto auf einer leeren Wiese frei bauen, was man will: jedes Teil passt auf jedes Feld, der Knopf „Fertig gebaut“ erscheint erst ab drei Teilen. Früher legte man Begriffe in beschriftete Felder; der freie Bau ersetzt das, weil der Abschluss-Satz Bauen ohne Vorlage meint | 20–40 s |
 | Wichtelstreich | `repair` (Suchen) | nach der ersten falschen Antwort einer Szene den versteckten Stein, Umhang, Würfel oder die Mütze suchen; danach kommt die Frage erneut | 30–60 s |
 | Wichtelpäckchen | `gift` | Geschenkpapier wegziehen, bis der Inhalt frei liegt; der Anhänger beschreibt die Spielform | je 20–30 s |
 | Spielzeug-Memory | `memory` | 6 Paare, jedes Paar nennt seine Spielform; darunter liegen die Murmeln | 60–90 s |
@@ -298,12 +298,12 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | --- | --- | --- |
 | `kita-item` (Kita-Gegenstand) | Gegenstand mit eigenem Namen, Text, Icon und Bild (beim Benutzen). Liegt in der Welt, wird von einem anderen Prefab gehalten oder direkt übergeben (Schlüssel aus den Spielen). | Aktion *Übergeben*, Ausgang *Gegenstand* |
 | `kita-task` (Kita-Aufgabe) | Eintrag im Questlog, sichtbar ab einem Flag, abgehakt ab einem zweiten, mit eigenem Icon für offen und erledigt (z. B. Spielmotiv) | – |
-| `kita-elf-door` (Wichteltür) | Tür mit einem Schlüsselloch für einen Gegenstand; nimmt ihn erst, wenn bis zu 8 Flags gesetzt sind, sonst kommt er mit der Antwort zur ersten fehlenden Bedingung zurück | Slot *Schlüssel*, Events *Geöffnet*, *Falscher Gegenstand* |
+| `kita-elf-door` (Wichteltür) | Tür mit einem Schlüsselloch für einen Gegenstand; nimmt ihn erst, wenn bis zu 8 Flags gesetzt sind, sonst kommt er mit der Antwort zur ersten fehlenden Bedingung zurück; zeigt danach die offene Tür | Slot *Schlüssel*, Events *Geöffnet*, *Falscher Gegenstand* |
 | `advent-calendar` | Adventskalender mit bis zu 6 Belohnungen an frei wählbaren Türchen | Slots *Belohnung 1–6*, Aktion *Türchen 24 freigeben*, Events *Belohnung gefunden*, *Türchen 24 geöffnet* |
 | `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
 | `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback, Kommentare bei wiederholter Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
-| `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen, freies Bauen), bis zu drei Stufen, nicht schließbar; im Level die Höhle und die vier Wichtelstreiche | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
+| `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen, freies Bauen), bis zu drei Stufen, nicht schließbar; im Level das freie Bauen und die vier Wichtelstreiche | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
 | `workshop` (Werkstatt) | Murmelbahn mit einstellbarer Zahl an Runden (1–3) oder Kartonbrücke (ein freier Bau), öffnet ab einem Flag | Event *Fertig* |
 | `gift` (Wichtelpäckchen) | eingepackter Gegenstand mit Anhänger; Papier wegziehen, dann kommt der gehaltene Gegenstand ins Inventar | Slot *Inhalt*, Event *Ausgepackt* |
 | `memory` (Memory) | 2 bis 8 Bildpaare mit je einem Satz, Preis im Slot | Slot *Preis*, Event *Gelöst* |
@@ -386,11 +386,11 @@ Stauraums.
 | --- | --- | --- |
 | Weihnachtsbaum (groß, mit/ohne Lichter) | `TreeMedium` + Fackeln | `KitaChristmasTree` (`christmas_tree.png`); `KitaChristmasTreeLit` (`christmas_tree_lit.png`) ist platzierbar, das Licht schalten zwei Sternlampen links und rechts vom Baum (`torch` mit Textur `deco/star_lamp.png`, aus und an) |
 | Adventskalender (Wandobjekt) | `Board` | `KitaAdventCalendar` (`advent_calendar.png`) |
-| Wichteltür (klein, an der Wand) | `Stickies` | `KitaElfDoor` (`elf_door.png`) |
+| Wichteltür (klein, an der Wand) | `Stickies` | `KitaElfDoor` (`elf_door.png`), offen `KitaElfDoorOpen` (`elf_door_open.png`) |
 | Sofa Piazza, Geschenkpapier daneben | `CouchOrange` | `KitaSofa` (`sofa.png`), `KitaWrappingPaper` (`wrapping_paper.png`, ohne Collider) |
 | Fotowand / Ausstellungsfläche | `Painting1` | `KitaPhotoWall` (`photo_wall.png`) |
 | Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` | `KitaPictureFrame` (`picture_frame.png`), `KitaPinboard` (`pinboard.png`) |
-| Messingschild über dem Bilderrahmen (PixelLab, Seitenansicht ohne Schatten) | – | `KitaBrassSign` (`brass_sign.png`) |
+| Messingschild über dem Bilderrahmen (per Skript, Seitenansicht wie der Rahmen, 24 px je Kachel) | – | `KitaBrassSign` (`brass_sign.png`) |
 | Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken, an zwei Nägeln | – | `KitaMottoSign` (`motto_sign.png`) |
 | Tagebuchseiten und Wunschzettel | `SheetBlank`, `SheetWritten1` | flach auf Tisch, Wagen oder Hutkiste `KitaSheetOnTable`, `KitaNoteOnTable` (ohne Schatten, über der Figur gezeichnet); im Schnee `KitaSheetInSnow`; an der Wand weiter `SheetWritten1` |
 | Morgenkreis auf der Piazza (Teppich mit zwölf Sitzkissen) | – | `KitaMorningCircle` (`morning_circle.png`) |
@@ -425,7 +425,7 @@ Stauraums.
 
 | Asset | Stand |
 | --- | --- |
-| Theater-, Archiv-, Bauecke- und Lichterschrank-Schlüssel, Goldschlüssel (PixelLab) | `items/key_theater.png`, `items/key_archive.png`, `items/key_bauecke.png`, `items/key_lights.png`, `items/key_gold.png` |
+| Theater-, Archiv- und Bauecke-Schlüssel, Goldschlüssel (PixelLab), Lichterschrank-Schlüssel mit Lichterketten-Birnen (per Skript) | `items/key_theater.png`, `items/key_archive.png`, `items/key_bauecke.png`, `items/key_lights.png`, `items/key_gold.png` |
 | Spielmotive Würfel, Krone, Karton, Murmel, Schneemann (Questlog, Erledigt-Icons) | `items/stamp_dice.png`, `items/stamp_crown.png`, `items/stamp_box.png`, `items/stamp_marble.png`, `items/stamp_snowman.png` |
 | Kästchen offen und abgehakt (Questlog) | `menu/task_open.png`, `menu/task_done.png` |
 | Holzwörter LERNEN, MIT, FREUDE (Brettchen mit Pixelschrift in Rot, Grün und Blau) | `items/word_lernen.png`, `items/word_mit.png`, `items/word_freude.png` |
