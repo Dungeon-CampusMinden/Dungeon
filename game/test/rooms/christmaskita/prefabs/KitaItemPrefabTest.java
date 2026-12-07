@@ -39,19 +39,19 @@ class KitaItemPrefabTest {
         .prefabs()
         .add(
             PrefabRegistry.require(KitaItemPrefab.TYPE)
-                .newInstance("laufzettel")
-                .withLink("give", new PrefabLink("tannberg", "finished")));
+                .newInstance("goldschluessel")
+                .withLink("give", new PrefabLink("station-konstruktion", "triggered")));
     PrefabSpawner.spawn(level, PrefabSide.SERVER);
     assertTrue(
-        PrefabSpawner.liveEntities(level, PrefabSide.SERVER, "laufzettel", KitaItemPrefab.TYPE)
+        PrefabSpawner.liveEntities(level, PrefabSide.SERVER, "goldschluessel", KitaItemPrefab.TYPE)
             .isEmpty(),
         "no item lies in the world");
 
     Entity player = new Entity("hero");
     InventoryComponent inventory = new InventoryComponent(4);
     player.add(inventory);
-    PrefabRuntime.runAction(level, "laufzettel", "give", Optional.of(player));
-    PrefabRuntime.runAction(level, "laufzettel", "give", Optional.of(player));
+    PrefabRuntime.runAction(level, "goldschluessel", "give", Optional.of(player));
+    PrefabRuntime.runAction(level, "goldschluessel", "give", Optional.of(player));
     assertEquals(1, inventory.count());
 
     // After loading a save the item is still handed over.
@@ -60,7 +60,7 @@ class KitaItemPrefabTest {
     PrefabSaveStates.restore(level, saved);
     PrefabSpawner.spawn(level, PrefabSide.SERVER);
     PrefabSaveStates.finishRestore(level);
-    PrefabRuntime.runAction(level, "laufzettel", "give", Optional.of(player));
+    PrefabRuntime.runAction(level, "goldschluessel", "give", Optional.of(player));
 
     assertEquals(1, inventory.count());
   }
