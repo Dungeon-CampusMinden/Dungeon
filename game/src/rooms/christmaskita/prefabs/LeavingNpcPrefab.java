@@ -36,8 +36,8 @@ import tools.jackson.databind.node.JsonNodeFactory;
  * greeting the player after the intro.
  *
  * <p>{@link #SPEAK} (or talking to the character) shows its dialogs one after another. Once the
- * first player read the last one, the character walks along its waypoints and is removed as soon as
- * no player can see it any more, or at the last waypoint. It does not come back after loading.
+ * first player read the last one, the character walks along its waypoints and is removed at the
+ * last waypoint as soon as no player can see it there. It does not come back after loading.
  */
 public final class LeavingNpcPrefab extends Prefab {
 
@@ -121,7 +121,8 @@ public final class LeavingNpcPrefab extends Prefab {
   @Override
   public String description() {
     return "Eine Figur, die die Spielenden einmal anspricht (z. B. nach dem Intro) und danach"
-        + " über ihre Wegpunkte davonläuft. Sie verschwindet, sobald niemand sie mehr sieht.";
+        + " über ihre Wegpunkte davonläuft. Am letzten Wegpunkt verschwindet sie, sobald niemand"
+        + " sie mehr sieht.";
   }
 
   @Override
@@ -254,7 +255,8 @@ public final class LeavingNpcPrefab extends Prefab {
       PrefabCreationContext context, PrefabInstance instance, Walk walk, Entity npc) {
     if (walk.gone) return;
     Point position = EntityUtils.getPosition(npc);
-    if (walk.next >= instance.get(WAYPOINT_COUNT) || !seen(position)) {
+    if (walk.next >= instance.get(WAYPOINT_COUNT)) {
+      if (seen(position)) return;
       walk.gone = true;
       walk.npc = null;
       Game.remove(npc);
@@ -279,6 +281,10 @@ public final class LeavingNpcPrefab extends Prefab {
     Vector2 offset = position.vectorTo(target);
     if (offset.length() < WAYPOINT_REACHED) {
       walk.next++;
+      if (walk.door != null && !walk.door.coordinate().equals(target.toCoordinate())) {
+        closeBehind(walk.door);
+        walk.door = null;
+      }
       npc.fetch(VelocityComponent.class).ifPresent(vc -> vc.currentVelocity(Vector2.ZERO));
       return;
     }
