@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
+import engine.input.UiActions;
 import engine.utils.BaseContainerUI;
 import engine.utils.Cursors;
 import engine.utils.FontHelper;
@@ -24,7 +25,7 @@ import java.util.Objects;
 
 /**
  * A UI component that displays a black background with text messages in sequence. Messages advance
- * on click and can fade in/out on show and hide.
+ * on click, {@link UiActions#CONFIRM} and the close key, and can fade in/out on show and hide.
  *
  * <p>With {@link #showAndHold}, the screen stays black after the last message until the dialog is
  * closed by code, e.g. while the game quits.
@@ -206,11 +207,12 @@ public final class BlackFadeCutscene extends Table {
     BlackFadeCutscene cutscene =
         new BlackFadeCutscene(messages, fontSizes, fadeIn, fadeOut, hold, ctx);
     BaseContainerUI container = new BaseContainerUI(cutscene, true, false);
-    UIUtils.onCloseRequest(
-        container,
+    Runnable advance =
         () -> {
           if (!cutscene.isAnimating) cutscene.advanceMessage();
-        });
+        };
+    UIUtils.onCloseRequest(container, advance);
+    UIUtils.onUiAction(container, UiActions.CONFIRM, advance);
     return container;
   }
 

@@ -11,6 +11,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import engine.Entity;
 import engine.Game;
+import engine.input.ActionId;
+import engine.input.ContextSpec;
+import engine.input.UiActions;
 import engine.language.Translation;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.sound.Sounds;
@@ -19,15 +22,26 @@ import feature.hud.dialogs.DialogCallbackResolver;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.HeadlessDialogGroup;
+import feature.interaction.phone.Dialer;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * The dialog of a numeric or text keypad. Each button sends its action to the server as an {@link
  * DialogContextKeys#ON_CONFIRM} response; the shown state comes from the {@link KeypadComponent} of
  * the keypad entity.
+ *
+ * <p>The numeric keypad also takes the digit keys and backspace through {@link #INPUT}; on both
+ * keypads, {@link UiActions#PRESS} submits unless a button has the keyboard focus.
  */
 public class KeypadUI extends Group {
+
+  /** Input context of the numeric keypad: a plain dialog that also takes digits and backspace. */
+  public static final ContextSpec INPUT =
+      UiActions.DIALOG.takes(
+          Stream.concat(Dialer.DIGITS.stream(), Stream.of(Dialer.BACKSPACE))
+              .toArray(ActionId[]::new));
 
   static final String ACTION_BACK = "Back";
   static final String ACTION_SPACE = "Space";
@@ -153,14 +167,27 @@ public class KeypadUI extends Group {
             new ClickListener() {
               @Override
               public void clicked(InputEvent e, float x, float y) {
-                DialogCallbackResolver.createButtonCallback(dialogId, DialogContextKeys.ON_CONFIRM)
-                    .accept(new DialogResponseMessage.StringValue(action));
+                press(action);
               }
             });
         buttons.add(button).size(layout.buttonSize()).pad(layout.buttonPad());
       }
       buttons.row();
     }
+
+    for (int digit = 0; digit < Dialer.DIGITS.size(); digit++) {
+      String action = String.valueOf(digit);
+      if (layout.hasAction(action)) {
+        UIUtils.onUiAction(this, Dialer.DIGITS.get(digit), () -> press(action));
+      }
+    }
+    UIUtils.onUiAction(this, Dialer.BACKSPACE, () -> press(ACTION_BACK));
+    UIUtils.onUiAction(this, UiActions.PRESS, () -> press(ACTION_SUBMIT));
+  }
+
+  private void press(String action) {
+    DialogCallbackResolver.createButtonCallback(dialogId, DialogContextKeys.ON_CONFIRM)
+        .accept(new DialogResponseMessage.StringValue(action));
   }
 
   @Override

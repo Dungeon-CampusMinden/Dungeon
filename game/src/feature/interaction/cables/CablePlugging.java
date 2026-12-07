@@ -5,10 +5,15 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import engine.Game;
+import engine.input.ActionId;
+import engine.input.GameInput;
+import engine.input.InputDevice;
+import engine.input.UiActions;
 import engine.language.Translation;
 import engine.network.codec.Attributes;
 import engine.network.messages.c2s.DialogResponseMessage;
@@ -20,6 +25,7 @@ import feature.canvas.CanvasGraphics;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
+import feature.hud.dialogs.DialogInput;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +41,9 @@ import java.util.stream.IntStream;
  * and then the socket. The plug goes in at once and to the server, which alone knows where the
  * cables belong, see {@link Cables}. The dialog hands the server's answer to {@link
  * #applyFeedback}: the right socket keeps the cable, any other one sends it back.
+ *
+ * <p>With {@link #listenTo}, the keyboard plugs as well: a frame marks the plug or socket the next
+ * key acts on.
  */
 public final class CablePlugging {
 
@@ -64,6 +73,9 @@ public final class CablePlugging {
   // The socket each cable went into and the server has not answered for yet, otherwise LOOSE.
   private final int[] asked;
   private int selected = -1;
+  // The row of the plug, or once a plug is chosen of the socket, the keyboard frames.
+  private int cursor;
+  private boolean keys;
 
   /**
    * Creates the plugging for a dialog opened by {@link Cables#show}. The plugs and sockets join it
@@ -224,6 +236,64 @@ public final class CablePlugging {
     return Game.localization().getCurrentTranslator().translate(text);
   }
 
+  /**
+   * Takes the keys of a plain dialog that reach it, see {@link feature.hud.UIUtils#onUiAction}: up
+   * and down move the frame over the loose plugs, or over the free sockets once a plug is chosen;
+   * {@link UiActions#PRESS} chooses the framed plug or plugs the chosen one into the framed socket;
+   * left puts the chosen plug back. The pad keeps its cursor, which the D-pad moves.
+   *
+   * @param dialog the dialog's outermost actor
+   */
+  public void listenTo(Actor dialog) {
+    dialog.addListener(event ->
+        event instanceof DialogInput.UiActionEvent action
+            && GameInput.device() != InputDevice.PAD
+            && key(action.action()));
+  }
+
+  private boolean key(ActionId action) {
+    if (action.equals(UiActions.NAV_UP) || action.equals(UiActions.NAV_DOWN)) {
+      cursor = frame(cursor, keys ? (action.equals(UiActions.NAV_UP) ? -1 : 1) : 0);
+    } else if (action.equals(UiActions.NAV_LEFT)) {
+      selected = -1;
+      cursor = frame(cursor, 0);
+    } else if (action.equals(UiActions.PRESS)) {
+      if (!keys || !framable(cursor)) {
+        cursor = frame(cursor, 0);
+      } else if (selected < 0) {
+        selected = cursor;
+        onPlug.accept(Result.PICKED);
+        cursor = frame(cursor, 0);
+      } else {
+        plug(selected, sockets[cursor]);
+        cursor = frame(cursor, 0);
+      }
+    } else {
+      return false;
+    }
+    keys = true;
+    return true;
+  }
+
+  // The nearest row from the given one in a direction that the frame can mark; a step of 0 starts
+  // with the row itself and looks downwards.
+  private int frame(int row, int step) {
+    for (int offset = step == 0 ? 0 : 1; offset <= count(); offset++) {
+      int index = Math.floorMod(row + (step == 0 ? offset : step * offset), count());
+      if (framable(index)) return index;
+    }
+    return row;
+  }
+
+  // A loose plug, or once a plug is chosen, a socket without a cable.
+  private boolean framable(int row) {
+    if (selected < 0) return !seated(row);
+    for (int cable = 0; cable < count(); cable++) {
+      if (wiring[cable] == row || asked[cable] == row) return false;
+    }
+    return true;
+  }
+
   private boolean plugged(int cable) {
     return wiring[cable] != CablePuzzle.LOOSE;
   }
@@ -348,6 +418,18 @@ public final class CablePlugging {
      */
     protected boolean chosen() {
       return plugging.selected == cable;
+    }
+
+    /**
+     * Returns whether the keyboard frames the plug, so the next press chooses it.
+     *
+     * @return true while framed
+     */
+    protected boolean framed() {
+      return plugging.keys
+          && plugging.selected < 0
+          && plugging.cursor == cable
+          && plugging.framable(cable);
     }
 
     // Puts the plug into the socket it sits in or back to where it hangs.
@@ -502,6 +584,18 @@ public final class CablePlugging {
      */
     protected boolean waiting() {
       return plugging.selected >= 0;
+    }
+
+    /**
+     * Returns whether the keyboard frames the socket, so the next press plugs the chosen plug in.
+     *
+     * @return true while framed
+     */
+    protected boolean framed() {
+      return plugging.keys
+          && plugging.selected >= 0
+          && plugging.cursor == index
+          && plugging.framable(index);
     }
 
     @Override

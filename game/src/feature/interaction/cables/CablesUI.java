@@ -81,6 +81,7 @@ public final class CablesUI extends CanvasUI implements DialogFeedbackReceiver {
         context.dialogId(),
         List.of());
     plugging = new CablePlugging(context, this::plugged);
+    plugging.listenTo(this);
     int count = plugging.count();
     float height = TOP + count * ROW + BOTTOM;
     board = area().addNode(new Board(help));
@@ -261,7 +262,8 @@ public final class CablesUI extends CanvasUI implements DialogFeedbackReceiver {
       if (lit) {
         CanvasGraphics.outline(batch, GO, alpha, x, y, width(), height(), 3);
       } else if (over() || waiting()) {
-        CanvasGraphics.outline(batch, SELECTED, alpha, x, y, width(), height(), over() ? 4 : 2);
+        boolean marked = over() || framed();
+        CanvasGraphics.outline(batch, SELECTED, alpha, x, y, width(), height(), marked ? 4 : 2);
       } else {
         CanvasGraphics.outline(batch, MUTED, alpha, x, y, width(), height(), 1);
       }
@@ -300,8 +302,12 @@ public final class CablesUI extends CanvasUI implements DialogFeedbackReceiver {
       CanvasGraphics.fill(batch, cableColor(), alpha, x, y, body, height());
       CanvasGraphics.fill(
           batch, chosen() ? SELECTED : CARD, alpha, x + 6, y + 5, body - 12, height() - 10);
-      CanvasGraphics.outline(
-          batch, INK, alpha, x, y, body, height(), chosen() || dragging() ? 2 : 1);
+      if (framed()) {
+        CanvasGraphics.outline(batch, SELECTED, alpha, x, y, body, height(), 4);
+      } else {
+        CanvasGraphics.outline(
+            batch, INK, alpha, x, y, body, height(), chosen() || dragging() ? 2 : 1);
+      }
     }
   }
 }
