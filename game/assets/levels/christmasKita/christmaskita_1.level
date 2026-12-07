@@ -1404,7 +1404,7 @@
       "properties": {
         "position": {
           "x": 22.6,
-          "y": 2.4
+          "y": 1.9
         },
         "character": "Fridolin",
         "speed": 4,
@@ -3616,6 +3616,24 @@
           {
             "source": "lichterschrank",
             "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterschrank-falsch",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "christmasKita.level.lichterschrank-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "lichterschrank",
+            "port": "other-item-placed"
           }
         ]
       }
