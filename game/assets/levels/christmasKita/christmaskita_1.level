@@ -2348,7 +2348,7 @@
       "group": "theater",
       "properties": {
         "position": {
-          "x": 10.0,
+          "x": 9.0,
           "y": 7.0
         },
         "deco": "KitaClothesRack",
