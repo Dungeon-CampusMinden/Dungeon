@@ -57,5 +57,8 @@ public enum DesignLabel {
   SNOW,
 
   /** Grey paving with snowy joints, fence and doors as in SNOW. */
-  SNOW_PATH;
+  SNOW_PATH,
+
+  /** Grey paving with snowy joints as in SNOW_PATH, walls and doors as in KITA. */
+  KITA_GARDEN_DOOR;
 }

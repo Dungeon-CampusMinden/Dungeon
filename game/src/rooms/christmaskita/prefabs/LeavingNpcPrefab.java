@@ -36,8 +36,8 @@ import tools.jackson.databind.node.JsonNodeFactory;
  * greeting the player after the intro.
  *
  * <p>{@link #SPEAK} (or talking to the character) shows its dialogs one after another. Once the
- * first player read the last one, the character walks along its waypoints and is removed as soon as
- * no player can see it any more, or at the last waypoint. It does not come back after loading.
+ * first player read the last one, the character walks along its waypoints and is removed at the
+ * last waypoint as soon as no player can see it there. It does not come back after loading.
  */
 public final class LeavingNpcPrefab extends Prefab {
 
@@ -45,7 +45,7 @@ public final class LeavingNpcPrefab extends Prefab {
   public static final int MAX_DIALOGS = 4;
 
   /** Highest number of waypoints. */
-  public static final int MAX_WAYPOINTS = 5;
+  public static final int MAX_WAYPOINTS = 7;
 
   static final String TYPE = "leaving-npc";
   private static final String DISPLAY_NAME = "Abgehende Figur";
@@ -121,7 +121,8 @@ public final class LeavingNpcPrefab extends Prefab {
   @Override
   public String description() {
     return "Eine Figur, die die Spielenden einmal anspricht (z. B. nach dem Intro) und danach"
-        + " über ihre Wegpunkte davonläuft. Sie verschwindet, sobald niemand sie mehr sieht.";
+        + " über ihre Wegpunkte davonläuft. Am letzten Wegpunkt verschwindet sie, sobald niemand"
+        + " sie mehr sieht.";
   }
 
   @Override
@@ -149,8 +150,8 @@ public final class LeavingNpcPrefab extends Prefab {
     Entity npc = context.createEntity(instance.name());
     String character = value(instance, CHARACTER);
     NPCFactory.createNPC(npc, value(instance, POSITION), sprite(character));
-    // The head of the Kita stands in the middle of a two tiles wide sprite, the others fill one.
-    float left = character.equals(KITA_LEADER) ? 0.6f : 0.1f;
+    // The head of the Kita stands in the middle of a 1.6 tiles wide sprite, the others fill one.
+    float left = character.equals(KITA_LEADER) ? 0.4f : 0.1f;
     npc.remove(CollideComponent.class);
     npc.add(new CollideComponent(Vector2.of(left, 0.1f), Vector2.of(0.8f, 0.8f)).isSolid(true));
     npc.add(new VelocityComponent(value(instance, SPEED)));
@@ -254,7 +255,8 @@ public final class LeavingNpcPrefab extends Prefab {
       PrefabCreationContext context, PrefabInstance instance, Walk walk, Entity npc) {
     if (walk.gone) return;
     Point position = EntityUtils.getPosition(npc);
-    if (walk.next >= instance.get(WAYPOINT_COUNT) || !seen(position)) {
+    if (walk.next >= instance.get(WAYPOINT_COUNT)) {
+      if (seen(position)) return;
       walk.gone = true;
       walk.npc = null;
       Game.remove(npc);
@@ -279,6 +281,10 @@ public final class LeavingNpcPrefab extends Prefab {
     Vector2 offset = position.vectorTo(target);
     if (offset.length() < WAYPOINT_REACHED) {
       walk.next++;
+      if (walk.door != null && !walk.door.coordinate().equals(target.toCoordinate())) {
+        closeBehind(walk.door);
+        walk.door = null;
+      }
       npc.fetch(VelocityComponent.class).ifPresent(vc -> vc.currentVelocity(Vector2.ZERO));
       return;
     }

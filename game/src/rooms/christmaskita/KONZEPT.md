@@ -88,8 +88,9 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
 1. **Eingang, Frau Tannberg** (`leaving-npc` `tannberg`). Sie spricht dich von selbst an. Nach dem
    letzten Dialog (Event *Ausgeredet*) gibt sie dir den Laufzettel (`laufzettel`) und setzt
    `auftrag`: Das Questlog zeigt ihre Liste und den Laufzettel. Dann läuft sie mittig durch die
-   Nordtür und über die Piazza zur Gartentür, „die Kinder im Turnraum hinhalten“, und verschwindet,
-   sobald sie nicht mehr im Bild ist. Nach dem Laden kommt sie nicht wieder.
+   Nordtür und über die Piazza durch die Gartentür, die hinter ihr wieder zugeht, und den
+   verschneiten Gartenweg nach Osten entlang, „die Kinder im Turnraum hinhalten“. Am Ende des Wegs
+   verschwindet sie, sobald sie niemand mehr sieht. Nach dem Laden kommt sie nicht wieder.
 2. **Piazza, Wichteltür** (`wichteltuer-text`): Fridolins Brief mit seiner Regel.
 3. **Gruppenraum I (Funktion Freiheit).** Die Fotowand ist leer, die Fotos stecken im
    Adventskalender (Türchen 5, 9, 14). Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
@@ -262,7 +263,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen), bis zu drei Stufen, nicht schließbar; im Level nur die Höhle | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
 | `workshop` (Werkstatt) | Murmelbahn mit einstellbarer Zahl an Runden (1–3), öffnet ab einem Flag | Event *Fertig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
-| `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 5 Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
+| `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 7 Wegpunkte davonläuft und am letzten Wegpunkt verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
 
@@ -297,10 +298,10 @@ Alle Assets sind umgesetzt. Generierte Bilder stammen von PixelLab (CC0), jede D
 **Dekorationen (Deco)**
 
 Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Einträge im
-`Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1 m, die Heldin etwa 1×2 Tiles. Das Sofa
-ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, der Adventskalender etwa 0,7×0,9, die
-Pinnwand etwa 0,8×0,9 (sie passt ganz auf den Wandstreifen), die Wichteltür etwa 0,55×0,7. Die
-Fotowand (etwa 1,35×0,9) hängt an der Nordwand der Piazza in der Ecke bei Gruppenraum I, links vom
+`Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1,17 m, die Heldin etwa 0,75×1,45 Tiles, ein Kind etwa 0,7×1,1.
+Die Sprites haben 16 bis 24 Pixel je Tile, meist 20. Das Sofa ist etwa 2,9×1,7 Tiles groß, ein
+Kita-Tisch etwa 2×1,33, der Adventskalender etwa 0,77×0,95, die Pinnwand etwa 1,25×1,0 (sie
+passt ganz auf den Wandstreifen), die Wichteltür etwa 0,56×0,75. Die Fotowand (etwa 1,25×0,96) hängt an der Nordwand der Piazza in der Ecke bei Gruppenraum I, links vom
 Adventskalender; beide passen ganz auf den Wandstreifen. Der Bilderrahmen hängt an der Westwand
 neben der Tür von Gruppenraum I und ist deshalb als schmale Seitenansicht gezeichnet, wie die Türen
 in den Seitenwänden, etwa 0,33×0,87. Ebenso das Zahlenschloss des Stauraums (`kita-wall-keypad`,
@@ -322,8 +323,9 @@ der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfos
 Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,
 Haftnotizen) haben keinen Collider; Möbel am Boden haben einen flachen Collider an ihrer Unterkante.
-Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ihr letzter
-Wegpunkt liegt in der Gartentür, die dafür kurz aufgeht) bleibt frei
+Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ein Wegpunkt
+liegt in der Gartentür, die dafür kurz aufgeht, die übrigen liegen auf dem Gartenweg; der letzte
+liegt hinter der großen verschneiten Tanne, dort verschwindet sie aus dem Blick) bleibt frei
 von Möbeln und Collidern, ebenso der Gang vor der Bürotür und die Felder vor dem Zahlenschloss des
 Stauraums.
 
@@ -332,7 +334,7 @@ Stauraums.
 | Weihnachtsbaum (groß, mit/ohne Lichter) | `TreeMedium` + Fackeln | `KitaChristmasTree` (`christmas_tree.png`); `KitaChristmasTreeLit` (`christmas_tree_lit.png`) ist platzierbar, das Licht schalten zwei Sternlampen links und rechts vom Baum (`torch` mit Textur `deco/star_lamp.png`, aus und an) |
 | Adventskalender (Wandobjekt) | `Board` | `KitaAdventCalendar` (`advent_calendar.png`) |
 | Wichteltür (klein, an der Wand) | `Stickies` | `KitaElfDoor` (`elf_door.png`) |
-| Sofa Piazza | `CouchOrange` | `KitaSofa` (`sofa.png`) |
+| Sofa Piazza, Geschenkpapier daneben | `CouchOrange` | `KitaSofa` (`sofa.png`), `KitaWrappingPaper` (`wrapping_paper.png`, ohne Collider) |
 | Fotowand / Ausstellungsfläche | `Painting1` | `KitaPhotoWall` (`photo_wall.png`) |
 | Bilderrahmen an der Tür, Pinnwand Gartentür | `Painting2`, `Board` | `KitaPictureFrame` (`picture_frame.png`), `KitaPinboard` (`pinboard.png`) |
 | Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken, an zwei Nägeln | – | `KitaMottoSign` (`motto_sign.png`) |
@@ -340,7 +342,7 @@ Stauraums.
 | Morgenkreis auf der Piazza (Teppich mit zwölf Sitzkissen) | – | `KitaMorningCircle` (`morning_circle.png`) |
 | Haken und Holzwörter am Schild | – | `KitaWordHook` (`word_hook.png`); die aufgehängten Wörter `KitaWordLernen`, `KitaWordMit`, `KitaWordFreude` nutzen die Item-Bilder `items/word_*.png` |
 | Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` | `KitaBoardGameTable`, `KitaLegoTable`, `KitaTable` (`board_game_table.png`, `lego_table.png`, `kita_table.png`) |
-| Kleiderstange, Bühne | `LabLocker`, `ThinWallHorizontal` | `KitaClothesRack` (`clothes_rack.png`), `KitaStage` (`stage.png`) |
+| Kleiderstange, Bühne, Stuhlreihe vor der Bühne (Lehnen in vier Farben) | `LabLocker`, `ThinWallHorizontal` | `KitaClothesRack` (`clothes_rack.png`), `KitaStage` (`stage.png`), `KitaChairBack<Farbe>` (`chair_back_*.png`) |
 | Podeste in verschiedenen Höhen | `StampingTable` | `KitaPodiums` (`podiums.png`) |
 | Boxen mit Stöckchen und Tannenzapfen | `Cabinet` | `KitaNatureBoxes` (`nature_boxes.png`) |
 | Sandkasten, Schneemann, Schlitten | `LogBig`, `Bush1`, `Bush2` | `KitaSandbox`, `KitaSnowman`, `KitaSled` (`sandbox.png`, `snowman.png`, `sled.png`) |
@@ -353,13 +355,13 @@ Stauraums.
 | Wandtelefon (Eingang, Hinweis-Telefon) | `Phone` (stand frei auf der Piazza) | `KitaWallPhone` (`wall_phone.png`) |
 | Haftnotiz an der Wand (WC-Zettel, Zeugnis-Kritzelei, Stauraum-Zettel und -Schild) | `Stickies` | `KitaStickyNote` (`sticky_note.png`); der Wunschbaum behält `Stickies` |
 | Garderobe Eingang, Flur, Piazza: Infotafel, Garderobe und Schuhbank als Seitenansicht, Hutleiste, Schuhbank, Fächer, Gummistiefel, Fußmatte | – | `KitaNoticeBoard`, `KitaCoatRackSide`, `KitaShoeBenchSide`, `KitaHatHooks`, `KitaShoeBench`, `KitaCubbies`, `KitaBootsRed`, `KitaBootsYellow`, `KitaDoormat` (`notice_board.png`, `coat_rack_side.png`, `shoe_bench_side.png`, `hat_hooks.png`, `shoe_bench.png`, `cubbies.png`, `boots_*.png`, `doormat.png`) |
-| WCs: Kindertoiletten mit Trennwand, Waschbecken mit Spiegeln, Kinderwaschrinne, Wickeltisch, Handtuchhaken, Zahnputzregal, Spiegel, Papierhandtuchspender, Mülleimer, Tritthocker | `Sink` | `KitaToilets`, `KitaWashbasins` (zugleich das Waschbecken von `wc1-zettel`), `KitaKidsSink`, `KitaChangingTable`, `KitaTowelHooks`, `KitaToothbrushShelf`, `KitaMirrorSquare`, `KitaPaperTowelDispenser`, `KitaTrashBin`, `KitaStepStool` (`toilets.png`, `washbasins.png`, `kids_sink.png`, `changing_table.png`, `towel_hooks.png`, `toothbrush_shelf.png`, `mirror_square.png`, `paper_towel_dispenser.png`, `trash_bin.png`, `step_stool.png`) |
+| WCs: Kindertoiletten mit Trennwand, Waschbecken mit Spiegeln, Kinderwaschrinne, Wickeltisch, Handtuchhaken, Zahnputzregal, Spiegel, Papierhandtuchspender, Mülleimer, Tritthocker | `Sink` | `KitaToilet`, `KitaToiletPartition`, `KitaBathMat` (flach am Boden, ohne Schatten), `KitaWashbasins` (zugleich das Waschbecken von `wc1-zettel`), `KitaKidsSink`, `KitaChangingTable`, `KitaTowelHooks`, `KitaToothbrushShelf`, `KitaMirrorSquare`, `KitaPaperTowelDispenser`, `KitaTrashBin`, `KitaStepStool` (`toilet.png`, `toilet_partition.png`, `bath_mat.png`, `washbasins.png`, `kids_sink.png`, `changing_table.png`, `towel_hooks.png`, `toothbrush_shelf.png`, `mirror_square.png`, `paper_towel_dispenser.png`, `trash_bin.png`, `step_stool.png`) |
 | Büro und Archiv: Ordnerregal, Archivregal, Aktenkisten, Hängeregistratur, Drucker, Kaffeemaschine, Büropflanze, Wandregal, Urkunde, Wandkalender, Wanduhr | `BookshelfLarge` | `KitaBinderShelf`, `KitaArchiveShelf`, `KitaArchiveBoxes`, `KitaFilingCabinet`, `KitaPrinter`, `KitaCoffeeMachine`, `KitaOfficePlant`, `KitaOfficeWallShelf`, `KitaCertificate`, `KitaWallCalendar`, `KitaWallClock` (`binder_shelf.png`, `archive_shelf.png`, `archive_boxes.png`, `filing_cabinet.png`, `printer.png`, `coffee_machine.png`, `office_plant.png`, `office_wall_shelf.png`, `certificate.png`, `wall_calendar.png`, `wall_clock.png`) |
-| Stauraum: Lagerregal, Kisten mit Weihnachtsschmuck, Kartonstapel | – | `KitaStorageShelf`, `KitaDecorationBoxes`, `KitaBoxStack` (`storage_shelf.png`, `decoration_boxes.png`, `box_stack.png`) |
+| Stauraum: Lagerregal, Kisten mit Weihnachtsschmuck, Kartonstapel, Schrank mit heraushängender Lichterkette (die Station `lichterkette`) | – | `KitaStorageShelf`, `KitaDecorationBoxes`, `KitaBoxStack`, `KitaLightsCupboard` (`storage_shelf.png`, `decoration_boxes.png`, `box_stack.png`, `lights_cupboard.png`) |
 | Theater: Kostümkiste (zugleich Versteck eines Bildstücks), Kasperletheater, Standspiegel, Hutkiste, Stuhlstapel, Gruppenfoto, Sternengirlande | `Cabinet` | `KitaCostumeTrunk`, `KitaPuppetTheater`, `KitaStandingMirror`, `KitaHatCrate`, `KitaChairStack`, `KitaGroupPhoto`, `KitaStarGarland` (`costume_trunk.png`, `puppet_theater.png`, `standing_mirror.png`, `hat_crate.png`, `chair_stack.png`, `group_photo.png`, `star_garland.png`) |
 | Gruppenräume und Küche: Spielteppich, Spielmatte, Spielzeugregal, Puppenhaus, Schaukelpferd, Sitzsack, Kuscheltiere, Geschirrregal, Tipi, Schaumstoffbausteine, Staffelei, Ballkorb | – | `KitaPlayRug`, `KitaPlayMat`, `KitaToyShelf`, `KitaDollHouse`, `KitaRockingHorse`, `KitaBeanbag`, `KitaStuffedAnimals`, `KitaDishShelf`, `KitaTipi`, `KitaFoamBlocks`, `KitaEasel`, `KitaBallBasket` (`play_rug.png`, `play_mat.png`, `toy_shelf.png`, `doll_house.png`, `rocking_horse.png`, `beanbag.png`, `stuffed_animals.png`, `dish_shelf.png`, `tipi.png`, `foam_blocks.png`, `easel.png`, `ball_basket.png`) |
 | Kinderbilder und Poster: Bildergirlande, angepinnte Bilder, ABC-, Handabdruck-, Wetter- und Geburtstagszug-Poster, Haus- und Schneemannbild | – | `KitaDrawingsGarland`, `KitaDrawingsPinned`, `KitaAlphabetPoster`, `KitaHandprintsPoster`, `KitaWeatherPoster`, `KitaBirthdayTrainPoster`, `KitaPaintingHouse`, `KitaPaintingSnowman` (`drawings_garland.png`, `drawings_pinned.png`, `alphabet_poster.png`, `handprints_poster.png`, `weather_poster.png`, `birthday_train_poster.png`, `painting_house.png`, `painting_snowman.png`) |
-| Bauecke: Werkbank, Holzstapel, Bastelkisten, Bausteinregal, Legokiste, Bastelwagen, Werkzeugleiste, Whiteboard | – | `KitaWorkbench`, `KitaWoodPile`, `KitaCraftBoxes`, `KitaBlockShelf`, `KitaBrickBin`, `KitaCraftCart`, `KitaToolRack`, `KitaWhiteboard` (`workbench.png`, `wood_pile.png`, `craft_boxes.png`, `block_shelf.png`, `brick_bin.png`, `craft_cart.png`, `tool_rack.png`, `whiteboard.png`) |
+| Bauecke: Werkbank, Holzstapel, Bastelkisten, Bausteinregal, Legokiste, Bastelwagen, Werkzeugleiste, Whiteboard, Bausteinteppich mit halb gebauter Burg | – | `KitaWorkbench`, `KitaWoodPile`, `KitaCraftBoxes`, `KitaBlockShelf`, `KitaBrickBin`, `KitaCraftCart`, `KitaToolRack`, `KitaWhiteboard`, `KitaBlockRug`, `KitaBlockCastle` (`workbench.png`, `wood_pile.png`, `craft_boxes.png`, `block_shelf.png`, `brick_bin.png`, `craft_cart.png`, `tool_rack.png`, `whiteboard.png`, `block_rug.png`, `block_castle.png`) |
 | Garten: Rutsche, Schaukel, Federwippe, Spielhaus, Vogelhaus, Wippe, Dreirad, Klettergerüst, Schubkarre, Bobbycar, Gartenbank (alle verschneit) | – | `KitaSlide`, `KitaSwingSet`, `KitaSpringRider`, `KitaPlayhouse`, `KitaBirdhouse`, `KitaSeesaw`, `KitaTricycle`, `KitaClimbingFrame`, `KitaWheelbarrow`, `KitaBobbyCar`, `KitaGardenBench` (`slide.png`, `swing_set.png`, `spring_rider.png`, `playhouse.png`, `birdhouse.png`, `seesaw.png`, `tricycle.png`, `climbing_frame.png`, `wheelbarrow.png`, `bobby_car.png`, `garden_bench.png`) |
 
 **Items und Bilder** (unter `rooms/christmasKita/`)
@@ -376,7 +378,7 @@ Stauraums.
 | Büroschlüssel (Schlüssel mit rotem Anhänger) | im Level und im Inventar `items/office_key_world.png` (16 px auf 32 px Fläche, damit er als Weltobjekt schlüsselgroß bleibt), beim Benutzen `items/office_key.png` |
 | Minigame-Sprites Fridolin, Stern | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/star.png` |
 | Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | `menu/menu_background.png`; die Akzentfarbe des Menüs (Spieltitel) ist Goldgelb |
-| Floor-Design „Kita“ (Holzboden) und Schnee draußen | `KITA` als Grunddesign (Eichendielen, Putzwände mit Holzsockel, Holztüren mit Fenster (Nord/Süd füllen die ganze Wandkachel, in den Seitenwänden sind sie ein Durchgang mit Schwelle, geschlossen mit Türblatt von oben)); per `design-label-region` `KITA_CARPET` in den Gruppenräumen, `KITA_TILES` in den WCs und der Küchenecke, `KITA_LINOLEUM` in Büro und Archiv, `SNOW` im Garten mit Holzzaun, `SNOW_PATH` als Weg; Böden mit Varianten, Schachbrettmuster aus |
+| Floor-Design „Kita“ (Holzboden) und Schnee draußen | `KITA` als Grunddesign (Eichendielen, Putzwände mit Holzsockel, Holztüren mit Fenster (Nord/Süd füllen die ganze Wandkachel, in den Seitenwänden sind sie ein Durchgang mit Schwelle, geschlossen mit Türblatt von oben)); per `design-label-region` `KITA_CARPET` in den Gruppenräumen, `KITA_TILES` in den WCs und der Küchenecke, `KITA_LINOLEUM` in Büro und Archiv, `SNOW` im Garten mit Holzzaun, `SNOW_PATH` als Weg, `KITA_GARDEN_DOOR` für die Gartentür (Kita-Tür, offen mit Pflaster und Schnee wie `SNOW_PATH`); Böden mit Varianten, Schachbrettmuster aus |
 
 **Musik**: nur im Spiel (nicht im Hauptmenü): „Stille Nacht“ (Gruber, gemeinfrei) als Instrumental der Concert Band der United States Air Force Band of the Rockies, Aufnahme gemeinfrei (US-Regierungswerk). Als Mono-WAV `game/assets/sounds/kita_silent_night.wav` (Quelle und Lizenz in `kita_silent_night.license.md`), gespielt vom Prefab `background-music` (Instanz `music` im Level, Schleife, folgt den Lautstärke-Einstellungen).
 

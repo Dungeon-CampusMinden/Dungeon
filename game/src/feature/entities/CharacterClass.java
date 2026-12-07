@@ -153,7 +153,7 @@ public enum CharacterClass {
       0,
       0,
       0,
-      new Rectangle(0.8f, 0.8f, 0.6f, 0.1f)),
+      new Rectangle(0.7f, 0.7f, 0.45f, 0.1f)),
   /**
    * A trainee teacher of the Christmas Kita in a mustard-yellow winter sweater and a red and white
    * scarf.
@@ -170,7 +170,7 @@ public enum CharacterClass {
       0,
       0,
       0,
-      new Rectangle(0.8f, 0.8f, 0.6f, 0.1f));
+      new Rectangle(0.7f, 0.7f, 0.45f, 0.1f));
 
   private final IPath textures;
   private final Vector2 speed;
