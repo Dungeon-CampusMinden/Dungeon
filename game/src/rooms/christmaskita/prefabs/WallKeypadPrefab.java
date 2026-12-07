@@ -24,9 +24,9 @@ import tools.jackson.databind.JsonNode;
 /**
  * Server-side keypad that hangs on a side wall, drawn as a narrow side view like the picture frame.
  *
- * <p>It is a {@link KeypadPrefab} with the same properties, ports and saved state; only the look
- * differs. The keypad hangs on the wall, so it casts no shadow on the floor. Place it with its
- * right edge on the west face of the wall.
+ * <p>It is a {@link KeypadPrefab} with the same properties, ports and saved state; it differs in
+ * its look and checks the code as soon as the last digit is entered. The keypad hangs on the wall,
+ * so it casts no shadow on the floor. Place it with its right edge on the west face of the wall.
  */
 public final class WallKeypadPrefab extends Prefab {
 
@@ -90,8 +90,10 @@ public final class WallKeypadPrefab extends Prefab {
     looks.addTransition(closed, "open", open);
     DrawComponent draw = new DrawComponent(looks);
     draw.depth(DepthLayer.BackgroundDeco.depth());
+    KeypadComponent state = keypad.fetch(KeypadComponent.class).orElseThrow();
+    state.submitWhenFull(true);
     // A loaded save restores an unlocked keypad without the signal a correct code sends.
-    if (keypad.fetch(KeypadComponent.class).orElseThrow().unlocked()) draw.sendSignal("open");
+    if (state.unlocked()) draw.sendSignal("open");
     keypad.add(draw);
     return entities;
   }
