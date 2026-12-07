@@ -9,7 +9,7 @@
       "columns": 4
     },
     "framesPerSprite": 25,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false
@@ -24,7 +24,7 @@
       "columns": 4
     },
     "framesPerSprite": 25,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false
@@ -39,7 +39,7 @@
       "columns": 4
     },
     "framesPerSprite": 25,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false
@@ -54,7 +54,7 @@
       "columns": 4
     },
     "framesPerSprite": 25,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false
@@ -69,7 +69,7 @@
       "columns": 4
     },
     "framesPerSprite": 12,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false
@@ -84,7 +84,7 @@
       "columns": 4
     },
     "framesPerSprite": 12,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false
@@ -99,7 +99,7 @@
       "columns": 4
     },
     "framesPerSprite": 12,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false
@@ -114,7 +114,7 @@
       "columns": 4
     },
     "framesPerSprite": 12,
-    "scaleX": 2,
+    "scaleX": 1.6,
     "scaleY": 0,
     "isLooping": true,
     "centered": false

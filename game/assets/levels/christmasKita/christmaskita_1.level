@@ -340,14 +340,14 @@
     {
       "type": "KitaShoeBenchSide",
       "position": {
-        "x": 21.05,
+        "x": 20.97,
         "y": 1.1
       }
     },
     {
       "type": "KitaCoatRackSide",
       "position": {
-        "x": 21.02,
+        "x": 20.95,
         "y": 4.15
       }
     },
@@ -431,15 +431,8 @@
     {
       "type": "KitaArchiveBoxes",
       "position": {
-        "x": 33.6,
-        "y": 1.05
-      }
-    },
-    {
-      "type": "KitaArchiveBoxes",
-      "position": {
         "x": 33.55,
-        "y": 2.0
+        "y": 1.05
       }
     },
     {
@@ -457,23 +450,72 @@
       }
     },
     {
-      "type": "KitaToilets",
+      "type": "KitaBathMat",
       "position": {
-        "x": 14.05,
+        "x": 14.03,
+        "y": 0.95
+      }
+    },
+    {
+      "type": "KitaBathMat",
+      "position": {
+        "x": 15.33,
+        "y": 0.95
+      }
+    },
+    {
+      "type": "KitaBathMat",
+      "position": {
+        "x": 16.63,
+        "y": 0.95
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 14.25,
         "y": 1.1
       }
     },
     {
-      "type": "KitaToilets",
+      "type": "KitaToiletPartition",
       "position": {
-        "x": 16.1,
+        "x": 15.11,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 15.55,
         "y": 1.1
+      }
+    },
+    {
+      "type": "KitaToiletPartition",
+      "position": {
+        "x": 16.41,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 16.85,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaToiletPartition",
+      "position": {
+        "x": 17.71,
+        "y": 1.05
       }
     },
     {
       "type": "KitaChangingTable",
       "position": {
-        "x": 18.2,
+        "x": 18.45,
         "y": 1.05
       }
     },
@@ -541,10 +583,24 @@
       }
     },
     {
-      "type": "KitaToilets",
+      "type": "KitaBathMat",
       "position": {
-        "x": 40.05,
-        "y": 15.05
+        "x": 39.93,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 40.15,
+        "y": 15.15
+      }
+    },
+    {
+      "type": "KitaToiletPartition",
+      "position": {
+        "x": 41.0,
+        "y": 15.1
       }
     },
     {
@@ -620,8 +676,8 @@
     {
       "type": "KitaChairStack",
       "position": {
-        "x": 11.0,
-        "y": 3.05
+        "x": 9.35,
+        "y": 4.25
       }
     },
     {
@@ -1343,19 +1399,19 @@
         },
         "waypoint-4": {
           "x": 24.5,
-          "y": 21.0
-        },
-        "waypoint-5": {
-          "x": 24.5,
           "y": 22.4
         },
+        "waypoint-5": {
+          "x": 24.0,
+          "y": 23.5
+        },
         "waypoint-6": {
-          "x": 24.5,
+          "x": 49.5,
           "y": 23.5
         },
         "waypoint-7": {
-          "x": 55.0,
-          "y": 23.5
+          "x": 50.65,
+          "y": 27.3
         }
       },
       "inputs": {
@@ -1467,8 +1523,8 @@
         },
         "deco": "KitaPhotoWall",
         "scale": {
-          "x": 0.7,
-          "y": 0.7
+          "x": 1.0,
+          "y": 1.0
         }
       }
     },
@@ -3143,7 +3199,7 @@
           "x": 41.1,
           "y": 20.2
         },
-        "deco": "LabLocker",
+        "deco": "KitaLightsCupboard",
         "title": "Lichterkette",
         "help": "Steck jeden Stecker in die passende Buchse!",
         "shuffle": true,
