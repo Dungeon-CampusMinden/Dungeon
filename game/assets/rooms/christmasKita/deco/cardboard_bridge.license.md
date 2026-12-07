@@ -1,7 +1,6 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Deko Kartonbrücke: Fluss aus blauen Tüchern mit Kartons und Schlitten, frontale 3/4-Draufsicht), mit PixelLab (pixellab.ai) generiert und nachbearbeitet (verkleinert auf 16 px je Kachel)
+- Quelle: Eigenes Christmas-Kita-Asset (Bodendeko Kartonbrücke: Fluss aus blauen Tüchern, drei Kartons darüber und ein roter Schlitten, frontale 3/4-Draufsicht, 16 px je Kachel), Pixel für Pixel mit den Pixelwerkzeugen von PixelLab (pixellab.ai) gezeichnet
 - Author: amatutat
 - License: CC0 1.0
-- Hinweis: KI-generiertes Asset.
 
 <details>
 

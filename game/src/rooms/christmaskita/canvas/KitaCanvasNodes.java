@@ -788,15 +788,13 @@ public final class KitaCanvasNodes {
   }
 
   /**
-   * The gift box under the wrapping paper. Once every scrap lies well away from it, outside a
-   * margin around the box, the lid comes off and the content rises out of the box.
+   * The gift box under the wrapping paper. Once no scrap lies on the box any more, the lid comes
+   * off and the content rises out of the box.
    */
   public static final class BoxNode extends CanvasNode {
 
     static final String TYPE = "kita.box";
     static final float SIZE = 230f;
-    // Paper has to lie this far away from the box, not just next to it.
-    static final float MARGIN = 60f;
     private static final float REVEAL_SECONDS = 0.8f;
 
     private String image = "";
@@ -833,15 +831,10 @@ public final class KitaCanvasNodes {
       return TYPE;
     }
 
-    /** Reveals the content once the last paper lies outside the margin around the box. */
+    /** Reveals the content once the last paper is off the box. */
     void checkUncovered() {
       if (unwrapped || revealing || canvas() == null) return;
-      Rectangle bounds = new Rectangle(bounds());
-      bounds.set(
-          bounds.x - MARGIN,
-          bounds.y - MARGIN,
-          bounds.width + 2f * MARGIN,
-          bounds.height + 2f * MARGIN);
+      Rectangle bounds = bounds();
       boolean covered =
           all(this, PaperNode.class).stream().anyMatch(paper -> paper.bounds().overlaps(bounds));
       if (covered) return;
@@ -871,16 +864,6 @@ public final class KitaCanvasNodes {
       float bodyHeight = s * 0.72f;
       KitaArt.shadow(batch, alpha, x, y, s, bodyHeight, 6f);
       if (progress <= 0f) {
-        // The area the paper has to leave.
-        KitaArt.outline(
-            batch,
-            GOLD,
-            alpha * 0.6f,
-            x - MARGIN,
-            y - MARGIN,
-            s + 2f * MARGIN,
-            s + 2f * MARGIN,
-            2f);
         // A wrapped box: red with a golden ribbon and a bow on the lid.
         KitaArt.fill(batch, RED, alpha, x, y, s, bodyHeight);
         KitaArt.fill(batch, RED_DARK, alpha, x - 8f, y + bodyHeight - 30f, s + 16f, 34f);
@@ -938,6 +921,8 @@ public final class KitaCanvasNodes {
   public static final class PaperNode extends CanvasNode {
 
     static final String TYPE = "kita.paper";
+    // Just above the message line of the board.
+    private static final float MESSAGE_TOP = 76f;
     private static final Color[] PAPERS = {RED, GREEN, Color.valueOf("2e6da4ff"), GOLD_DARK};
 
     private int pattern;
@@ -974,6 +959,13 @@ public final class KitaCanvasNodes {
     @Override
     public void onDrop(float worldX, float worldY) {
       if (canvas() == null) return;
+      // Scraps stay clear of the message line and the gift tag.
+      position(x(), Math.max(y(), MESSAGE_TOP));
+      canvas()
+          .nodeById("tag")
+          .map(CanvasNode::bounds)
+          .filter(tag -> tag.overlaps(bounds()))
+          .ifPresent(tag -> position(tag.x + tag.width + 8f, y()));
       canvas()
           .nodeById("box")
           .filter(BoxNode.class::isInstance)

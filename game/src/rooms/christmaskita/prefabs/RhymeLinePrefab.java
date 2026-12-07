@@ -52,7 +52,7 @@ public final class RhymeLinePrefab extends Prefab {
 
   /** Look of the line. */
   public static final PrefabProperty<String> DECO =
-      PrefabProperty.decoration("deco", "Decoration", Deco.SheetWritten2)
+      PrefabProperty.decoration("deco", "Decoration", Deco.KitaRhymeNote)
           .visibleWhen(values -> VISIBLE.get(values));
 
   /** Rhyme the line belongs to. */
