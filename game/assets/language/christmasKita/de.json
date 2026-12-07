@@ -17,7 +17,6 @@
       "door-14": "\"Ein Stock kann ein Pferd sein. Oder ein Zauberstab. Oder ein Stock.\" – F.",
       "door-15": "Eine Murmel? Nein, nur eine sehr runde Rosine.",
       "door-16": "Wusstest du? Beim Bauen lernen Kinder ganz nebenbei Statik.",
-      "door-17": "Ein Zettel: \"Die Großen spielen viel zu selten. Schade eigentlich.\"",
       "door-18": "Ein Lebkuchenherz mit der Aufschrift: \"Spielkind\".",
       "door-19": "Ein Zettel: \"Bitte nicht aufräumen. Das ist Kunst! – Die Bauecke\"",
       "door-20": "Ein Glöckchen. Es klingelt, wenn man lacht.",
@@ -241,21 +240,21 @@
       "test": "Schlitten testen"
     },
     "quest-tab": {
-      "list": "Tannbergs Liste",
-      "stamp-card": "Laufzettel"
+      "party": "Die Feier retten"
     },
     "level": {
       "intro": {
         "page-1": "Kita Sternschnuppe.\n23. Dezember, 15:00 Uhr.",
-        "page-2": "Es ist deine letzte Woche als Praktikantin oder Praktikant. Heute feiert die Kita Weihnachten als Spielefest: Kinder und Eltern ziehen mit einem Laufzettel durch die Spielbereiche und holen sich an jeder Station einen Stempel.",
-        "page-3": "Frau Tannberg, die Kita-Leiterin und deine Anleiterin, hat dir die Stationen als Praxisaufgabe übertragen. Um vier Uhr soll alles laufen.",
+        "page-2": "Es ist deine letzte Woche als Praktikantin oder Praktikant. Um vier feiert die Kita Weihnachten: mit den Kindern, den Eltern und zum ersten Mal mit dem Träger. Die Feier soll zeigen, wofür die Kita das Fördergeld braucht.",
+        "page-3": "Frau Tannberg, die Kita-Leiterin und deine Anleiterin, hat Vorführstationen geplant: \"Zahlenland\" und \"Schwungübungen\", dazu Fotos für den Antrag. Du sollst ihr helfen. Um vier Uhr soll alles laufen.",
         "page-4": "Doch als du die Tür öffnest, ist es still in der Kita. Viel zu still.",
-        "page-5": "Noch 60 Minuten bis zum Spielefest."
+        "page-5": "Noch 60 Minuten bis zur Weihnachtsfeier."
       },
       "tannberg": {
-        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Gott sei Dank, Sie sind da! Ich war nur zehn Minuten beim Bäcker. Und jetzt? Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer![p]Um vier kommen die Eltern zum Spielefest. Die Kinder haben wochenlang darauf hingefiebert ...",
-        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Sogar mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Die Kinder flüstern schon, das war Fridolin, unser Kita-Wichtel. Der schreibt ihnen jeden Advent Briefe ...[p]Hier ist Ihr Laufzettel. Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Dann stempeln Sie die Station ab. Um vier müssen fünf Stempel drauf sein. Meine Liste und den Laufzettel finden Sie im Questlog.",
-        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss mit den Kindern in den Turnraum, einer muss ja Aufsicht machen. Die Vorschulkinder dürfen bleiben und die Stationen testen, die Fangen-Gruppe ist mit meiner Kollegin draußen. Ich schreibe Ihnen, wenn es eng wird! Und wenn Sie nicht weiterkommen: Mit dem Haustelefon im Eingang erreichen Sie mich im Turnraum."
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Haben Sie das gesehen? Der Wichtel! Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer!",
+        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Um vier kommen Eltern und Träger. Ohne Räume keine Feier, und die Kinder freuen sich seit Wochen darauf.",
+        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"](leiser) Ganz unrecht hat er nicht. Seit dem Antrag reden wir nur noch über Nachweise.",
+        "dialog-4": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Frau Tannberg\"]Ich muss zu den Kindern in den Turnraum. Die Vorschulkinder dürfen hierbleiben, die Fangen-Gruppe ist mit meiner Kollegin draußen. Holen Sie die Räume zurück, einen nach dem anderen. Meine Liste finden Sie im Questlog. Und wenn Sie nicht weiterkommen: Mit dem Haustelefon hier im Eingang erreichen Sie mich im Turnraum."
       },
       "bueroschluessel": {
         "name": "Büroschlüssel",
@@ -266,11 +265,8 @@
         "key-title": "Büro",
         "key-question": "Möchtest du das Büro mit dem Büroschlüssel aufschließen?"
       },
-      "wichteltuer-text": {
-        "text": "Eine winzige Holztür in der Wand, kaum größer als deine Hand. Davor liegen Glitzer, Kekskrümel und ein Brief in winziger, krakeliger Schrift:[p]\"Liebe Große! Ich bin Fridolin, der Wichtel dieser Kita. Eure Räume hab ich abgeschlossen und die Spielsachen versteckt. Und euren Laufzettel hab ich gleich mit verbessert.[p]Meine Regel: Einen Raum bekommt zurück, wer zeigt, wozu er da ist. - F.\"[p]Hinter der Tür kichert etwas. Dann ist es still."
-      },
       "fotowand-text": {
-        "text": "Die Ausstellungsfläche in der Ecke bei Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Drüben an der Tür von Gruppenraum I hängt ein leerer Bilderrahmen. Über dem Rahmen steht:[p]\"Gruppenraum I - Hier dürfen sich Kinder frei entfalten. Hinein kommt nur, wer zeigt, wie das aussieht.\"[p]Auf dem Boden glitzert eine dünne Spur. Sie führt an der Wand entlang zum Adventskalender."
+        "text": "Die Ausstellungsfläche in der Ecke bei Gruppenraum I. Hier hingen Fotos aus dem Kita-Alltag, jetzt kleben nur noch leere Klebestreifen an der Wand. Drüben an der Tür von Gruppenraum I hängt ein leerer Bilderrahmen unter einem Messingschild.[p]Auf dem Boden glitzert eine dünne Spur. Sie führt an der Wand entlang zum Adventskalender."
       },
       "wunschbaum-text": {
         "text": "Am Weihnachtsbaum hängen die Wunschzettel der Kinder, in krakeliger Schrift:[p]\"Dass Mira beim Zaubern mitmachen darf.\" - \"Mehr Zeit zum Bauen. Ole\" - \"Dass ich beim Fangen mitspielen darf. Karla\"[p]Ganz unten, mit vielen Ausrufezeichen: \"Dass die Feier schön wird!!!\""
@@ -307,12 +303,12 @@
         "reward-text-1": "Ein Foto! Kinder falten ein Origami-Boot.",
         "reward-text-2": "Ein Foto! Kinder bauen mit Ästen und Zapfen.",
         "reward-text-3": "Ein Foto! Kinder würfeln bei einem Brettspiel.",
-        "reward-text-4": "Ein zerrissenes Bildstück!",
+        "reward-text-4": "Ein zerrissenes Bildstück! Hinten steht: 17.",
         "last-locked-text": "Türchen 24 klemmt. Jemand hat mit Glitzerstift \"Nö.\" draufgekritzelt.",
         "last-text": "Ein winziger Zettel: \"Na gut. Du hast es bis hierher geschafft. Mein Thron wartet. - F.\""
       },
       "stauraum-zettel-text": {
-        "text": "Neben dem Zahlenschloss der Stauraumtür klebt ein Glitzerzettel an der Wand:[p]\"Mein Code? Steckt in meinem Adventskalender! Die drei Türchen mit den Fotos, die kleinste Zahl zuerst. - F.\""
+        "text": "Neben dem Zahlenschloss der Stauraumtür klebt ein Glitzerzettel an der Wand:[p]\"Mein Code? Alle Türchen, aus denen du etwas mitgenommen hast. Kleinste Zahl zuerst. - F.\""
       },
       "stauraum-falsch": {
         "text": "Piep! Das Schloss bleibt zu. Hinter der Tür kichert jemand."
@@ -327,7 +323,7 @@
         "text": "Ein gemütliches Sofa. Frohe Weihnachten!"
       },
       "bilderrahmen": {
-        "title": "Bilderrahmen an der Tür",
+        "title": "Gruppenraum I - Hier entscheiden die Kinder selbst, was und wie sie spielen.",
         "done-text": "Im Rahmen hängt das Foto: Kinder bauen mit Ästen und Zapfen, ganz ohne Vorlage."
       },
       "bilderrahmen-richtig": {
@@ -355,7 +351,7 @@
         "text-6": "Lasst uns froh und munter sein und uns recht von Herzen freun ..."
       },
       "tagebuch-1-text": {
-        "text": "Oben auf dem Bastelwagen liegt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, beim Tanz um den Baum strahlen alle auch.\""
+        "text": "Oben auf dem Bastelwagen liegt ein winziges, eng beschriebenes Blatt:[p]\"Wichteltagebuch, 1. Dezember. Dreißig Jahre wohne ich jetzt hinter der kleinen Tür. Ich habe Ritter gesehen und Prinzessinnen, Raketen aus Kartons und Burgen aus Sand. Ich liebe diese Kita.\"[p]Darunter, in Schönschrift: \"Ein Reim für mein Buch: Ich bring ein Lachen, ein Kribbeln im Bauch, bin niemals Pflicht, nur Freude im Brauch.\""
       },
       "kuschelecke-text": {
         "text": "Die Kuschelecke. Zwischen den Kissen liegen Kastanien, Bänder und ein Tannenzapfen-Igel. Hier hat niemand eine Aufgabe gestellt, und trotzdem ist etwas entstanden."
@@ -368,7 +364,7 @@
         "done-text": "Die Würfel liegen beim Brettspiel bereit. Ben und Lotta können gleich loslegen."
       },
       "brettspieltisch-richtig": {
-        "text": "Die Würfel liegen jetzt beim Brettspiel. Regelspiel: Kinder halten sich an gemeinsame Regeln, warten, bis sie dran sind, gewinnen und verlieren.[p]Ben und Lotta spielen derweil auf der Piazza Karten. Erst wenn sie dort niemanden mehr stören, läuft die Station."
+        "text": "Die Würfel liegen jetzt beim Brettspiel. Regelspiel: Kinder halten sich an gemeinsame Regeln, warten, bis sie dran sind, gewinnen und verlieren.[p]Ben und Lotta spielen derweil auf der Piazza Karten. Erst wenn sie dort niemanden mehr stören, läuft das Spiel."
       },
       "brettspieltisch-falsch": {
         "text": "Das gehört nicht auf den Brettspieltisch. Hier wird nach Regeln gespielt - was braucht man dafür?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. Damit würfelt aber keiner."
@@ -487,7 +483,7 @@
         "text": "Ein Waschbecken auf Kinderhöhe. Im Becken liegt Glitzer. Viel Glitzer."
       },
       "buero-zettel-text": {
-        "text": "Frau Tannbergs Schreibtisch. Ein Stapel Förderpläne, darauf eine Liste in ihrer Handschrift: \"Für die Feier: Foto vom Hüttenbau an die Gartentür hängen (liegt im Schrank).\"[p]Über die Liste läuft eine Spur winziger Fußabdrücke aus Mehl. Sie endet am Schrank."
+        "text": "Frau Tannbergs Schreibtisch. Obenauf ein Ordner: \"Förderantrag Weihnachtsfeier\". Darauf klebt ein Glitzerzettel in krakeliger Schrift: \"UND WANN WIRD GESPIELT?\"[p]Daneben eine Liste in Frau Tannbergs Handschrift: \"Für die Feier: Foto vom Hüttenbau an die Gartentür hängen (liegt im Schrank).\"[p]Über die Liste läuft eine Spur winziger Fußabdrücke aus Mehl. Sie endet am Schrank."
       },
       "archiv-regal-text": {
         "text": "Ordner voller Lernziel-Tabellen: \"Förderplan Bauecke\", \"Lernziel Rollenspiel\". Ganz hinten steht die alte Konzeption der Kita Sternschnuppe. Auf dem Rücken sind winzige, glitzernde Fingerabdrücke, eine Seite ist aufgeschlagen:[p]\"Hier bauen Kinder Türme, legen Muster, probieren aus, was hält und was fällt. Niemand muss dabei etwas richtig machen - jeder Versuch zählt, jeder Irrtum gehört dazu. Sie spielen mit Leidenschaft und Engagement, ohne dass ihnen jemand eine Aufgabe gestellt hat.\"[p]\"Was wie Spiel aussieht, ist zugleich ihr wichtigstes Lernfeld. Denn positive Gefühle und Erfolgserlebnisse sind wichtige Wegbereiter des Lernens. Darum hängt neben der Tür von Gruppenraum II unser Leitsatz: Lernen mit Freude.\""
@@ -619,11 +615,11 @@
         "observation-text-3": "\"Kann ich mitspielen?\", fragt sie leise. Jonas: \"Du bist noch zu langsam, dich fangen wir sofort.\" Karla vergräbt die Hände in den Jackentaschen."
       },
       "finale-ansage": {
-        "text": "Irgendwo auf der Piazza klingelt ein Glöckchen. Vor dem Sofa, neben dem Geschenkpapier, steht plötzlich jemand und kichert.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig."
+        "text": "Auf der Piazza klingelt ein Glöckchen, und Fridolins kleine Tür springt auf. Vor dem Sofa, neben dem Geschenkpapier, steht plötzlich jemand und kichert.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Na schön. Komm her. Wir zwei sind noch nicht fertig."
       },
       "reim-1": {
         "title": "Fridolins Reim 1 von 4",
-        "rhyme": "Ich bring ein Lachen, ein Kribbeln im Bauch,\nbeim Tanz um den Baum strahlen alle auch.\nWas fühlst du, wenn du ganz in mir steckst?",
+        "rhyme": "Ich bring ein Lachen, ein Kribbeln im Bauch,\nbin niemals Pflicht, nur Freude im Brauch.\nWas fühlst du, wenn du ganz in mir steckst?",
         "answers": "Freude|positive Emotionen|Emotion|Spaß|Glück|glücklich",
         "hint": "Denk an das Gefühl, das ein Kind hat, wenn es beim Spielen lacht und strahlt.",
         "choice-right": "Freude",
@@ -658,24 +654,24 @@
         "solved-text": "Prozess! Beim Spielen zählt das Tun, nicht das fertige Ergebnis."
       },
       "begegnung": {
-        "text": "Vor dem Sofa steht ein Wichtel, nicht größer als die Vorschulkinder, mit roter Zipfelmütze. Er kichert noch einmal, dann verschränkt er die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Dreißig Jahre wohne ich in dieser Kita. Früher wurde hier gebaut, verkleidet und getobt, den ganzen Tag. Und heute? Förderpläne. Lernziele. Tabellen.[p]Auf eurem Laufzettel standen \"Zahlenland\" und \"Schwungübungen\". Keiner hat gefragt, was die Kinder SPIELEN wollen. Also hab ich ihn verbessert.[p]Du hast meine Stationen zum Laufen gebracht. Aber verstehst du auch, was Spiel IST? Vier Fragen, meine eigenen Reime. Sag mir, wovon sie erzählen, und ihr bekommt euer Fest zurück."
+        "text": "Vor dem Sofa steht Fridolin mit seiner roten Zipfelmütze, den Schlüsselbund am Gürtel. Er verschränkt die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]In jedem Raum wird wieder gespielt. Das hab ich gesehen. Aber verstehst du auch, was Spiel IST? Jetzt meine Frage vom Anfang. Vier Reime, meine eigenen. Sag mir, wovon sie erzählen, und ihr bekommt eure Feier zurück."
       },
       "abschluss": {
-        "page-1": "15:58 Uhr. Fridolin klatscht in die Hände. Die Türen springen auf, der Baum leuchtet, und aus dem Turnraum stürmen die Kinder zu ihren Stationen.",
-        "page-2": "Frau Tannberg sieht sich den Laufzettel an: fünf Stempel. Sie liest Fridolins Stationen und lächelt: \"Regelspiel, Rollenspiel, Konstruktion, Funktionsspiel, Draußen. Keine Lernziele. Nur Spiel.\"",
-        "page-3": "Sie hängt Fridolins Laufzettel an die Pinnwand im Eingang: \"Der bleibt hier. Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
+        "page-1": "15:58 Uhr. Fridolin klatscht in die Hände. Die Türen springen auf, der Baum leuchtet, und aus dem Turnraum stürmen die Kinder zu ihren Spielbereichen.",
+        "page-2": "Frau Tannberg legt das Vorführprogramm weg und hängt stattdessen Fridolins Festplan auf: \"In jedem Raum: spielen\". Als der Träger kommt, sieht er überall spielende Kinder. Frau Tannberg lächelt: \"Dann zeigen wir eben, wie Kinder im Spiel lernen.\"",
+        "page-3": "Später sagt sie zu dir: \"Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
         "page-4": "\"Im neuen Jahr schaffen wir mehr Zeit für freies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele. Und Ihre Praxisaufgabe haben Sie mit Bravour bestanden.\"",
         "page-5": "Hinter der kleinen Tür auf der Piazza kichert es.\nFrohe Weihnachten!"
       },
       "abschluss-spaet": {
         "page-1": "Fridolin klatscht in die Hände. Das Geschenkpapier fliegt vom Sofa, die Türen springen auf, und der Baum leuchtet.",
         "page-2": "Doch es ist längst nach vier. Im Turnraum sitzen die Kinder seit einer halben Ewigkeit auf ihren Jacken. Viele Kinder haben geweint, die Kleinsten sind auf dem Schoß ihrer Eltern eingeschlafen.",
-        "page-3": "Die Feier beginnt viel zu spät. Die Kinder zeigen ihre Spielbereiche, aber für das große Spielefest bleibt kaum noch Zeit.",
+        "page-3": "Die Feier beginnt viel zu spät. Die Kinder zeigen ihre Spielbereiche, aber zum Spielen bleibt kaum noch Zeit.",
         "page-4": "Als die letzten Eltern gehen, steht Fridolin vor dem Sofa und sieht dich an. Du versprichst ihm: Nächstes Jahr machen wir es besser. Mit mehr Zeit zum Spielen. Für alle.",
         "page-5": "Fridolin nickt. \"Ich werde euch beobachten.\"\nFrohe Weihnachten."
       },
       "nachricht-15": {
-        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen im Turnraum noch eine Geschichte vor. Wie viele Stempel haben Sie schon?\""
+        "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen im Turnraum noch eine Geschichte vor. Wie viele Räume haben Sie schon zurück?\""
       },
       "nachricht-30": {
         "text": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Halbzeit! Die ersten Eltern rufen an. Im Turnraum fließen die ersten Tränen.\""
@@ -693,27 +689,29 @@
         "question": "Das Haustelefon. Du könntest Frau Tannberg im Turnraum anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
         "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
         "hint-1": "Frau Tannberg: \"Haben Sie sich die Fotowand in der Ecke bei Gruppenraum I angesehen? Die Fotos fehlen. Vielleicht hat der Glitzer etwas damit zu tun?\"",
-        "detail-1": "Frau Tannberg: \"Folgen Sie der Glitzerspur zum Adventskalender. Hinter einigen Türchen liegen Fotos. In den Rahmen gehört das Bild, auf dem Kinder ganz ohne Ziel und Vorlage spielen.\"",
-        "hint-2": "Frau Tannberg: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lesen Sie mal den Zettel daneben.\"",
-        "detail-2": "Frau Tannberg: \"Die Fotos lagen hinter den Türchen 5, 9 und 14 des Adventskalenders. Der Code ist 5914.\"",
-        "hint-3": "Frau Tannberg: \"Mein Büroschlüssel ist weg. Fridolin war bestimmt in Gruppenraum I, da glitzert es am meisten.\"",
-        "detail-3": "Frau Tannberg: \"Schauen Sie in der Kuschelecke von Gruppenraum I nach, zwischen den Kissen.\"",
-        "hint-4": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
-        "detail-4": "Frau Tannberg: \"Das Foto ist in vier Stücke gerissen: eins in meinem Büroschrank, eins in der Kostümkiste im Theater, eins hinter Türchen 17 des Adventskalenders und eins im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
-        "hint-5": "Frau Tannberg: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
-        "detail-5": "Frau Tannberg: \"Die Tafel auf der Piazza, der Brief in meinem Büro und die Kritzelei im Flur: Nehmen Sie jeweils das Holzwort, das zum Bild passt, und hängen Sie alle drei der Reihe nach an die Haken: Lernen mit Freude.\"",
-        "hint-6": "Frau Tannberg: \"Der Baum ist noch dunkel. Wo bewahren wir wohl die Lichterkette auf?\"",
-        "detail-6": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
-        "hint-7": "Frau Tannberg: \"In Gruppenraum II steht eine Murmelbahn. Die läuft, sobald die Murmeln auf den Podesten liegen.\"",
-        "detail-7": "Frau Tannberg: \"Drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen Sie die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne.\"",
-        "hint-8": "Frau Tannberg: \"In der Bauecke wollen die Kinder die Brücke über den Tücherfluss nachbauen. Dafür brauchen sie die Kartons.\"",
-        "detail-8": "Frau Tannberg: \"Bringen Sie die Kartons in die Bauecke und bauen Sie am Tisch mit dem Fluss eine Brücke, ganz wie Sie wollen. Wo es beim Testen knackt, war der Karton zu schwach: Dicke Kartons tragen immer, dünne nur über ein kurzes Stück.\"",
-        "hint-9": "Frau Tannberg: \"Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Fridolin hat die Spielsachen eingepackt: im Stauraum als Päckchen, im Archiv unter dem Memory. Die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
-        "detail-9": "Frau Tannberg: \"Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können.\"",
+        "detail-1": "Frau Tannberg: \"Folgen Sie der Glitzerspur zum Adventskalender. Hinter einigen Türchen liegen Fotos. In den Rahmen gehört das Bild, auf dem Kinder ganz ohne Ziel und Vorlage spielen. Das Messingschild über dem Rahmen sagt es auch.\"",
+        "hint-2": "Frau Tannberg: \"Mein Büroschlüssel ist weg. Fridolin war bestimmt in Gruppenraum I, da glitzert es am meisten.\"",
+        "detail-2": "Frau Tannberg: \"Schauen Sie in der Kuschelecke von Gruppenraum I nach, zwischen den Kissen.\"",
+        "hint-3": "Frau Tannberg: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lesen Sie mal den Zettel daneben.\"",
+        "detail-3": "Frau Tannberg: \"Etwas zum Mitnehmen lag hinter den Türchen 5, 9, 14 und 17 des Adventskalenders. Der Code ist 591417.\"",
+        "hint-4": "Frau Tannberg: \"Das Theater ist zu. Bringen Sie die Würfel an den Brettspieltisch, und schauen Sie, was auf der Piazza los ist.\"",
+        "detail-4": "Frau Tannberg: \"Fridolin hat die Spielsachen als Päckchen im Stauraum versteckt, die Würfel gehören in Gruppenraum I auf den Brettspieltisch. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können. Läuft das Spiel, taucht der Theaterschlüssel auf.\"",
+        "hint-5": "Frau Tannberg: \"Das Archiv ist zu. Im Theater spielen die Kinder Zauberschule, aber die Hüte fehlen.\"",
+        "detail-5": "Frau Tannberg: \"Hängen Sie die Hüte aus dem Stauraum an die Kleiderstange im Theater und schauen Sie, ob alle Kinder mitzaubern dürfen. Im Zauberhut steckt dann der Archivschlüssel.\"",
+        "hint-6": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
+        "detail-6": "Frau Tannberg: \"Das Foto ist in vier Stücke gerissen: eins in meinem Büroschrank, eins in der Kostümkiste im Theater, eins hinter Türchen 17 des Adventskalenders und eins im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
+        "hint-7": "Frau Tannberg: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
+        "detail-7": "Frau Tannberg: \"Die Tafel auf der Piazza, der Brief in meinem Büro und die Kritzelei im Flur: Nehmen Sie jeweils das Holzwort, das zum Bild passt, und hängen Sie alle drei der Reihe nach an die Haken: Lernen mit Freude.\"",
+        "hint-8": "Frau Tannberg: \"Die Bauecke ist zu. In Gruppenraum II steht eine Murmelbahn, aber die Murmeln fehlen. Die liegen im Archiv unter dem Memory.\"",
+        "detail-8": "Frau Tannberg: \"Legen Sie die Murmeln auf die Podeste. Dann drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne. Unter der Bahn liegt dann der Schlüssel zur Bauecke.\"",
+        "hint-9": "Frau Tannberg: \"Der Baum ist noch dunkel, und der Lichterschrank ist abgeschlossen. Schauen Sie mal nach Karla im Garten.\"",
+        "detail-9": "Frau Tannberg: \"Wenn Karla beim Fangen mitspielen darf, findet sie den Schlüssel für den Lichterschrank. Der Schrank steht im Stauraum. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
         "hint-10": "Frau Tannberg: \"Fridolin hat eine Seite aus seinem Reimbuch zerschnippelt. Das Buch liegt auf dem Schreibtisch auf der Piazza.\"",
         "detail-10": "Frau Tannberg: \"Es sind acht Zettel. Fünf liegen offen herum: in Gruppenraum I, auf der Piazza, im Garten, im Theater und im Bauraum. Drei gibt es als Belohnung für das Memory im Archiv, die Kartonbrücke und die Murmelbahn. Zwei Zeilen, die sich reimen, gehören auf dieselbe Seite.\"",
-        "hint-11": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
-        "detail-11": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
+        "hint-11": "Frau Tannberg: \"Fridolins Tür auf der Piazza hat ein winziges Schlüsselloch. Schauen Sie mal in die Kartonburg in der Bauecke.\"",
+        "detail-11": "Frau Tannberg: \"Die Kartons gehören in die Boxen in der Bauecke. Dann bauen Sie die Brücke über den Tücherfluss am Boden, ganz wie Sie wollen. Wo es beim Testen knackt, war der Karton zu schwach: Dicke Kartons tragen immer, dünne nur über ein kurzes Stück. Und spielen die Kinder am Lego-Tisch wieder zusammen, finden sie den Goldschlüssel. Fridolin nimmt ihn erst, wenn auch Garten, Baum und Reimbuch fertig sind.\"",
+        "hint-12": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
+        "detail-12": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
       },
       "leitsatz-schild-text": {
         "text": "Ein Holzschild neben der Tür zu Gruppenraum II. Hier hing der Leitsatz der Kita, drei Wörter aus Holz. Jetzt hängen darunter nur drei leere Haken.[p]Am Schild klebt ein Glitzerzettel: \"Die Wörter hab ich abgehängt und neben jedes eine Fälschung gelegt. Welches echt ist, zeigen euch die Bilder der Kinder. Hängt den Satz wieder auf, dann geht die Tür auf. - F.\""
@@ -741,65 +739,19 @@
         "text": "Die drei Wörter hängen: LERNEN MIT FREUDE. Im Spiel lernen Kinder, ganz ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.[p]Mit einem Klicken springt die Tür zu Gruppenraum II auf."
       },
       "station-regelspiel-text": {
-        "text": "Die Würfel liegen am Brettspieltisch bereit, und Ben und Lotta spielen so, dass sie Theos Zapfenturm auf der Piazza nicht mehr stören. Die Station Regelspiel läuft![p]Du drückst den Würfelstempel auf den Laufzettel."
+        "text": "Die Würfel liegen am Brettspieltisch bereit, und Ben und Lotta spielen so, dass sie Theos Zapfenturm auf der Piazza nicht mehr stören. Das Regelspiel läuft![p]Unter dem Spielbrett klimpert es: ein Schlüssel mit Glitzerschleife, \"Theater\".[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. Na gut."
       },
       "station-rollenspiel-text": {
-        "text": "Die Hüte hängen an der Kleiderstange, und in der Zauberschule zaubert jetzt auch Mira mit. Die Station Rollenspiel läuft![p]Du drückst den Kronenstempel auf den Laufzettel."
+        "text": "Die Hüte hängen an der Kleiderstange, und in der Zauberschule zaubert jetzt auch Mira mit. Das Rollenspiel läuft![p]Im Zauberhut steckt ein Schlüssel mit Glitzerschleife: \"Archiv\"."
       },
       "station-konstruktion-text": {
-        "text": "Die Kartonbrücke steht, und Ole und Finn bauen wieder gemeinsam. Die Station Konstruktion läuft!"
+        "text": "Die Kartonbrücke steht, und Ole und Finn bauen wieder gemeinsam. Gebaut, getestet, verbessert: Das ist Konstruktionsspiel.[p]In der Kartonburg finden die beiden einen winzigen goldenen Schlüssel und drücken ihn dir in die Hand."
       },
       "station-funktionsspiel-text": {
-        "text": "Die Murmeln rollen, und die Bahn hält. Die Station Funktionsspiel läuft![p]Du drückst den Murmelstempel auf den Laufzettel."
+        "text": "Die Murmeln rollen, und die Bahn hält. Das Funktionsspiel läuft![p]Unter der Bahn liegt ein Schlüssel mit Glitzerschleife: \"Bauecke\"."
       },
       "station-draussen-text": {
-        "text": "Im Garten rennt Karla mit den anderen um den Sandkasten. Zusammen ist man weniger allein! Die Station Draußen läuft![p]Du drückst den Schneemannstempel auf den Laufzettel."
-      },
-      "stationen-fertig": {
-        "text": "Der Laufzettel ist voll: fünf Stationen, fünf Stempel. Irgendwo hinter den Wänden scheppert es, als würde jemand vor Wut gegen eine Kiste treten.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmpf. Die Kinder spielen wieder überall, als wäre nichts gewesen."
-      },
-      "laufzettel": {
-        "name": "Laufzettel",
-        "description": "Frau Tannbergs Laufzettel fürs Spielefest, fünf Felder für Stempel. Die alten Stationen \"Zahlenland\" und \"Schwungübungen\" hat jemand mit Glitzerstift durchgestrichen und darübergeschrieben: Regelspiel, Rollenspiel, Konstruktion, Funktionsspiel, Draußen."
-      },
-      "aufgabe-stempel-draussen": {
-        "text": "Draußen - Garten"
-      },
-      "aufgabe-stempel-funktionsspiel": {
-        "text": "Funktionsspiel - Gruppenraum II"
-      },
-      "aufgabe-stempel-konstruktion": {
-        "text": "Konstruktion - Bauecke"
-      },
-      "aufgabe-stempel-rollenspiel": {
-        "text": "Rollenspiel - Theater"
-      },
-      "aufgabe-stempel-regelspiel": {
-        "text": "Regelspiel - Piazza"
-      },
-      "aufgabe-liste-fridolin": {
-        "text": "Fridolin am Sofa besuchen"
-      },
-      "aufgabe-liste-baum": {
-        "text": "Den Weihnachtsbaum zum Leuchten bringen"
-      },
-      "aufgabe-liste-stationen": {
-        "text": "Alle fünf Stationen abstempeln (Laufzettel)"
-      },
-      "aufgabe-liste-gr2": {
-        "text": "Gruppenraum II öffnen"
-      },
-      "aufgabe-liste-garten": {
-        "text": "Die Gartentür öffnen"
-      },
-      "aufgabe-liste-stauraum": {
-        "text": "Den Stauraum öffnen"
-      },
-      "aufgabe-liste-buero": {
-        "text": "Das Büro aufschließen"
-      },
-      "aufgabe-liste-gr1": {
-        "text": "Gruppenraum I öffnen"
+        "text": "Im Garten rennt Karla mit den anderen um den Sandkasten. Zusammen ist man weniger allein! Das Spiel draußen läuft![p]Beim Rennen tritt Karla etwas aus dem Schnee: ein Schlüssel mit Glitzerschleife, \"Lichterschrank\"."
       },
       "paket-leer": {
         "text": "Nur noch zerknülltes Geschenkpapier."
@@ -821,10 +773,7 @@
         "empty-text": "Ein Buch mit grünem Einband. Auf dem Deckel in Krakelschrift: \"Fridolins Reime. FINGER WEG!\" Die Seite \"Wie Große mitspielen\" ist zerschnippelt.[p]Auf der Innenseite steht: \"Meine Reime über das Spiel klebe ich ins Tagebuch. Die Zeilen für die Großen hab ich in der Kita verteilt. Wer sie wieder zusammenklebt, darf zu mir aufs Sofa. - F.\""
       },
       "reimbuch-fertig": {
-        "text": "Die Seite \"Wie Große mitspielen\" ist wieder ganz: zuschauen, Zeit und Material geben, mitspielen, wenn die Kinder einladen, und alle einbeziehen.[p]Unten auf der Seite steht: \"Abgemacht ist abgemacht. Wenn auch sonst alles fertig ist, sehen wir uns am Sofa. - F.\""
-      },
-      "aufgabe-liste-reimbuch": {
-        "text": "Fridolins Reimbuch zusammenkleben"
+        "text": "Die Seite \"Wie Große mitspielen\" ist wieder ganz: zuschauen, Zeit und Material geben, mitspielen, wenn die Kinder einladen, und alle einbeziehen.[p]Unten auf der Seite steht: \"Abgemacht ist abgemacht. Wenn auch sonst alles fertig ist, schließ meine Tür auf. - F.\""
       },
       "paket-wuerfel": {
         "tag": "Erst würfeln, dann ziehen, und alle halten sich dran. Mit mir gelten Regeln, die alle kennen.",
@@ -885,6 +834,115 @@
       "streich-fangen": {
         "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla bleibt draußen? Dann bleibt ihre Mütze auch draußen, im Schnee versteckt! Mal sehen, wie es ist, wenn man nicht dazugehört.",
         "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla hat ihre Mütze wieder. Wer am Rand steht, braucht kein Ersatzspiel abseits der Gruppe. Eine Fachkraft hilft der Gruppe, eine Regel zu finden, mit der Karla mitspielen kann."
+      },
+      "fridolin-intro": {
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Oh. Erwischt. Hihi. Ich bin Fridolin, der Wichtel dieser Kita. Dreißig Jahre wohne ich hinter der kleinen Tür auf der Piazza. Und das hier sind alle Schlüssel. Jede Tür ist zu.",
+        "dialog-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Früher wurde hier gebaut, verkleidet und getobt. Heute zählt nur, was Geld bringt: Förderanträge, Förderpläne, Nachweise. Sogar eure Feier ist eine Vorführung für den Träger. Zahlenland! Schwungübungen! Gespielt wird da nicht.",
+        "dialog-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Also fällt die Feier aus. Außer du zeigst mir, wozu diese Räume da sind. Jeder Raum, in dem wieder gespielt wird, bringt dir den nächsten Schlüssel. Und nimm meine Frage mit. Die Antwort will ich am Ende hören:[p]Ich bring ein Lachen, ein Kribbeln im Bauch,\nbin niemals Pflicht, nur Freude im Brauch.\nWas fühlst du, wenn du ganz in mir steckst?"
+      },
+      "wichteltuer": {
+        "title": "Schlüsselloch der Wichteltür",
+        "text": "Eine winzige Holztür in der Wand, kaum größer als deine Hand. Davor liegen Glitzer, Kekskrümel und ein Brief in winziger, krakeliger Schrift:[p]\"Liebe Große! Dreißig Jahre wohne ich in dieser Kita. Jetzt zählen nur noch Geld und Förderungen, und gespielt wird nicht mehr. Darum hab ich eure Räume abgeschlossen.[p]Meine Regel: Einen Raum bekommt zurück, wer zeigt, wozu er da ist. Jeder Raum, in dem wieder gespielt wird, bringt den nächsten Schlüssel. Der letzte passt hier. - F.\"[p]Unter dem Türknauf ist ein winziges Schlüsselloch.",
+        "done-text": "Die Wichteltür steht offen. Dahinter: ein winziges Bett, eine Dose Kekse und ein gemaltes Bild von Kindern, die spielen.",
+        "missing-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Nix da. Im Garten ist es noch still.",
+        "missing-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Nix da. Der Baum ist dunkel.",
+        "missing-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Nix da. Mein Reimbuch ist noch kaputt."
+      },
+      "theaterschluessel": {
+        "name": "Theaterschlüssel",
+        "description": "Ein Schlüssel mit Glitzerschleife. Auf dem Anhänger steht in krakeliger Schrift: \"Theater\"."
+      },
+      "archivschluessel": {
+        "name": "Archivschlüssel",
+        "description": "Ein Schlüssel mit Glitzerschleife. Auf dem Anhänger steht in krakeliger Schrift: \"Archiv\"."
+      },
+      "baueckeschluessel": {
+        "name": "Bauecke-Schlüssel",
+        "description": "Ein Schlüssel mit Glitzerschleife. Auf dem Anhänger steht in krakeliger Schrift: \"Bauecke\"."
+      },
+      "lichterschrankschluessel": {
+        "name": "Schlüssel für den Lichterschrank",
+        "description": "Ein kleiner Schlüssel, noch nass vom Schnee. Auf dem Anhänger steht: \"Lichterschrank\"."
+      },
+      "goldschluessel": {
+        "name": "Goldschlüssel",
+        "description": "Ein winziger goldener Schlüssel, kaum größer als dein Fingernagel. Er passt bestimmt in kein normales Schloss."
+      },
+      "theater-schloss": {
+        "locked-dialog": "Die Tür zum Theater. Abgeschlossen. Am Schloss glitzert es.",
+        "key-title": "Theater",
+        "key-question": "Möchtest du das Theater mit dem Theaterschlüssel aufschließen?"
+      },
+      "archiv-schloss": {
+        "locked-dialog": "Die Tür zum Archiv. Abgeschlossen. Am Schloss glitzert es.",
+        "key-title": "Archiv",
+        "key-question": "Möchtest du das Archiv mit dem Archivschlüssel aufschließen?"
+      },
+      "bauecke-schloss": {
+        "locked-dialog": "Die Tür zur Bauecke. Abgeschlossen. Am Schloss glitzert es.",
+        "key-title": "Bauecke",
+        "key-question": "Möchtest du die Bauecke mit dem Bauecke-Schlüssel aufschließen?"
+      },
+      "lichterschrank": {
+        "title": "Lichterschrank",
+        "done-text": "Der Lichterschrank steht offen."
+      },
+      "lichterschrank-auf": {
+        "text": "Der Schlüssel passt. Im Schrank liegt die Lichterkette, die Stecker wild durcheinander."
+      },
+      "messingschild-text": {
+        "text": "Ein Messingschild über dem Bilderrahmen. Eingraviert steht dort:[p]\"Gruppenraum I - Hier entscheiden die Kinder selbst, was und wie sie spielen.\"[p]Darunter klebt ein Glitzerzettel: \"Häng ein Foto davon auf, dann geht die Tür auf. - F.\""
+      },
+      "aufgabe-gr1": {
+        "text": "Gruppenraum I öffnen"
+      },
+      "aufgabe-buero": {
+        "text": "Das Büro aufschließen"
+      },
+      "aufgabe-stauraum": {
+        "text": "Den Stauraum öffnen"
+      },
+      "aufgabe-theater": {
+        "text": "Das Theater aufschließen"
+      },
+      "aufgabe-archiv": {
+        "text": "Das Archiv aufschließen"
+      },
+      "aufgabe-garten": {
+        "text": "Die Gartentür öffnen"
+      },
+      "aufgabe-gr2": {
+        "text": "Gruppenraum II öffnen"
+      },
+      "aufgabe-bauecke": {
+        "text": "Die Bauecke aufschließen"
+      },
+      "aufgabe-spiel-regelspiel": {
+        "text": "Regelspiel - Piazza in Gang bringen (bringt einen Schlüssel)"
+      },
+      "aufgabe-spiel-rollenspiel": {
+        "text": "Rollenspiel - Theater in Gang bringen (bringt einen Schlüssel)"
+      },
+      "aufgabe-spiel-funktionsspiel": {
+        "text": "Funktionsspiel - Gruppenraum II in Gang bringen (bringt einen Schlüssel)"
+      },
+      "aufgabe-spiel-draussen": {
+        "text": "Draußen - Garten in Gang bringen (bringt einen Schlüssel)"
+      },
+      "aufgabe-spiel-konstruktion": {
+        "text": "Konstruktion - Bauecke in Gang bringen (bringt einen Schlüssel)"
+      },
+      "aufgabe-baum": {
+        "text": "Den Weihnachtsbaum zum Leuchten bringen"
+      },
+      "aufgabe-reimbuch": {
+        "text": "Fridolins Reimbuch zusammenkleben"
+      },
+      "aufgabe-wichteltuer": {
+        "text": "Fridolins Tür öffnen"
+      },
+      "aufgabe-fridolin": {
+        "text": "Fridolin antworten"
       }
     },
     "gift": {
