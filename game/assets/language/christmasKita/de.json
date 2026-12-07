@@ -58,7 +58,6 @@
       "bridge-gap": "Der Schlitten kommt nicht rüber: Da ist noch eine Lücke.",
       "bridge-broken": "Knack! Ein Karton knickt unter dem Schlitten ein. Probier etwas anderes.",
       "bridge-holds": "Der Schlitten rollt sicher hinüber!",
-      "build-more": "Das ist noch ein bisschen wenig. Bau ruhig weiter!",
       "page-full": "Diese Seite ist schon voll.",
       "no-rhyme": "Das reimt sich nicht. Probier eine andere Zeile.",
       "rhymes-done": "Alle vier Reime sind wieder ganz!",
@@ -888,7 +887,8 @@
       }
     },
     "gift": {
-      "help": "Zieh das Geschenkpapier weg, raus aus dem goldenen Rahmen!",
+      "help": "Schieb das Geschenkpapier vom Päckchen, bis nichts mehr darauf liegt!",
+      "opened": "Ausgepackt! Schau, was drin ist.",
       "message": "Was da wohl drin ist? Lies den Anhänger.",
       "tag": "Anhänger: \"$1\"",
       "content": "Im Päckchen: $1!"

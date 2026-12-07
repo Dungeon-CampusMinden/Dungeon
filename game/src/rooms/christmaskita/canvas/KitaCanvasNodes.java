@@ -32,6 +32,7 @@ import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
 import java.util.List;
+import java.util.Optional;
 import rooms.christmaskita.KitaText;
 
 /**
@@ -127,12 +128,13 @@ public final class KitaCanvasNodes {
   }
 
   static void say(CanvasNode node, String text, Mood mood) {
+    board(node).ifPresent(board -> board.feedback(text, mood));
+  }
+
+  private static Optional<BoardNode> board(CanvasNode node) {
     CanvasArea area = node.canvas();
-    if (area == null) return;
-    area.nodeById(BOARD_ID)
-        .filter(BoardNode.class::isInstance)
-        .map(BoardNode.class::cast)
-        .ifPresent(board -> board.feedback(text, mood));
+    if (area == null) return Optional.empty();
+    return area.nodeById(BOARD_ID).filter(BoardNode.class::isInstance).map(BoardNode.class::cast);
   }
 
   static <N extends CanvasNode> List<N> all(CanvasNode node, Class<N> type) {
@@ -205,6 +207,11 @@ public final class KitaCanvasNodes {
       message = text;
       mood = newMood;
       if (messageLabel != null) messageLabel.setText(local(message));
+    }
+
+    void heading(String text) {
+      help = text;
+      if (helpLabel != null) helpLabel.setText(local(help));
     }
 
     private boolean dark() {
@@ -839,6 +846,7 @@ public final class KitaCanvasNodes {
           all(this, PaperNode.class).stream().anyMatch(paper -> paper.bounds().overlaps(bounds));
       if (covered) return;
       revealing = true;
+      board(this).ifPresent(board -> board.heading(KitaText.text("gift.opened")));
       say(this, content.isBlank() ? KitaText.text("canvas.gift-empty") : local(content), Mood.GOOD);
       canvas().fireServerEvent(EVENT_UNWRAPPED);
     }

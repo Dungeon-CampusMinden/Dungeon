@@ -451,7 +451,8 @@ public final class RepairPrefab extends Prefab {
           PieceNode.of(i, piece.kind(), piece.label(), piece.icon(), piece.color(), 130f, 66f)
               .position(place[0], place[1]));
     }
-    nodes.add(ButtonNode.of(ButtonNode.MODE_BUILT, key("den.done"), 3).position(320f, 40f));
+    // Between the field and the message; it shows once three pieces lie on the field.
+    nodes.add(ButtonNode.of(ButtonNode.MODE_BUILT, key("den.done"), 3).position(320f, 135f));
     return nodes;
   }
 

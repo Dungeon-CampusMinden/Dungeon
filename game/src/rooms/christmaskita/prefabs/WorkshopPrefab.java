@@ -1,6 +1,5 @@
 package rooms.christmaskita.prefabs;
 
-import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
@@ -30,6 +29,7 @@ import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.MarbleNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
+import rooms.christmaskita.canvas.KitaPuzzleNodes.SledNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
@@ -41,6 +41,9 @@ import tools.jackson.databind.node.JsonNodeFactory;
  *
  * <p>The workshop opens once a game flag is set, e.g. after the toys are back in place. Finishing
  * the last round raises {@link #FINISHED}, e.g. to stamp a station.
+ *
+ * <p>As in the other Kita minigames, the client checks the run and the bridge test on its board and
+ * only reports the outcome through {@link KitaCanvasNodes#EVENT_DONE}; the server trusts it.
  */
 public final class WorkshopPrefab extends Prefab {
 
@@ -238,10 +241,7 @@ public final class WorkshopPrefab extends Prefab {
         MarbleNode.of(paths[round - 1], grid[0], grid[1], grid[2], 2412L * round)
             .position((KitaCanvasNodes.BOARD_WIDTH - width) / 2f + 45f, 100f));
     // Left of the grid, where the marble waits at the entry.
-    nodes.add(
-        ButtonNode.of(ButtonNode.MODE_MARBLE, KitaText.key("workshop.release"), 0)
-            .size(118f, 70f)
-            .position(14f, 250f));
+    nodes.add(ButtonNode.of(KitaText.key("workshop.release")).size(118f, 70f).position(14f, 250f));
     return nodes;
   }
 
@@ -277,6 +277,9 @@ public final class WorkshopPrefab extends Prefab {
     for (int i = 0; i < cells; i++) {
       nodes.add(SlotNode.cell(i, unit, 66f, true).position(x + i * unit, 330f));
     }
+    // The load waits on the left bank and crosses a bridge that holds.
+    SledNode sled = SledNode.of();
+    nodes.add(sled.position(x - sled.getWidth() - 10f, 340f));
     float px = 40f;
     float py = 220f;
     for (int i = 0; i < boxes.size(); i++) {
@@ -287,11 +290,10 @@ public final class WorkshopPrefab extends Prefab {
         py -= 80f;
       }
       // Sturdy boxes are darker and higher; the test shows which ones carry.
-      Color color = Color.valueOf(box.thick() ? "a8682fff" : "dcb27aff");
       float height = box.thick() ? 56f : 34f;
       int strength = box.thick() || box.length() == 1 ? BRIDGE_LOAD : BRIDGE_LOAD - 2;
       nodes.add(
-          PieceNode.of(i, "", "", "", color, width, height)
+          PieceNode.carton(i, box.thick(), width, height)
               .box(box.length(), strength)
               .position(px, py + (56f - height) / 2f));
       px += width + 16f;
