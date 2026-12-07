@@ -29,6 +29,7 @@ import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaGameNodes.HanoiNode;
 import rooms.christmaskita.canvas.KitaGameNodes.SlideNode;
 import rooms.christmaskita.canvas.KitaGameNodes.SpotNode;
+import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
 
@@ -366,26 +367,7 @@ public final class RepairPrefab extends Prefab {
         pieces.add(new Piece("bench", key("track.bench"), "", wood, key("track.bench-wrong")));
       }
       case DEN -> {
-        help = key("den.help");
-        String branch = key("den.branch");
-        slots =
-            List.of(
-                new Slot(335, 360, "cloth", key("den.roof"), paper),
-                new Slot(200, 260, "branch", branch, wood),
-                new Slot(470, 260, "branch", branch, wood),
-                new Slot(335, 160, "pillow", key("den.inside"), paper));
-        pieces =
-            List.of(
-                new Piece("branch", branch, "items/rpg/item_stick.png", wood, ""),
-                new Piece("branch", branch, "items/rpg/item_stick.png", wood, ""),
-                new Piece("cloth", key("den.cloth"), "items/rpg/item_paper_map.png", paper, ""),
-                new Piece("pillow", key("den.pillow"), "items/rpg/item_sack.png", paper, ""),
-                new Piece(
-                    "none",
-                    key("den.template"),
-                    "items/rpg/item_scroll.png",
-                    paper,
-                    key("den.template-wrong")));
+        return den(paper, wood);
       }
       default -> {
         help = key("sketch.help");
@@ -431,6 +413,46 @@ public final class RepairPrefab extends Prefab {
               .wrongText(piece.wrong())
               .position(place[0], place[1]));
     }
+    return nodes;
+  }
+
+  /**
+   * Free build of a den on a meadow: the material may go into any patch, no picture to copy. The
+   * build is done once at least three pieces lie on the meadow.
+   *
+   * @param paper color of the cloth pieces
+   * @param wood color of the branches
+   * @return the nodes of the build
+   */
+  private static List<CanvasNode> den(Color paper, Color wood) {
+    List<CanvasNode> nodes = new ArrayList<>();
+    nodes.add(
+        KitaCanvasNodes.BoardNode.of(
+            KitaCanvasNodes.Style.ROOM, key("den.help"), key("den.message")));
+    float cellW = 140f;
+    float cellH = 80f;
+    for (int i = 0; i < 9; i++) {
+      nodes.add(
+          SlotNode.cell(i, cellW, cellH, false)
+              .position(220f + (i % 3) * cellW, 370f - (i / 3) * cellH));
+    }
+    List<Piece> pieces =
+        List.of(
+            new Piece("", key("den.branch"), "items/rpg/item_stick.png", wood, ""),
+            new Piece("", key("den.cloth"), "items/rpg/item_paper_map.png", paper, ""),
+            new Piece("", key("den.pillow"), "items/rpg/item_sack.png", paper, ""),
+            new Piece("", key("den.branch"), "items/rpg/item_stick.png", wood, ""),
+            new Piece("", key("den.cloth"), "items/rpg/item_paper_map.png", paper, ""),
+            new Piece("", key("den.pillow"), "items/rpg/item_sack.png", paper, ""));
+    for (int i = 0; i < pieces.size(); i++) {
+      Piece piece = pieces.get(i);
+      float[] place = TRAY[i];
+      nodes.add(
+          PieceNode.of(i, piece.kind(), piece.label(), piece.icon(), piece.color(), 130f, 66f)
+              .position(place[0], place[1]));
+    }
+    // Between the field and the message; it shows once three pieces lie on the field.
+    nodes.add(ButtonNode.of(ButtonNode.MODE_BUILT, key("den.done"), 3).position(320f, 135f));
     return nodes;
   }
 

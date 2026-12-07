@@ -699,6 +699,10 @@ public final class KitaGameNodes {
       return TYPE;
     }
 
+    boolean searched() {
+      return searched;
+    }
+
     @Override
     public void onClick(float localX, float localY, int button) {
       if (KitaCanvasNodes.all(this, SpotNode.class).stream().anyMatch(s -> s.hidden && s.searched))

@@ -50,7 +50,23 @@
       "title-scene": "Beobachten",
       "title-repair": "Fridolins Aufgabe",
       "title-marble": "Werkstatt: Murmelbahn",
-      "look-closer": "Klick die Karten an, um genauer hinzusehen."
+      "look-closer": "Klick die Karten an, um genauer hinzusehen.",
+      "memory-pair": "Ein Paar!",
+      "memory-done": "Alle Paare gefunden!",
+      "memory-miss": "Kein Paar. Merk dir die Bilder!",
+      "gift-empty": "Das Päckchen ist leer.",
+      "bridge-gap": "Der Schlitten kommt nicht rüber: Da ist noch eine Lücke.",
+      "bridge-broken": "Knack! Ein Karton knickt unter dem Schlitten ein. Probier etwas anderes.",
+      "bridge-holds": "Der Schlitten rollt sicher hinüber!",
+      "page-full": "Diese Seite ist schon voll.",
+      "no-rhyme": "Das reimt sich nicht. Probier eine andere Zeile.",
+      "rhymes-done": "Alle vier Reime sind wieder ganz!",
+      "rhyme-whole": "Ein Reim ist wieder ganz!",
+      "rhyme-next": "Welche Zeile reimt sich darauf?",
+      "title-memory": "Spielzeug-Memory",
+      "title-gift": "Wichtelpäckchen",
+      "title-bridge": "Werkstatt: Kartonbrücke",
+      "title-rhymes": "Fridolins Reimbuch"
     },
     "repair": {
       "lay-message": "Zieh die Teile an ihren Platz.",
@@ -172,13 +188,11 @@
       },
       "den": {
         "help": "„Ihr Großen wisst gar nicht mehr, wie freies Spiel geht!“, kichert Fridolin. Bau selbst eine Höhle aus dem Material. Ganz ohne Vorlage.",
-        "roof": "Dach",
         "branch": "Ast",
-        "inside": "drinnen",
         "cloth": "Tuch",
         "pillow": "Kissen",
-        "template": "Bastelvorlage",
-        "template-wrong": "Eine Vorlage brauchst du nicht. Bau einfach!"
+        "message": "Leg das Material, wohin du willst.",
+        "done": "Fertig gebaut"
       },
       "sketch": {
         "help": "Fridolin hat die Fahrzeugskizze von Ole und Finn zerrissen! Leg sie wieder zusammen: Fahrerhaus links, Ladefläche rechts, Räder unten.",
@@ -221,7 +235,10 @@
       "run-2": "Um den Schneehaufen",
       "run-3": "Bergauf zum Stern",
       "message": "Ausprobieren, rollen lassen, wieder ändern.",
-      "release": "Murmel loslassen"
+      "release": "Murmel loslassen",
+      "bridge-help": "Bau eine Brücke über den Fluss, über die der Geschenkschlitten fahren kann. Nimm, welche Kartons du willst.",
+      "bridge-message": "Bauen, testen, umbauen: so oft du willst.",
+      "test": "Schlitten testen"
     },
     "quest-tab": {
       "list": "Tannbergs Liste",
@@ -276,7 +293,7 @@
       },
       "huete": {
         "name": "Hüte",
-        "description": "Krone, Zylinder und Zauberhut. Am Band hängt ein Etikett: \"Wer mich trägt, ist König, Zauberin oder Pirat - ganz wie es gefällt.\""
+        "description": "Krone, Zylinder und Zauberhut."
       },
       "wuerfel": {
         "name": "Würfel",
@@ -284,7 +301,7 @@
       },
       "kartons": {
         "name": "Leere Kartons",
-        "description": "Schachteln in allen Größen. Auf der größten steht: \"Groß, leer und eckig - und trotzdem steckt in mir ein ganzes Schloss.\""
+        "description": "Schachteln in allen Größen."
       },
       "adventskalender": {
         "reward-text-1": "Ein Foto! Kinder falten ein Origami-Boot.",
@@ -689,19 +706,14 @@
         "detail-6": "Frau Tannberg: \"Im Stauraum neben der Piazza steht ein Schrank. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
         "hint-7": "Frau Tannberg: \"In Gruppenraum II steht eine Murmelbahn. Die läuft, sobald die Murmeln auf den Podesten liegen.\"",
         "detail-7": "Frau Tannberg: \"Drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen Sie die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne.\"",
-        "hint-8": "Frau Tannberg: \"Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Die Spielsachen liegen im Stauraum, die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
-        "detail-8": "Frau Tannberg: \"Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können.\"",
-        "hint-9": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
-        "detail-9": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
-      },
-      "reimbuch-text": {
-        "text": "Ein Buch mit grünem Einband. Auf dem Deckel in Krakelschrift: \"Fridolins Reime. FINGER WEG!\" Alle Seiten sind herausgerissen.[p]Auf der Innenseite steht: \"Meine Reime klebe ich ab jetzt in mein Tagebuch. Da sucht sie keiner. - F.\""
-      },
-      "archiv-tisch-text": {
-        "text": "Auf dem Tisch liegt ein großes Memory aus dem Kita-Fundus. Jemand hat alle Karten mit Glitzerband zugeklebt.[p]Daneben ein winziger Zettel: \"Heute wird nicht gesucht. Die Spielsachen liegen im Stauraum. - F.\""
-      },
-      "bauecke-fluss-text": {
-        "text": "Ein Fluss aus blauen Tüchern, daneben ein Schlitten. Gestern haben die Kinder hier eine Brücke gebaut. Sie ist dreimal eingestürzt, beim vierten Mal hat sie gehalten."
+        "hint-8": "Frau Tannberg: \"In der Bauecke wollen die Kinder die Brücke über den Tücherfluss nachbauen. Dafür brauchen sie die Kartons.\"",
+        "detail-8": "Frau Tannberg: \"Bringen Sie die Kartons in die Bauecke und bauen Sie am Tisch mit dem Fluss eine Brücke, ganz wie Sie wollen. Wo es beim Testen knackt, war der Karton zu schwach: Dicke Kartons tragen immer, dünne nur über ein kurzes Stück.\"",
+        "hint-9": "Frau Tannberg: \"Eine Station läuft, wenn ihr Spielzeug am Platz ist und die Kinder dort spielen. Fridolin hat die Spielsachen eingepackt: im Stauraum als Päckchen, im Archiv unter dem Memory. Die Wunschzettel in den Räumen verraten, was wohin gehört.\"",
+        "detail-9": "Frau Tannberg: \"Würfel auf den Brettspieltisch, Hüte an die Kleiderstange, Murmeln auf die Podeste, Kartons in die Bauecke. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können.\"",
+        "hint-10": "Frau Tannberg: \"Fridolin hat eine Seite aus seinem Reimbuch zerschnippelt. Das Buch liegt auf dem Schreibtisch auf der Piazza.\"",
+        "detail-10": "Frau Tannberg: \"Es sind acht Zettel. Fünf liegen offen herum: in Gruppenraum I, auf der Piazza, im Garten, im Theater und im Bauraum. Drei gibt es als Belohnung für das Memory im Archiv, die Kartonbrücke und die Murmelbahn. Zwei Zeilen, die sich reimen, gehören auf dieselbe Seite.\"",
+        "hint-11": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
+        "detail-11": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
       },
       "leitsatz-schild-text": {
         "text": "Ein Holzschild neben der Tür zu Gruppenraum II. Hier hing der Leitsatz der Kita, drei Wörter aus Holz. Jetzt hängen darunter nur drei leere Haken.[p]Am Schild klebt ein Glitzerzettel: \"Die Wörter hab ich abgehängt und neben jedes eine Fälschung gelegt. Welches echt ist, zeigen euch die Bilder der Kinder. Hängt den Satz wieder auf, dann geht die Tür auf. - F.\""
@@ -735,7 +747,7 @@
         "text": "Die Hüte hängen an der Kleiderstange, und in der Zauberschule zaubert jetzt auch Mira mit. Die Station Rollenspiel läuft![p]Du drückst den Kronenstempel auf den Laufzettel."
       },
       "station-konstruktion-text": {
-        "text": "Die Kartons stehen in der Bauecke, und Ole und Finn bauen wieder gemeinsam. Gebaut, getestet, verbessert: Das ist Konstruktionsspiel. Die Station Konstruktion läuft![p]Du drückst den Kartonstempel auf den Laufzettel."
+        "text": "Die Kartonbrücke steht, und Ole und Finn bauen wieder gemeinsam. Die Station Konstruktion läuft!"
       },
       "station-funktionsspiel-text": {
         "text": "Die Murmeln rollen, und die Bahn hält. Die Station Funktionsspiel läuft![p]Du drückst den Murmelstempel auf den Laufzettel."
@@ -788,7 +800,112 @@
       },
       "aufgabe-liste-gr1": {
         "text": "Gruppenraum I öffnen"
+      },
+      "paket-leer": {
+        "text": "Nur noch zerknülltes Geschenkpapier."
+      },
+      "archiv-memory": {
+        "solved-text": "Vier Spielformen, ein Memory. Und Memory selbst? Ein Regelspiel.",
+        "info-1": "Kreisel: drehen, staunen, noch mal. Das ist Funktionsspiel.",
+        "info-2": "Trommel: Wie klingt es laut, wie leise? Ausprobieren ist Funktionsspiel.",
+        "info-3": "Teddy: gefüttert und ins Bett gebracht. Das ist Rollenspiel.",
+        "info-4": "Schaukelpferd: Heute ist es ein echtes Pferd. Das ist Rollenspiel.",
+        "info-5": "Bauklötze: Turm, Brücke, Burg. Das ist Konstruktionsspiel.",
+        "info-6": "Würfel: würfeln, ziehen, Regeln einhalten. Das ist Regelspiel."
+      },
+      "kartonbruecke": {
+        "locked-text": "Ein Fluss aus blauen Tüchern, daneben ein Schlitten. Gestern haben die Kinder hier eine Brücke gebaut. Sie ist dreimal eingestürzt, beim vierten Mal hat sie gehalten.[p]Zum Nachbauen fehlen noch die Kartons.",
+        "done-text": "Der Schlitten rollt über die Brücke, und die Kinder jubeln. Bauen, testen, verbessern, bis es hält: Das ist Konstruktionsspiel."
+      },
+      "fridolins-reimbuch": {
+        "empty-text": "Ein Buch mit grünem Einband. Auf dem Deckel in Krakelschrift: \"Fridolins Reime. FINGER WEG!\" Die Seite \"Wie Große mitspielen\" ist zerschnippelt.[p]Auf der Innenseite steht: \"Meine Reime über das Spiel klebe ich ins Tagebuch. Die Zeilen für die Großen hab ich in der Kita verteilt. Wer sie wieder zusammenklebt, darf zu mir aufs Sofa. - F.\""
+      },
+      "reimbuch-fertig": {
+        "text": "Die Seite \"Wie Große mitspielen\" ist wieder ganz: zuschauen, Zeit und Material geben, mitspielen, wenn die Kinder einladen, und alle einbeziehen.[p]Unten auf der Seite steht: \"Abgemacht ist abgemacht. Wenn auch sonst alles fertig ist, sehen wir uns am Sofa. - F.\""
+      },
+      "aufgabe-liste-reimbuch": {
+        "text": "Fridolins Reimbuch zusammenkleben"
+      },
+      "paket-wuerfel": {
+        "tag": "Erst würfeln, dann ziehen, und alle halten sich dran. Mit mir gelten Regeln, die alle kennen.",
+        "found-text": "Würfel fürs Regelspiel"
+      },
+      "paket-huete": {
+        "tag": "Wer mich trägt, ist König, Zauberin oder Pirat, ganz wie es gefällt.",
+        "found-text": "Hüte fürs Rollenspiel"
+      },
+      "paket-kartons": {
+        "tag": "Groß, leer und eckig, und trotzdem steckt in mir ein ganzes Schloss.",
+        "found-text": "Kartons fürs Konstruktionsspiel"
+      },
+      "reimzeile-1-1": {
+        "text": "Erst schau ich zu und hör genau,",
+        "find-text": "Ein Zettel in Fridolins Krakelschrift, ausgeschnitten wie ein Schneestern:"
+      },
+      "reimzeile-1-2": {
+        "text": "so werd ich aus dem Spiel erst schlau.",
+        "find-text": "Unter der letzten Karte klebt ein Zettel:"
+      },
+      "reimzeile-2-1": {
+        "text": "Ich stell euch Zeit und Dinge hin,",
+        "find-text": "Unter dem Wunschbaum liegt ein Zettel in Fridolins Krakelschrift:"
+      },
+      "reimzeile-2-2": {
+        "text": "und was ihr draus macht, hat den Sinn.",
+        "find-text": "Zwischen den Bausteinen liegt ein Zettel in Fridolins Krakelschrift:"
+      },
+      "reimzeile-3-1": {
+        "text": "Ich spiele mit, wenn ihr mich fragt,",
+        "find-text": "Im Theater liegt ein Zettel, über und über mit Glitzer beklebt:"
+      },
+      "reimzeile-3-2": {
+        "text": "und folge dem, was ihr mir sagt.",
+        "find-text": "Unter der Brücke steckt ein Zettel:"
+      },
+      "reimzeile-4-1": {
+        "text": "Steht jemand still am Rand allein,",
+        "find-text": "Im Schnee liegt ein feuchter Zettel. Die Schrift ist noch zu lesen:"
+      },
+      "reimzeile-4-2": {
+        "text": "dann lad ich ihn zum Mitspiel ein.",
+        "find-text": "Die Murmel hat einen Zettel aus der letzten Rinne geschubst:"
+      },
+      "streich-lego": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Du bestimmst einfach, wem der Stein gehört? Dann bestimme ich jetzt auch mal: Der letzte blaue Stein ist weg! Wie fühlt sich das an, wenn ein anderer über dein Spiel entscheidet?",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Da ist er wieder. Ole und Finn brauchen niemanden, der den Stein verteilt oder wegnimmt. Eine Fachkraft schaut erst zu und lässt die beiden selbst aushandeln, wie sie ihn nutzen."
+      },
+      "streich-zauberschule": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Mira soll warten oder bekommt eine Rolle von außen? Dann wartet jetzt die ganze Zauberschule: Ich hab Miras Umhang versteckt!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Der Umhang ist wieder da. Eine Fachkraft teilt das Spiel nicht von außen ein. Sie bringt die Kinder ins Gespräch, damit Elin Mira selbst eine Rolle anbietet."
+      },
+      "streich-remmidemmi": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Verbieten, wegschicken oder gar nichts tun? Dann mische ich auch mit: Der Würfel ist weg, und keiner spielt mehr!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden! Laut und leise geht beides, nur nicht am selben Platz. Eine Fachkraft gibt jeder Spielform ihren eigenen Bereich."
+      },
+      "streich-fangen": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla bleibt draußen? Dann bleibt ihre Mütze auch draußen, im Schnee versteckt! Mal sehen, wie es ist, wenn man nicht dazugehört.",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla hat ihre Mütze wieder. Wer am Rand steht, braucht kein Ersatzspiel abseits der Gruppe. Eine Fachkraft hilft der Gruppe, eine Regel zu finden, mit der Karla mitspielen kann."
       }
+    },
+    "gift": {
+      "help": "Schieb das Geschenkpapier vom Päckchen, bis nichts mehr darauf liegt!",
+      "opened": "Ausgepackt! Schau, was drin ist.",
+      "message": "Was da wohl drin ist? Lies den Anhänger.",
+      "tag": "Anhänger: \"$1\"",
+      "content": "Im Päckchen: $1!"
+    },
+    "memory": {
+      "help": "Finde alle Paare! Jedes Paar nennt seine Spielform.",
+      "message": "Zwei Karten aufdecken, Paare merken."
+    },
+    "rhyme-line": {
+      "found": "$1[p]\"$2\"[p]Du steckst den Zettel ein.",
+      "again": "Diesen Zettel hast du schon eingesteckt:[p]\"$1\""
+    },
+    "rhyme-book": {
+      "help": "Leg zwei Zeilen, die sich reimen, auf eine Seite. Gefunden: $1 von $2.",
+      "done": "Alle vier Reime sind wieder ganz.",
+      "message": "Welche Zeilen gehören zusammen?"
     }
   }
 }

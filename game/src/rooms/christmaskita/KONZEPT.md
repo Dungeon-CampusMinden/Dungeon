@@ -95,13 +95,16 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
 3. **Gruppenraum I (Funktion Freiheit).** Die Fotowand ist leer, die Fotos stecken im
    Adventskalender (Türchen 5, 9, 14). Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
    auf dem Kinder ohne Ziel und Vorlage spielen (Naturmaterial). Ein falsches Foto führt zur Höhle
-   (`hoehle`, `repair` im Modus *Höhle*): selbst ohne Vorlage bauen, dann neu wählen. Danach
+   (`hoehle`, `repair` im Modus *Höhle*): auf einer leeren Wiese frei bauen, dann neu wählen. Danach
    `gr1-offen`. Im Gruppenraum liegt der Büroschlüssel.
 4. **Büro** (`door-lock`, Schlüssel): Tannbergs Notiz, Mehlspur zum Schrank mit einem Bildstück.
 5. **Stauraum** (`kita-wall-keypad`, Code `5914` = die Foto-Türchen, kleinste zuerst; der Zettel
-   daneben verrät das). Im Regal liegen Würfel, Hüte, Murmeln und Kartons. Fridolin hat die
-   Gruppen-Etiketten vertauscht (`stauraum-schild-text`), nur die Wunschzettel in den Räumen zeigen,
-   was wohin gehört. Außerdem hängt hier die Lichterkette.
+   daneben verrät das). Vor dem Regal stehen drei Wichtelpäckchen (`paket-wuerfel`, `paket-huete`,
+   `paket-kartons`, Prefab `gift`): Fridolin hat Würfel, Hüte und Kartons als Geschenke verpackt.
+   Der Anhänger jedes Päckchens beschreibt die Spielform seines Inhalts. Die Murmeln stecken im
+   zugeklebten Memory im Archiv (`archiv-memory`, Prefab `memory`, 6 Paare mit je einem Satz zur
+   Spielform). Fridolin hat die Gruppen-Etiketten vertauscht (`stauraum-schild-text`), nur die
+   Wunschzettel in den Räumen zeigen, was wohin gehört. Außerdem hängt hier die Lichterkette.
 6. **Garten (Funktion Interaktion und Integration).** Das Foto „Hüttenbau“ ist in vier Stücke
    zerrissen: Büroschrank, Kostümkiste im Theater, Adventskalender (Türchen 17), Papierkorb im
    Archiv (15 Blätter). Zusammengesetzt (`image-puzzle`) kommt es an die Pinnwand an der Gartentür
@@ -124,7 +127,13 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
 8. **Fünf Stationen**, in beliebiger Reihenfolge (siehe unten). Jede setzt `stempel-…`, alle fünf
    zusammen setzen `stationen`.
 9. **Stauraum, Lichterkette** (`cables`) → `lichterkette`, der Baum leuchtet.
-10. **Finale.** `stationen` und `lichterkette` setzen `sofa-bereit`: Ein Glöckchen klingelt, und
+10. **Fridolins Reimbuch** (`fridolins-reimbuch`, Prefab `rhyme-book`, Piazza): Fridolin hat die
+    Seite „Wie Große mitspielen“ in acht Zeilen zerschnippelt (`reimzeile-1-1` … `reimzeile-4-2`,
+    Prefab `rhyme-line`). Fünf liegen offen in Gruppenraum I, auf der Piazza, im Garten, im Theater
+    und im Bauraum, drei gibt es nach dem Memory, der Kartonbrücke und der Murmelbahn. Zwei Zeilen,
+    die sich reimen, gehören auf eine Seite; vier Reimpaare zur Rolle der Fachkraft (zuschauen,
+    Zeit und Material geben, auf Einladung mitspielen, einbeziehen) → `reime-komplett`.
+11. **Finale.** `stationen`, `lichterkette` und `reime-komplett` setzen `sofa-bereit`: Ein Glöckchen klingelt, und
     Fridolin (`kita-child` `fridolin`) steht vor dem Sofa. Er erzählt sein Motiv und stellt die
     vier Reime (`reim-1` … `reim-4`). Danach wählt `ende-check` den Schluss (`abschluss` oder
     `abschluss-spaet`), und das Spiel endet.
@@ -139,7 +148,7 @@ das Flag des Stempels.
 | --- | --- | --- | --- |
 | Regelspiel (Würfel) | Würfel → Brettspieltisch, Gruppenraum I | Szene Remmidemmi | `stempel-regelspiel` |
 | Rollenspiel (Krone) | Hüte → Kleiderstange, Theater | Szene Zauberschule | `stempel-rollenspiel` |
-| Konstruktion (Karton) | Kartons → Boxen, Bauecke | Szene Lego-Stein | `stempel-konstruktion` |
+| Konstruktion (Karton) | Kartons → Boxen, Bauecke | Kartonbrücke (`kartonbruecke`, `workshop`, frei bauen) und Szene Lego-Stein | `stempel-konstruktion` |
 | Funktionsspiel (Murmel) | Murmeln → Podeste, Gruppenraum II | eine Murmelbahn (`workshop`, eine Runde) | `stempel-funktionsspiel` |
 | Draußen (Schneemann) | Garten offen | Szene Fangenspielen | `stempel-draussen` |
 
@@ -155,8 +164,9 @@ Das Questlog besteht aus `kita-task`-Einträgen in zwei Tabs. Ein Eintrag ersche
 und wird abgehakt, sobald ein zweites gesetzt ist. Weil er nur den Flags folgt, baut ein geladener
 Spielstand dieselbe Liste wieder auf.
 
-- **Tannbergs Liste:** die fünf Räume, „Alle fünf Stationen abstempeln“, „Den Weihnachtsbaum zum
-  Leuchten bringen“ und, ab `sofa-bereit`, „Fridolin am Sofa besuchen“.
+- **Tannbergs Liste:** die fünf Räume, „Alle fünf Stationen abstempeln“, „Fridolins Reimbuch
+  zusammenkleben“ (ab `auftrag`, erledigt bei `reime-komplett`), „Den Weihnachtsbaum zum Leuchten
+  bringen“ und, ab `sofa-bereit`, „Fridolin am Sofa besuchen“.
 - **Laufzettel:** fünf Stationen. Statt des Häkchens zeigt ein erledigter Eintrag das Stempelmotiv.
 
 ### Spielszenen
@@ -192,16 +202,17 @@ Reime (`rhyme-riddle`). Nach „Später“ setzt er beim ersten ungelösten Reim
 | „Ich frag nicht: Wann bist du fertig, sag an? …“ | Prozess | Tagebuchseite 4 (Garten) |
 
 Die vier Seiten aus **Fridolins Tagebuch** liegen versteckt in der Kita. Sie erzählen sein Motiv
-und enden jeweils mit einem Reim. Wer sie gelesen hat, kennt die Reime vor dem Finale. Das alte
-Reimbuch (`reimbuch`) ist nur noch Deko: Die Seiten fehlen, Fridolin hat sie ins Tagebuch geklebt.
+und enden jeweils mit einem Reim. Wer sie gelesen hat, kennt die Reime vor dem Finale. Im Reimbuch
+auf der Piazza steht nur die zerschnippelte Seite „Wie Große mitspielen“ (siehe Ablauf).
 
 ### Hilfe auf Wunsch: das Haustelefon
 
 Im Eingang hängt ein Telefon an der Wand, rechts neben der Tür zur Piazza (`hint-phone`
 `hinweis-telefon`). Es fragt zuerst: *„Möchtest du wirklich einen Hinweis? Oder knobelst du lieber
 selbst weiter?“* Erst bei „Ja“ gibt Frau Tannberg einen Tipp zum ersten offenen Schritt, auf Wunsch
-einen genaueren. Hinweise kosten keine Zeit. Die Schritte sind Flags in Spielreihenfolge: `gr1-offen`, `stauraum-offen`, `buero-offen`,
-`garten-offen`, `gr2-offen`, `lichterkette`, `murmelbahn`, `stationen`, `fertig`.
+einen genaueren. Hinweise kosten keine Zeit. Die Schritte sind Flags in Spielreihenfolge:
+`gr1-offen`, `stauraum-offen`, `buero-offen`, `garten-offen`, `gr2-offen`, `lichterkette`,
+`murmelbahn`, `kartonbruecke`, `stationen`, `reime-komplett`, `fertig`.
 
 ### Zeit abgelaufen: der traurige Schluss
 
@@ -219,10 +230,11 @@ Geschätzt für eine Gruppe, die den Raum nicht kennt.
 | Gruppenraum I, Büro, Stauraum | Adventskalender, Bilderrahmen, Schlüssel, Zahlenschloss | 6–9 min |
 | Garten | vier Bildstücke, Papierkorb, Puzzle, Pinnwand | 5–7 min |
 | Gruppenraum II | drei Holzwörter, Leitsatz-Schild | 4–6 min |
-| Stationen | vier Ablagen, vier Szenen, eine Murmelbahn | 12–16 min |
+| Stationen | drei Päckchen, Memory, vier Ablagen, vier Szenen, Murmelbahn, Kartonbrücke | 15–20 min |
+| Reimbuch | acht Zeilen finden (nebenbei), einkleben | 2–3 min |
 | Lichterkette | Kabel-Minigame | 1–2 min |
 | Finale | Fridolins Motiv, vier Reime | 4–6 min |
-| **Summe** | | **etwa 35–50 min** |
+| **Summe** | | **etwa 42–58 min** |
 
 ## Minigames (Canvas)
 
@@ -232,9 +244,14 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | Minigame | Prefab | Was man tut | Dauer |
 | --- | --- | --- | --- |
 | Adventskalender | `advent-calendar` | 24 Türchen in fester, gemischter Anordnung öffnen: drei Fotos, ein Bildstück, Wichtelsprüche, Spiel-Fakten. Türchen 24 öffnet erst im Finale. | 3–5 min |
-| Höhle | `repair` | nach einem falschen Foto selbst eine Höhle ohne Vorlage bauen | 30–90 s |
+| Höhle | `repair` | nach einem falschen Foto auf einer leeren Wiese frei eine Höhle bauen: jedes Teil passt auf jedes Feld, der Knopf „Fertig gebaut“ erscheint erst ab drei Teilen. Früher legte man Begriffe in beschriftete Felder; der freie Bau ersetzt das, weil der Abschluss-Satz Bauen ohne Vorlage meint | 20–40 s |
+| Wichtelstreich | `repair` (Suchen) | nach der ersten falschen Antwort einer Szene den versteckten Stein, Umhang, Würfel oder die Mütze suchen; danach kommt die Frage erneut | 30–60 s |
+| Wichtelpäckchen | `gift` | Geschenkpapier wegziehen, bis der Inhalt frei liegt; der Anhänger beschreibt die Spielform | je 20–30 s |
+| Spielzeug-Memory | `memory` | 6 Paare, jedes Paar nennt seine Spielform; darunter liegen die Murmeln | 60–90 s |
 | Bücherregal | `bookshelf` | Buchrücken anklicken und lesen (Bilder- und Bastelbücher, Förderplan) | 1 min |
 | Murmelbahn | `workshop` | Rinnen drehen, Murmel loslassen, eine Bahn | 1–2 min |
+| Kartonbrücke | `workshop` | frei eine Brücke aus beschriftungslosen Kartons über den Fluss bauen und mit dem Schlitten testen; dicke Kartons tragen immer, dünne nur über ein Feld, viele Bauten sind richtig | 45–90 s |
+| Reimbuch | `rhyme-book` | gefundene Zeilen paarweise auf vier Seiten legen | 30–60 s |
 | Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann im selben Bild antworten | je 30 s |
 
 **Optik:** Die Minigames folgen dem Look der vorhandenen Dungeon-Minigames (z. B. Kabel):
@@ -246,6 +263,12 @@ Dekoration aus Code.
 
 Vorhandene Minigames, die wiederverwendet werden: **Bildpuzzle** (Garten), **Papierkorb**
 (Archiv), **Kabel** (Lichterkette).
+
+**Tastatur:** Alle Kita-Minigames lassen sich auch mit der Tastatur spielen (`KitaKeysNode`):
+Pfeiltasten bewegen einen goldenen Rahmen zum nächsten Ziel in ihrer Richtung, Enter/Leertaste
+deckt auf, schiebt weg, sucht, drückt oder hebt ein Teil auf; mit einem Teil in der Hand wandert
+der Rahmen über die Plätze, ein Druck legt es ab, ein Druck auf das Teil selbst legt es an seinen Startplatz zurück.
+Die Maus funktioniert weiter, das Gamepad behält seinen Cursor.
 
 Nicht mehr im Level, aber noch im Code: die übrigen Varianten von `repair`.
 
@@ -262,8 +285,12 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
 | `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback, Kommentare bei wiederholter Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
-| `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen), bis zu drei Stufen, nicht schließbar; im Level nur die Höhle | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
-| `workshop` (Werkstatt) | Murmelbahn mit einstellbarer Zahl an Runden (1–3), öffnet ab einem Flag | Event *Fertig* |
+| `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen, freies Bauen), bis zu drei Stufen, nicht schließbar; im Level die Höhle und die vier Wichtelstreiche | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
+| `workshop` (Werkstatt) | Murmelbahn mit einstellbarer Zahl an Runden (1–3) oder Kartonbrücke (ein freier Bau), öffnet ab einem Flag | Event *Fertig* |
+| `gift` (Wichtelpäckchen) | eingepackter Gegenstand mit Anhänger; Papier wegziehen, dann kommt der gehaltene Gegenstand ins Inventar | Slot *Inhalt*, Event *Ausgepackt* |
+| `memory` (Memory) | 2 bis 8 Bildpaare mit je einem Satz, Preis im Slot | Slot *Preis*, Event *Gelöst* |
+| `rhyme-line` (Reimzeile) | Zettel mit einer Zeile; sichtbar zum Aufheben oder unsichtbar, dann per Aktion gefunden | Aktion *Finden* |
+| `rhyme-book` (Reimbuch) | legt die gefundenen Zeilen paarweise auf Seiten, setzt ein Flag | Event *Vollständig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 7 Wegpunkte davonläuft und am letzten Wegpunkt verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
@@ -359,13 +386,16 @@ Stauraums.
 | Kinderbücherregal | `BookShelf` | `KitaBookshelf` (`kids_bookshelf.png`) |
 | Tafel auf der Piazza (Kinderzeichnung einer Bausteinmauer) | `LabWhiteboard` | `KitaDrawingBoard` (`drawing_board.png`) |
 | Zarge offener Türen | – | `KitaDoorFrame`, `KitaDoorFrameSide` (`door_frame.png`, `door_frame_side.png`) |
-| Geschenke (3 Farben) | `FolderRed`, `FolderGreen`, `FolderBlue` | `KitaGiftRed`, `KitaGiftGreen`, `KitaGiftBlue` (`gift_*.png`); im Level nicht mehr verwendet |
+| Geschenke (3 Farben) | `FolderRed`, `FolderGreen`, `FolderBlue` | `KitaGiftRed`, `KitaGiftGreen`, `KitaGiftBlue` (`gift_red.png`, `gift_green.png`, `gift_blue.png`) als Wichtelpäckchen im Stauraum; ausgepackt zeigt das Prefab `gift` `KitaGiftOpen` (`gift_open.png`, offene Schachtel mit zerrissenem Papier) |
 | Wandtelefon (Eingang, Hinweis-Telefon) | `Phone` (stand frei auf der Piazza) | `KitaWallPhone` (`wall_phone.png`) |
 | Haftnotiz an der Wand (WC-Zettel, Zeugnis-Kritzelei, Stauraum-Zettel und -Schild) | `Stickies` | `KitaStickyNote` (`sticky_note.png`); der Wunschbaum behält `Stickies` |
 | Garderobe Eingang, Flur, Piazza: Infotafel, Garderobe und Schuhbank als Seitenansicht, Hutleiste, Schuhbank, Fächer, Gummistiefel, Fußmatte | – | `KitaNoticeBoard`, `KitaCoatRackSide`, `KitaShoeBenchSide`, `KitaHatHooks`, `KitaShoeBench`, `KitaCubbies`, `KitaBootsRed`, `KitaBootsYellow`, `KitaDoormat` (`notice_board.png`, `coat_rack_side.png`, `shoe_bench_side.png`, `hat_hooks.png`, `shoe_bench.png`, `cubbies.png`, `boots_*.png`, `doormat.png`) |
 | WCs: Kindertoiletten mit Trennwand, Waschbecken mit Spiegeln, Kinderwaschrinne, Wickeltisch, Handtuchhaken, Zahnputzregal, Spiegel, Papierhandtuchspender, Mülleimer, Tritthocker | `Sink` | `KitaToilet`, `KitaToiletPartition`, `KitaBathMat` (flach am Boden, ohne Schatten), `KitaWashbasins` (zugleich das Waschbecken von `wc1-zettel`), `KitaKidsSink`, `KitaChangingTable`, `KitaTowelHooks`, `KitaToothbrushShelf`, `KitaMirrorSquare`, `KitaPaperTowelDispenser`, `KitaTrashBin`, `KitaStepStool` (`toilet.png`, `toilet_partition.png`, `bath_mat.png`, `washbasins.png`, `kids_sink.png`, `changing_table.png`, `towel_hooks.png`, `toothbrush_shelf.png`, `mirror_square.png`, `paper_towel_dispenser.png`, `trash_bin.png`, `step_stool.png`) |
 | Büro und Archiv: Ordnerregal, Archivregal, Aktenkisten, Hängeregistratur, Drucker, Kaffeemaschine, Büropflanze, Wandregal, Urkunde, Wandkalender, Wanduhr | `BookshelfLarge` | `KitaBinderShelf`, `KitaArchiveShelf`, `KitaArchiveBoxes`, `KitaFilingCabinet`, `KitaPrinter`, `KitaCoffeeMachine`, `KitaOfficePlant`, `KitaOfficeWallShelf`, `KitaCertificate`, `KitaWallCalendar`, `KitaWallClock` (`binder_shelf.png`, `archive_shelf.png`, `archive_boxes.png`, `filing_cabinet.png`, `printer.png`, `coffee_machine.png`, `office_plant.png`, `office_wall_shelf.png`, `certificate.png`, `wall_calendar.png`, `wall_clock.png`) |
-| Stauraum: Lagerregal, Kisten mit Weihnachtsschmuck, Kartonstapel, Schrank mit heraushängender Lichterkette (die Station `lichterkette`) | – | `KitaStorageShelf`, `KitaDecorationBoxes`, `KitaBoxStack`, `KitaLightsCupboard` (`storage_shelf.png`, `decoration_boxes.png`, `box_stack.png`, `lights_cupboard.png`) |
+| Stauraum: Lagerregal, Aktenkisten, Kartonstapel, Schrank mit heraushängender Lichterkette (die Station `lichterkette`); die Kisten mit Weihnachtsschmuck sahen aus wie Geschenke und stehen nicht mehr im Level | – | `KitaStorageShelf`, `KitaArchiveBoxes`, `KitaBoxStack`, `KitaLightsCupboard`, `KitaDecorationBoxes` (`storage_shelf.png`, `archive_boxes.png`, `box_stack.png`, `lights_cupboard.png`, `decoration_boxes.png`) |
+| Bauecke: Fluss aus blauen Tüchern mit Kartonbrücke und Schlitten (die Werkstatt `kartonbruecke`) | `KitaTable` | `KitaCardboardBridge` (flach am Boden, ohne Schatten; `cardboard_bridge.png`) |
+| Fridolins Reimzettel: Zettel mit Buntstiftzeilen und Herz, Standard-Deko der sichtbaren Reimzeilen | `SheetWritten2` | `KitaRhymeNote` (`rhyme_note.png`) |
+| Archiv: Memory-Schachtel auf dem Tisch des Memorys | – | `KitaMemoryBox` (`memory_box.png`) |
 | Theater: Kostümkiste (zugleich Versteck eines Bildstücks), Kasperletheater, Standspiegel, Hutkiste, Stuhlstapel, Gruppenfoto, Sternengirlande | `Cabinet` | `KitaCostumeTrunk`, `KitaPuppetTheater`, `KitaStandingMirror`, `KitaHatCrate`, `KitaChairStack`, `KitaGroupPhoto`, `KitaStarGarland` (`costume_trunk.png`, `puppet_theater.png`, `standing_mirror.png`, `hat_crate.png`, `chair_stack.png`, `group_photo.png`, `star_garland.png`) |
 | Gruppenräume und Küche: Spielteppich, Spielmatte, Spielzeugregal, Puppenhaus, Schaukelpferd, Sitzsack, Kuscheltiere, Geschirrregal, Tipi, Schaumstoffbausteine, Staffelei, Ballkorb | – | `KitaPlayRug`, `KitaPlayMat`, `KitaToyShelf`, `KitaDollHouse`, `KitaRockingHorse`, `KitaBeanbag`, `KitaStuffedAnimals`, `KitaDishShelf`, `KitaTipi`, `KitaFoamBlocks`, `KitaEasel`, `KitaBallBasket` (`play_rug.png`, `play_mat.png`, `toy_shelf.png`, `doll_house.png`, `rocking_horse.png`, `beanbag.png`, `stuffed_animals.png`, `dish_shelf.png`, `tipi.png`, `foam_blocks.png`, `easel.png`, `ball_basket.png`) |
 | Kinderbilder und Poster: Bildergirlande, angepinnte Bilder, ABC-, Handabdruck-, Wetter- und Geburtstagszug-Poster, Haus- und Schneemannbild | – | `KitaDrawingsGarland`, `KitaDrawingsPinned`, `KitaAlphabetPoster`, `KitaHandprintsPoster`, `KitaWeatherPoster`, `KitaBirthdayTrainPoster`, `KitaPaintingHouse`, `KitaPaintingSnowman` (`drawings_garland.png`, `drawings_pinned.png`, `alphabet_poster.png`, `handprints_poster.png`, `weather_poster.png`, `birthday_train_poster.png`, `painting_house.png`, `painting_snowman.png`) |
@@ -384,7 +414,7 @@ Stauraums.
 | Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
 | Büroschlüssel (Schlüssel mit rotem Anhänger) | im Level und im Inventar `items/office_key_world.png` (16 px auf 32 px Fläche, damit er als Weltobjekt schlüsselgroß bleibt), beim Benutzen `items/office_key.png` |
-| Minigame-Sprites Fridolin, Stern | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/star.png` |
+| Minigame-Sprites Fridolin, Stern, Schlitten der Kartonbrücke | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/star.png`, `items/sled.png` (fährt nach bestandenem Test über die Brücke, dann schließt die Oberfläche) |
 | Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | `menu/menu_background.png`; die Akzentfarbe des Menüs (Spieltitel) ist Goldgelb |
 | Floor-Design „Kita“ (Holzboden) und Schnee draußen | `KITA` als Grunddesign (Eichendielen, Putzwände mit Holzsockel, Holztüren mit Fenster (Nord/Süd füllen die ganze Wandkachel, in den Seitenwänden sind sie ein Durchgang mit Schwelle, geschlossen mit Türblatt von oben)); per `design-label-region` `KITA_CARPET` in den Gruppenräumen, `KITA_TILES` in den WCs und der Küchenecke, `KITA_LINOLEUM` in Büro und Archiv, `SNOW` im Garten mit Holzzaun, `SNOW_PATH` als Weg, `KITA_GARDEN_DOOR` für die Gartentür (Kita-Tür, offen mit Pflaster und Schnee wie `SNOW_PATH`); Böden mit Varianten, Schachbrettmuster aus |
 
