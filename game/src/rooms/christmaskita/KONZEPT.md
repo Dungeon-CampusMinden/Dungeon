@@ -342,7 +342,7 @@ Stauraums.
 | Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken, an zwei Nägeln | – | `KitaMottoSign` (`motto_sign.png`) |
 | Tagebuchseiten und Wunschzettel | `SheetBlank`, `SheetWritten1` | flach auf Tisch, Wagen oder Hutkiste `KitaSheetOnTable`, `KitaNoteOnTable` (ohne Schatten, über der Figur gezeichnet); im Schnee `KitaSheetInSnow`; an der Wand weiter `SheetWritten1` |
 | Morgenkreis auf der Piazza (Teppich mit zwölf Sitzkissen) | – | `KitaMorningCircle` (`morning_circle.png`) |
-| Haken und Holzwörter am Schild | – | `KitaWordHook` (`word_hook.png`); die aufgehängten Wörter `KitaWordLernen`, `KitaWordMit`, `KitaWordFreude` nutzen die Item-Bilder `items/word_*.png` |
+| Haken und Holzwörter am Schild | – | Die Wörter kommen über das Schild selbst (`kita-motto-sign`, Deko `KitaMottoSign`) an ihren Platz; `KitaWordHook` (`word_hook.png`) hängt nur als Schmuck darunter; die Wort-Bilder `KitaWordLernen`, `KitaWordMit`, `KitaWordFreude` nutzen die Item-Bilder `items/word_*.png` |
 | Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` | `KitaBoardGameTable`, `KitaLegoTable`, `KitaTable` (`board_game_table.png`, `lego_table.png`, `kita_table.png`) |
 | Kleiderstange, Bühne, Stuhlreihe vor der Bühne (Lehnen in vier Farben) | `LabLocker`, `ThinWallHorizontal` | `KitaClothesRack` (`clothes_rack.png`), `KitaStage` (`stage.png`), `KitaChairBack<Farbe>` (`chair_back_*.png`) |
 | Podeste in verschiedenen Höhen | `StampingTable` | `KitaPodiums` (`podiums.png`) |

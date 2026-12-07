@@ -39,7 +39,40 @@ class MottoSignPrefabTest {
   }
 
   @Test
-  void wrongPlaceGivesTheWordBackAndAPlacedWordStaysAfterLoading() {
+  void wrongPlaceGivesTheWordBack() {
+    DungeonLevel level = level();
+    Entity player = playerWithWord(level);
+    Entity sign = show(level, player);
+    InventoryComponent places = sign.fetch(InventoryComponent.class).orElseThrow();
+
+    assertTrue(HeroController.moveItem(player, player.id(), 0, sign.id(), 0));
+
+    assertTrue(places.isEmpty(), "the word does not belong to the first place");
+    assertEquals(1, player.fetch(InventoryComponent.class).orElseThrow().count());
+  }
+
+  @Test
+  void placedWordStaysLockedAfterLoading() {
+    DungeonLevel level = level();
+    Entity player = playerWithWord(level);
+    Entity sign = show(level, player);
+
+    assertTrue(HeroController.moveItem(player, player.id(), 0, sign.id(), 1));
+    assertTrue(sign.fetch(InventoryComponent.class).orElseThrow().get(1).isPresent());
+    assertFalse(HeroController.moveItem(player, sign.id(), 1, player.id(), 0), "word stays");
+
+    Map<String, JsonNode> saved = PrefabSaveStates.capture(level);
+    PrefabSpawner.clear(PrefabSide.SERVER);
+    PrefabSaveStates.restore(level, saved);
+    PrefabSpawner.spawn(level, PrefabSide.SERVER);
+    PrefabSaveStates.finishRestore(level);
+
+    InventoryComponent loaded = show(level, player).fetch(InventoryComponent.class).orElseThrow();
+    assertTrue(loaded.isLocked(1));
+    assertFalse(loaded.isLocked(0));
+  }
+
+  private static DungeonLevel level() {
     KitaPrefabs.register();
     DungeonLevel level =
         new DungeonLevel(new LevelElement[][] {{LevelElement.FLOOR}}, DesignLabel.DEFAULT);
@@ -60,32 +93,17 @@ class MottoSignPrefabTest {
                 .withLink("word-1", new PrefabLink("wort-1", "item"))
                 .withLink("word-2", new PrefabLink("wort-2", "item")));
     PrefabSpawner.spawn(level, PrefabSide.SERVER);
+    return level;
+  }
+
+  // The player holds the word of the second place in slot 0.
+  private static Entity playerWithWord(DungeonLevel level) {
     Entity player = new Entity("hero");
-    InventoryComponent own = new InventoryComponent(4);
-    player.add(own);
+    player.add(new InventoryComponent(4));
     player.add(new PositionComponent(0, 0));
     Game.add(player);
     PrefabRuntime.runAction(level, "wort-2", "give", Optional.of(player));
-    Entity sign = show(level, player);
-    InventoryComponent places = sign.fetch(InventoryComponent.class).orElseThrow();
-
-    assertTrue(HeroController.moveItem(player, player.id(), 0, sign.id(), 0));
-    assertTrue(places.isEmpty(), "the word does not belong to the first place");
-    assertEquals(1, own.count());
-
-    assertTrue(HeroController.moveItem(player, player.id(), 0, sign.id(), 1));
-    assertTrue(places.get(1).isPresent());
-    assertFalse(HeroController.moveItem(player, sign.id(), 1, player.id(), 0), "word stays");
-
-    Map<String, JsonNode> saved = PrefabSaveStates.capture(level);
-    PrefabSpawner.clear(PrefabSide.SERVER);
-    PrefabSaveStates.restore(level, saved);
-    PrefabSpawner.spawn(level, PrefabSide.SERVER);
-    PrefabSaveStates.finishRestore(level);
-
-    InventoryComponent loaded = show(level, player).fetch(InventoryComponent.class).orElseThrow();
-    assertTrue(loaded.isLocked(1));
-    assertFalse(loaded.isLocked(0));
+    return player;
   }
 
   private static Entity show(DungeonLevel level, Entity player) {
