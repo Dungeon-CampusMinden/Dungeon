@@ -77,6 +77,7 @@ public final class ChristmasKita {
         GameStarter.builder("Spiel der Spiele: Weihnachten in der Kita", ChristmasKita.class)
             .backgroundImage(MENU_BACKGROUND_IMAGE)
             .accentColor(MENU_ACCENT_COLOR)
+            .localizedTitle(Language.EN, "Game of Games: Christmas at the Daycare")
             .language(Language.DE)
             .levelEditor("levels/christmasKita")
             .saveGame(LEVEL_KEY)
@@ -85,11 +86,14 @@ public final class ChristmasKita {
     MainMenu.run(args, game, client, server);
   }
 
-  /** Registers the shared escape-room translation files. */
+  /** Registers the shared escape-room texts, the room texts and the room translator. */
   static void initLocalization() {
     Localization localization = Game.localization();
     localization.registerTranslationFile(Language.DE, "language/escapeRoom/de.json");
     localization.registerTranslationFile(Language.EN, "language/escapeRoom/en.json");
+    localization.registerTranslationFile(Language.DE, "language/christmasKita/de.json");
+    localization.registerTranslationFile(Language.EN, "language/christmasKita/en.json");
+    localization.setCurrentTranslator(new KitaTranslator());
   }
 
   private static void serverSetup() {

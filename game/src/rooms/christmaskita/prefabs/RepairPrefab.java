@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaGameNodes.HanoiNode;
@@ -222,147 +223,106 @@ public final class RepairPrefab extends Prefab {
     Color wood = Color.valueOf("c79a63ff");
     switch (mode) {
       case INVITATION -> {
-        help =
-            "Mira traut sich nicht zu fragen. Schreib ihr eine Einladung der drei: oben die Frage, "
-                + "in der Mitte das Kostüm, unten die Namen.";
+        help = key("invitation.help");
         slots =
             List.of(
-                new Slot(340, 380, "question", "Frage", paper),
-                new Slot(240, 280, "wand", "links: Requisite", paper),
-                new Slot(440, 280, "cape", "rechts: Kostüm", paper),
-                new Slot(340, 180, "names", "Unterschriften", paper));
+                new Slot(340, 380, "question", key("invitation.question-slot"), paper),
+                new Slot(240, 280, "wand", key("invitation.wand-slot"), paper),
+                new Slot(440, 280, "cape", key("invitation.cape-slot"), paper),
+                new Slot(340, 180, "names", key("invitation.names-slot"), paper));
         pieces =
             List.of(
-                new Piece("question", "Magst du unsere Sternenzauberin sein?", "", paper, ""),
-                new Piece("wand", "Sternstab", "items/rpg/item_stick_wizardly.png", paper, ""),
-                new Piece("cape", "Umhang", "items/rpg/armor_chest_gold.png", paper, ""),
-                new Piece("names", "Elin, Noah, Pia", "", paper, ""),
+                new Piece("question", key("invitation.question"), "", paper, ""),
                 new Piece(
-                    "none",
-                    "Warte, bis wir fertig sind.",
-                    "",
-                    paper,
-                    "So fühlt sich Mira nicht eingeladen."));
+                    "wand", key("invitation.wand"), "items/rpg/item_stick_wizardly.png", paper, ""),
+                new Piece(
+                    "cape", key("invitation.cape"), "items/rpg/armor_chest_gold.png", paper, ""),
+                new Piece("names", key("invitation.names"), "", paper, ""),
+                new Piece("none", key("invitation.wait"), "", paper, key("invitation.wait-wrong")));
       }
       case TOWER -> {
         return List.of(
-            KitaCanvasNodes.BoardNode.of(
-                style,
-                "Fridolin hat den Zapfenturm umgestoßen! Bau ihn am ruhigen Tisch rechts wieder "
-                    + "auf: immer nur ein Teil, nie ein großes auf ein kleineres.",
-                "Klick einen Tisch an, um sein oberstes Teil hochzunehmen."),
+            KitaCanvasNodes.BoardNode.of(style, key("tower.help"), key("tower.message")),
             HanoiNode.of(4).position(70f, 110f));
       }
       case POSTER -> {
-        return slide(
-            "Fridolin hat das Plakat der Zauberschule zerschnitten und vertauscht! Schieb die "
-                + "Teile, bis wieder ZAUBEREI dasteht.",
-            "ZAUBEREI",
-            "IAUE RZEB",
-            style);
+        return slide("poster", style);
       }
       case BRICK_LABEL -> {
-        return slide(
-            "Fridolin hat das Etikett der Bausteinkiste zerschnitten! Schieb die Teile, bis "
-                + "wieder BAUSTEIN dasteht.",
-            "BAUSTEIN",
-            "SATB INUE",
-            style);
+        return slide("brick-label", style);
       }
       case SIGN -> {
-        return slide(
-            "Fridolin hat das Schild an der Laufbahn verdreht! Schieb die Teile, bis wieder "
-                + "LAUFBAHN dasteht.",
-            "LAUFBAHN",
-            "AFLH NUAB",
-            KitaCanvasNodes.Style.SNOWFIELD);
+        return slide("sign", KitaCanvasNodes.Style.SNOWFIELD);
       }
       case CAPE -> {
         return search(
-            "Fridolin hat Miras Umhang im Theater versteckt. Such ihn, damit Mira mitspielen "
-                + "kann!",
+            "cape",
             style,
             "items/rpg/armor_chest_gold.png",
             3,
-            new String[][] {
-              {"Vorhang", "items/rpg/item_paper_map.png", "Nur Staub und ein Pappstern."},
-              {
-                "Kostümkiste", "items/rpg/item_sack.png", "Hüte, ein Bart, eine Krone. Kein Umhang."
-              },
-              {
-                "Requisitenkorb",
-                "items/rpg/item_stick_wizardly.png",
-                "Zauberstäbe, aber kein Umhang."
-              },
-              {"Unter der Bühne", "items/rpg/item_torch.png", "Da glitzert etwas! Miras Umhang!"},
-              {"Spiegel", "items/rpg/item_mirror.png", "Du siehst nur dich selbst."},
-              {"Hutschachtel", "items/rpg/armor_helmet_crusty.png", "Ein Zylinder. Sonst nichts."}
-            });
+            "items/rpg/item_paper_map.png",
+            "items/rpg/item_sack.png",
+            "items/rpg/item_stick_wizardly.png",
+            "items/rpg/item_torch.png",
+            "items/rpg/item_mirror.png",
+            "items/rpg/armor_helmet_crusty.png");
       }
       case BRICK -> {
         return search(
-            "Fridolin hat den letzten blauen Stein im Bauraum versteckt. Such ihn, damit Ole und "
-                + "Finn weiterbauen können!",
+            "brick",
             style,
             "items/rpg/item_gem_sapphire.png",
             4,
-            new String[][] {
-              {"Bausteinkiste", "items/rpg/item_sack.png", "Nur rote und gelbe Steine."},
-              {"Teppich", "items/rpg/item_paper_map.png", "Ein Legomännchen ohne Kopf."},
-              {"Kartonstapel", "items/rpg/item_sack.png", "Leere Kartons, sonst nichts."},
-              {"Fensterbank", "items/rpg/item_mirror.png", "Eine Kressepflanze."},
-              {"Holzvorrat", "items/rpg/item_stick.png", "Zwischen den Brettern: der blaue Stein!"},
-              {"Unter dem Tisch", "items/rpg/item_torch.png", "Krümel und eine Socke."}
-            });
+            "items/rpg/item_sack.png",
+            "items/rpg/item_paper_map.png",
+            "items/rpg/item_sack.png",
+            "items/rpg/item_mirror.png",
+            "items/rpg/item_stick.png",
+            "items/rpg/item_torch.png");
       }
       case DICE -> {
         return search(
-            "Fridolin hat den Würfel vom Brettspiel weggekickt. Such ihn auf der Piazza!",
+            "dice",
             style,
             "items/rpg/item_gem_quartz.png",
             1,
-            new String[][] {
-              {"Weihnachtsbaum", "items/rpg/item_stick.png", "Nur Nadeln und Lametta."},
-              {"Unter dem Sofa", "items/rpg/item_torch.png", "Da liegt er ja! Der Würfel!"},
-              {"Adventskalender", "items/rpg/item_paper_map.png", "Die Türchen sind zu."},
-              {"Spielekiste", "items/rpg/item_sack.png", "Karten und ein Kreisel."},
-              {"Garderobe", "items/rpg/armor_helmet_crusty.png", "Mützen und Schals."},
-              {"Zapfentisch", "items/rpg/item_mirror.png", "Zapfen, Stöckchen, kein Würfel."}
-            });
+            "items/rpg/item_stick.png",
+            "items/rpg/item_torch.png",
+            "items/rpg/item_paper_map.png",
+            "items/rpg/item_sack.png",
+            "items/rpg/armor_helmet_crusty.png",
+            "items/rpg/item_mirror.png");
       }
       case HAT -> {
         return search(
-            "Fridolin hat Karlas Mütze im Schnee versteckt. Such sie, damit Karla nicht friert!",
+            "hat",
             KitaCanvasNodes.Style.SNOWFIELD,
             "items/rpg/armor_helmet_crusty.png",
             5,
-            new String[][] {
-              {"Schneehügel", "items/rpg/item_paper_map.png", "Nur Schnee. Kalt!"},
-              {"Sandkasten", "items/rpg/item_sack.png", "Eine gefrorene Schaufel."},
-              {"Baumstamm", "items/rpg/item_stick.png", "Ein Eichhörnchen schaut dich an."},
-              {"Rutsche", "items/rpg/item_mirror.png", "Glatt wie ein Spiegel."},
-              {"Bank", "items/rpg/item_torch.png", "Ein vergessener Handschuh."},
-              {"Gebüsch", "items/rpg/item_stick_wizardly.png", "Da hängt sie! Karlas Mütze!"}
-            });
+            "items/rpg/item_paper_map.png",
+            "items/rpg/item_sack.png",
+            "items/rpg/item_stick.png",
+            "items/rpg/item_mirror.png",
+            "items/rpg/item_torch.png",
+            "items/rpg/item_stick_wizardly.png");
       }
       case BOARD -> {
-        help =
-            "Fridolin hat das Spielbrett umgekippt! Stell die Figuren zurück in ihre Häuser, "
-                + "damit Yusuf, Ben und Lotta weiterspielen können.";
+        help = key("board.help");
         String[][] colors = {
-          {"red", "Rot", "e06060ff"},
-          {"blue", "Blau", "5b8fd6ff"},
-          {"yellow", "Gelb", "f0d04bff"},
-          {"green", "Grün", "6cbf6cff"}
+          {"red", "e06060ff"}, {"blue", "5b8fd6ff"}, {"yellow", "f0d04bff"}, {"green", "6cbf6cff"}
         };
         slots = new ArrayList<>();
         List<Piece> figures = new ArrayList<>();
         for (int i = 0; i < colors.length; i++) {
-          Color color = Color.valueOf(colors[i][2]);
+          Color color = Color.valueOf(colors[i][1]);
           for (int j = 0; j < 2; j++) {
             slots.add(
                 new Slot(
-                    205 + j * 220, 380 - i * 90, colors[i][0], colors[i][1] + "es Haus", color));
+                    205 + j * 220,
+                    380 - i * 90,
+                    colors[i][0],
+                    key("board.house-" + colors[i][0]),
+                    color));
           }
         }
         // Mixed so that no figure starts next to its own house.
@@ -371,96 +331,92 @@ public final class RepairPrefab extends Prefab {
           figures.add(
               new Piece(
                   colors[i][0],
-                  colors[i][1] + "e Figur",
+                  key("board.figure-" + colors[i][0]),
                   "",
-                  Color.valueOf(colors[i][2]),
-                  "Die Figur gehört in das Haus ihrer Farbe."));
+                  Color.valueOf(colors[i][1]),
+                  key("board.wrong")));
         }
         pieces = figures;
       }
       case TRACK -> {
-        help =
-            "Fridolin hat die Laufbahn im Schnee verwischt! Leg einen Rundkurs um den "
-                + "Sandkasten: Ecken in die Ecken, unten in der Mitte eine Ruhebank für Karla.";
+        help = key("track.help");
         style = KitaCanvasNodes.Style.SNOWFIELD;
         Color plate = Color.valueOf("dfe9f3ff");
         slotW = 140f;
         slotH = 70f;
         pieceW = 130f;
         pieceH = 60f;
+        String corner = key("track.corner");
+        String straight = key("track.straight");
         slots =
             List.of(
-                new Slot(210, 370, "corner", "Ecke", plate),
-                new Slot(355, 370, "straight", "Gerade", plate),
-                new Slot(500, 370, "corner", "Ecke", plate),
-                new Slot(210, 280, "straight", "Gerade", plate),
-                new Slot(500, 280, "straight", "Gerade", plate),
-                new Slot(210, 190, "corner", "Ecke", plate),
-                new Slot(355, 190, "bench", "Pause", plate),
-                new Slot(500, 190, "corner", "Ecke", plate));
+                new Slot(210, 370, "corner", corner, plate),
+                new Slot(355, 370, "straight", straight, plate),
+                new Slot(500, 370, "corner", corner, plate),
+                new Slot(210, 280, "straight", straight, plate),
+                new Slot(500, 280, "straight", straight, plate),
+                new Slot(210, 190, "corner", corner, plate),
+                new Slot(355, 190, "bench", key("track.pause"), plate),
+                new Slot(500, 190, "corner", corner, plate));
         pieces = new ArrayList<>();
         for (int i = 0; i < 4; i++)
-          pieces.add(new Piece("corner", "Ecke", "", plate, "Hier muss eine Ecke hin."));
+          pieces.add(new Piece("corner", corner, "", plate, key("track.corner-wrong")));
         for (int i = 0; i < 3; i++)
-          pieces.add(new Piece("straight", "Gerade", "", plate, "Hier läuft der Weg geradeaus."));
-        pieces.add(new Piece("bench", "Ruhebank", "", wood, "Die Bank gehört unten in die Mitte."));
+          pieces.add(new Piece("straight", straight, "", plate, key("track.straight-wrong")));
+        pieces.add(new Piece("bench", key("track.bench"), "", wood, key("track.bench-wrong")));
       }
       case DEN -> {
-        help =
-            "„Ihr Großen wisst gar nicht mehr, wie freies Spiel geht!“, kichert Fridolin. Bau "
-                + "selbst eine Höhle aus dem Material. Ganz ohne Vorlage.";
+        help = key("den.help");
+        String branch = key("den.branch");
         slots =
             List.of(
-                new Slot(335, 360, "cloth", "Dach", paper),
-                new Slot(200, 260, "branch", "Ast", wood),
-                new Slot(470, 260, "branch", "Ast", wood),
-                new Slot(335, 160, "pillow", "drinnen", paper));
+                new Slot(335, 360, "cloth", key("den.roof"), paper),
+                new Slot(200, 260, "branch", branch, wood),
+                new Slot(470, 260, "branch", branch, wood),
+                new Slot(335, 160, "pillow", key("den.inside"), paper));
         pieces =
             List.of(
-                new Piece("branch", "Ast", "items/rpg/item_stick.png", wood, ""),
-                new Piece("branch", "Ast", "items/rpg/item_stick.png", wood, ""),
-                new Piece("cloth", "Tuch", "items/rpg/item_paper_map.png", paper, ""),
-                new Piece("pillow", "Kissen", "items/rpg/item_sack.png", paper, ""),
+                new Piece("branch", branch, "items/rpg/item_stick.png", wood, ""),
+                new Piece("branch", branch, "items/rpg/item_stick.png", wood, ""),
+                new Piece("cloth", key("den.cloth"), "items/rpg/item_paper_map.png", paper, ""),
+                new Piece("pillow", key("den.pillow"), "items/rpg/item_sack.png", paper, ""),
                 new Piece(
                     "none",
-                    "Bastelvorlage",
+                    key("den.template"),
                     "items/rpg/item_scroll.png",
                     paper,
-                    "Eine Vorlage brauchst du nicht. Bau einfach!"));
+                    key("den.template-wrong")));
       }
       default -> {
-        help =
-            "Fridolin hat die Fahrzeugskizze von Ole und Finn zerrissen! Leg sie wieder "
-                + "zusammen: Fahrerhaus links, Ladefläche rechts, Räder unten.";
+        help = key("sketch.help");
+        String cab = key("sketch.cab");
+        String bed = key("sketch.bed");
+        String wheel = key("sketch.wheel");
+        String wheelWrong = key("sketch.wheel-wrong");
         slots =
             List.of(
-                new Slot(200, 300, "cab", "Fahrerhaus", blue),
-                new Slot(390, 300, "bed", "Ladefläche", orange),
-                new Slot(390, 390, "cargo", "Ladung", orange),
-                new Slot(200, 205, "wheel", "Rad", Color.GRAY),
-                new Slot(390, 205, "wheel", "Rad", Color.GRAY));
+                new Slot(200, 300, "cab", cab, blue),
+                new Slot(390, 300, "bed", bed, orange),
+                new Slot(390, 390, "cargo", key("sketch.cargo-slot"), orange),
+                new Slot(200, 205, "wheel", wheel, Color.GRAY),
+                new Slot(390, 205, "wheel", wheel, Color.GRAY));
         pieces =
             List.of(
-                new Piece("cab", "Fahrerhaus", "", blue, "Das blaue Fahrerhaus sitzt links."),
-                new Piece("bed", "Ladefläche", "", orange, "Die orange Ladefläche sitzt rechts."),
-                new Piece(
-                    "cargo",
-                    "Ladung: der blaue Stein",
-                    "",
-                    orange,
-                    "Die Ladung liegt auf der Ladefläche."),
-                new Piece("wheel", "Rad", "", Color.GRAY, "Räder gehören nach unten."),
-                new Piece("wheel", "Rad", "", Color.GRAY, "Räder gehören nach unten."),
+                new Piece("cab", cab, "", blue, key("sketch.cab-wrong")),
+                new Piece("bed", bed, "", orange, key("sketch.bed-wrong")),
+                new Piece("cargo", key("sketch.cargo"), "", orange, key("sketch.cargo-wrong")),
+                new Piece("wheel", wheel, "", Color.GRAY, wheelWrong),
+                new Piece("wheel", wheel, "", Color.GRAY, wheelWrong),
                 new Piece(
                     "none",
-                    "Bauanleitung",
+                    key("sketch.manual"),
                     "items/rpg/item_scroll.png",
                     paper,
-                    "Die beiden haben ganz ohne Anleitung gebaut."));
+                    key("sketch.manual-wrong")));
       }
     }
     List<CanvasNode> nodes = new ArrayList<>();
-    nodes.add(KitaCanvasNodes.BoardNode.of(style, help, "Zieh die Teile an ihren Platz."));
+    nodes.add(KitaCanvasNodes.BoardNode.of(style, help, key("lay-message")));
     for (int i = 0; i < slots.size(); i++) {
       Slot slot = slots.get(i);
       nodes.add(
@@ -478,40 +434,47 @@ public final class RepairPrefab extends Prefab {
     return nodes;
   }
 
+  // Transport key of a repair text; the client shows it in its own language.
+  private static String key(String key) {
+    return KitaText.key("repair." + key);
+  }
+
   /**
-   * Sliding puzzle on a board: tiles that read {@code word} once in order.
+   * Sliding puzzle on a board: tiles that read a word once in order.
    *
-   * @param help help text of the board
-   * @param word the word the tiles spell when solved
-   * @param start the shuffled start order of the tiles
+   * <p>Help, word and shuffled start order are texts under {@code repair.<name>}, so every language
+   * has its own word.
+   *
+   * @param name name of the puzzle's texts
    * @param style look of the board
    * @return the nodes of the puzzle
    */
-  private static List<CanvasNode> slide(
-      String help, String word, String start, KitaCanvasNodes.Style style) {
+  private static List<CanvasNode> slide(String name, KitaCanvasNodes.Style style) {
     return List.of(
-        KitaCanvasNodes.BoardNode.of(
-            style, help, "Klick ein Teil neben der Lücke, um es hineinzuschieben."),
-        SlideNode.of(word, start).position(274f, 104f));
+        KitaCanvasNodes.BoardNode.of(style, key(name + ".help"), key("slide-message")),
+        SlideNode.of(key(name + ".word"), key(name + ".start")).position(274f, 104f));
   }
 
   /**
    * Search on a board: six hiding places, one of them hides what is looked for.
    *
-   * @param help help text of the board
+   * <p>Help and the title and text of every place are texts under {@code repair.<name>}.
+   *
+   * @param name name of the search's texts
    * @param style look of the board
-   * @param found text shown when the right place is found
+   * @param found icon shown when the right place is found
    * @param hidden index of the place that hides what is looked for
-   * @param places title, icon and text of every place
+   * @param icons icon of every place
    * @return the nodes of the puzzle
    */
   private static List<CanvasNode> search(
-      String help, KitaCanvasNodes.Style style, String found, int hidden, String[][] places) {
+      String name, KitaCanvasNodes.Style style, String found, int hidden, String... icons) {
     List<CanvasNode> nodes = new ArrayList<>();
-    nodes.add(KitaCanvasNodes.BoardNode.of(style, help, "Klick die Verstecke an."));
-    for (int i = 0; i < places.length; i++) {
+    nodes.add(KitaCanvasNodes.BoardNode.of(style, key(name + ".help"), key("search-message")));
+    for (int i = 0; i < icons.length; i++) {
+      String place = name + ".place-" + (i + 1);
       nodes.add(
-          SpotNode.of(i, places[i][0], places[i][1], places[i][2], i == hidden)
+          SpotNode.of(i, key(place), icons[i], key(place + "-text"), i == hidden)
               .found(found)
               .position(105f + (i % 3) * 230f, 300f - (i / 3) * 180f));
     }

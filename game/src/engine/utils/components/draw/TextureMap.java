@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
+import engine.language.Localization;
 import engine.utils.components.path.IPath;
 import engine.utils.logging.DungeonLogger;
 import java.util.BitSet;
@@ -44,14 +45,15 @@ public final class TextureMap extends HashMap<String, Texture> {
 
   /**
    * Searches the HashMap for the matching texture and returns it. If the texture is not stored in
-   * the HashMap, it is created and saved.
+   * the HashMap, it is created and saved. A variant for the current language, e.g. {@code
+   * sign_en.png} (see {@link Localization#asset(String)}), is loaded in place of the given image.
    *
    * @param path Path to the texture.
    * @return The Texture at the given path.
    */
   public Texture textureAt(final IPath path) {
     if (!containsKey(path.pathString())) {
-      Texture loadedTexture = loadPMA(path.pathString());
+      Texture loadedTexture = loadPMA(Localization.getInstance().asset(path.pathString()));
       if (loadedTexture != null) {
         put(path.pathString(), loadedTexture);
       }

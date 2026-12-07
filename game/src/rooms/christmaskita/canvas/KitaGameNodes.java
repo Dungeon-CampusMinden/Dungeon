@@ -22,10 +22,12 @@ import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes.Mood;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ObservationNode;
 
@@ -98,7 +100,7 @@ public final class KitaGameNodes {
     private String question = "";
     private List<String> options = List.of();
     private List<String> results = List.of();
-    private List<String> comments = List.of();
+    private String comments = "";
     private int correct;
     private Set<Integer> tried = Set.of();
     private Phase phase = Phase.OPTIONS;
@@ -121,7 +123,8 @@ public final class KitaGameNodes {
      * @param results what happens after every answer, with its feedback
      * @param correct index of the right answer
      * @param tried indices of wrong answers the player chose before
-     * @param comments Fridolin's comments on an answer chosen again; one is picked in turn
+     * @param comments Fridolin's comments on an answer chosen again, separated by {@code |}; one is
+     *     picked in turn
      * @return the choice
      */
     public static ChoiceNode of(
@@ -130,15 +133,23 @@ public final class KitaGameNodes {
         List<String> results,
         int correct,
         Set<Integer> tried,
-        List<String> comments) {
+        String comments) {
       ChoiceNode choice = KitaCanvasNodes.fixed(new ChoiceNode("choices"));
-      choice.question = KitaCanvasNodes.plain(question);
-      choice.options = options.stream().map(KitaCanvasNodes::plain).toList();
-      choice.results = results.stream().map(KitaCanvasNodes::plain).toList();
+      choice.question = question;
+      choice.options = List.copyOf(options);
+      choice.results = List.copyOf(results);
       choice.correct = correct;
       choice.tried = Set.copyOf(tried);
-      choice.comments = comments.stream().map(KitaCanvasNodes::plain).toList();
+      choice.comments = comments;
       return choice;
+    }
+
+    // The comments may be a translation key, so they are split in the language of this client.
+    private List<String> comments() {
+      return Arrays.stream(KitaCanvasNodes.local(comments).split("\\|"))
+          .map(String::strip)
+          .filter(comment -> !comment.isEmpty())
+          .toList();
     }
 
     private boolean active() {
@@ -158,7 +169,8 @@ public final class KitaGameNodes {
       if (questionLabel == null) return;
       boolean active = active();
       boolean showOptions = active && phase == Phase.OPTIONS;
-      questionLabel.setText(active ? question : "Schau dir erst alle Karten an.");
+      questionLabel.setText(
+          active ? KitaCanvasNodes.local(question) : KitaText.text("canvas.look-first"));
       for (int i = 0; i < optionLabels.size(); i++) {
         optionLabels.get(i).setVisible(showOptions);
         optionLabels.get(i).setColor(tried.contains(i) ? MUTED : INK);
@@ -166,7 +178,8 @@ public final class KitaGameNodes {
       boolean showResult = active && phase != Phase.OPTIONS;
       resultLabel.setVisible(showResult);
       continueLabel.setVisible(showResult && phase != Phase.SENT);
-      continueLabel.setText(phase == Phase.COMMENT ? "Nochmal wählen" : "Weiter");
+      continueLabel.setText(
+          KitaText.text(phase == Phase.COMMENT ? "canvas.choose-again" : "canvas.continue"));
     }
 
     @Override
@@ -177,13 +190,14 @@ public final class KitaGameNodes {
           int index = optionAt(localX, localY);
           if (index < 0) return;
           chosen = index;
+          List<String> comments = comments();
           if (tried.contains(index) && !comments.isEmpty()) {
             phase = Phase.COMMENT;
             resultLabel.setText(
-                "Fridolin kichert: " + comments.get(commentCount++ % comments.size()));
+                KitaText.text("canvas.giggle", comments.get(commentCount++ % comments.size())));
           } else {
             phase = Phase.RESULT;
-            resultLabel.setText(results.get(index));
+            resultLabel.setText(KitaCanvasNodes.local(results.get(index)));
           }
         }
         case RESULT -> {
@@ -236,7 +250,7 @@ public final class KitaGameNodes {
       addActor(questionLabel);
       for (String option : options) {
         Label label = centered(14, INK);
-        label.setText(option);
+        label.setText(KitaCanvasNodes.local(option));
         optionLabels.add(label);
         addActor(label);
       }
@@ -299,7 +313,7 @@ public final class KitaGameNodes {
       props.put("question", question);
       props.put("options", join(options));
       props.put("results", join(results));
-      props.put("comments", join(comments));
+      props.put("comments", comments);
       props.put("correct", correct);
       props.put(
           "tried", tried.stream().map(String::valueOf).collect(Collectors.joining(SEPARATOR)));
@@ -310,7 +324,7 @@ public final class KitaGameNodes {
       question = state.prop("question", "");
       options = split(state.prop("options", ""));
       results = split(state.prop("results", ""));
-      comments = split(state.prop("comments", ""));
+      comments = state.prop("comments", "");
       correct = state.intProp("correct", 0);
       tried = new HashSet<>();
       for (String index : split(state.prop("tried", ""))) tried.add(Integer.parseInt(index));
@@ -395,21 +409,17 @@ public final class KitaGameNodes {
       int cone = from.getLast();
       lifted = -1;
       if (!to.isEmpty() && to.getLast() < cone) {
-        KitaCanvasNodes.say(
-            this,
-            "Ein großes Teil auf einem kleineren? Da kippt der Turm gleich wieder!",
-            Mood.BAD);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.tower-tips"), Mood.BAD);
         return;
       }
       to.add(from.removeLast());
       moves++;
       if (places.get(2).size() == count) {
         finished = true;
-        KitaCanvasNodes.say(
-            this, "Der Turm steht wieder, nach " + moves + " Zügen. Stabil!", Mood.GOOD);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.tower-done", moves), Mood.GOOD);
         done(this);
       } else {
-        KitaCanvasNodes.say(this, "Zug " + moves + ".", Mood.NEUTRAL);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.tower-move", moves), Mood.NEUTRAL);
       }
     }
 
@@ -523,12 +533,14 @@ public final class KitaGameNodes {
       return poster;
     }
 
+    // Word and start may be translation keys, so the tiles are laid in the language of this client.
     private String goal() {
-      return word + GAP;
+      return KitaCanvasNodes.local(word) + GAP;
     }
 
     private void build() {
-      tiles = (start.length() == SIDE * SIDE ? start : goal()).toCharArray();
+      String shuffled = KitaCanvasNodes.local(start);
+      tiles = (shuffled.length() == SIDE * SIDE ? shuffled : goal()).toCharArray();
       finished = false;
     }
 
@@ -561,7 +573,7 @@ public final class KitaGameNodes {
       tiles[index] = GAP;
       if (new String(tiles).equals(goal())) {
         finished = true;
-        KitaCanvasNodes.say(this, "Das Plakat ist wieder ganz: " + word + "!", Mood.GOOD);
+        KitaCanvasNodes.say(this, KitaText.text("canvas.poster-done", word), Mood.GOOD);
         done(this);
       }
     }
@@ -604,7 +616,7 @@ public final class KitaGameNodes {
       for (int i = 0; i < tiles.length; i++) {
         if (tiles[i] == GAP) continue;
         // The tile keeps the color of its place on the finished poster: night sky to gold.
-        int home = word.indexOf(tiles[i]);
+        int home = KitaCanvasNodes.local(word).indexOf(tiles[i]);
         float cx = x + (i % SIDE) * CELL;
         float cy = y + (SIDE - 1 - i / SIDE) * CELL;
         Color color = NIGHT.cpy().lerp(NIGHT_LIGHT, home / 7f);
@@ -664,9 +676,9 @@ public final class KitaGameNodes {
      */
     public static SpotNode of(int index, String title, String icon, String text, boolean hidden) {
       SpotNode spot = KitaCanvasNodes.fixed(new SpotNode("spot-" + index));
-      spot.title = KitaCanvasNodes.plain(title);
+      spot.title = title;
       spot.icon = icon;
-      spot.text = KitaCanvasNodes.plain(text);
+      spot.text = text;
       spot.hidden = hidden;
       return spot;
     }
@@ -699,7 +711,7 @@ public final class KitaGameNodes {
     @Override
     protected void buildContent() {
       label = centered(15, INK);
-      label.setText(title);
+      label.setText(KitaCanvasNodes.local(title));
       addActor(label);
     }
 
