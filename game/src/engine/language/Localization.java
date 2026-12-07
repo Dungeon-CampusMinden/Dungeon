@@ -189,6 +189,7 @@ public class Localization {
    * @return path to the localized asset, or the fallback language variant if it does not exist.
    */
   public String asset(String basePath) {
+    if (basePath.lastIndexOf('.') < 0) return basePath;
     String localizedPath = addSuffix(basePath, false);
 
     if (assetExists(localizedPath)) {
