@@ -75,7 +75,7 @@ public final class CablePlugging {
   private int selected = -1;
   // The row of the plug, or once a plug is chosen of the socket, the keyboard frames.
   private int cursor;
-  private boolean keys;
+  private boolean keyboard;
 
   /**
    * Creates the plugging for a dialog opened by {@link Cables#show}. The plugs and sockets join it
@@ -252,37 +252,36 @@ public final class CablePlugging {
   }
 
   private boolean key(ActionId action) {
-    if (action.equals(UiActions.NAV_UP) || action.equals(UiActions.NAV_DOWN)) {
-      cursor = frame(cursor, keys ? (action.equals(UiActions.NAV_UP) ? -1 : 1) : 0);
+    boolean up = action.equals(UiActions.NAV_UP);
+    if (up || action.equals(UiActions.NAV_DOWN)) {
+      if (keyboard) cursor = frame(cursor, up ? -1 : 1);
     } else if (action.equals(UiActions.NAV_LEFT)) {
       selected = -1;
-      cursor = frame(cursor, 0);
     } else if (action.equals(UiActions.PRESS)) {
-      if (!keys || !framable(cursor)) {
-        cursor = frame(cursor, 0);
-      } else if (selected < 0) {
-        selected = cursor;
-        onPlug.accept(Result.PICKED);
-        cursor = frame(cursor, 0);
-      } else {
-        plug(selected, sockets[cursor]);
-        cursor = frame(cursor, 0);
+      if (keyboard && framable(cursor)) {
+        if (selected < 0) {
+          selected = cursor;
+          onPlug.accept(Result.PICKED);
+        } else {
+          plug(selected, sockets[cursor]);
+        }
       }
     } else {
       return false;
     }
-    keys = true;
+    // The frame stays on its row while it can mark it, otherwise it moves down to the next one.
+    cursor = frame(cursor - 1, 1);
+    keyboard = true;
     return true;
   }
 
-  // The nearest row from the given one in a direction that the frame can mark; a step of 0 starts
-  // with the row itself and looks downwards.
+  // The nearest row after the given one in a direction (+1 or -1) that the frame can mark.
   private int frame(int row, int step) {
-    for (int offset = step == 0 ? 0 : 1; offset <= count(); offset++) {
-      int index = Math.floorMod(row + (step == 0 ? offset : step * offset), count());
+    for (int offset = 1; offset <= count(); offset++) {
+      int index = Math.floorMod(row + step * offset, count());
       if (framable(index)) return index;
     }
-    return row;
+    return Math.floorMod(row + step, count());
   }
 
   // A loose plug, or once a plug is chosen, a socket without a cable.
@@ -426,7 +425,7 @@ public final class CablePlugging {
      * @return true while framed
      */
     protected boolean framed() {
-      return plugging.keys
+      return plugging.keyboard
           && plugging.selected < 0
           && plugging.cursor == cable
           && plugging.framable(cable);
@@ -592,7 +591,7 @@ public final class CablePlugging {
      * @return true while framed
      */
     protected boolean framed() {
-      return plugging.keys
+      return plugging.keyboard
           && plugging.selected >= 0
           && plugging.cursor == index
           && plugging.framable(index);
