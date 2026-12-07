@@ -150,8 +150,8 @@ public final class LeavingNpcPrefab extends Prefab {
     Entity npc = context.createEntity(instance.name());
     String character = value(instance, CHARACTER);
     NPCFactory.createNPC(npc, value(instance, POSITION), sprite(character));
-    // The head of the Kita stands in the middle of a two tiles wide sprite, the others fill one.
-    float left = character.equals(KITA_LEADER) ? 0.6f : 0.1f;
+    // The head of the Kita stands in the middle of a 1.6 tiles wide sprite, the others fill one.
+    float left = character.equals(KITA_LEADER) ? 0.4f : 0.1f;
     npc.remove(CollideComponent.class);
     npc.add(new CollideComponent(Vector2.of(left, 0.1f), Vector2.of(0.8f, 0.8f)).isSolid(true));
     npc.add(new VelocityComponent(value(instance, SPEED)));

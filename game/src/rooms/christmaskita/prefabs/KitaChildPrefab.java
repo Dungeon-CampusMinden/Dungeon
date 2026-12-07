@@ -4,6 +4,8 @@ import engine.Entity;
 import engine.level.elements.ILevel;
 import engine.utils.Direction;
 import engine.utils.Point;
+import engine.utils.Vector2;
+import feature.components.CollideComponent;
 import feature.entities.NPCFactory;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
@@ -109,6 +111,9 @@ public final class KitaChildPrefab extends Prefab {
     Entity child = context.createEntity(instance.name());
     String sprite = "character/kita_" + value(instance, CHARACTER).toLowerCase(Locale.ROOT);
     NPCFactory.createNPC(child, value(instance, POSITION), sprite);
+    // The child stands in the middle of a 1.6 tiles wide sprite.
+    child.remove(CollideComponent.class);
+    child.add(new CollideComponent(Vector2.of(0.45f, 0.1f), Vector2.of(0.7f, 0.7f)).isSolid(true));
     KitaPrefabs.face(child, Direction.fromString(value(instance, VIEW_DIRECTION)));
     child.add(
         new InteractionComponent(

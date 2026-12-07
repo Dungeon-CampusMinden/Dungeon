@@ -296,10 +296,10 @@ Alle Assets sind umgesetzt. Generierte Bilder stammen von PixelLab (CC0), jede D
 **Dekorationen (Deco)**
 
 Umgesetzt mit PixelLab; Bilder unter `game/assets/rooms/christmasKita/deco/`, Einträge im
-`Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1 m, die Heldin etwa 1×2 Tiles. Das Sofa
-ist etwa 2,9×1,7 Tiles groß, ein Basteltisch etwa 2×0,95, der Adventskalender etwa 0,7×0,9, die
-Pinnwand etwa 0,8×0,9 (sie passt ganz auf den Wandstreifen), die Wichteltür etwa 0,55×0,7. Die
-Fotowand (etwa 1,35×0,9) hängt an der Nordwand der Piazza in der Ecke bei Gruppenraum I, links vom
+`Deco`-Enum mit dem Präfix `Kita`. Maßstab: 1 Tile ist etwa 1,17 m, die Heldin etwa 0,75×1,45 Tiles, ein Kind etwa 0,7×1,1.
+Die Sprites haben 16 bis 24 Pixel je Tile, meist 20. Das Sofa ist etwa 2,9×1,7 Tiles groß, ein
+Kita-Tisch etwa 2×1,33, der Adventskalender etwa 0,77×0,95, die Pinnwand etwa 1,25×1,0 (sie
+passt ganz auf den Wandstreifen), die Wichteltür etwa 0,56×0,75. Die Fotowand (etwa 1,25×0,96) hängt an der Nordwand der Piazza in der Ecke bei Gruppenraum I, links vom
 Adventskalender; beide passen ganz auf den Wandstreifen. Der Bilderrahmen hängt an der Westwand
 neben der Tür von Gruppenraum I und ist deshalb als schmale Seitenansicht gezeichnet, wie die Türen
 in den Seitenwänden, etwa 0,33×0,87. Ebenso das Zahlenschloss des Stauraums (`kita-wall-keypad`,
@@ -322,7 +322,8 @@ Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräum
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,
 Haftnotizen) haben keinen Collider; Möbel am Boden haben einen flachen Collider an ihrer Unterkante.
 Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ein Wegpunkt
-liegt in der Gartentür, die dafür kurz aufgeht, die übrigen liegen auf dem Gartenweg) bleibt frei
+liegt in der Gartentür, die dafür kurz aufgeht, die übrigen liegen auf dem Gartenweg; der letzte
+liegt hinter der großen verschneiten Tanne, dort verschwindet sie aus dem Blick) bleibt frei
 von Möbeln und Collidern, ebenso der Gang vor der Bürotür und die Felder vor dem Zahlenschloss des
 Stauraums.
 
@@ -352,9 +353,9 @@ Stauraums.
 | Wandtelefon (Eingang, Hinweis-Telefon) | `Phone` (stand frei auf der Piazza) | `KitaWallPhone` (`wall_phone.png`) |
 | Haftnotiz an der Wand (WC-Zettel, Zeugnis-Kritzelei, Stauraum-Zettel und -Schild) | `Stickies` | `KitaStickyNote` (`sticky_note.png`); der Wunschbaum behält `Stickies` |
 | Garderobe Eingang, Flur, Piazza: Infotafel, Garderobe und Schuhbank als Seitenansicht, Hutleiste, Schuhbank, Fächer, Gummistiefel, Fußmatte | – | `KitaNoticeBoard`, `KitaCoatRackSide`, `KitaShoeBenchSide`, `KitaHatHooks`, `KitaShoeBench`, `KitaCubbies`, `KitaBootsRed`, `KitaBootsYellow`, `KitaDoormat` (`notice_board.png`, `coat_rack_side.png`, `shoe_bench_side.png`, `hat_hooks.png`, `shoe_bench.png`, `cubbies.png`, `boots_*.png`, `doormat.png`) |
-| WCs: Kindertoiletten mit Trennwand, Waschbecken mit Spiegeln, Kinderwaschrinne, Wickeltisch, Handtuchhaken, Zahnputzregal, Spiegel, Papierhandtuchspender, Mülleimer, Tritthocker | `Sink` | `KitaToilets`, `KitaWashbasins` (zugleich das Waschbecken von `wc1-zettel`), `KitaKidsSink`, `KitaChangingTable`, `KitaTowelHooks`, `KitaToothbrushShelf`, `KitaMirrorSquare`, `KitaPaperTowelDispenser`, `KitaTrashBin`, `KitaStepStool` (`toilets.png`, `washbasins.png`, `kids_sink.png`, `changing_table.png`, `towel_hooks.png`, `toothbrush_shelf.png`, `mirror_square.png`, `paper_towel_dispenser.png`, `trash_bin.png`, `step_stool.png`) |
+| WCs: Kindertoiletten mit Trennwand, Waschbecken mit Spiegeln, Kinderwaschrinne, Wickeltisch, Handtuchhaken, Zahnputzregal, Spiegel, Papierhandtuchspender, Mülleimer, Tritthocker | `Sink` | `KitaToilet`, `KitaToiletPartition`, `KitaBathMat` (flach am Boden, ohne Schatten), `KitaWashbasins` (zugleich das Waschbecken von `wc1-zettel`), `KitaKidsSink`, `KitaChangingTable`, `KitaTowelHooks`, `KitaToothbrushShelf`, `KitaMirrorSquare`, `KitaPaperTowelDispenser`, `KitaTrashBin`, `KitaStepStool` (`toilet.png`, `toilet_partition.png`, `bath_mat.png`, `washbasins.png`, `kids_sink.png`, `changing_table.png`, `towel_hooks.png`, `toothbrush_shelf.png`, `mirror_square.png`, `paper_towel_dispenser.png`, `trash_bin.png`, `step_stool.png`) |
 | Büro und Archiv: Ordnerregal, Archivregal, Aktenkisten, Hängeregistratur, Drucker, Kaffeemaschine, Büropflanze, Wandregal, Urkunde, Wandkalender, Wanduhr | `BookshelfLarge` | `KitaBinderShelf`, `KitaArchiveShelf`, `KitaArchiveBoxes`, `KitaFilingCabinet`, `KitaPrinter`, `KitaCoffeeMachine`, `KitaOfficePlant`, `KitaOfficeWallShelf`, `KitaCertificate`, `KitaWallCalendar`, `KitaWallClock` (`binder_shelf.png`, `archive_shelf.png`, `archive_boxes.png`, `filing_cabinet.png`, `printer.png`, `coffee_machine.png`, `office_plant.png`, `office_wall_shelf.png`, `certificate.png`, `wall_calendar.png`, `wall_clock.png`) |
-| Stauraum: Lagerregal, Kisten mit Weihnachtsschmuck, Kartonstapel | – | `KitaStorageShelf`, `KitaDecorationBoxes`, `KitaBoxStack` (`storage_shelf.png`, `decoration_boxes.png`, `box_stack.png`) |
+| Stauraum: Lagerregal, Kisten mit Weihnachtsschmuck, Kartonstapel, Schrank mit heraushängender Lichterkette (die Station `lichterkette`) | – | `KitaStorageShelf`, `KitaDecorationBoxes`, `KitaBoxStack`, `KitaLightsCupboard` (`storage_shelf.png`, `decoration_boxes.png`, `box_stack.png`, `lights_cupboard.png`) |
 | Theater: Kostümkiste (zugleich Versteck eines Bildstücks), Kasperletheater, Standspiegel, Hutkiste, Stuhlstapel, Gruppenfoto, Sternengirlande | `Cabinet` | `KitaCostumeTrunk`, `KitaPuppetTheater`, `KitaStandingMirror`, `KitaHatCrate`, `KitaChairStack`, `KitaGroupPhoto`, `KitaStarGarland` (`costume_trunk.png`, `puppet_theater.png`, `standing_mirror.png`, `hat_crate.png`, `chair_stack.png`, `group_photo.png`, `star_garland.png`) |
 | Gruppenräume und Küche: Spielteppich, Spielmatte, Spielzeugregal, Puppenhaus, Schaukelpferd, Sitzsack, Kuscheltiere, Geschirrregal, Tipi, Schaumstoffbausteine, Staffelei, Ballkorb | – | `KitaPlayRug`, `KitaPlayMat`, `KitaToyShelf`, `KitaDollHouse`, `KitaRockingHorse`, `KitaBeanbag`, `KitaStuffedAnimals`, `KitaDishShelf`, `KitaTipi`, `KitaFoamBlocks`, `KitaEasel`, `KitaBallBasket` (`play_rug.png`, `play_mat.png`, `toy_shelf.png`, `doll_house.png`, `rocking_horse.png`, `beanbag.png`, `stuffed_animals.png`, `dish_shelf.png`, `tipi.png`, `foam_blocks.png`, `easel.png`, `ball_basket.png`) |
 | Kinderbilder und Poster: Bildergirlande, angepinnte Bilder, ABC-, Handabdruck-, Wetter- und Geburtstagszug-Poster, Haus- und Schneemannbild | – | `KitaDrawingsGarland`, `KitaDrawingsPinned`, `KitaAlphabetPoster`, `KitaHandprintsPoster`, `KitaWeatherPoster`, `KitaBirthdayTrainPoster`, `KitaPaintingHouse`, `KitaPaintingSnowman` (`drawings_garland.png`, `drawings_pinned.png`, `alphabet_poster.png`, `handprints_poster.png`, `weather_poster.png`, `birthday_train_poster.png`, `painting_house.png`, `painting_snowman.png`) |
