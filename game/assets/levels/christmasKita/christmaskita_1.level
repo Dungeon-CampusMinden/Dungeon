@@ -79,7 +79,7 @@
       }
     },
     {
-      "type": "PottedTree",
+      "type": "KitaOfficePlant",
       "position": {
         "x": 14.5,
         "y": 11.0
@@ -149,7 +149,7 @@
       }
     },
     {
-      "type": "Cabinet",
+      "type": "KitaFilingCabinet",
       "position": {
         "x": 32.0,
         "y": 2.0
@@ -215,7 +215,7 @@
       "type": "KitaSled",
       "position": {
         "x": 38.0,
-        "y": 24.0
+        "y": 25.0
       }
     },
     {
@@ -3356,7 +3356,7 @@
           "x": 32.3,
           "y": 6.1
         },
-        "deco": "TrashCanRed",
+        "deco": "KitaTrashBin",
         "paper-count": 15,
         "reward": "Linked Item"
       },
@@ -3378,7 +3378,7 @@
           "x": 32.0,
           "y": 8.6
         },
-        "deco": "BookshelfLarge",
+        "deco": "KitaArchiveShelf",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -3458,7 +3458,7 @@
                 "y": 7.0
               },
               "destination": "deco-inventory",
-              "deco": "Cabinet"
+              "deco": "KitaFilingCabinet"
             },
             {
               "position": {
@@ -3718,7 +3718,7 @@
       "properties": {
         "position": {
           "x": 25.0,
-          "y": 24.0
+          "y": 24.4
         },
         "character": "Karla",
         "view-direction": "Down",
