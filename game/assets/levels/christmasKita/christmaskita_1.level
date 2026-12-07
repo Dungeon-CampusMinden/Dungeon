@@ -2782,7 +2782,6 @@
           "y": 12.0
         },
         "deco": "KitaTable",
-        "mode": "Murmelbahn",
         "required-flag": "murmeln",
         "locked-text": "Eine Werkbank mit Holzrinnen. Ein Schild: \"Murmelbahn - erst wenn die Murmeln auf den Podesten liegen.\"",
         "done-text": "Die Murmel klackert über die Bahn, wieder und wieder. Ausprobieren, scheitern, ändern: Das ist Funktionsspiel.",

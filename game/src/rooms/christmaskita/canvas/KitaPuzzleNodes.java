@@ -28,8 +28,8 @@ import java.util.Random;
 import rooms.christmaskita.canvas.KitaCanvasNodes.Mood;
 
 /**
- * Canvas node types of the Christmas Kita puzzles: laying pieces into slots, a marble run, the
- * observation cards of a play scene and the pages of Fridolin's rhyme book.
+ * Canvas node types of the Christmas Kita puzzles: laying pieces into slots, a marble run and the
+ * observation cards of a play scene.
  *
  * <p>Like {@link KitaCanvasNodes}, every node reads its content from its state and tells the server
  * only the outcome through {@link KitaCanvasNodes#EVENT_DONE}.
@@ -45,8 +45,6 @@ public final class KitaPuzzleNodes {
     CanvasNodeType.register(ButtonNode.TYPE, state -> new ButtonNode(state.id()));
     CanvasNodeType.register(ObservationNode.TYPE, state -> new ObservationNode(state.id()));
     CanvasNodeType.register(MarbleNode.TYPE, state -> new MarbleNode(state.id()));
-    CanvasNodeType.register(LineNode.TYPE, state -> new LineNode(state.id()));
-    CanvasNodeType.register(PageNode.TYPE, state -> new PageNode(state.id()));
   }
 
   private static void done(CanvasNode node) {
@@ -109,17 +107,13 @@ public final class KitaPuzzleNodes {
 
   // ------------------------------------------------------------------ laying pieces into slots
 
-  /**
-   * A place a piece is laid into. It takes pieces of its kind, or, if it asks for a length, any
-   * piece of that length, like a gap of a bridge.
-   */
+  /** A place a piece is laid into. It takes pieces of its kind. */
   public static final class SlotNode extends LabeledNode {
 
     static final String TYPE = "kita.slot";
 
     private String kind = "";
     private String hint = "";
-    private int length;
     private Color tint = SNOW_SHADE;
     private PieceNode piece;
     private boolean broken;
@@ -151,23 +145,7 @@ public final class KitaPuzzleNodes {
       return slot;
     }
 
-    /**
-     * Creates a gap of a bridge that takes any piece of a length.
-     *
-     * @param index index of the slot, also its id
-     * @param length length of the piece it takes
-     * @param width width
-     * @param height height
-     * @return the slot
-     */
-    public static SlotNode gap(int index, int length, float width, float height) {
-      SlotNode slot = of(index, "", "Länge " + length, width, height, Color.valueOf("4f8fc0ff"));
-      slot.length = length;
-      return slot;
-    }
-
     boolean takes(PieceNode candidate) {
-      if (length > 0) return candidate.length == length;
       return candidate.kind.equals(kind);
     }
 
@@ -201,18 +179,7 @@ public final class KitaPuzzleNodes {
       float y = getY();
       float w = getWidth();
       float h = getHeight();
-      if (length > 0) {
-        // Water of the river with a few light waves.
-        KitaArt.fill(batch, tint, alpha, x, y, w, h);
-        for (int i = 0; i < 3; i++) {
-          float wy = y + h * (0.25f + i * 0.25f);
-          for (float wx = x + 6f + (i % 2) * 14f; wx < x + w - 18f; wx += 30f) {
-            KitaArt.fill(batch, SNOW, alpha * 0.45f, wx, wy, 12f, 2f);
-          }
-        }
-      } else {
-        KitaArt.fill(batch, tint, alpha * 0.55f, x, y, w, h);
-      }
+      KitaArt.fill(batch, tint, alpha * 0.55f, x, y, w, h);
       Color border = broken ? STOP : piece != null ? GO : INK;
       KitaArt.outline(batch, border, alpha * (piece == null ? 0.5f : 1f), x, y, w, h, 2f);
     }
@@ -221,7 +188,6 @@ public final class KitaPuzzleNodes {
     protected void writeProps(NodeState.Props props) {
       props.put("kind", kind);
       props.put("hint", hint);
-      props.put("length", length);
       props.put("tint", tint.toString());
     }
 
@@ -229,7 +195,6 @@ public final class KitaPuzzleNodes {
     protected void readProps(NodeState state) {
       kind = state.prop("kind", "");
       hint = state.prop("hint", "");
-      length = state.intProp("length", 0);
       tint = Color.valueOf(state.prop("tint", SNOW_SHADE.toString()));
       rebuildContent();
     }
@@ -237,7 +202,7 @@ public final class KitaPuzzleNodes {
 
   /**
    * A piece players drag into a slot. A piece that fits snaps into the slot, one that does not
-   * jumps back. Pieces stay movable, so a piece can be taken out again, e.g. to swap a weak plank.
+   * jumps back. Pieces stay movable, so a piece can be taken out again.
    */
   public static final class PieceNode extends LabeledNode {
 
@@ -247,8 +212,6 @@ public final class KitaPuzzleNodes {
     private String label = "";
     private String icon = "";
     private Color color = CARD;
-    private int length;
-    private int strength;
     private String wrongText = "";
     private float homeX = Float.NaN;
     private float homeY;
@@ -284,19 +247,6 @@ public final class KitaPuzzleNodes {
     }
 
     /**
-     * Gives the piece a length and a strength, like a plank of a bridge.
-     *
-     * @param newLength length
-     * @param newStrength load it carries
-     * @return this piece
-     */
-    public PieceNode plank(int newLength, int newStrength) {
-      length = newLength;
-      strength = newStrength;
-      return this;
-    }
-
-    /**
      * Sets what the board says when the piece is dropped into a slot it does not fit.
      *
      * @param text message
@@ -307,23 +257,14 @@ public final class KitaPuzzleNodes {
       return this;
     }
 
-    int strength() {
-      return strength;
-    }
-
     @Override
     String text() {
-      return length > 0 ? "Länge " + length + "\nträgt " + strength : label;
+      return label;
     }
 
     @Override
     int fontSize() {
-      return length > 0 ? 12 : 14;
-    }
-
-    @Override
-    float padding() {
-      return length > 0 ? 3f : 8f;
+      return 14;
     }
 
     @Override
@@ -387,12 +328,9 @@ public final class KitaPuzzleNodes {
       position(
           target.x() + (target.getWidth() - getWidth()) / 2f,
           target.y() + (target.getHeight() - getHeight()) / 2f);
-      boolean bridge = length > 0;
       boolean full =
           KitaCanvasNodes.all(this, SlotNode.class).stream().allMatch(s -> s.piece != null);
-      if (bridge) {
-        KitaCanvasNodes.say(this, full ? "Alles verbaut. Jetzt testen!" : "Passt.", Mood.NEUTRAL);
-      } else if (full) {
+      if (full) {
         KitaCanvasNodes.say(this, "Geschafft!", Mood.GOOD);
         done(this);
       } else {
@@ -408,13 +346,6 @@ public final class KitaPuzzleNodes {
       float h = getHeight();
       KitaArt.shadow(batch, alpha, x, y, w, h, selected() ? 7f : 3f);
       KitaArt.fill(batch, color, alpha, x, y, w, h);
-      if (length > 0) {
-        // Corrugated cardboard: darker ribs along the plank.
-        Color rib = color.cpy().mul(0.85f, 0.85f, 0.85f, 1f);
-        for (float rx = x + 6f; rx < x + w - 4f; rx += 10f) {
-          KitaArt.fill(batch, rib, alpha, rx, y + 3f, 3f, h - 6f);
-        }
-      }
       if (!icon.isBlank()) {
         float size = h - 16f;
         KitaArt.image(batch, icon, alpha, x + 8f, y + 8f, size, size);
@@ -428,8 +359,6 @@ public final class KitaPuzzleNodes {
       props.put("label", label);
       props.put("icon", icon);
       props.put("fill", color.toString());
-      props.put("length", length);
-      props.put("strength", strength);
       props.put("wrong", wrongText);
     }
 
@@ -439,27 +368,17 @@ public final class KitaPuzzleNodes {
       label = state.prop("label", "");
       icon = state.prop("icon", "");
       color = Color.valueOf(state.prop("fill", CARD.toString()));
-      length = state.intProp("length", 0);
-      strength = state.intProp("strength", 0);
       wrongText = state.prop("wrong", "");
       rebuildContent();
     }
   }
 
-  /** A button on the board. It tests a bridge or lets the marble roll. */
+  /** The button that lets the marble of the marble run roll. */
   public static final class ButtonNode extends LabeledNode {
 
     static final String TYPE = "kita.button";
 
-    /** Tests the bridge against a load. */
-    public static final String MODE_BRIDGE = "bridge";
-
-    /** Lets the marble of the marble run roll. */
-    public static final String MODE_MARBLE = "marble";
-
-    private String mode = MODE_BRIDGE;
     private String label = "";
-    private int load;
 
     ButtonNode(String id) {
       super(id, 220f, 54f);
@@ -468,16 +387,12 @@ public final class KitaPuzzleNodes {
     /**
      * Creates the button.
      *
-     * @param mode what it does
      * @param label text on the button
-     * @param load load of the bridge test
      * @return the button
      */
-    public static ButtonNode of(String mode, String label, int load) {
+    public static ButtonNode of(String label) {
       ButtonNode button = KitaCanvasNodes.fixed(new ButtonNode("button"));
-      button.mode = mode;
       button.label = KitaCanvasNodes.plain(label);
-      button.load = load;
       return button;
     }
 
@@ -503,34 +418,7 @@ public final class KitaPuzzleNodes {
 
     @Override
     public void onClick(float localX, float localY, int button) {
-      if (mode.equals(MODE_MARBLE)) {
-        KitaCanvasNodes.all(this, MarbleNode.class).forEach(MarbleNode::release);
-      } else {
-        testBridge();
-      }
-    }
-
-    private void testBridge() {
-      List<SlotNode> gaps = KitaCanvasNodes.all(this, SlotNode.class);
-      for (SlotNode gap : gaps) {
-        if (gap.piece == null) {
-          KitaCanvasNodes.say(
-              this, "Da fehlt noch ein Teil. Der Schlitten kommt nicht rüber.", Mood.BAD);
-          return;
-        }
-      }
-      for (SlotNode gap : gaps) {
-        if (gap.piece.strength() < load) {
-          gap.broken = true;
-          KitaCanvasNodes.say(
-              this,
-              "Knack! Ein Teil gibt unter der Last nach. Tausch es gegen ein stärkeres.",
-              Mood.BAD);
-          return;
-        }
-      }
-      KitaCanvasNodes.say(this, "Der Schlitten rollt sicher hinüber!", Mood.GOOD);
-      done(this);
+      KitaCanvasNodes.all(this, MarbleNode.class).forEach(MarbleNode::release);
     }
 
     @Override
@@ -544,16 +432,12 @@ public final class KitaPuzzleNodes {
 
     @Override
     protected void writeProps(NodeState.Props props) {
-      props.put("mode", mode);
       props.put("label", label);
-      props.put("load", load);
     }
 
     @Override
     protected void readProps(NodeState state) {
-      mode = state.prop("mode", MODE_BRIDGE);
       label = state.prop("label", "");
-      load = state.intProp("load", 0);
       rebuildContent();
     }
   }
@@ -942,197 +826,6 @@ public final class KitaPuzzleNodes {
       startRow = state.intProp("startRow", 0);
       seed = Long.parseLong(state.prop("seed", "0"));
       build();
-    }
-  }
-
-  // ------------------------------------------------------------------ Fridolin's rhyme book
-
-  /** A line of one of Fridolin's rhymes, found somewhere in the Kita. */
-  public static final class LineNode extends LabeledNode {
-
-    static final String TYPE = "kita.line";
-
-    private int rhyme;
-    private String text = "";
-    private float homeX = Float.NaN;
-    private float homeY;
-
-    LineNode(String id) {
-      super(id, 360f, 56f);
-    }
-
-    /**
-     * Creates a line.
-     *
-     * @param index index of the line, also its id
-     * @param rhyme rhyme the line belongs to
-     * @param text text of the line
-     * @return the line
-     */
-    public static LineNode of(int index, int rhyme, String text) {
-      LineNode line = new LineNode("line-" + index);
-      line.rhyme = rhyme;
-      line.text = KitaCanvasNodes.plain(text);
-      line.selectable(true);
-      line.deletable(false);
-      return line;
-    }
-
-    @Override
-    String text() {
-      return text;
-    }
-
-    @Override
-    int fontSize() {
-      return 12;
-    }
-
-    @Override
-    float padding() {
-      return 6f;
-    }
-
-    @Override
-    public String typeId() {
-      return TYPE;
-    }
-
-    @Override
-    public void onAdd(CanvasArea area) {
-      if (Float.isNaN(homeX)) {
-        homeX = x();
-        homeY = y();
-      }
-    }
-
-    @Override
-    public void onDrop(float worldX, float worldY) {
-      if (canvas() == null) return;
-      float cx = x() + getWidth() / 2f;
-      float cy = y() + getHeight() / 2f;
-      PageNode page =
-          KitaCanvasNodes.all(this, PageNode.class).stream()
-              .filter(candidate -> candidate.bounds().contains(cx, cy))
-              .findFirst()
-              .orElse(null);
-      if (page == null) return;
-      if (page.lines.size() >= 2) {
-        KitaCanvasNodes.say(this, "Diese Seite ist schon voll.", Mood.BAD);
-        position(homeX, homeY);
-        return;
-      }
-      if (!page.lines.isEmpty() && page.lines.getFirst().rhyme != rhyme) {
-        KitaCanvasNodes.say(this, "Das reimt sich nicht. Probier eine andere Zeile.", Mood.BAD);
-        position(homeX, homeY);
-        return;
-      }
-      page.lines.add(this);
-      movable(false);
-      selectable(false);
-      float top = page.y() + page.getHeight() - getHeight() - 10f;
-      position(
-          page.x() + (page.getWidth() - getWidth()) / 2f,
-          top - (page.lines.size() - 1) * (getHeight() + 8f));
-      boolean complete =
-          KitaCanvasNodes.all(this, PageNode.class).stream().allMatch(p -> p.lines.size() == 2);
-      if (complete) {
-        KitaCanvasNodes.say(this, "Alle vier Reime sind wieder ganz!", Mood.GOOD);
-        done(this);
-      } else {
-        KitaCanvasNodes.say(
-            this,
-            page.lines.size() == 2
-                ? "Ein Reim ist wieder ganz!"
-                : "Welche Zeile reimt sich darauf?",
-            Mood.GOOD);
-      }
-    }
-
-    @Override
-    protected void drawBackground(Batch batch, float alpha) {
-      float x = getX();
-      float y = getY();
-      KitaArt.shadow(batch, alpha, x, y, getWidth(), getHeight(), selected() ? 7f : 3f);
-      KitaArt.fill(batch, Color.valueOf("fffaf0ff"), alpha, x, y, getWidth(), getHeight());
-      KitaArt.fill(batch, RED, alpha, x, y, 6f, getHeight());
-      KitaArt.outline(batch, INK, alpha * 0.7f, x, y, getWidth(), getHeight(), 1f);
-    }
-
-    @Override
-    protected void writeProps(NodeState.Props props) {
-      props.put("rhyme", rhyme);
-      props.put("text", text);
-    }
-
-    @Override
-    protected void readProps(NodeState state) {
-      rhyme = state.intProp("rhyme", 0);
-      text = state.prop("text", "");
-      rebuildContent();
-    }
-  }
-
-  /** A page of the rhyme book that takes two lines rhyming with each other. */
-  public static final class PageNode extends CanvasNode {
-
-    static final String TYPE = "kita.page";
-
-    private final List<LineNode> lines = new ArrayList<>();
-    private boolean complete;
-
-    PageNode(String id) {
-      super(id, 400f, 160f);
-      setTouchable(Touchable.disabled);
-    }
-
-    /**
-     * Creates a page.
-     *
-     * @param index index of the page, also its id
-     * @param complete whether the rhyme was put together before
-     * @return the page
-     */
-    public static PageNode of(int index, boolean complete) {
-      PageNode page = KitaCanvasNodes.fixed(new PageNode("page-" + index));
-      page.complete = complete;
-      page.z(-300);
-      return page;
-    }
-
-    @Override
-    public String typeId() {
-      return TYPE;
-    }
-
-    @Override
-    protected void buildContent() {
-      // A page shows its lines as nodes.
-    }
-
-    @Override
-    protected void drawBackground(Batch batch, float alpha) {
-      float x = getX();
-      float y = getY();
-      float w = getWidth();
-      float h = getHeight();
-      boolean full = complete || lines.size() == 2;
-      KitaArt.panel(batch, Color.valueOf("f6eedcff"), alpha, x, y, w, h);
-      for (float line = y + 22f; line < y + h - 10f; line += 22f) {
-        KitaArt.fill(batch, SNOW_SHADE, alpha * 0.6f, x + 14f, line, w - 28f, 1f);
-      }
-      if (full) KitaArt.sprite(batch, KitaArt.STAR, alpha, x + w - 34f, y + 8f, 3f);
-      KitaArt.outline(batch, full ? GO : INK, alpha, x, y, w, h, full ? 3f : 2f);
-    }
-
-    @Override
-    protected void writeProps(NodeState.Props props) {
-      props.put("complete", complete);
-    }
-
-    @Override
-    protected void readProps(NodeState state) {
-      complete = state.boolProp("complete", false);
     }
   }
 }

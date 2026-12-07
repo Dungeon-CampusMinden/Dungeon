@@ -21,20 +21,8 @@ import java.util.function.Function;
  */
 public final class KitaCanvases {
 
-  /** Highest number of memory cards. */
-  public static final int MAX_CARDS = 16;
-
-  /** Highest number of paper scraps on a gift. */
-  public static final int MAX_PAPERS = 40;
-
   /** Highest number of books on a shelf. */
   public static final int MAX_BOOKS = 8;
-
-  /** Highest number of toys in Fridolin's mess. */
-  public static final int MAX_TOYS = 15;
-
-  /** Number of crates in Fridolin's mess. */
-  public static final int CRATES = 3;
 
   // Nodes of the opening in progress; the definitions read them while CanvasDefinition#open runs.
   private static List<CanvasNode> pending = List.of();
@@ -43,35 +31,15 @@ public final class KitaCanvases {
   public static final CanvasDefinition ADVENT =
       define("kita-advent", "Fridolins Adventskalender", true, KitaCanvases::adventPrototypes);
 
-  /** Memory game. */
-  public static final CanvasDefinition MEMORY =
-      define("kita-memory", "Weihnachts-Memory", true, KitaCanvases::memoryPrototypes);
-
-  /** Gift to unwrap. */
-  public static final CanvasDefinition GIFT =
-      define("kita-gift", "Geschenk auspacken", true, KitaCanvases::giftPrototypes);
-
   /** Bookshelf to browse. */
   public static final CanvasDefinition BOOKSHELF =
       define("kita-bookshelf", "Bücherregal", true, KitaCanvases::bookshelfPrototypes);
-
-  /** Prank: tidy up the toys Fridolin threw around. Players can not close it before they finish. */
-  public static final CanvasDefinition PRANK_CHAOS =
-      define("kita-prank-chaos", "Wichtelstreich: Chaos!", false, KitaCanvases::chaosPrototypes);
-
-  /** Prank: catch Fridolin in the snow. Players can not close it before they finish. */
-  public static final CanvasDefinition PRANK_CATCH =
-      define(
-          "kita-prank-catch", "Wichtelstreich: Fang mich!", false, KitaCanvases::catchPrototypes);
 
   /** Highest number of slots and pieces of a laying puzzle. */
   public static final int MAX_PIECES = 12;
 
   /** Number of observations of a play scene. */
   public static final int OBSERVATIONS = 3;
-
-  /** Number of lines of Fridolin's rhymes. */
-  public static final int LINES = 8;
 
   /** A play scene: observe first, then choose how to react below the cards. */
   public static final CanvasDefinition SCENE =
@@ -84,17 +52,9 @@ public final class KitaCanvases {
   public static final CanvasDefinition REPAIR =
       define("kita-repair", "Fridolins Aufgabe", false, KitaCanvases::repairPrototypes);
 
-  /** The cardboard bridge workshop. */
-  public static final CanvasDefinition BRIDGE =
-      define("kita-bridge", "Werkstatt: Kartonbrücke", true, KitaCanvases::layPrototypes);
-
   /** The marble run workshop. */
   public static final CanvasDefinition MARBLE =
       define("kita-marble", "Werkstatt: Murmelbahn", true, KitaCanvases::marblePrototypes);
-
-  /** Fridolin's rhyme book. */
-  public static final CanvasDefinition RHYME_BOOK =
-      define("kita-rhymes", "Fridolins Reimbuch", true, KitaCanvases::rhymePrototypes);
 
   private KitaCanvases() {}
 
@@ -162,35 +122,9 @@ public final class KitaCanvases {
     return nodes;
   }
 
-  private static List<CanvasNode> memoryPrototypes(List<CanvasNode> nodes) {
-    for (int index = 0; index < MAX_CARDS; index++) {
-      nodes.add(new KitaCanvasNodes.CardNode("card-" + index));
-    }
-    return nodes;
-  }
-
-  private static List<CanvasNode> giftPrototypes(List<CanvasNode> nodes) {
-    nodes.add(new KitaCanvasNodes.NoteNode("tag"));
-    nodes.add(new KitaCanvasNodes.BoxNode("box"));
-    for (int index = 0; index < MAX_PAPERS; index++) {
-      nodes.add(new KitaCanvasNodes.PaperNode("paper-" + index));
-    }
-    return nodes;
-  }
-
   private static List<CanvasNode> bookshelfPrototypes(List<CanvasNode> nodes) {
     for (int index = 0; index < MAX_BOOKS; index++) {
       nodes.add(new KitaCanvasNodes.BookNode("book-" + index));
-    }
-    return nodes;
-  }
-
-  private static List<CanvasNode> chaosPrototypes(List<CanvasNode> nodes) {
-    for (int kind = 0; kind < CRATES; kind++) {
-      nodes.add(new KitaCanvasNodes.CrateNode("crate-" + kind));
-    }
-    for (int index = 0; index < MAX_TOYS; index++) {
-      nodes.add(new KitaCanvasNodes.ToyNode("toy-" + index));
     }
     return nodes;
   }
@@ -225,21 +159,6 @@ public final class KitaCanvases {
   private static List<CanvasNode> marblePrototypes(List<CanvasNode> nodes) {
     nodes.add(new KitaPuzzleNodes.MarbleNode("marble"));
     nodes.add(new KitaPuzzleNodes.ButtonNode("button"));
-    return nodes;
-  }
-
-  private static List<CanvasNode> rhymePrototypes(List<CanvasNode> nodes) {
-    for (int index = 0; index < LINES; index++) {
-      nodes.add(new KitaPuzzleNodes.LineNode("line-" + index));
-    }
-    for (int index = 0; index < LINES / 2; index++) {
-      nodes.add(new KitaPuzzleNodes.PageNode("page-" + index));
-    }
-    return nodes;
-  }
-
-  private static List<CanvasNode> catchPrototypes(List<CanvasNode> nodes) {
-    nodes.add(new KitaCanvasNodes.FieldNode("field"));
     return nodes;
   }
 }
