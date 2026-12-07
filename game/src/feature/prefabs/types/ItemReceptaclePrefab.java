@@ -2,6 +2,7 @@ package feature.prefabs.types;
 
 import engine.Component;
 import engine.Entity;
+import engine.components.PositionComponent;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
 import feature.components.InventoryComponent;
@@ -37,14 +38,15 @@ import tools.jackson.databind.node.ObjectNode;
  *
  * <p>The item kind it waits for is linked from another prefab, such as {@link
  * ImagePuzzlePrefab#COMPLETION_ITEM}. The container starts empty, it only reacts to the items
- * players put inside. With a done text it closes once the required item is inside and only shows
- * that text.
+ * players put inside. It has a single slot: any other item goes straight back to the inventory of
+ * the player who put it in, or drops at the player's feet when that inventory is full. With a done
+ * text it closes once the required item is inside and only shows that text.
  */
 public final class ItemReceptaclePrefab extends Prefab {
 
   private static final String TYPE = "item-receptacle";
   private static final String DISPLAY_NAME = "Item Receptacle";
-  private static final int CAPACITY = 8;
+  private static final int CAPACITY = 1;
 
   /** Position of the container. */
   public static final PrefabProperty<Point> POSITION =
@@ -74,7 +76,10 @@ public final class ItemReceptaclePrefab extends Prefab {
   public static final PrefabEvent<Void> REQUIRED_ITEM_REMOVED =
       PrefabEvent.signal("required-item-removed", "Required Item Removed");
 
-  /** Raised when a player placed any other item inside, with the player as payload. */
+  /**
+   * Raised when a player placed any other item inside, with the player as payload. The item is back
+   * in the player's inventory, or at the player's feet if that is full, by then.
+   */
   public static final PrefabEvent<Entity> OTHER_ITEM_PLACED =
       PrefabEvent.withPlayer("other-item-placed", "Other Item Placed");
 
@@ -184,7 +189,9 @@ public final class ItemReceptaclePrefab extends Prefab {
         done.value = true;
         fire(context, instance, REQUIRED_ITEM_PLACED, mover(inventory));
       } else {
-        fire(context, instance, OTHER_ITEM_PLACED, mover(inventory));
+        Entity player = mover(inventory);
+        giveBack(inventory, item, player);
+        fire(context, instance, OTHER_ITEM_PLACED, player);
       }
     });
     inventory.onItemRemoved(item -> {
@@ -231,6 +238,15 @@ public final class ItemReceptaclePrefab extends Prefab {
   // HeroController records the moving player before it moves an item, so it is known here.
   private static Entity mover(InventoryComponent inventory) {
     return inventory.lastMove().map(InventoryComponent.Move::player).orElse(null);
+  }
+
+  private static void giveBack(InventoryComponent inventory, Item item, Entity player) {
+    if (player == null) return;
+    inventory.remove(item);
+    boolean added = player.fetch(InventoryComponent.class).map(own -> own.add(item)).orElse(false);
+    if (!added) {
+      player.fetch(PositionComponent.class).ifPresent(position -> item.drop(position.position()));
+    }
   }
 
   private static boolean matches(ArtifactInput<ItemArtifact> required, Item item) {

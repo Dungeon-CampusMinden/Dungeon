@@ -383,6 +383,9 @@
       "zeugnis-tafel-falsch": {
         "text": "Abgeschaut haben die Kinder nichts. Sie haben selbst etwas verändert, als die Mauer umfiel.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, auf meine Fälschung reingefallen!"
       },
+      "zeugnis-tafel-leer": {
+        "text": "Die Tafel mit den Kinderzeichnungen. Das Holzwort LERNEN hast du schon, Fridolins Fälschung lässt du liegen."
+      },
       "zeugnis-brief-frage": {
         "text": "An Frau Tannbergs Pinnwand hängt ein Brief von Karla und Finn mit einem Bild von einer Hütte: \"Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "option-1": "MIT",
@@ -394,6 +397,9 @@
       "zeugnis-brief-falsch": {
         "text": "FÜR würde aus der Zusammenarbeit einen Auftrag machen. Die beiden bauen zusammen.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder meine Fälschung. Ich bin einfach zu gut."
       },
+      "zeugnis-brief-leer": {
+        "text": "Der Brief von Karla und Finn. Das Holzwort MIT hast du schon, Fridolins Fälschung lässt du liegen."
+      },
       "zeugnis-kritzelei-frage": {
         "text": "An der Flurwand eine Kritzelei: Nuri erfindet einen Tanz, und die anderen Kinder machen lachend mit. Darunter in Kinderschrift: \"Nuri-Tanz!!!\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "option-1": "PFLICHT",
@@ -404,6 +410,9 @@
       },
       "zeugnis-kritzelei-falsch": {
         "text": "Pflicht? Keiner musste mittanzen. Schau dir die Gesichter auf der Kritzelei an.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pflicht! Das Wort mag ich am allerwenigsten."
+      },
+      "zeugnis-kritzelei-leer": {
+        "text": "Nuris Tanz-Kritzelei. Das Holzwort FREUDE hast du schon, Fridolins Fälschung lässt du liegen."
       },
       "podeste": {
         "title": "Podeste in verschiedenen Höhen",
@@ -697,32 +706,24 @@
       "leitsatz-schild-text": {
         "text": "Ein Holzschild neben der Tür zu Gruppenraum II. Hier hing der Leitsatz der Kita, drei Wörter aus Holz. Jetzt hängen darunter nur drei leere Haken.[p]Am Schild klebt ein Glitzerzettel: \"Die Wörter hab ich abgehängt und neben jedes eine Fälschung gelegt. Welches echt ist, zeigen euch die Bilder der Kinder. Hängt den Satz wieder auf, dann geht die Tür auf. - F.\""
       },
+      "leitsatz-schild": {
+        "title": "Leitsatz-Schild",
+        "done-text": "Am Schild hängt der Leitsatz der Kita: LERNEN MIT FREUDE."
+      },
       "leitsatz-falsch": {
-        "text": "Das Wort hängt schief am Haken. Der Leitsatz besteht aus drei Wörtern, die zusammen einen Satz ergeben. Die Kita hat ihn in ihrer Konzeption im Archiv aufgeschrieben.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. So ergibt das aber keinen Sinn."
+        "text": "Das passt nicht an diesen Haken. Du nimmst es wieder an dich. Der Leitsatz besteht aus drei Wörtern, die zusammen einen Satz ergeben. Die Kita hat ihn in ihrer Konzeption im Archiv aufgeschrieben.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi. So ergibt das aber keinen Sinn."
       },
       "holzwort-lernen": {
         "name": "Holzwort LERNEN",
         "description": "Ein Wort aus Holz mit einer Öse: LERNEN. Es gehört an das Schild neben der Tür zu Gruppenraum II."
       },
-      "leitsatz-haken-lernen": {
-        "title": "Erster Haken am Leitsatz-Schild",
-        "done-text": "Am ersten Haken hängt das Holzwort LERNEN."
-      },
       "holzwort-mit": {
         "name": "Holzwort MIT",
         "description": "Ein Wort aus Holz mit einer Öse: MIT. Es gehört an das Schild neben der Tür zu Gruppenraum II."
       },
-      "leitsatz-haken-mit": {
-        "title": "Zweiter Haken am Leitsatz-Schild",
-        "done-text": "Am zweiten Haken hängt das Holzwort MIT."
-      },
       "holzwort-freude": {
         "name": "Holzwort FREUDE",
         "description": "Ein Wort aus Holz mit einer Öse: FREUDE. Es gehört an das Schild neben der Tür zu Gruppenraum II."
-      },
-      "leitsatz-haken-freude": {
-        "title": "Dritter Haken am Leitsatz-Schild",
-        "done-text": "Am dritten Haken hängt das Holzwort FREUDE."
       },
       "leitsatz-fertig": {
         "text": "Die drei Wörter hängen: LERNEN MIT FREUDE. Im Spiel lernen Kinder, ganz ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.[p]Mit einem Klicken springt die Tür zu Gruppenraum II auf."

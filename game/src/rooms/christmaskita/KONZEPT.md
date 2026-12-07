@@ -108,10 +108,12 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
    → `garten-offen`.
 7. **Gruppenraum II (Funktion Lernen).** Neben der Tür hängt das leere Leitsatz-Schild
    (`leitsatz-schild`) mit drei Haken. Fridolin hat die Holzwörter abgenommen und je eine Fälschung
-   danebengelegt. Man nimmt das Wort, das zum Bild der Kinder passt, und hängt die drei Wörter an
-   ihre Haken (`leitsatz-haken-lernen`, `-mit`, `-freude`) → „Lernen mit Freude“, `gr2-offen`.
-   Die Kita-Konzeption im Archiv (`archiv-regal-text`) nennt den Leitsatz und damit die
-   Reihenfolge; ein falsch gehängtes Wort verweist auf sie (`leitsatz-falsch`).
+   danebengelegt. Man nimmt das Wort, das zum Bild der Kinder passt; danach zeigt der Fundort nur
+   noch einen kurzen Satz (`zeugnis-…-leer`). Am Schild (`kita-motto-sign`) legt man die drei
+   Wörter aus dem Inventar auf ihre Plätze → „Lernen mit Freude“, `gr2-offen`. Ein gelegtes Wort
+   bleibt hängen. Die Kita-Konzeption im Archiv (`archiv-regal-text`) nennt den Leitsatz und damit
+   die Reihenfolge; ein falsch gelegtes Wort kommt zurück ins Inventar und verweist auf sie
+   (`leitsatz-falsch`).
 
    | Fundort | Bild der Kinder | Holzwörter | Passend |
    | --- | --- | --- | --- |
@@ -142,8 +144,8 @@ das Flag des Stempels.
 | Draußen (Schneemann) | Garten offen | Szene Fangenspielen | `stempel-draussen` |
 
 Richtig abgelegt erscheint ein Satz zur Spielform, falsch abgelegt Feedback und ein Satz von
-Fridolin (`brettspieltisch-falsch`, `kleiderstange-falsch`, `boxen-falsch`, `podeste-falsch`). Der
-Gegenstand bleibt dann in der Ablage und lässt sich wieder herausnehmen. Die Beschreibungen der
+Fridolin (`brettspieltisch-falsch`, `kleiderstange-falsch`, `boxen-falsch`, `podeste-falsch`). Jede
+Ablage hat ein Feld; ein falscher Gegenstand kommt sofort zurück ins Inventar. Die Beschreibungen der
 Spielsachen tragen die alten Geschenkanhänger, z. B. Hüte: „Wer mich trägt, ist König, Zauberin
 oder Pirat - ganz wie es gefällt.“
 
@@ -340,7 +342,7 @@ Stauraums.
 | Leitsatz-Schild neben Gruppenraum II, leer mit drei Haken, an zwei Nägeln | – | `KitaMottoSign` (`motto_sign.png`) |
 | Tagebuchseiten und Wunschzettel | `SheetBlank`, `SheetWritten1` | flach auf Tisch, Wagen oder Hutkiste `KitaSheetOnTable`, `KitaNoteOnTable` (ohne Schatten, über der Figur gezeichnet); im Schnee `KitaSheetInSnow`; an der Wand weiter `SheetWritten1` |
 | Morgenkreis auf der Piazza (Teppich mit zwölf Sitzkissen) | – | `KitaMorningCircle` (`morning_circle.png`) |
-| Haken und Holzwörter am Schild | – | `KitaWordHook` (`word_hook.png`); die aufgehängten Wörter `KitaWordLernen`, `KitaWordMit`, `KitaWordFreude` nutzen die Item-Bilder `items/word_*.png` |
+| Haken und Holzwörter am Schild | – | Die Wörter kommen über das Schild selbst (`kita-motto-sign`, Deko `KitaMottoSign`) an ihren Platz; `KitaWordHook` (`word_hook.png`) hängt nur als Schmuck darunter; die Wort-Bilder `KitaWordLernen`, `KitaWordMit`, `KitaWordFreude` nutzen die Item-Bilder `items/word_*.png` |
 | Brettspieltisch rund, Lego-Tisch, Kita-Tische | `TableShort`, `TableLong` | `KitaBoardGameTable`, `KitaLegoTable`, `KitaTable` (`board_game_table.png`, `lego_table.png`, `kita_table.png`) |
 | Kleiderstange, Bühne, Stuhlreihe vor der Bühne (Lehnen in vier Farben) | `LabLocker`, `ThinWallHorizontal` | `KitaClothesRack` (`clothes_rack.png`), `KitaStage` (`stage.png`), `KitaChairBack<Farbe>` (`chair_back_*.png`) |
 | Podeste in verschiedenen Höhen | `StampingTable` | `KitaPodiums` (`podiums.png`) |

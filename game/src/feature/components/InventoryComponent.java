@@ -6,6 +6,7 @@ import engine.utils.Point;
 import engine.utils.logging.DungeonLogger;
 import feature.inventory.Item;
 import java.util.Arrays;
+import java.util.BitSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -37,6 +38,7 @@ public final class InventoryComponent implements Component {
   private Consumer<Item> onItemRemoved = item -> {};
   // TODO: Only assignments read this; replace it with an inventory move event (#3299).
   private Move lastMove;
+  private final BitSet lockedSlots = new BitSet();
 
   /**
    * The default {@link InventoryComponent} constructor. Creates an empty inventory with {@link
@@ -450,6 +452,26 @@ public final class InventoryComponent implements Component {
    */
   public void recordMove(final Entity player) {
     this.lastMove = new Move(Objects.requireNonNull(player, "player"), System.nanoTime());
+  }
+
+  /**
+   * Locks a slot, so players can no longer move its item out or another item in, e.g. a word that
+   * was put into its place on a sign. Code can still change the slot.
+   *
+   * @param index index of the slot
+   */
+  public void lock(int index) {
+    lockedSlots.set(index);
+  }
+
+  /**
+   * Checks whether players may move items into or out of a slot.
+   *
+   * @param index index of the slot
+   * @return true if the slot was locked with {@link #lock(int)}
+   */
+  public boolean isLocked(int index) {
+    return index >= 0 && lockedSlots.get(index);
   }
 
   /**
