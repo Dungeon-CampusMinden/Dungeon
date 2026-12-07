@@ -236,17 +236,15 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 
 **Optik:** Die Minigames folgen dem Look der vorhandenen Dungeon-Minigames (z. B. Kabel):
 Papier-Paneele mit Schlagschatten, dunkle Tinten-Schrift, das Spiel scheint dahinter durch. Jedes
-Minigame liegt auf einem eigenen Spielbrett (Nachthimmel mit Schneehügeln, Holztisch, Filz,
-Bücherregal mit aufgeschlagenem Buch, Kita-Boden, Schneegarten). Türchen schwingen auf, Karten
-drehen sich um. Grafiken wie Fridolin, Schleife und Stern sind kleine Pixelart-Bilder aus
-`rooms/christmasKita/items/`; `KitaArt` zeichnet Tafeln und Dekoration aus Code.
+Minigame liegt auf einem eigenen Spielbrett (Nachthimmel mit Schneehügeln, Bücherregal mit
+aufgeschlagenem Buch, Kita-Boden, Schneegarten). Türchen schwingen auf. Grafiken wie Fridolin und
+Stern sind kleine Pixelart-Bilder aus `rooms/christmasKita/items/`; `KitaArt` zeichnet Tafeln und
+Dekoration aus Code.
 
 Vorhandene Minigames, die wiederverwendet werden: **Bildpuzzle** (Garten), **Papierkorb**
 (Archiv), **Kabel** (Lichterkette).
 
-Nicht mehr im Level, aber noch im Code: Geschenk auspacken (`gift`), Memory (`memory`),
-Wichtel-Chaos und Fang den Wichtel (`wichtel-prank`), Kartonbrücke (`workshop`), Reimbuch
-(`rhyme-book`) und die übrigen Varianten von `repair`.
+Nicht mehr im Level, aber noch im Code: die übrigen Varianten von `repair`.
 
 ## Prefabs für den Level-Editor
 
@@ -262,12 +260,11 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback, Kommentare bei wiederholter Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen), bis zu drei Stufen, nicht schließbar; im Level nur die Höhle | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
-| `workshop` (Werkstatt) | Murmelbahn oder Kartonbrücke mit einstellbarer Zahl an Runden (1–3), öffnet ab einem Flag | Event *Fertig* |
+| `workshop` (Werkstatt) | Murmelbahn mit einstellbarer Zahl an Runden (1–3), öffnet ab einem Flag | Event *Fertig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 5 Wegpunkte davonläuft und verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
-| `gift`, `memory`, `wichtel-prank`, `rhyme-line`, `rhyme-book` | aus der ersten Fassung; im Level nicht mehr verwendet | – |
 
 Die Spielschriften kennen keine typografischen Zeichen: Texte im Level nutzen deshalb `"`, `-`
 und `...` statt „“, – und …. Die Minigames ersetzen solche Zeichen selbst.
@@ -372,9 +369,8 @@ Stauraums.
 | Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
 | Büroschlüssel (Schlüssel mit rotem Anhänger) | im Level und im Inventar `items/office_key_world.png` (16 px auf 32 px Fläche, damit er als Weltobjekt schlüsselgroß bleibt), beim Benutzen `items/office_key.png` |
-| Minigame-Sprites Fridolin, Schleife, Stern | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/bow.png`, `items/star.png` |
+| Minigame-Sprites Fridolin, Stern | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/star.png` |
 | Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | `menu/menu_background.png`; die Akzentfarbe des Menüs (Spieltitel) ist Goldgelb |
-| Memory-Motive, Spielzeug-Motive, altes Buch | `items/memory_*.png`, `items/toy_*.png`, `items/old_book.png`; im Level nicht mehr verwendet (nur `memory` bzw. gar nicht eingebunden) |
 | Floor-Design „Kita“ (Holzboden) und Schnee draußen | `KITA` als Grunddesign (Eichendielen, Putzwände mit Holzsockel, Holztüren mit Fenster (Nord/Süd füllen die ganze Wandkachel, in den Seitenwänden sind sie ein Durchgang mit Schwelle, geschlossen mit Türblatt von oben)); per `design-label-region` `KITA_CARPET` in den Gruppenräumen, `KITA_TILES` in den WCs und der Küchenecke, `KITA_LINOLEUM` in Büro und Archiv, `SNOW` im Garten mit Holzzaun, `SNOW_PATH` als Weg; Böden mit Varianten, Schachbrettmuster aus |
 
 **Musik**: nur im Spiel (nicht im Hauptmenü): „Stille Nacht“ (Gruber, gemeinfrei) als Instrumental der Concert Band der United States Air Force Band of the Rockies, Aufnahme gemeinfrei (US-Regierungswerk). Als Mono-WAV `game/assets/sounds/kita_silent_night.wav` (Quelle und Lizenz in `kita_silent_night.license.md`), gespielt vom Prefab `background-music` (Instanz `music` im Level, Schleife, folgt den Lautstärke-Einstellungen).
