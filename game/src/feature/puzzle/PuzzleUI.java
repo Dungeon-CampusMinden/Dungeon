@@ -279,8 +279,7 @@ public class PuzzleUI extends Group {
     } else if (puzzle.isFullySolved()) {
       statusLabel = new RichLabel("[color=green]" + TRANS.text("solved"));
     } else {
-      statusLabel = new RichLabel("");
-      showProgress();
+      statusLabel = new RichLabel(progressText());
     }
     content.add(statusLabel).padTop(8).row();
 
@@ -332,10 +331,9 @@ public class PuzzleUI extends Group {
   }
 
   // Counts the joined pieces, not the owned ones: four owned pieces with a gap are not 4 / 4.
-  private void showProgress() {
-    if (statusLabel == null || pieceActors.isEmpty() || puzzle.isFullySolved()) return;
+  private String progressText() {
     long placed = IntStream.range(0, puzzle.pieceCount()).filter(puzzle::isPlaced).count();
-    statusLabel.setText("[size=28]" + TRANS.text("progress", placed, puzzle.pieceCount()));
+    return "[size=28]" + TRANS.text("progress", placed, puzzle.pieceCount());
   }
 
   private void notifyCompletion() {
@@ -545,7 +543,7 @@ public class PuzzleUI extends Group {
 
               snapToNeighbors();
               updatePlacedState();
-              showProgress();
+              if (!puzzle.isFullySolved()) statusLabel.setText(progressText());
               notifyCompletion();
             }
           });
