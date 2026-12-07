@@ -632,23 +632,30 @@
       }
     },
     {
+      "type": "KitaMemoryBox",
+      "position": {
+        "x": 34.75,
+        "y": 6.4
+      }
+    },
+    {
       "type": "KitaStorageShelf",
       "position": {
-        "x": 36.6,
+        "x": 36.0,
         "y": 19.0
       }
     },
     {
-      "type": "KitaDecorationBoxes",
+      "type": "KitaArchiveBoxes",
       "position": {
-        "x": 37.95,
+        "x": 37.6,
         "y": 19.0
       }
     },
     {
       "type": "KitaBoxStack",
       "position": {
-        "x": 39.3,
+        "x": 39.25,
         "y": 19.0
       }
     },
@@ -1667,8 +1674,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 38.0,
-          "y": 20.6
+          "x": 37.25,
+          "y": 19.0
         },
         "name": "christmasKita.level.huete.name",
         "description": "christmasKita.level.huete.description",
@@ -1682,8 +1689,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 37.0,
-          "y": 20.6
+          "x": 36.15,
+          "y": 19.0
         },
         "name": "christmasKita.level.wuerfel.name",
         "description": "christmasKita.level.wuerfel.description",
@@ -1697,13 +1704,85 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 40.0,
-          "y": 20.6
+          "x": 39.5,
+          "y": 19.0
         },
         "name": "christmasKita.level.kartons.name",
         "description": "christmasKita.level.kartons.description",
         "icon": "rooms/christmasKita/items/boxes.png",
         "image": "rooms/christmasKita/items/boxes.png"
+      }
+    },
+    {
+      "name": "paket-wuerfel",
+      "type": "gift",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 36.15,
+          "y": 19.0
+        },
+        "deco": "KitaGiftRed",
+        "tag": "christmasKita.level.paket-wuerfel.tag",
+        "found-text": "christmasKita.level.paket-wuerfel.found-text",
+        "papers": 12,
+        "empty-text": "christmasKita.level.paket-leer.text"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "wuerfel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "paket-huete",
+      "type": "gift",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 37.25,
+          "y": 19.0
+        },
+        "deco": "KitaGiftGreen",
+        "tag": "christmasKita.level.paket-huete.tag",
+        "found-text": "christmasKita.level.paket-huete.found-text",
+        "papers": 12,
+        "empty-text": "christmasKita.level.paket-leer.text"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "huete",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "paket-kartons",
+      "type": "gift",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 39.5,
+          "y": 19.0
+        },
+        "deco": "KitaGiftBlue",
+        "tag": "christmasKita.level.paket-kartons.tag",
+        "found-text": "christmasKita.level.paket-kartons.found-text",
+        "papers": 12,
+        "empty-text": "christmasKita.level.paket-leer.text"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "kartons",
+            "port": "item"
+          }
+        ]
       }
     },
     {
@@ -3069,6 +3148,7 @@
           "y": 12.0
         },
         "deco": "KitaTable",
+        "mode": "Murmelbahn",
         "required-flag": "murmeln",
         "locked-text": "christmasKita.level.murmelbahn.locked-text",
         "done-text": "christmasKita.level.murmelbahn.done-text",
@@ -3585,8 +3665,8 @@
       "group": "service",
       "properties": {
         "position": {
-          "x": 34.15,
-          "y": 6.5
+          "x": 33.7,
+          "y": 6.75
         },
         "deco": "KitaSheetOnTable",
         "scale": {
@@ -3946,6 +4026,16 @@
             "source": "kind-lego-2",
             "port": "interacted"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-lego-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-lego",
+            "port": "done"
+          }
         ]
       }
     },
@@ -3962,6 +4052,59 @@
           {
             "source": "szene-lego",
             "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "streich-lego",
+      "type": "repair",
+      "group": "bauraum",
+      "properties": {
+        "stages": 1,
+        "mode-1": "Stein suchen",
+        "intro-1": "christmasKita.level.streich-lego.intro-1",
+        "done-text-1": "christmasKita.level.streich-lego.done-text-1"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-lego-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-lego-streich-pruefen",
+      "type": "flag-switch",
+      "group": "bauraum",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-lego-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-lego",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-lego-streich",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "szene-lego-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-lego",
+            "port": "done"
           }
         ]
       }
@@ -4019,6 +4162,16 @@
             "source": "kind-zauberschule-4",
             "port": "interacted"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-zauberschule-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-zauberschule",
+            "port": "done"
+          }
         ]
       }
     },
@@ -4035,6 +4188,59 @@
           {
             "source": "szene-zauberschule",
             "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "streich-zauberschule",
+      "type": "repair",
+      "group": "theater",
+      "properties": {
+        "stages": 1,
+        "mode-1": "Umhang suchen",
+        "intro-1": "christmasKita.level.streich-zauberschule.intro-1",
+        "done-text-1": "christmasKita.level.streich-zauberschule.done-text-1"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-zauberschule-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule-streich-pruefen",
+      "type": "flag-switch",
+      "group": "theater",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-zauberschule-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-zauberschule",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule-streich",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "szene-zauberschule-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-zauberschule",
+            "port": "done"
           }
         ]
       }
@@ -4088,6 +4294,16 @@
             "source": "kind-remmidemmi-3",
             "port": "interacted"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-remmidemmi-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-remmidemmi",
+            "port": "done"
+          }
         ]
       }
     },
@@ -4104,6 +4320,59 @@
           {
             "source": "szene-remmidemmi",
             "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "streich-remmidemmi",
+      "type": "repair",
+      "group": "piazza",
+      "properties": {
+        "stages": 1,
+        "mode-1": "Würfel suchen",
+        "intro-1": "christmasKita.level.streich-remmidemmi.intro-1",
+        "done-text-1": "christmasKita.level.streich-remmidemmi.done-text-1"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-remmidemmi-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi-streich-pruefen",
+      "type": "flag-switch",
+      "group": "piazza",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-remmidemmi-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-remmidemmi",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi-streich",
+      "type": "flag-set",
+      "group": "piazza",
+      "properties": {
+        "flag": "szene-remmidemmi-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-remmidemmi",
+            "port": "done"
           }
         ]
       }
@@ -4161,6 +4430,16 @@
             "source": "kind-fangen-4",
             "port": "interacted"
           }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-fangen-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-fangen",
+            "port": "done"
+          }
         ]
       }
     },
@@ -4182,14 +4461,68 @@
       }
     },
     {
+      "name": "streich-fangen",
+      "type": "repair",
+      "group": "garten",
+      "properties": {
+        "stages": 1,
+        "mode-1": "Mütze suchen",
+        "intro-1": "christmasKita.level.streich-fangen.intro-1",
+        "done-text-1": "christmasKita.level.streich-fangen.done-text-1"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-fangen-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen-streich-pruefen",
+      "type": "flag-switch",
+      "group": "garten",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-fangen-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-fangen",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen-streich",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "szene-fangen-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-fangen",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
       "name": "finale-check",
       "type": "flag-and-trigger",
       "group": "logik",
       "properties": {
         "when": "Are Active",
-        "flag-count": 2,
+        "flag-count": 3,
         "flag-1": "stationen",
-        "flag-2": "lichterkette"
+        "flag-2": "lichterkette",
+        "flag-3": "reime-komplett"
       }
     },
     {
@@ -4239,6 +4572,10 @@
           },
           {
             "source": "lichterkette-fertig",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "reimbuch-fertig",
             "port": "dialog-finished"
           }
         ]
@@ -4418,8 +4755,8 @@
       }
     },
     {
-      "name": "reimbuch",
-      "type": "deco-interaction",
+      "name": "fridolins-reimbuch",
+      "type": "rhyme-book",
       "group": "piazza",
       "properties": {
         "position": {
@@ -4427,10 +4764,189 @@
           "y": 20.5
         },
         "deco": "KitaWritingTable",
-        "scale": {
-          "x": 1.0,
-          "y": 1.0
-        }
+        "flag": "reime-komplett",
+        "empty-text": "christmasKita.level.fridolins-reimbuch.empty-text"
+      }
+    },
+    {
+      "name": "reimbuch-fertig",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.reimbuch-fertig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "fridolins-reimbuch",
+            "port": "completed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-1-1",
+      "type": "rhyme-line",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 3.3,
+          "y": 13.4
+        },
+        "rhyme": 1,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-1-1.text",
+        "find-text": "christmasKita.level.reimzeile-1-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-2-1",
+      "type": "rhyme-line",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 24.0,
+          "y": 18.4
+        },
+        "rhyme": 2,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-2-1.text",
+        "find-text": "christmasKita.level.reimzeile-2-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-3-1",
+      "type": "rhyme-line",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 8.3,
+          "y": 8.4
+        },
+        "rhyme": 3,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-3-1.text",
+        "find-text": "christmasKita.level.reimzeile-3-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-4-1",
+      "type": "rhyme-line",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 17.3,
+          "y": 27.4
+        },
+        "rhyme": 4,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-4-1.text",
+        "find-text": "christmasKita.level.reimzeile-4-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-2-2",
+      "type": "rhyme-line",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 55.3,
+          "y": 3.4
+        },
+        "rhyme": 2,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-2-2.text",
+        "find-text": "christmasKita.level.reimzeile-2-2.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-1-2",
+      "type": "rhyme-line",
+      "group": "archiv",
+      "properties": {
+        "visible": false,
+        "rhyme": 1,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-1-2.text",
+        "find-text": "christmasKita.level.reimzeile-1-2.find-text"
+      },
+      "inputs": {
+        "find": [
+          {
+            "source": "archiv-memory",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-3-2",
+      "type": "rhyme-line",
+      "group": "bauraum",
+      "properties": {
+        "visible": false,
+        "rhyme": 3,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-3-2.text",
+        "find-text": "christmasKita.level.reimzeile-3-2.find-text"
+      },
+      "inputs": {
+        "find": [
+          {
+            "source": "kartonbruecke",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-4-2",
+      "type": "rhyme-line",
+      "group": "gruppenraum2",
+      "properties": {
+        "visible": false,
+        "rhyme": 4,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-4-2.text",
+        "find-text": "christmasKita.level.reimzeile-4-2.find-text"
+      },
+      "inputs": {
+        "find": [
+          {
+            "source": "reimzeile-4-2-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-4-2-murmelbahn",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "murmelbahn",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "reimzeile-4-2-pruefen",
+      "type": "flag-switch",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "reimzeile-4-2"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "reimzeile-4-2-murmelbahn",
+            "port": "triggered"
+          }
+        ]
       }
     },
     {
@@ -4825,7 +5341,7 @@
           "y": 10.03
         },
         "deco": "KitaWallPhone",
-        "steps": 9,
+        "steps": 11,
         "question": "christmasKita.level.hinweis-telefon.question",
         "all-done": "christmasKita.level.hinweis-telefon.all-done",
         "flag-1": "gr1-offen",
@@ -4849,12 +5365,18 @@
         "flag-7": "murmelbahn",
         "hint-7": "christmasKita.level.hinweis-telefon.hint-7",
         "detail-7": "christmasKita.level.hinweis-telefon.detail-7",
-        "flag-8": "stationen",
+        "flag-8": "kartonbruecke",
         "hint-8": "christmasKita.level.hinweis-telefon.hint-8",
         "detail-8": "christmasKita.level.hinweis-telefon.detail-8",
-        "flag-9": "fertig",
+        "flag-9": "stationen",
         "hint-9": "christmasKita.level.hinweis-telefon.hint-9",
-        "detail-9": "christmasKita.level.hinweis-telefon.detail-9"
+        "detail-9": "christmasKita.level.hinweis-telefon.detail-9",
+        "flag-10": "reime-komplett",
+        "hint-10": "christmasKita.level.hinweis-telefon.hint-10",
+        "detail-10": "christmasKita.level.hinweis-telefon.detail-10",
+        "flag-11": "fertig",
+        "hint-11": "christmasKita.level.hinweis-telefon.hint-11",
+        "detail-11": "christmasKita.level.hinweis-telefon.detail-11"
       }
     },
     {
@@ -4869,26 +5391,8 @@
       }
     },
     {
-      "name": "reimbuch-text",
-      "type": "dialog",
-      "group": "piazza",
-      "properties": {
-        "text": "christmasKita.level.reimbuch-text.text",
-        "translate": true,
-        "audience": "Triggering Player"
-      },
-      "inputs": {
-        "show-dialog": [
-          {
-            "source": "reimbuch",
-            "port": "interacted"
-          }
-        ]
-      }
-    },
-    {
-      "name": "archiv-tisch",
-      "type": "deco-interaction",
+      "name": "archiv-memory",
+      "type": "memory",
       "group": "archiv",
       "properties": {
         "position": {
@@ -4896,60 +5400,54 @@
           "y": 5.9
         },
         "deco": "TableShort",
-        "scale": {
-          "x": 1.0,
-          "y": 1.0
-        }
-      }
-    },
-    {
-      "name": "archiv-tisch-text",
-      "type": "dialog",
-      "group": "archiv",
-      "properties": {
-        "text": "christmasKita.level.archiv-tisch-text.text",
-        "translate": true,
-        "audience": "Triggering Player"
+        "pairs": 6,
+        "info-1": "christmasKita.level.archiv-memory.info-1",
+        "info-2": "christmasKita.level.archiv-memory.info-2",
+        "info-3": "christmasKita.level.archiv-memory.info-3",
+        "info-4": "christmasKita.level.archiv-memory.info-4",
+        "info-5": "christmasKita.level.archiv-memory.info-5",
+        "info-6": "christmasKita.level.archiv-memory.info-6",
+        "solved-text": "christmasKita.level.archiv-memory.solved-text"
       },
       "inputs": {
-        "show-dialog": [
+        "prize": [
           {
-            "source": "archiv-tisch",
-            "port": "interacted"
+            "source": "murmeln",
+            "port": "item"
           }
         ]
       }
     },
     {
-      "name": "bauecke-fluss",
-      "type": "deco-interaction",
+      "name": "kartonbruecke",
+      "type": "workshop",
       "group": "bauraum",
       "properties": {
         "position": {
-          "x": 41.0,
+          "x": 39.2,
           "y": 7.0
         },
-        "deco": "KitaTable",
-        "scale": {
-          "x": 1.0,
-          "y": 1.0
-        }
+        "deco": "KitaCardboardBridge",
+        "mode": "Kartonbrücke",
+        "rounds": 1,
+        "required-flag": "kartons",
+        "locked-text": "christmasKita.level.kartonbruecke.locked-text",
+        "done-text": "christmasKita.level.kartonbruecke.done-text"
       }
     },
     {
-      "name": "bauecke-fluss-text",
-      "type": "dialog",
+      "name": "kartonbruecke-flag",
+      "type": "flag-set",
       "group": "bauraum",
       "properties": {
-        "text": "christmasKita.level.bauecke-fluss-text.text",
-        "translate": true,
-        "audience": "Triggering Player"
+        "flag": "kartonbruecke",
+        "operation": "Set"
       },
       "inputs": {
-        "show-dialog": [
+        "apply": [
           {
-            "source": "bauecke-fluss",
-            "port": "interacted"
+            "source": "kartonbruecke",
+            "port": "finished"
           }
         ]
       }
@@ -5380,7 +5878,7 @@
       "group": "logik",
       "properties": {
         "flag-count": 2,
-        "flag-1": "kartons",
+        "flag-1": "kartonbruecke",
         "flag-2": "szene-lego",
         "when": "Are Active"
       }
@@ -5758,6 +6256,17 @@
         "text": "christmasKita.level.aufgabe-liste-stationen.text",
         "visible-flag": "auftrag",
         "done-flag": "stationen"
+      }
+    },
+    {
+      "name": "aufgabe-liste-reimbuch",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.list",
+        "text": "christmasKita.level.aufgabe-liste-reimbuch.text",
+        "visible-flag": "auftrag",
+        "done-flag": "reime-komplett"
       }
     },
     {

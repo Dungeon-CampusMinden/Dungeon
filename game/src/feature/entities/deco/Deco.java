@@ -831,6 +831,31 @@ public enum Deco {
       "rooms/christmasKita/deco/gift_blue.png",
       new AnimationConfig().scaleX(0.95f),
       new Rectangle(0.75f, 0.50f, 0.10f, 0.00f)),
+  /** Opened gift box with torn wrapping paper in the Christmas Kita. */
+  KitaGiftOpen(
+      "rooms/christmasKita/deco/gift_open.png",
+      new AnimationConfig().scaleX(0.9f),
+      (Rectangle) null),
+  /** Memory box with picture cards, lying on a table in the Christmas Kita. */
+  KitaMemoryBox(
+      "rooms/christmasKita/deco/memory_box.png",
+      new AnimationConfig().scaleX(0.625f),
+      (Rectangle) null,
+      DepthLayer.Player.depth() + 1),
+  /**
+   * River of blue cloths with a bridge of cardboard boxes and a sled, flat on the floor in the
+   * Christmas Kita.
+   */
+  KitaCardboardBridge(
+      "rooms/christmasKita/deco/cardboard_bridge.png",
+      new AnimationConfig().scaleX(2.1875f),
+      null,
+      DepthLayer.Ground.depth()),
+  /** Fridolin's rhyme note with crayon writing in the Christmas Kita. */
+  KitaRhymeNote(
+      "rooms/christmasKita/deco/rhyme_note.png",
+      new AnimationConfig().scaleX(0.6875f),
+      (Rectangle) null),
   /** Advent calendar with 24 little pockets, hung on the wall in the Christmas Kita. */
   KitaAdventCalendar(
       "rooms/christmasKita/deco/advent_calendar.png",

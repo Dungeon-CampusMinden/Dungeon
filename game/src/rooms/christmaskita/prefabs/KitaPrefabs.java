@@ -43,12 +43,16 @@ public final class KitaPrefabs {
     if (PrefabRegistry.find(KitaItemPrefab.TYPE).isPresent()) return;
     PrefabRegistry.register(new KitaItemPrefab(), KitaItemPrefab::new);
     PrefabRegistry.register(new AdventCalendarPrefab(), AdventCalendarPrefab::new);
+    PrefabRegistry.register(new GiftPrefab(), GiftPrefab::new);
+    PrefabRegistry.register(new MemoryPrefab(), MemoryPrefab::new);
     PrefabRegistry.register(new BookshelfPrefab(), BookshelfPrefab::new);
     PrefabRegistry.register(new PlayScenePrefab(), PlayScenePrefab::new);
     PrefabRegistry.register(new RhymeRiddlePrefab(), RhymeRiddlePrefab::new);
     PrefabRegistry.register(new RepairPrefab(), RepairPrefab::new);
     PrefabRegistry.register(new WorkshopPrefab(), WorkshopPrefab::new);
     PrefabRegistry.register(new KitaTaskPrefab(), KitaTaskPrefab::new);
+    PrefabRegistry.register(new RhymeLinePrefab(), RhymeLinePrefab::new);
+    PrefabRegistry.register(new RhymeBookPrefab(), RhymeBookPrefab::new);
     PrefabRegistry.register(new HintPhonePrefab(), HintPhonePrefab::new);
     PrefabRegistry.register(new LeavingNpcPrefab(), LeavingNpcPrefab::new);
     PrefabRegistry.register(new KitaChildPrefab(), KitaChildPrefab::new);

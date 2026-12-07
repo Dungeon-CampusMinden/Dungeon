@@ -18,9 +18,16 @@ import rooms.christmaskita.KitaText;
  * <p>Prefabs pass the nodes of one opening to {@link #open}, so every prefab instance can show its
  * own content on the same definition. On clients the definitions only supply blank prototypes for
  * every node id a minigame can use; the server snapshot fills them. Local changes are not kept
- * between openings.
+ * between openings. Every canvas also gets a {@link KitaKeysNode}, so its minigame can be played
+ * with the keyboard.
  */
 public final class KitaCanvases {
+
+  /** Highest number of memory cards. */
+  public static final int MAX_CARDS = 16;
+
+  /** Highest number of paper scraps on a gift. */
+  public static final int MAX_PAPERS = 40;
 
   /** Highest number of books on a shelf. */
   public static final int MAX_BOOKS = 8;
@@ -32,6 +39,15 @@ public final class KitaCanvases {
   public static final CanvasDefinition ADVENT =
       define(
           "kita-advent", KitaText.key("canvas.title-advent"), true, KitaCanvases::adventPrototypes);
+
+  /** Memory game. */
+  public static final CanvasDefinition MEMORY =
+      define(
+          "kita-memory", KitaText.key("canvas.title-memory"), true, KitaCanvases::memoryPrototypes);
+
+  /** Gift to unwrap. */
+  public static final CanvasDefinition GIFT =
+      define("kita-gift", KitaText.key("canvas.title-gift"), true, KitaCanvases::giftPrototypes);
 
   /** Bookshelf to browse. */
   public static final CanvasDefinition BOOKSHELF =
@@ -46,6 +62,9 @@ public final class KitaCanvases {
 
   /** Number of observations of a play scene. */
   public static final int OBSERVATIONS = 3;
+
+  /** Number of lines of Fridolin's rhymes. */
+  public static final int LINES = 8;
 
   /** A play scene: observe first, then choose how to react below the cards. */
   public static final CanvasDefinition SCENE =
@@ -62,10 +81,20 @@ public final class KitaCanvases {
           false,
           KitaCanvases::repairPrototypes);
 
+  /** The cardboard bridge workshop. */
+  public static final CanvasDefinition BRIDGE =
+      define(
+          "kita-bridge", KitaText.key("canvas.title-bridge"), true, KitaCanvases::bridgePrototypes);
+
   /** The marble run workshop. */
   public static final CanvasDefinition MARBLE =
       define(
           "kita-marble", KitaText.key("canvas.title-marble"), true, KitaCanvases::marblePrototypes);
+
+  /** Fridolin's rhyme book. */
+  public static final CanvasDefinition RHYME_BOOK =
+      define(
+          "kita-rhymes", KitaText.key("canvas.title-rhymes"), true, KitaCanvases::rhymePrototypes);
 
   private KitaCanvases() {}
 
@@ -117,18 +146,39 @@ public final class KitaCanvases {
 
   private static List<CanvasNode> nodes(
       CanvasContext context, Function<List<CanvasNode>, List<CanvasNode>> prototypes) {
-    if (!context.prototypeRun()) return pending;
+    if (!context.prototypeRun()) {
+      List<CanvasNode> nodes = new ArrayList<>(pending);
+      nodes.add(KitaKeysNode.of());
+      return nodes;
+    }
     // Every prefab instance shares the definition, and the server holds the minigame state, so
     // local changes of an earlier opening, e.g. moved paper of another gift, must not come back.
     CanvasStore.clear(context.canvasId());
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(new KitaCanvasNodes.BoardNode(KitaCanvasNodes.BOARD_ID));
+    nodes.add(KitaKeysNode.of());
     return prototypes.apply(nodes);
   }
 
   private static List<CanvasNode> adventPrototypes(List<CanvasNode> nodes) {
     for (int number = 1; number <= 24; number++) {
       nodes.add(new KitaCanvasNodes.DoorNode("door-" + number));
+    }
+    return nodes;
+  }
+
+  private static List<CanvasNode> memoryPrototypes(List<CanvasNode> nodes) {
+    for (int index = 0; index < MAX_CARDS; index++) {
+      nodes.add(new KitaCanvasNodes.CardNode("card-" + index));
+    }
+    return nodes;
+  }
+
+  private static List<CanvasNode> giftPrototypes(List<CanvasNode> nodes) {
+    nodes.add(new KitaCanvasNodes.NoteNode("tag"));
+    nodes.add(new KitaCanvasNodes.BoxNode("box"));
+    for (int index = 0; index < MAX_PAPERS; index++) {
+      nodes.add(new KitaCanvasNodes.PaperNode("paper-" + index));
     }
     return nodes;
   }
@@ -167,9 +217,25 @@ public final class KitaCanvases {
     return nodes;
   }
 
+  private static List<CanvasNode> bridgePrototypes(List<CanvasNode> nodes) {
+    layPrototypes(nodes);
+    nodes.add(new KitaPuzzleNodes.SledNode("sled"));
+    return nodes;
+  }
+
   private static List<CanvasNode> marblePrototypes(List<CanvasNode> nodes) {
     nodes.add(new KitaPuzzleNodes.MarbleNode("marble"));
     nodes.add(new KitaPuzzleNodes.ButtonNode("button"));
+    return nodes;
+  }
+
+  private static List<CanvasNode> rhymePrototypes(List<CanvasNode> nodes) {
+    for (int index = 0; index < LINES; index++) {
+      nodes.add(new KitaPuzzleNodes.LineNode("line-" + index));
+    }
+    for (int index = 0; index < LINES / 2; index++) {
+      nodes.add(new KitaPuzzleNodes.PageNode("page-" + index));
+    }
     return nodes;
   }
 }
