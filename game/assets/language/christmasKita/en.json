@@ -2,7 +2,7 @@
   "christmasKita": {
     "advent": {
       "door-1": "A chocolate coin. Yummy! Fridolin has already taken a bite.",
-      "door-2": "Playing is children's favourite work – says Fridolin.",
+      "door-2": "Playing is the children's favourite work, says Fridolin.",
       "door-3": "A note: \"I hid the scissors in the craft cupboard. Hee hee. – F.\"",
       "door-4": "Did you know? Children of daycare age often play for several hours a day.",
       "door-5": "A tiny elf hat. Sadly it doesn't fit you.",
@@ -84,7 +84,7 @@
         "start": "UNBD LGII"
       },
       "sign": {
-        "help": "Fridolin muddled up the sign at the running track! Slide the pieces until it says SNOWPATH again.",
+        "help": "Fridolin muddled up the sign at the snow path! Slide the pieces until it says SNOWPATH again.",
         "word": "SNOWPATH",
         "start": "NTSP WHAO"
       },
@@ -119,11 +119,11 @@
         "place-6-text": "Crumbs and a sock."
       },
       "dice": {
-        "help": "Fridolin kicked the dice away from the board game. Look for it on the piazza!",
+        "help": "Fridolin kicked the die away from the board game. Look for it on the piazza!",
         "place-1": "Christmas tree",
         "place-1-text": "Only needles and tinsel.",
         "place-2": "Under the sofa",
-        "place-2-text": "There it is! The dice!",
+        "place-2-text": "There it is! The die!",
         "place-3": "Advent calendar",
         "place-3-text": "The doors are shut.",
         "place-4": "Games box",
@@ -607,7 +607,7 @@
       "reim-2": {
         "title": "Fridolin's rhyme 2 of 4",
         "rhyme": "No must, no force, no order from outside,\nI only come when you yourself decide.\nWhat's it called when no one pushes you?",
-        "answers": "free choice|freely chosen|voluntary|voluntariness|free will|own choice|no pressure|not forced",
+        "answers": "free choice|freely chosen|voluntary|voluntariness|free will|own choice|no pressure|not forced|freedom|choice|voluntarily",
         "hint": "Think of the difference between 'I want to' and 'I have to'.",
         "choice-right": "Free choice",
         "choice-wrong": "Obligation",
@@ -616,7 +616,7 @@
       "reim-3": {
         "title": "Fridolin's rhyme 3 of 4",
         "rhyme": "A stick becomes a sword, a cloth a gown,\nI just pretend - and turn the world upside down.\nWhat's it called when things become something else?",
-        "answers": "imagination|fantasy|pretend|make-believe|make believe|symbolic|as if|as-if",
+        "answers": "imagination|fantasy|pretend|make-believe|make believe|symbolic|as if|as-if|symbol|symbolism|pretend play",
         "hint": "Think of the child who turns a stick into a sword or a cloth into a cloak.",
         "choice-right": "Imagination",
         "choice-wrong": "Imitation",
