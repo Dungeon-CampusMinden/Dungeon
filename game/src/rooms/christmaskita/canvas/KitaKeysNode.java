@@ -142,11 +142,11 @@ public final class KitaKeysNode extends CanvasNode {
     }
   }
 
-  // Lays the scrap left of the margin around the box, where it no longer covers it.
+  // Lays the scrap left of the box, where it no longer covers it.
   private void pushAside(PaperNode paper) {
     box()
         .ifPresent(box -> {
-          paper.position(box.x() - BoxNode.MARGIN - paper.getWidth() - 12f, paper.y());
+          paper.position(box.x() - paper.getWidth() - 12f, paper.y());
           paper.onDrop(paper.centerX(), paper.centerY());
         });
   }
@@ -167,7 +167,7 @@ public final class KitaKeysNode extends CanvasNode {
       if (held instanceof LineNode) targets.addAll(KitaCanvasNodes.all(this, PageNode.class));
       return targets;
     }
-    Rectangle covered = box().map(KitaKeysNode::margin).orElse(null);
+    Rectangle covered = box().map(BoxNode::bounds).orElse(null);
     for (CanvasNode node : canvas().nodes()) {
       boolean target =
           switch (node) {
@@ -186,15 +186,6 @@ public final class KitaKeysNode extends CanvasNode {
         Comparator.comparingDouble((CanvasNode node) -> -Math.round(node.centerY() / 40f))
             .thenComparingDouble(CanvasNode::centerX));
     return targets;
-  }
-
-  private static Rectangle margin(BoxNode box) {
-    Rectangle bounds = box.bounds();
-    return new Rectangle(
-        bounds.x - BoxNode.MARGIN,
-        bounds.y - BoxNode.MARGIN,
-        bounds.width + 2f * BoxNode.MARGIN,
-        bounds.height + 2f * BoxNode.MARGIN);
   }
 
   // The target nearest to the frame, or to the held piece.

@@ -1,7 +1,6 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Deko Memory-Schachtel mit Karten, frontale 3/4-Draufsicht), mit PixelLab (pixellab.ai) generiert und nachbearbeitet (auf den Inhalt zugeschnitten)
+- Quelle: Eigenes Christmas-Kita-Asset (Deko Memory-Schachtel mit Kartenmotiven auf dem Deckel, frontale 3/4-Draufsicht, 16 px je Kachel), Pixel für Pixel mit den Pixelwerkzeugen von PixelLab (pixellab.ai) gezeichnet
 - Author: amatutat
 - License: CC0 1.0
-- Hinweis: KI-generiertes Asset.
 
 <details>
 
