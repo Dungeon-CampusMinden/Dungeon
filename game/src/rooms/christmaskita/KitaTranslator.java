@@ -2,6 +2,7 @@ package rooms.christmaskita;
 
 import feature.utils.Translator;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -47,16 +48,8 @@ public final class KitaTranslator extends Translator {
 
   private static Object[] decode(String encodedValues) {
     if (encodedValues.isEmpty()) return new Object[0];
-    String[] values = encodedValues.split(",", -1);
-    Object[] decoded = new Object[values.length];
-    for (int index = 0; index < values.length; index++) {
-      try {
-        decoded[index] =
-            new String(Base64.getUrlDecoder().decode(values[index]), StandardCharsets.UTF_8);
-      } catch (IllegalArgumentException malformed) {
-        decoded[index] = values[index];
-      }
-    }
-    return decoded;
+    return Arrays.stream(encodedValues.split(",", -1))
+        .map(value -> new String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8))
+        .toArray();
   }
 }

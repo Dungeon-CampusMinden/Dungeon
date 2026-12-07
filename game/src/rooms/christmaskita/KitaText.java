@@ -26,10 +26,10 @@ public final class KitaText {
   private KitaText() {}
 
   /**
-   * Resolves a key in the current process language.
+   * Resolves a key relative to the {@code christmasKita} namespace in the process language.
    *
-   * @param key key relative to the {@code christmasKita} namespace
-   * @param values optional {@code $1}, {@code $2}, ... arguments
+   * @param key key below {@code christmasKita}
+   * @param values {@code $1}, {@code $2}, ... arguments
    * @return localized text
    */
   public static String text(String key, Object... values) {
@@ -37,10 +37,10 @@ public final class KitaText {
   }
 
   /**
-   * Creates a transport key for a text the client resolves.
+   * Creates a transport key that the rendering client resolves.
    *
-   * @param key key relative to the {@code christmasKita} namespace
-   * @param values optional arguments; they are encoded so that they cannot break the key
+   * @param key key below {@code christmasKita}
+   * @param values arguments, Base64-encoded so they cannot break the key
    * @return transport key
    */
   public static String key(String key, Object... values) {
