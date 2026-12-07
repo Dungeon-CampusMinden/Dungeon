@@ -250,20 +250,22 @@ public final class SnapshotDeltaCompressor {
       Set<EntityStateField> clearedFields) {
     Optional<List<InventorySlotState>> before = baseline.inventory();
     Optional<List<InventorySlotState>> after = current.inventory();
-    if (before.isPresent() && after.isPresent()) {
-      if (before.get().size() == after.get().size()) {
-        // Only the changed slots: a whole inventory of items with data rarely fits a datagram.
-        List<InventorySlotState> changed =
-            after.get().stream().filter(slot -> !before.get().contains(slot)).toList();
-        if (changed.isEmpty()) return false;
-        builder.inventorySlots(changed);
-        return true;
-      }
+    if (before.isEmpty() || after.isEmpty()) {
+      return diffOptional(
+          before, after, builder::inventorySlots, clearedFields, EntityStateField.INVENTORY);
+    }
+    if (before.get().size() != after.get().size()) {
       // Reset before applying the new slots when the inventory changed its size.
       clearedFields.add(EntityStateField.INVENTORY);
+      builder.inventorySlots(after.get());
+      return true;
     }
-    return diffOptional(
-        before, after, builder::inventorySlots, clearedFields, EntityStateField.INVENTORY);
+    // Only the changed slots: a whole inventory of items with data rarely fits a datagram.
+    List<InventorySlotState> changed =
+        after.get().stream().filter(slot -> !before.get().contains(slot)).toList();
+    if (changed.isEmpty()) return false;
+    builder.inventorySlots(changed);
+    return true;
   }
 
   private static <T> boolean diffOptional(
