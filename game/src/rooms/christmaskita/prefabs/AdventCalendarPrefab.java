@@ -33,6 +33,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.IntStream;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import tools.jackson.databind.JsonNode;
@@ -65,34 +66,6 @@ public final class AdventCalendarPrefab extends Prefab {
   };
   private static final InstanceState<State> STATES = new InstanceState<>();
   private static final InstanceState<List<UIComponent>> OPEN = new InstanceState<>();
-
-  // Texts of the doors without reward, by door number - 1.
-  private static final List<String> TEXTS =
-      List.of(
-          "Ein Schokoladentaler. Lecker! Fridolin hat schon reingebissen.",
-          "Spielen ist die liebste Arbeit der Kinder – sagt Fridolin.",
-          "Ein Zettel: \"Ich hab die Schere im Bastelschrank versteckt. Hihi. – F.\"",
-          "Wusstest du? Kinder spielen im Kita-Alter oft mehrere Stunden am Tag.",
-          "Ein winziger Wichtelhut. Er passt dir leider nicht.",
-          "Nikolaus war da! Im Türchen liegt eine Nuss.",
-          "\"Spiel braucht Zeit, Raum und jemanden, der zuschaut, statt zu stören.\" – F.",
-          "Ein Glitzerstern. Er klebt sofort an deinem Ärmel fest.",
-          "Ein Zettel: \"Wer hat Lust auf Fangen? Ich bin's! Nein, du!\"",
-          "Ein Mini-Schneemann aus Watte.",
-          "Wusstest du? Im Rollenspiel üben Kinder, die Welt mit anderen Augen zu sehen.",
-          "Ein Tannenzapfen. Daraus wird bestimmt noch etwas Großes.",
-          "Fridolin hat hier nur ein Gähnen hinterlassen.",
-          "\"Ein Stock kann ein Pferd sein. Oder ein Zauberstab. Oder ein Stock.\" – F.",
-          "Eine Murmel? Nein, nur eine sehr runde Rosine.",
-          "Wusstest du? Beim Bauen lernen Kinder ganz nebenbei Statik.",
-          "Ein Zettel: \"Die Großen spielen viel zu selten. Schade eigentlich.\"",
-          "Ein Lebkuchenherz mit der Aufschrift: \"Spielkind\".",
-          "Ein Zettel: \"Bitte nicht aufräumen. Das ist Kunst! – Die Bauecke\"",
-          "Ein Glöckchen. Es klingelt, wenn man lacht.",
-          "Wusstest du? Regelspiele üben Warten, Verlieren und Gewinnen.",
-          "Eine Tasse Kinderpunsch (leer). Fridolin war durstig.",
-          "\"Morgen ist Heiligabend. Bist du bereit für das Sofa?\" – F.",
-          "Frohe Weihnachten!");
 
   /** Position of the calendar. */
   public static final PrefabProperty<Point> POSITION =
@@ -147,7 +120,8 @@ public final class AdventCalendarPrefab extends Prefab {
 
   /** Text behind door 24. */
   public static final PrefabProperty<String> LAST_TEXT =
-      PrefabProperty.string("last-text", "Türchen 24: Text", TEXTS.getLast(), value -> true);
+      PrefabProperty.string(
+          "last-text", "Türchen 24: Text", KitaText.key("advent.door-24"), value -> true);
 
   /** Raised when a player opened a reward door and got its item. */
   public static final PrefabEvent<Entity> REWARD_FOUND =
@@ -309,12 +283,13 @@ public final class AdventCalendarPrefab extends Prefab {
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ADVENT,
-            "Fridolin hat 24 Türchen gebastelt. Klick eins an!",
-            "Hinter manchen Türchen liegt mehr als Schokolade ..."));
+            KitaText.key("advent.help"),
+            KitaText.key("advent.message")));
     for (int slot = 0; slot < DOORS; slot++) {
       int number = LAYOUT[slot];
       String image = "";
-      String text = TEXTS.get(number - 1);
+      // Doors without reward show a little text of their own.
+      String text = KitaText.key("advent.door-" + number);
       int reward = rewardAt(instance, number);
       if (reward >= 0) {
         text = instance.get(REWARD_TEXTS.get(reward));

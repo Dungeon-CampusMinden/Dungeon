@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
+import rooms.christmaskita.KitaText;
 
 /**
  * Server-side phone players can use to ask for a hint. It first asks whether they really want one
@@ -130,8 +131,8 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
   private static void ask(PrefabInstance instance, Entity who) {
     choose(
         instance.get(QUESTION),
-        "Ja, bitte einen Hinweis",
-        "Nein, ich knoble selbst",
+        KitaText.key("hint-phone.yes"),
+        KitaText.key("hint-phone.no"),
         who,
         yes -> {
           if (!yes) return;
@@ -152,8 +153,8 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
           }
           choose(
               hint,
-              "Noch genauer, bitte",
-              "Danke, das reicht",
+              KitaText.key("hint-phone.more"),
+              KitaText.key("hint-phone.enough"),
               who,
               more -> {
                 if (more) DialogFactory.showDialogDialog(detail, () -> {}, who.id());

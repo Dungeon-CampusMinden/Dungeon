@@ -1,7 +1,7 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Memory-Motiv Bauklötze), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Christmas-Kita-Asset (Item-Icon Holzwort LEARNING, englische Fassung von word_lernen.png), Brettchen mit Pixelschrift, per Skript (Python, PIL) gezeichnet
 - Author: amatutat
 - License: CC0 1.0
-- Hinweis: KI-generiertes Asset.
+- Hinweis: Nicht KI-generiert, sondern per Skript gezeichnet.
 
 <details>
 
