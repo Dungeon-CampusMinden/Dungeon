@@ -65,7 +65,7 @@
       }
     },
     {
-      "type": "KitaChairBlue",
+      "type": "KitaChairBlueFacingLeft",
       "position": {
         "x": 30.8,
         "y": 13.25
@@ -114,7 +114,7 @@
       }
     },
     {
-      "type": "KitaChairGreen",
+      "type": "KitaChairGreenFacingLeft",
       "position": {
         "x": 48.05,
         "y": 15.0
@@ -170,7 +170,7 @@
       }
     },
     {
-      "type": "KitaChairBlue",
+      "type": "KitaChairBlueFacingLeft",
       "position": {
         "x": 6.05,
         "y": 15.0
@@ -221,7 +221,7 @@
     {
       "type": "StumpSmall",
       "position": {
-        "x": 22.0,
+        "x": 22.3,
         "y": 28.0
       }
     },
@@ -240,9 +240,9 @@
       }
     },
     {
-      "type": "KitaChairWhite",
+      "type": "KitaChairWhiteFacingLeft",
       "position": {
-        "x": 47.8,
+        "x": 47.45,
         "y": 3.0
       }
     },
@@ -648,7 +648,7 @@
     {
       "type": "KitaBoxStack",
       "position": {
-        "x": 39.05,
+        "x": 39.3,
         "y": 19.0
       }
     },
@@ -676,8 +676,8 @@
     {
       "type": "KitaChairStack",
       "position": {
-        "x": 9.35,
-        "y": 4.25
+        "x": 1.05,
+        "y": 1.05
       }
     },
     {
@@ -2213,13 +2213,13 @@
       "group": "gruppenraum1",
       "properties": {
         "position": {
-          "x": 11.4,
-          "y": 12.05
+          "x": 11.51,
+          "y": 11.88
         },
         "deco": "KitaSheetOnTable",
         "scale": {
-          "x": 1.0,
-          "y": 1.0
+          "x": 0.6,
+          "y": 0.6
         }
       }
     },
@@ -2501,13 +2501,13 @@
       "group": "theater",
       "properties": {
         "position": {
-          "x": 10.4,
-          "y": 1.95
+          "x": 10.7,
+          "y": 1.49
         },
         "deco": "KitaNoteOnTable",
         "scale": {
-          "x": 1.0,
-          "y": 1.0
+          "x": 0.8,
+          "y": 0.8
         }
       }
     },
@@ -3098,13 +3098,13 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 46.9,
-          "y": 15.6
+          "x": 46.95,
+          "y": 15.68
         },
         "deco": "KitaNoteOnTable",
         "scale": {
-          "x": 1.0,
-          "y": 1.0
+          "x": 0.8,
+          "y": 0.8
         }
       }
     },
@@ -3310,13 +3310,13 @@
       "group": "bauraum",
       "properties": {
         "position": {
-          "x": 56.1,
-          "y": 6.0
+          "x": 56.21,
+          "y": 5.83
         },
         "deco": "KitaSheetOnTable",
         "scale": {
-          "x": 1.0,
-          "y": 1.0
+          "x": 0.6,
+          "y": 0.6
         }
       }
     },
@@ -3586,7 +3586,7 @@
       "properties": {
         "position": {
           "x": 34.15,
-          "y": 6.75
+          "y": 6.5
         },
         "deco": "KitaSheetOnTable",
         "scale": {
