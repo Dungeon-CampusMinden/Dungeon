@@ -216,7 +216,6 @@ public final class MottoSignPrefab extends Prefab {
   // A load restores only which words hang, so their items are put back before the dialog opens.
   private static void open(
       Entity sign, Entity player, String title, List<ArtifactInput<ItemArtifact>> words) {
-    if (player.fetch(InventoryComponent.class).isEmpty()) return;
     SignState state = sign.fetch(SignState.class).orElseThrow();
     InventoryComponent places = sign.fetch(InventoryComponent.class).orElseThrow();
     for (int place = 0; place < WORDS; place++) {
