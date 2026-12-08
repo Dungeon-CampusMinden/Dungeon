@@ -26,6 +26,8 @@ import engine.level.DungeonLevel;
 import engine.level.utils.Coordinate;
 import engine.level.utils.LevelElement;
 import engine.systems.CameraSystem;
+import engine.utils.CursorUtil;
+import engine.utils.Cursors;
 import engine.utils.Point;
 import engine.utils.Vector2;
 import feature.entities.deco.Deco;
@@ -123,6 +125,7 @@ public final class PrefabMode extends LevelEditorMode {
   private PendingPointAssignment pendingPointAssignment;
   private PendingPointAssignment lastPointAssignment;
   private PendingAnchorDrag pendingAnchorDrag;
+  private boolean moveCursorShown;
   private SnapMode snapMode = SnapMode.OnGrid;
   private SnapMode snapModeBeforeAnchorDrag;
   private Table detailsContent;
@@ -207,6 +210,7 @@ public final class PrefabMode extends LevelEditorMode {
 
   @Override
   public void onExit() {
+    showMoveCursor(false);
     cancelAnchorDrag();
     clearPendingPointAssignment();
     cancelLinkPick();
@@ -249,7 +253,7 @@ public final class PrefabMode extends LevelEditorMode {
             .accept(propertyPositionForCursor(cursor, assignment.feedbackOffset()));
         return;
       }
-      Optional<WorldAnchor> anchor = anchorNear(cursor);
+      Optional<WorldAnchor> anchor = anchorNear(cursor).or(() -> areaUnder(cursor));
       if (anchor.isPresent()) {
         clearPendingPointAssignment();
         pendingAnchorDrag = new PendingAnchorDrag(anchor.get(), cursor);
@@ -274,7 +278,7 @@ public final class PrefabMode extends LevelEditorMode {
       pendingAnchorDrag = null;
       if (drag.active()) {
         try {
-          commitAnchorDrag(drag, propertyPositionForCursor(cursor, drag.anchor().feedbackOffset()));
+          commitAnchorDrag(drag, dragDestination(drag, cursor));
         } finally {
           restoreSnapModeAfterAnchorDrag();
         }
@@ -289,6 +293,20 @@ public final class PrefabMode extends LevelEditorMode {
     if (GameInput.justPressed(EditorActions.TERTIARY)) {
       pendingPointAssignment = lastPointAssignment;
     }
+    showMoveCursor(
+        pendingAnchorDrag != null
+            ? pendingAnchorDrag.anchor().corner() == AnchorCorner.AREA
+            : !GameInput.pressed(EditorActions.PLACE)
+                && pendingPointAssignment == null
+                && anchorNear(cursor).isEmpty()
+                && areaUnder(cursor).isPresent());
+  }
+
+  // Not cleared when the cursor leaves the world: the UI and the level boundary show their own.
+  private void showMoveCursor(boolean shown) {
+    if (shown) CursorUtil.setWorldCursor(Cursors.MOVE);
+    else if (moveCursorShown) CursorUtil.clearWorldCursor();
+    moveCursorShown = shown;
   }
 
   @Override
@@ -382,6 +400,7 @@ public final class PrefabMode extends LevelEditorMode {
           pendingAnchorDrag != null
                   && pendingAnchorDrag.active()
                   && pendingAnchorDrag.anchor().instanceName().equals(source.name())
+                  && pendingAnchorDrag.anchor().corner() != AnchorCorner.AREA
               ? pendingAnchorDrag.anchor().displayPosition()
               : null;
       boolean selected = Objects.equals(selectedName, source.name());
@@ -399,7 +418,17 @@ public final class PrefabMode extends LevelEditorMode {
         if (pickTargets.contains(instance.name())) highlightTarget(instance);
       }
     }
-    if (pendingAnchorDrag != null && pendingAnchorDrag.active()) {
+    if (pendingAnchorDrag != null
+        && pendingAnchorDrag.active()
+        && pendingAnchorDrag.anchor().corner() == AnchorCorner.AREA) {
+      Region moved = movedArea(pendingAnchorDrag, getCursorPosition());
+      DebugDrawSystem.drawRectangleOutline(
+          moved.bottomLeft().x(),
+          moved.bottomLeft().y(),
+          moved.topRight().x() - moved.bottomLeft().x(),
+          moved.topRight().y() - moved.bottomLeft().y(),
+          DRAG_PREVIEW_COLOR);
+    } else if (pendingAnchorDrag != null && pendingAnchorDrag.active()) {
       Point destination =
           feedbackPositionForCursor(
               getCursorPosition(), pendingAnchorDrag.anchor().feedbackOffset());
@@ -3079,6 +3108,76 @@ public final class PrefabMode extends LevelEditorMode {
     return Optional.empty();
   }
 
+  /*
+   * The smallest area under the cursor, the selected prefab's first, unless another prefab is
+   * closer to the cursor. Dragging it moves the whole area.
+   */
+  private Optional<WorldAnchor> areaUnder(Point cursor) {
+    Optional<String> near = prefabNear(cursor).map(PrefabInstance::name);
+    List<PrefabInstance> candidates = new ArrayList<>();
+    selected().ifPresent(candidates::add);
+    candidates.addAll(getLevel().prefabs());
+    WorldAnchor best = null;
+    float bestSize = Float.MAX_VALUE;
+    for (PrefabInstance instance : candidates) {
+      if (chips.containsKey(instance.name())) continue;
+      if (near.isPresent() && !near.get().equals(instance.name())) continue;
+      Prefab prefab = PrefabRegistry.require(instance.type());
+      for (PrefabProperty<?> property : prefab.visibleProperties(instance)) {
+        if (property.type() != PrefabPropertyType.REGION) continue;
+        PrefabProperty<Region> regionProperty = cast(property);
+        Region region = regionProperty.get(instance);
+        Point bottomLeft = region.bottomLeft();
+        Point topRight = region.topRight();
+        float size = (topRight.x() - bottomLeft.x()) * (topRight.y() - bottomLeft.y());
+        boolean inside =
+            cursor.x() >= bottomLeft.x()
+                && cursor.x() <= topRight.x()
+                && cursor.y() >= bottomLeft.y()
+                && cursor.y() <= topRight.y();
+        if (!inside || size <= 0f || size >= bestSize) continue;
+        bestSize = size;
+        best =
+            new WorldAnchor(
+                instance.name(),
+                regionProperty,
+                bottomLeft,
+                bottomLeft,
+                new Point(0f, 0f),
+                AnchorCorner.AREA,
+                -1);
+      }
+      if (best != null && Objects.equals(instance.name(), selectedName)) break;
+    }
+    return Optional.ofNullable(best);
+  }
+
+  // Where a drag puts the dragged point; an area keeps the corner's distance to the cursor.
+  private Point dragDestination(PendingAnchorDrag drag, Point cursor) {
+    WorldAnchor anchor = drag.anchor();
+    if (anchor.corner() != AnchorCorner.AREA) {
+      return propertyPositionForCursor(cursor, anchor.feedbackOffset());
+    }
+    Point start = drag.startPosition();
+    return propertyPositionForCursor(
+        anchor.authoredPosition().translate(cursor.x() - start.x(), cursor.y() - start.y()),
+        anchor.feedbackOffset());
+  }
+
+  private Region movedArea(PendingAnchorDrag drag, Point cursor) {
+    PrefabProperty<Region> regionProperty = cast(drag.anchor().property());
+    Region region =
+        instanceNamed(drag.anchor().instanceName())
+            .map(regionProperty::get)
+            .orElse(new Region(drag.anchor().authoredPosition(), drag.anchor().authoredPosition()));
+    return moved(region, dragDestination(drag, cursor));
+  }
+
+  private static Region moved(Region region, Point bottomLeft) {
+    Point size = region.topRight().translate(-region.bottomLeft().x(), -region.bottomLeft().y());
+    return new Region(bottomLeft, bottomLeft.translate(size.x(), size.y()));
+  }
+
   private Optional<WorldAnchor> nearestAnchorNear(PrefabInstance instance, Point cursor) {
     return worldAnchors(instance).stream()
         .filter(anchor -> anchor.displayPosition().distance(cursor) <= ANCHOR_HIT_DISTANCE)
@@ -3172,7 +3271,9 @@ public final class PrefabMode extends LevelEditorMode {
         PrefabProperty<Region> regionProperty = cast(anchor.property());
         Region region = regionProperty.get(source);
         Region moved;
-        if (region.bottomLeft().equals(region.topRight())) {
+        if (anchor.corner() == AnchorCorner.AREA) {
+          moved = moved(region, point);
+        } else if (region.bottomLeft().equals(region.topRight())) {
           // A region collapsed to a single point is moved as a whole, it can only be expanded
           // through the details panel.
           moved = new Region(point, point);
@@ -3645,7 +3746,9 @@ public final class PrefabMode extends LevelEditorMode {
   private enum AnchorCorner {
     POINT,
     BOTTOM_LEFT,
-    TOP_RIGHT
+    TOP_RIGHT,
+    // The whole area of a region, dragged by its inside.
+    AREA
   }
 
   private record WorldAnchor(
