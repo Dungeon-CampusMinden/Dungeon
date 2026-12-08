@@ -340,14 +340,14 @@
     {
       "type": "KitaShoeBenchSide",
       "position": {
-        "x": 20.97,
+        "x": 21.0,
         "y": 1.1
       }
     },
     {
       "type": "KitaCoatRackSide",
       "position": {
-        "x": 20.95,
+        "x": 21.0,
         "y": 4.15
       }
     },
@@ -368,7 +368,7 @@
     {
       "type": "KitaNoticeBoard",
       "position": {
-        "x": 21.05,
+        "x": 21.0,
         "y": 10.03
       }
     },
@@ -445,7 +445,7 @@
     {
       "type": "KitaOfficeWallShelf",
       "position": {
-        "x": 36.05,
+        "x": 36.0,
         "y": 10.05
       }
     },
@@ -453,21 +453,21 @@
       "type": "KitaBathMat",
       "position": {
         "x": 14.03,
-        "y": 0.95
+        "y": 1.0
       }
     },
     {
       "type": "KitaBathMat",
       "position": {
         "x": 15.33,
-        "y": 0.95
+        "y": 1.0
       }
     },
     {
       "type": "KitaBathMat",
       "position": {
         "x": 16.63,
-        "y": 0.95
+        "y": 1.0
       }
     },
     {
@@ -956,7 +956,7 @@
     {
       "type": "KitaBlockShelf",
       "position": {
-        "x": 55.95,
+        "x": 55.88,
         "y": 6.9
       }
     },
@@ -3562,8 +3562,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 41.1,
-          "y": 20.2
+          "x": 40.33,
+          "y": 20.33
         },
         "deco": "KitaLightsCupboard",
         "title": "christmasKita.level.lichterschrank.title",
@@ -3655,8 +3655,8 @@
       "group": "stauraum",
       "properties": {
         "position": {
-          "x": 41.1,
-          "y": 20.2
+          "x": 40.33,
+          "y": 20.33
         },
         "deco": "KitaLightsCupboard",
         "title": "christmasKita.level.lichterkette.title",
