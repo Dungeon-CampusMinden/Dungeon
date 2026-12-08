@@ -61,6 +61,7 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new ElfDoorPrefab(), ElfDoorPrefab::new);
     PrefabRegistry.register(new WhackFridolinPrefab(), WhackFridolinPrefab::new);
     PrefabRegistry.register(new ArcadePrefab(), ArcadePrefab::new);
+    PrefabRegistry.register(new KitaMinigamePrefab(), KitaMinigamePrefab::new);
     ItemNotice.register();
   }
 

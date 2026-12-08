@@ -108,6 +108,18 @@ public final class KitaCanvases {
             return nodes;
           });
 
+  /** Rolling the die at the board game table. */
+  public static final CanvasDefinition DICE =
+      define("kita-dice", KitaText.key("ablagespiele.title-dice"), true, KitaStationNodes::dice);
+
+  /** Dressing up the children at the clothes rack. */
+  public static final CanvasDefinition DRESS =
+      define("kita-dress", KitaText.key("ablagespiele.title-dress"), true, KitaStationNodes::dress);
+
+  /** Setting the photo in the picture frame right. */
+  public static final CanvasDefinition PHOTO =
+      define("kita-photo", KitaText.key("ablagespiele.title-photo"), true, KitaStationNodes::photo);
+
   private KitaCanvases() {}
 
   /**

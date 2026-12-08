@@ -287,6 +287,42 @@ final class KitaArt {
   }
 
   /**
+   * Draws a square part of a texture into a square, turned around its center; missing textures draw
+   * nothing.
+   *
+   * @param batch batch to draw with
+   * @param path texture path
+   * @param alpha opacity factor, 0 to 1
+   * @param srcX left edge of the part in texture pixels
+   * @param srcY top edge of the part in texture pixels
+   * @param srcSize side of the part in texture pixels
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param size side in pixels
+   * @param degrees counterclockwise turn in degrees
+   */
+  static void region(
+      Batch batch,
+      String path,
+      float alpha,
+      int srcX,
+      int srcY,
+      int srcSize,
+      float x,
+      float y,
+      float size,
+      float degrees) {
+    Texture texture = texture(path);
+    if (texture == null) return;
+    Color previous = batch.getColor().cpy();
+    batch.setColor(1f, 1f, 1f, alpha);
+    TextureRegion part = new TextureRegion(texture, srcX, srcY, srcSize, srcSize);
+    float half = size / 2f;
+    batch.draw(part, x, y, half, half, size, size, 1f, 1f, degrees);
+    batch.setColor(previous);
+  }
+
+  /**
    * Creates a label in the ink of the interaction dialogs that lets clicks pass through.
    *
    * @param text label text, may contain translation keys
