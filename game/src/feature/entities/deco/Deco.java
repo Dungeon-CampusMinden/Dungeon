@@ -1036,14 +1036,18 @@ public enum Deco {
       "rooms/christmasKita/deco/snowy_bush.png",
       new AnimationConfig().scaleX(1f),
       new Rectangle(0.70f, 0.40f, 0.15f, 0.00f)),
-  /** Wooden frame laid over a door tile, matching the closed door, so open doors show it too. */
+  /**
+   * Wooden frame of a door in a north or south wall: lintel and two posts on the neighbouring wall
+   * tiles, so the opening keeps the full tile width. Placed 0.125 tiles left of the door tile.
+   */
   KitaDoorFrame(
       "rooms/christmasKita/deco/door_frame.png",
-      new AnimationConfig().scaleX(1f),
+      new AnimationConfig().scaleX(1.25f),
       (Rectangle) null),
   /**
-   * Wooden threshold laid over a door tile in a side wall, with the end face of the wall above, so
-   * an open door shows no line across its top, see {@link #KitaDoorFrame}.
+   * Wooden frame of a door in a side wall, three tiles high and placed one tile below the door: the
+   * end face of the wall above, the free door tile and the top of the wall below, each edged in
+   * wood.
    */
   KitaDoorFrameSide(
       "rooms/christmasKita/deco/door_frame_side.png",
