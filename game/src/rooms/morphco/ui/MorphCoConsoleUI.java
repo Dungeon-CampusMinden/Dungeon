@@ -49,8 +49,8 @@ import rooms.morphco.util.MorphCoText;
  * #arrange(float, float)} and the canvas scrolls vertically when they need more height than the
  * window.
  *
- * <p>On the right of the header the dialog shows the time left on the shift clock, which it hides
- * in the game world.
+ * <p>On the right of the header the dialog shows the time left on the shift clock, because the
+ * clock itself is out of sight while the dialog is open.
  *
  * <p>A dialog with a help text gets a "?" button next to "Close". It opens a popup with the text
  * above the dialog, which takes the input until it is closed again. The dialog's input context must
@@ -355,8 +355,10 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
     public void draw(Batch batch, float alpha) {
       WorldTimerSystem.displayTexture(clock)
           .ifPresent(texture -> {
+            Color previous = batch.getColor().cpy();
             batch.setColor(1, 1, 1, alpha * getColor().a);
             batch.draw(texture, getX(), getY(), getWidth(), getHeight());
+            batch.setColor(previous);
           });
     }
   }

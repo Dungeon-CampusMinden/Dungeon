@@ -159,8 +159,8 @@ public class WorldTimerSystem extends System {
   }
 
   /**
-   * Returns the display this system drew last for a timer, to show the same time elsewhere, for
-   * example in a dialog. It is redrawn when the time changes, so fetch it again for every frame.
+   * Returns the display this system drew last for a timer, to show the same time elsewhere. It is
+   * replaced when the time changes, so fetch it again for every frame.
    *
    * @param timer entity with a {@link WorldTimerComponent}
    * @return the display with sharp pixels, or empty while this system has not drawn one
