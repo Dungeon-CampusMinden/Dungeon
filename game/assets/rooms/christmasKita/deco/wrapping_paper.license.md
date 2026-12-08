@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Christmas-Kita-Asset (Rolle rot-weiß kariertes Packpapier, ein Stück flach abgerollt, mit Bodenschatten), per Skript Pixel für Pixel gezeichnet; ersetzt die frühere mit PixelLab (pixellab.ai) generierte Fassung
 - Author: amatutat
 - License: CC0 1.0
 

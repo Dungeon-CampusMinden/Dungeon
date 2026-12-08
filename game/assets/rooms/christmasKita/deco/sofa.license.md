@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet; per Skript die über die Sofafront hängende Decke entfernt, sie liegt jetzt auf der Sitzfläche
 - Author: amatutat
 - License: CC0 1.0
 
