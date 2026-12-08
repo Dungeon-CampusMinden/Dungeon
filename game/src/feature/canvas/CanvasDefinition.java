@@ -106,6 +106,9 @@ public final class CanvasDefinition {
             .put(CanvasDialog.KEY_DEFAULT_NODES, new CanvasSnapshot(defaults))
             .put(CanvasDialog.KEY_LAYOUT, layout)
             .put(CanvasDialog.KEY_PROVIDER_CLASS, providerClass)
+            // Without it a canvas that neither pauses nor closes gets no input context and keys
+            // reach the hero instead.
+            .put(DialogContextKeys.BLOCKS_GAMEPLAY_INPUT, !closable)
             .build();
 
     UIComponent ui = DialogFactory.show(context, pauseGame, closable, targetEntityIds);
