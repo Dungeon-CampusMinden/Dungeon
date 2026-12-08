@@ -431,7 +431,7 @@ public class PauseDialog extends Table {
     menu.add(Scene2dElementFactory.createHorizontalDivider()).growX().padBottom(5).row();
 
     ScrollPane scrollPane = createMenuScrollPane(createServerStatusSection());
-    menu.add(scrollPane).width(550).height(400).align(Align.center).row();
+    menu.add(scrollPane).width(610).height(400).align(Align.center).row();
 
     menu.add(Scene2dElementFactory.createHorizontalDivider()).growX().padTop(5).row();
     menu.add(backBtn).width(300).align(Align.center).padTop(15).padBottom(15).row();
