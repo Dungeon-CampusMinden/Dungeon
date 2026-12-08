@@ -32,7 +32,7 @@ public enum KitaAchievements {
   FRIDOLIN_WHACKED,
   /** The arcade high score was beaten. */
   HIGHSCORE,
-  /** Mrs Tannberg's secret was found in the arcade. */
+  /** Tanja's secret was found in the arcade. */
   TANNBERG_SECRET;
 
   /** Definition file inside the assets. */

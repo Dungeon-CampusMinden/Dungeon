@@ -24,6 +24,7 @@ final class KitaClock {
   private static final String ENDING = "abschluss";
   private static final String FIRST_PAGE_KEY = "level.abschluss.page-1";
   private static final long MINUTE_MS = 60_000;
+  private static final List<String> WITHOUT_COUNTDOWN = List.of("15:59", "3:59");
 
   private KitaClock() {}
 
@@ -33,11 +34,11 @@ final class KitaClock {
    * @param level current level
    */
   static void showEndTime(ILevel level) {
-    long usedMs =
+    List<String> times =
         countdown()
-            .map(timer -> timer.duration() * 1000L - timer.remainingMs())
-            .orElse(Long.MAX_VALUE);
-    String page = KitaText.key(FIRST_PAGE_KEY, times(usedMs).toArray());
+            .map(timer -> times(timer.duration() * 1000L - timer.remainingMs()))
+            .orElse(WITHOUT_COUNTDOWN);
+    String page = KitaText.key(FIRST_PAGE_KEY, times.toArray());
     PrefabRuntime.update(
         level, ENDING, instance -> instance.with(OutroTextPrefab.FIRST_PAGE, page));
   }

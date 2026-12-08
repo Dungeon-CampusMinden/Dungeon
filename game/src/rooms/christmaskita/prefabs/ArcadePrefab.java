@@ -33,12 +33,12 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
- * Server-side arcade cabinet with Wichtel-Hüpfer, a secret in Ms Tannberg's office. Her high score
- * leads the leaderboard; the best round of the run is kept in the save game.
+ * Server-side arcade cabinet with Wichtel-Hüpfer, a secret in Tanja's office. Her high score leads
+ * the leaderboard; the best round of the run is kept in the save game.
  *
  * <p>The first finished round of an opening raises {@link #PLAYED}, the first round of an opening
- * that beats Ms Tannberg raises {@link #RECORD_BROKEN}, e.g. to unlock achievements. The first time
- * her record falls, she sends a message once the cabinet is closed.
+ * that beats Tanja raises {@link #RECORD_BROKEN}, e.g. to unlock achievements. The first time her
+ * record falls, she sends a message once the cabinet is closed.
  *
  * <p>As in the other Kita minigames, the client plays the round and reports only its points through
  * {@link HopperNode#EVENT_SCORE}. The server ignores points no round could have earned since the
@@ -71,14 +71,14 @@ public final class ArcadePrefab extends Prefab {
   /** Raised with the player when the first round of an opening ends. */
   public static final PrefabEvent<Entity> PLAYED = PrefabEvent.withPlayer("played", "Gespielt");
 
-  /** Raised with the player when a round beats Ms Tannberg, at most once per opening. */
+  /** Raised with the player when a round beats Tanja, at most once per opening. */
   public static final PrefabEvent<Entity> RECORD_BROKEN =
       PrefabEvent.withPlayer("record-broken", "Rekord geknackt");
 
   private static final List<PrefabProperty<?>> PROPERTIES =
       List.of(POSITION, DECO, REQUIRED_FLAG, LOCKED_TEXT);
 
-  /** Best round of the run and whether Ms Tannberg already sent her message. */
+  /** Best round of the run and whether Tanja already sent her message. */
   private static final class Scores {
     int best;
     boolean messaged;

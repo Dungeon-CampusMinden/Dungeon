@@ -46,8 +46,9 @@ class MarbleBoardTest {
 
   @Test
   void swapAndTurnMoveOnlyLooseTiles() {
-    MarbleBoard board = MarbleBoard.of(5, 4, 7L);
-    int start = board.startRow() * 5;
+    int columns = 5;
+    MarbleBoard board = MarbleBoard.of(columns, 4, 7L);
+    int start = board.startRow() * columns;
     List<Integer> loose = new ArrayList<>();
     for (int cell = 0; cell < 20; cell++) {
       if (board.movable(cell)) loose.add(cell);

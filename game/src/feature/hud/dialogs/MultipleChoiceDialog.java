@@ -205,7 +205,8 @@ final class MultipleChoiceDialog {
     // Keep MCD's header content slightly inset when a speaker column is present.
     scriptView.setSpeakerColumnPadLeft(10f);
     // Below a block image the window is tall, so loose rows would hang over the map; the rows
-    // then stay inside the window, under the image and the text.
+    // then stay inside the window, under the image and the text. The tag is the one RichLabelParser
+    // turns into a block image; the script view does not expose its parsed parts.
     boolean rowsInWindow = script.contains("[img-block");
     Table rowParent = rowsInWindow ? header : root;
     float rowWidth = rowsInWindow ? DialogScriptView.FULL_TEXT_WIDTH : OPTION_WIDTH;
