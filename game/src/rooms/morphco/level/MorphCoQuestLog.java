@@ -73,7 +73,12 @@ final class MorphCoQuestLog {
       boolean restarted = state.done(MorphCoMilestone.PRODUCTION_RESTARTED);
       String restart = a12 && f04 ? "restart" : "restart-open";
       if (restarted) restart = "restart-done";
-      put(MAIN, "restart", task(0, restarted, MAIN, restart));
+      String text = task(0, restarted, MAIN, restart);
+      // The restart ends the mission, so the last open task reminds the players to look around.
+      if (a12 && f04 && !restarted) {
+        text += "\n" + INDENT + MorphCoText.questKey(MAIN + ".entries.restart-hint");
+      }
+      put(MAIN, "restart", text);
     }
 
     if (handbook) {

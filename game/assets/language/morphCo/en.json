@@ -598,7 +598,8 @@
         "repair-f04": "Repair F-04.",
         "restart": "Restart production before the total stop: go back to the computer in the control room.",
         "restart-done": "Production restarted. All systems nominal.",
-        "restart-open": "Restart the production before the total stop - at the computer in the control room, once F-04 and A-12 run again."
+        "restart-open": "Restart the production before the total stop - at the computer in the control room, once F-04 and A-12 run again.",
+        "restart-hint": "Hint: If there is anything else you want to look at, now is the time. The restart ends your mission."
       }
     },
     "f04": {
