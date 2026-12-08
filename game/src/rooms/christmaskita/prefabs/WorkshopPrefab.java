@@ -23,21 +23,22 @@ import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
-import rooms.christmaskita.canvas.KitaPuzzleNodes.MarbleNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SledNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
+import rooms.christmaskita.canvas.MarbleNode;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
  * Server-side workshop where players play a form of play themselves: a marble run (functional play)
- * in up to three rounds, fewer rounds skipping the easy ones, or a cardboard bridge (constructive
- * play) built freely in one go.
+ * in up to two rounds, a single round skipping the easy one, or a cardboard bridge (constructive
+ * play) built freely in one go. The second marble run is larger and has a fuse.
  *
  * <p>The workshop opens once a game flag is set, e.g. after the toys are back in place. Finishing
  * the last round raises {@link #FINISHED}, e.g. to stamp a station.
@@ -52,8 +53,9 @@ public final class WorkshopPrefab extends Prefab {
   static final String MARBLE = "Murmelbahn";
   static final String BRIDGE = "Kartonbrücke";
   private static final String STATE_DONE = "done";
-  private static final int MAX_ROUNDS = 3;
+  private static final int MAX_ROUNDS = 2;
   private static final int BRIDGE_LOAD = 3;
+  private static final float FUSE_SECONDS = 75f;
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final InstanceState<boolean[]> DONE_STATE = new InstanceState<>();
 
@@ -108,7 +110,8 @@ public final class WorkshopPrefab extends Prefab {
 
   @Override
   public String description() {
-    return "Eine Werkstatt: Murmelbahn mit bis zu drei Runden (Rinnen drehen) oder Kartonbrücke"
+    return "Eine Werkstatt: Murmelbahn mit bis zu zwei Runden (Kacheln tauschen und drehen, die"
+        + " zweite mit Zündschnur) oder Kartonbrücke"
         + " (frei aus Kartons bauen und testen). Sie öffnet, sobald ein Flag gesetzt ist.";
   }
 
@@ -225,20 +228,21 @@ public final class WorkshopPrefab extends Prefab {
   }
 
   private static List<CanvasNode> marble(int round, int rounds) {
-    // Paths of the three runs; the marble enters on the left of the start row.
-    String[] paths = {"RRDDR", "RRDDRRDDR", "RRDDRRRUURR"};
-    int[][] grids = {{5, 3, 0}, {7, 5, 0}, {8, 5, 2}};
-    int[] grid = grids[round - 1];
-    float width = grid[0] * 76f;
+    // The first run is small and has no fuse, to learn swapping and turning; every opening gets
+    // a new random board.
+    boolean last = round == MAX_ROUNDS;
+    int columns = last ? 7 : 5;
+    int rows = last ? 5 : 4;
+    float width = columns * 76f;
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ROOM,
             KitaText.key(
                 "workshop.help", progress(round, rounds), KitaText.key("workshop.run-" + round)),
-            KitaText.key("workshop.message")));
+            KitaText.key(last ? "workshop.fuse-message" : "workshop.message")));
     nodes.add(
-        MarbleNode.of(paths[round - 1], grid[0], grid[1], grid[2], 2412L * round)
+        MarbleNode.of(columns, rows, new Random().nextLong(), last ? FUSE_SECONDS : 0f)
             .position((KitaCanvasNodes.BOARD_WIDTH - width) / 2f + 45f, 100f));
     // Left of the grid, where the marble waits at the entry.
     nodes.add(ButtonNode.of(KitaText.key("workshop.release")).size(118f, 70f).position(14f, 250f));

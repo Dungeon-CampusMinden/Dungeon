@@ -35,7 +35,7 @@
       "placed": "Passt!",
       "marble-rolling": "Die Murmel rollt los ...",
       "marble-hit": "Klack! Die Murmel trifft den Stern.",
-      "marble-stuck": "Die Murmel bleibt stecken. Dreh die Rinne, an der sie hängt.",
+      "marble-stuck": "Die Murmel bleibt stecken. Tausch oder dreh die Kachel, an der sie hängt.",
       "look-first": "Schau dir erst alle Karten an.",
       "choose-again": "Nochmal wählen",
       "continue": "Weiter",
@@ -70,7 +70,6 @@
     "repair": {
       "lay-message": "Zieh die Teile an ihren Platz.",
       "slide-message": "Klick ein Teil neben der Lücke, um es hineinzuschieben.",
-      "search-message": "Klick die Verstecke an.",
       "invitation": {
         "help": "Mira traut sich nicht zu fragen. Schreib ihr eine Einladung der drei: oben die Frage, in der Mitte das Kostüm, unten die Namen.",
         "question-slot": "Frage",
@@ -102,66 +101,6 @@
         "help": "Fridolin hat das Schild an der Laufbahn verdreht! Schieb die Teile, bis wieder LAUFBAHN dasteht.",
         "word": "LAUFBAHN",
         "start": "AFLH NUAB"
-      },
-      "cape": {
-        "help": "Fridolin hat Miras Umhang im Theater versteckt. Such ihn, damit Mira mitspielen kann!",
-        "place-1": "Vorhang",
-        "place-1-text": "Nur Staub und ein Pappstern.",
-        "place-2": "Kostümkiste",
-        "place-2-text": "Hüte, ein Bart, eine Krone. Kein Umhang.",
-        "place-3": "Requisitenkorb",
-        "place-3-text": "Zauberstäbe, aber kein Umhang.",
-        "place-4": "Unter der Bühne",
-        "place-4-text": "Da glitzert etwas! Miras Umhang!",
-        "place-5": "Spiegel",
-        "place-5-text": "Du siehst nur dich selbst.",
-        "place-6": "Hutschachtel",
-        "place-6-text": "Ein Zylinder. Sonst nichts."
-      },
-      "brick": {
-        "help": "Fridolin hat den letzten blauen Stein im Bauraum versteckt. Such ihn, damit Ole und Finn weiterbauen können!",
-        "place-1": "Bausteinkiste",
-        "place-1-text": "Nur rote und gelbe Steine.",
-        "place-2": "Teppich",
-        "place-2-text": "Ein Legomännchen ohne Kopf.",
-        "place-3": "Kartonstapel",
-        "place-3-text": "Leere Kartons, sonst nichts.",
-        "place-4": "Fensterbank",
-        "place-4-text": "Eine Kressepflanze.",
-        "place-5": "Holzvorrat",
-        "place-5-text": "Zwischen den Brettern: der blaue Stein!",
-        "place-6": "Unter dem Tisch",
-        "place-6-text": "Krümel und eine Socke."
-      },
-      "dice": {
-        "help": "Fridolin hat den Würfel vom Brettspiel weggekickt. Such ihn auf der Piazza!",
-        "place-1": "Weihnachtsbaum",
-        "place-1-text": "Nur Nadeln und Lametta.",
-        "place-2": "Unter dem Sofa",
-        "place-2-text": "Da liegt er ja! Der Würfel!",
-        "place-3": "Adventskalender",
-        "place-3-text": "Die Türchen sind zu.",
-        "place-4": "Spielekiste",
-        "place-4-text": "Karten und ein Kreisel.",
-        "place-5": "Garderobe",
-        "place-5-text": "Mützen und Schals.",
-        "place-6": "Zapfentisch",
-        "place-6-text": "Zapfen, Stöckchen, kein Würfel."
-      },
-      "hat": {
-        "help": "Fridolin hat Karlas Mütze im Schnee versteckt. Such sie, damit Karla nicht friert!",
-        "place-1": "Schneehügel",
-        "place-1-text": "Nur Schnee. Kalt!",
-        "place-2": "Sandkasten",
-        "place-2-text": "Eine gefrorene Schaufel.",
-        "place-3": "Baumstamm",
-        "place-3-text": "Ein Eichhörnchen schaut dich an.",
-        "place-4": "Rutsche",
-        "place-4-text": "Glatt wie ein Spiegel.",
-        "place-5": "Bank",
-        "place-5-text": "Ein vergessener Handschuh.",
-        "place-6": "Gebüsch",
-        "place-6-text": "Da hängt sie! Karlas Mütze!"
       },
       "board": {
         "help": "Fridolin hat das Spielbrett umgekippt! Stell die Figuren zurück in ihre Häuser, damit Yusuf, Ben und Lotta weiterspielen können.",
@@ -230,15 +169,24 @@
     },
     "workshop": {
       "progress": "Bahn $1 von $2: ",
-      "help": "$1$2. Klick eine Rinne, um sie zu drehen.",
-      "run-1": "Erste Kurve",
-      "run-2": "Um den Schneehaufen",
-      "run-3": "Bergauf zum Stern",
+      "help": "$1$2. Klick zwei Kacheln nacheinander, um sie zu tauschen. Klick eine gewählte Kachel noch einmal, um sie zu drehen.",
+      "run-1": "Zum Üben",
+      "run-2": "Die Zündschnur brennt",
       "message": "Ausprobieren, rollen lassen, wieder ändern.",
       "release": "Murmel loslassen",
+      "fuse-message": "Ist die Zündschnur abgebrannt, rollt die Murmel von selbst.",
+      "shuffled": "Steckengeblieben! Fridolin mischt die Kacheln neu, und die Zündschnur brennt wieder.",
       "bridge-help": "Bau eine Brücke über den Fluss, über die der Geschenkschlitten fahren kann. Nimm, welche Kartons du willst.",
       "bridge-message": "Bauen, testen, umbauen: so oft du willst.",
       "test": "Schlitten testen"
+    },
+    "whack": {
+      "title": "Hau den Fridolin",
+      "help": "Hau Fridolin, wenn er aus einem Schneehügel guckt: Klick ihn an oder drück die Zahl seines Hügels.",
+      "message": "Triff ihn $1-mal. Mit jedem Treffer wird er schneller!",
+      "miss": "Daneben! Da guckt er gerade nicht raus.",
+      "hit": "Bong! Treffer $1 von $2.",
+      "done": "Aua! Fridolin gibt auf."
     },
     "quest-tab": {
       "party": "Die Feier retten"
@@ -712,7 +660,7 @@
         "solution-7": "Frau Tannberg: \"Nehmen Sie LERNEN von der Tafel, MIT vom Brief und FREUDE von der Kritzelei und hängen Sie die Wörter der Reihe nach an die Haken: Lernen mit Freude.\"",
         "hint-8": "Frau Tannberg: \"Die Bauecke ist zu. In Gruppenraum II wünschen sich die Kinder etwas, das richtig schön klackert.\"",
         "detail-8": "Frau Tannberg: \"Fridolin hat die Murmeln in einem Spiel versteckt. Wer es löst, bekommt sie. Er mag Spiele, bei denen man sich etwas merken muss.\"",
-        "solution-8": "Frau Tannberg: \"Lösen Sie das Memory im Archiv, darunter liegen die Murmeln. Legen Sie sie auf die Podeste in Gruppenraum II und drehen Sie an der Murmelbahn die Rinnen, bis ein durchgehender Weg zum Stern führt. Wo die Murmel stecken bleibt, liegt die falsche Rinne. Unter der Bahn liegt dann der Schlüssel zur Bauecke.\"",
+        "solution-8": "Frau Tannberg: \"Lösen Sie das Memory im Archiv, darunter liegen die Murmeln. Legen Sie sie auf die Podeste in Gruppenraum II und tauschen und drehen Sie an der Murmelbahn die Kacheln, bis ein durchgehender Weg zum Stern führt. Wo die Murmel stecken bleibt, liegt die falsche Kachel. Unter der Bahn liegt dann der Schlüssel zur Bauecke.\"",
         "hint-9": "Frau Tannberg: \"Im Garten spielen die Kinder Fangen. Schauen Sie mal, ob wirklich alle mitspielen dürfen.\"",
         "detail-9": "Frau Tannberg: \"Karla steht am Rand, die anderen finden sie zu langsam. Überlegen Sie, wie alle zusammen spielen können.\"",
         "solution-9": "Frau Tannberg: \"Schlagen Sie eine Sonderregel vor, die Karla einbezieht. Dann tritt Karla beim Rennen den Schlüssel für den Lichterschrank aus dem Schnee.\"",
@@ -839,20 +787,20 @@
         "find-text": "Die Murmel hat einen Zettel aus der letzten Rinne geschubst:"
       },
       "streich-lego": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Du bestimmst einfach, wem der Stein gehört? Dann bestimme ich jetzt auch mal: Der letzte blaue Stein ist weg! Wie fühlt sich das an, wenn ein anderer über dein Spiel entscheidet?",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Da ist er wieder. Ole und Finn brauchen niemanden, der den Stein verteilt oder wegnimmt. Eine Fachkraft schaut erst zu und lässt die beiden selbst aushandeln, wie sie ihn nutzen."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Du bestimmst einfach, wem der Stein gehört? Dann bestimme ich jetzt auch mal: Wir spielen mein Spiel, Hau den Fridolin! Wie fühlt sich das an, wenn ein anderer über dein Spiel entscheidet?",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Aua, schon gut! Ole und Finn brauchen niemanden, der den Stein verteilt oder wegnimmt. Eine Fachkraft schaut erst zu und lässt die beiden selbst aushandeln, wie sie ihn nutzen."
       },
       "streich-zauberschule": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Mira soll warten oder bekommt eine Rolle von außen? Dann wartet jetzt die ganze Zauberschule: Ich hab Miras Umhang versteckt!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Der Umhang ist wieder da. Eine Fachkraft teilt das Spiel nicht von außen ein. Sie bringt die Kinder ins Gespräch, damit Elin Mira selbst eine Rolle anbietet."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Mira soll warten oder bekommt eine Rolle von außen? Dann wartest du jetzt auch: darauf, dass ich aus einem Schneehügel gucke. Hau den Fridolin!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Aua, getroffen! Eine Fachkraft teilt das Spiel nicht von außen ein. Sie bringt die Kinder ins Gespräch, damit Elin Mira selbst eine Rolle anbietet."
       },
       "streich-remmidemmi": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Verbieten, wegschicken oder gar nichts tun? Dann mische ich auch mit: Der Würfel ist weg, und keiner spielt mehr!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Gefunden! Laut und leise geht beides, nur nicht am selben Platz. Eine Fachkraft gibt jeder Spielform ihren eigenen Bereich."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Verbieten, wegschicken oder gar nichts tun? Dann mische ich auch mit und mache Remmidemmi in den Schneehügeln. Hau den Fridolin, wenn du mich erwischst!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Aua, schon gut! Laut und leise geht beides, nur nicht am selben Platz. Eine Fachkraft gibt jeder Spielform ihren eigenen Bereich."
       },
       "streich-fangen": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla bleibt draußen? Dann bleibt ihre Mütze auch draußen, im Schnee versteckt! Mal sehen, wie es ist, wenn man nicht dazugehört.",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla hat ihre Mütze wieder. Wer am Rand steht, braucht kein Ersatzspiel abseits der Gruppe. Eine Fachkraft hilft der Gruppe, eine Regel zu finden, mit der Karla mitspielen kann."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla bleibt draußen? Mal sehen, wie es ist, wenn man hinterherläuft und nie drankommt: Ich verstecke mich in den Schneehügeln. Hau den Fridolin!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Aua, erwischt! Wer am Rand steht, braucht kein Ersatzspiel abseits der Gruppe. Eine Fachkraft hilft der Gruppe, eine Regel zu finden, mit der Karla mitspielen kann."
       },
       "fridolin-intro": {
         "dialog-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Oh. Erwischt. Hihi. Ich bin Fridolin, der Wichtel dieser Kita. Dreißig Jahre wohne ich hinter der kleinen Tür auf der Piazza. Und das hier sind alle Schlüssel. Jede Tür ist zu.",

@@ -3255,7 +3255,7 @@
         "required-flag": "murmeln",
         "locked-text": "christmasKita.level.murmelbahn.locked-text",
         "done-text": "christmasKita.level.murmelbahn.done-text",
-        "rounds": 1
+        "rounds": 2
       }
     },
     {
@@ -4263,13 +4263,11 @@
     },
     {
       "name": "streich-lego",
-      "type": "repair",
+      "type": "whack-fridolin",
       "group": "bauraum",
       "properties": {
-        "stages": 1,
-        "mode-1": "Stein suchen",
-        "intro-1": "christmasKita.level.streich-lego.intro-1",
-        "done-text-1": "christmasKita.level.streich-lego.done-text-1"
+        "intro": "christmasKita.level.streich-lego.intro",
+        "done-text": "christmasKita.level.streich-lego.done-text"
       },
       "inputs": {
         "start": [
@@ -4399,13 +4397,11 @@
     },
     {
       "name": "streich-zauberschule",
-      "type": "repair",
+      "type": "whack-fridolin",
       "group": "theater",
       "properties": {
-        "stages": 1,
-        "mode-1": "Umhang suchen",
-        "intro-1": "christmasKita.level.streich-zauberschule.intro-1",
-        "done-text-1": "christmasKita.level.streich-zauberschule.done-text-1"
+        "intro": "christmasKita.level.streich-zauberschule.intro",
+        "done-text": "christmasKita.level.streich-zauberschule.done-text"
       },
       "inputs": {
         "start": [
@@ -4531,13 +4527,11 @@
     },
     {
       "name": "streich-remmidemmi",
-      "type": "repair",
+      "type": "whack-fridolin",
       "group": "piazza",
       "properties": {
-        "stages": 1,
-        "mode-1": "Würfel suchen",
-        "intro-1": "christmasKita.level.streich-remmidemmi.intro-1",
-        "done-text-1": "christmasKita.level.streich-remmidemmi.done-text-1"
+        "intro": "christmasKita.level.streich-remmidemmi.intro",
+        "done-text": "christmasKita.level.streich-remmidemmi.done-text"
       },
       "inputs": {
         "start": [
@@ -4667,13 +4661,11 @@
     },
     {
       "name": "streich-fangen",
-      "type": "repair",
+      "type": "whack-fridolin",
       "group": "garten",
       "properties": {
-        "stages": 1,
-        "mode-1": "Mütze suchen",
-        "intro-1": "christmasKita.level.streich-fangen.intro-1",
-        "done-text-1": "christmasKita.level.streich-fangen.done-text-1"
+        "intro": "christmasKita.level.streich-fangen.intro",
+        "done-text": "christmasKita.level.streich-fangen.done-text"
       },
       "inputs": {
         "start": [
