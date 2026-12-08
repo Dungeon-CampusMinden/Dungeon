@@ -49,6 +49,7 @@ public final class KitaGameNodes {
     CanvasNodeType.register(ChoiceNode.TYPE, state -> new ChoiceNode(state.id()));
     CanvasNodeType.register(HanoiNode.TYPE, state -> new HanoiNode(state.id()));
     CanvasNodeType.register(SlideNode.TYPE, state -> new SlideNode(state.id()));
+    CanvasNodeType.register(HopperNode.TYPE, state -> new HopperNode(state.id()));
   }
 
   private static void done(CanvasNode node) {

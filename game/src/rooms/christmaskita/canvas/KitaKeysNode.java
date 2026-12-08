@@ -13,7 +13,6 @@ import engine.input.GameInput;
 import engine.input.InputDevice;
 import engine.input.UiActions;
 import feature.canvas.CanvasNode;
-import feature.hud.dialogs.DialogInput;
 import feature.interaction.phone.Dialer;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -77,18 +76,9 @@ public final class KitaKeysNode extends CanvasNode {
   @Override
   public void act(float delta) {
     super.act(delta);
-    if (getStage() == null) return;
-    // Dialogs lie directly on the stage and receive the keys there, see DialogInput.
-    Actor top = this;
-    while (top.getParent() != null && top.getParent() != getStage().getRoot()) {
-      top = top.getParent();
-    }
-    if (top == dialog) return;
-    dialog = top;
-    dialog.addListener(event ->
-        event instanceof DialogInput.UiActionEvent action
-            && GameInput.device() != InputDevice.PAD
-            && key(action.action()));
+    dialog =
+        KitaCanvasNodes.listenToDialogKeys(
+            this, dialog, action -> GameInput.device() != InputDevice.PAD && key(action));
   }
 
   private boolean key(ActionId action) {
