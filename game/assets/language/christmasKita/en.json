@@ -168,8 +168,8 @@
       "opposite": "No, the opposite! Read the rhyme again."
     },
     "workshop": {
-      "progress": "Run $1 of $2: ",
-      "help": "$1$2. Click two tiles one after the other to swap them. Click a selected tile again to turn it.",
+      "progress": "Run $1 of $2: $3",
+      "help": "$1. Click two tiles one after the other to swap them. Click a selected tile again to turn it.",
       "run-1": "Practice run",
       "run-2": "The fuse is burning",
       "message": "Try it, let it roll, change it again.",
