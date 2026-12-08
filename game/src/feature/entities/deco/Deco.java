@@ -1088,6 +1088,18 @@ public enum Deco {
       "rooms/christmasKita/deco/sticky_note.png",
       new AnimationConfig().scaleX(0.50f),
       (Rectangle) null),
+  /**
+   * Letter pinned to the wall in the Christmas Kita, with a drawing of two children building a hut.
+   */
+  KitaHutLetter(
+      "rooms/christmasKita/deco/letter_hut.png",
+      new AnimationConfig().scaleX(0.65f),
+      (Rectangle) null),
+  /** Children's scribble of a dance with four figures, pinned to the wall in the Christmas Kita. */
+  KitaDanceScribble(
+      "rooms/christmasKita/deco/dance_scribble.png",
+      new AnimationConfig().scaleX(0.90f),
+      (Rectangle) null),
   /** Morning circle in the Christmas Kita: round rug with seat cushions, flat on the floor. */
   KitaMorningCircle(
       "rooms/christmasKita/deco/morning_circle.png",

@@ -2909,7 +2909,7 @@
           "x": 29.0,
           "y": 10.25
         },
-        "deco": "SheetWritten1",
+        "deco": "KitaHutLetter",
         "scale": {
           "x": 1.0,
           "y": 1.0
@@ -3035,7 +3035,7 @@
           "x": 36.2,
           "y": 14.25
         },
-        "deco": "KitaStickyNote",
+        "deco": "KitaDanceScribble",
         "scale": {
           "x": 1.0,
           "y": 1.0

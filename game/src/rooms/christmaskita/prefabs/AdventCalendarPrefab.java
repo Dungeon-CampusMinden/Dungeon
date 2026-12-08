@@ -12,6 +12,7 @@ import feature.hud.dialogs.DialogContextKeys;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
 import feature.inventory.Item;
+import feature.inventory.items.HintItem;
 import feature.prefabs.ActionContext;
 import feature.prefabs.ArtifactInput;
 import feature.prefabs.ArtifactSlot;
@@ -250,6 +251,8 @@ public final class AdventCalendarPrefab extends Prefab {
       Optional<Item> item = rewards.get(reward).value().flatMap(ItemArtifact::create);
       if (item.isPresent()) {
         KitaPrefabs.give(who, item.get());
+        // A photo shows itself large right away instead of only a caption.
+        if (item.get() instanceof HintItem photo) photo.use(who);
         fire(context, instance, REWARD_FOUND, who);
       }
     }

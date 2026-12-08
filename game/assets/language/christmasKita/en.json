@@ -300,9 +300,9 @@
         "description": "Boxes of all sizes."
       },
       "adventskalender": {
-        "reward-text-1": "A photo! Children fold an origami boat.",
-        "reward-text-2": "A photo! Children build with branches and pine cones.",
-        "reward-text-3": "A photo! Children roll the dice in a board game.",
+        "reward-text-1": "A photo! You take it with you.",
+        "reward-text-2": "A photo! You take it with you.",
+        "reward-text-3": "A photo! You take it with you.",
         "reward-text-4": "A torn piece of a picture! On the back it says: 17.",
         "last-locked-text": "Door 24 is stuck. Someone has scribbled \"Nope.\" on it in glitter pen.",
         "last-text": "A tiny note: \"All right then. You made it this far. My throne is waiting. - F.\""
@@ -324,7 +324,7 @@
       },
       "bilderrahmen": {
         "title": "Group Room I - Here the children decide for themselves what they play and how.",
-        "done-text": "The photo hangs in the frame: children build with branches and pine cones, without any template."
+        "done-text": "[img-block path=rooms/christmasKita/images/photo_nature.png width=300]The photo hangs in the frame."
       },
       "bilderrahmen-richtig": {
         "text": "The photo fits the frame: children build with natural materials - no goal, no template. That is exactly free, purpose-free play: freedom and self-development.[p]Click! The door to Group Room I springs open."
@@ -386,7 +386,7 @@
         "text": "On the hat box lies a wish list from the theatre group:[p]\"We want to be kings, sorceresses and pirates! All we need is something for our heads.\""
       },
       "zeugnis-tafel-frage": {
-        "text": "A board with children's drawings: a wall of building blocks has fallen over. In the next picture the wide blocks are at the bottom and the wall stands. Next to it is written: \"The second time it held!\"[p]Below lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks_en.png width=300]A child's drawing on the board. Below lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "COPYING",
         "option-2": "LEARNING"
       },
@@ -397,10 +397,10 @@
         "text": "The children didn't copy anything. They changed something themselves when the wall fell over.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee, you fell for my fake!"
       },
       "zeugnis-tafel-leer": {
-        "text": "The board with the children's drawings. You already have the wooden word LEARNING, so you leave Fridolin's fake where it is."
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks_en.png width=300]The board with the child's drawing. You already have the wooden word LEARNING, so you leave Fridolin's fake where it is."
       },
       "zeugnis-brief-frage": {
-        "text": "On Ms Tannberg's pinboard hangs a letter from Karla and Finn with a picture of a hut: \"Karla holds the roof, Finn builds the posts. Finn builds the roof ___ Karla.\"[p]Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]A letter from Karla and Finn: \"Karla holds the roof, Finn builds the posts. Finn builds the roof ___ Karla.\" Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "WITH",
         "option-2": "FOR"
       },
@@ -411,10 +411,10 @@
         "text": "FOR would turn working together into an order. The two of them build together.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]My fake again. I'm just too good."
       },
       "zeugnis-brief-leer": {
-        "text": "Karla and Finn's letter. You already have the wooden word WITH, so you leave Fridolin's fake where it is."
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]Karla and Finn's letter. You already have the wooden word WITH, so you leave Fridolin's fake where it is."
       },
       "zeugnis-kritzelei-frage": {
-        "text": "A scribble on the hallway wall: Nuri makes up a dance, and the other children laugh and join in. Underneath, in a child's writing: \"Nuri dance!!!\"[p]Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance_en.png width=300]A scribble on the hallway wall. Below it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "DUTY",
         "option-2": "JOY"
       },
@@ -425,7 +425,7 @@
         "text": "Duty? Nobody had to dance along. Look at the faces in the scribble.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Duty! That's the word I like least of all."
       },
       "zeugnis-kritzelei-leer": {
-        "text": "Nuri's dance scribble. You already have the wooden word JOY, so you leave Fridolin's fake where it is."
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance_en.png width=300]Nuri's dance scribble. You already have the wooden word JOY, so you leave Fridolin's fake where it is."
       },
       "podeste": {
         "title": "Platforms of different heights",
@@ -500,7 +500,7 @@
       },
       "pinnwand": {
         "title": "Pinboard at the garden door",
-        "done-text": "The photo of the hut building hangs on the pinboard. The garden door is open."
+        "done-text": "[img-block path=rooms/christmasKita/images/picture_hut.png width=256]The photo hangs on the pinboard. The garden door is open."
       },
       "pinnwand-richtig": {
         "text": "The photo hangs on the pinboard: children building a hut together. Interaction and inclusion: in play, children come together, negotiate, help each other and belong.[p]The garden door opens!"
