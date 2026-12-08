@@ -1177,11 +1177,6 @@ public enum Deco {
       "rooms/christmasKita/deco/office_wall_shelf.png",
       new AnimationConfig().scaleX(0.62f),
       (Rectangle) null),
-  /** Hooks with hats and scarves, hung on the wall in the Christmas Kita. */
-  KitaHatHooks(
-      "rooms/christmasKita/deco/hat_hooks.png",
-      new AnimationConfig().scaleX(0.75f),
-      (Rectangle) null),
   /** Bunting and a string of children's drawings, hung on the wall in the Christmas Kita. */
   KitaDrawingsGarland(
       "rooms/christmasKita/deco/drawings_garland.png",
