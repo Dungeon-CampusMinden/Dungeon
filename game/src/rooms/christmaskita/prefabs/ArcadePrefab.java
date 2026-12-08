@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.HopperNode;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
@@ -79,7 +80,7 @@ public final class ArcadePrefab extends Prefab {
       List.of(POSITION, DECO, REQUIRED_FLAG, LOCKED_TEXT);
 
   /** Best round of the run and whether Tanja already sent her message. */
-  private static final class Scores {
+  static final class Scores {
     int best;
     boolean messaged;
   }
@@ -186,12 +187,13 @@ public final class ArcadePrefab extends Prefab {
         payload -> {
           if (!(payload instanceof DialogResponseMessage.IntValue(int score))) return;
           long now = TimeUtils.millis();
-          if (!HopperNode.possible(score, now - roundSince.getAndSet(now))) return;
-          scores.best = Math.max(scores.best, score);
-          if (!played.getAndSet(true)) fire(context, instance, PLAYED, who);
-          if (score > HopperNode.TANNBERG && !beaten.getAndSet(true)) {
-            fire(context, instance, RECORD_BROKEN, who);
-          }
+          scored(
+              scores,
+              played,
+              beaten,
+              score,
+              now - roundSince.getAndSet(now),
+              event -> fire(context, instance, event, who));
         });
     ui.registerCallback(
         DialogContextKeys.ON_CLOSE,
@@ -200,5 +202,19 @@ public final class ArcadePrefab extends Prefab {
           scores.messaged = true;
           DialogFactory.showDialogDialog(KitaText.key("arcade.message"), () -> {}, who.id());
         });
+  }
+
+  // Points that no round of this length can reach count for nothing.
+  static void scored(
+      Scores scores,
+      AtomicBoolean played,
+      AtomicBoolean beaten,
+      int score,
+      long millis,
+      Consumer<PrefabEvent<Entity>> raise) {
+    if (!HopperNode.possible(score, millis)) return;
+    scores.best = Math.max(scores.best, score);
+    if (!played.getAndSet(true)) raise.accept(PLAYED);
+    if (score > HopperNode.TANNBERG && !beaten.getAndSet(true)) raise.accept(RECORD_BROKEN);
   }
 }
