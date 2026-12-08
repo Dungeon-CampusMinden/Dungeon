@@ -70,9 +70,6 @@ public final class KitaCanvases {
   public static final CanvasDefinition SCENE =
       define("kita-scene", KitaText.key("canvas.title-scene"), true, KitaCanvases::scenePrototypes);
 
-  /** Highest number of places to search in a repair. */
-  public static final int MAX_SPOTS = 8;
-
   /** Repairing what Fridolin broke after a wrong answer. Players can not close it. */
   public static final CanvasDefinition REPAIR =
       define(
@@ -80,6 +77,10 @@ public final class KitaCanvases {
           KitaText.key("canvas.title-repair"),
           false,
           KitaCanvases::repairPrototypes);
+
+  /** Hau den Fridolin after a wrong answer. Players can not close it. */
+  public static final CanvasDefinition WHACK =
+      define("kita-whack", KitaText.key("whack.title"), false, KitaCanvases::whackPrototypes);
 
   /** The cardboard bridge workshop. */
   public static final CanvasDefinition BRIDGE =
@@ -202,9 +203,11 @@ public final class KitaCanvases {
     layPrototypes(nodes);
     nodes.add(new KitaGameNodes.HanoiNode("hanoi"));
     nodes.add(new KitaGameNodes.SlideNode("slide"));
-    for (int index = 0; index < MAX_SPOTS; index++) {
-      nodes.add(new KitaGameNodes.SpotNode("spot-" + index));
-    }
+    return nodes;
+  }
+
+  private static List<CanvasNode> whackPrototypes(List<CanvasNode> nodes) {
+    nodes.add(new WhackNode("whack"));
     return nodes;
   }
 
@@ -224,7 +227,7 @@ public final class KitaCanvases {
   }
 
   private static List<CanvasNode> marblePrototypes(List<CanvasNode> nodes) {
-    nodes.add(new KitaPuzzleNodes.MarbleNode("marble"));
+    nodes.add(new MarbleNode("marble"));
     nodes.add(new KitaPuzzleNodes.ButtonNode("button"));
     return nodes;
   }
