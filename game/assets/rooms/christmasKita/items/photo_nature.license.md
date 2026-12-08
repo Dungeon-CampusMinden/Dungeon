@@ -1,4 +1,4 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Item-Icon Foto Naturmaterial), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Christmas-Kita-Asset (Item-Icon Foto Naturmaterial), mit PixelLab (pixellab.ai) generiert, Bildinhalt von Hand neu gepixelt
 - Author: amatutat
 - License: CC0 1.0
 - Hinweis: KI-generiertes Asset.
