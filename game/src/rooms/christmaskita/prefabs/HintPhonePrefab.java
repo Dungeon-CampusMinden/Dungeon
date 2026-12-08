@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import rooms.christmaskita.KitaText;
 
 /**
@@ -29,12 +30,13 @@ import rooms.christmaskita.KitaText;
  * or rather solve the puzzles themselves.
  *
  * <p>The hints are steps in the order of the game. Each step is done once its game flag is set; the
- * phone gives the hint of the first step that is not done, and on request a more concrete one.
+ * phone gives the hint of the first step that is not done. Only on request follows a more concrete
+ * tip and after that the solution, so the solution never comes first.
  */
 public final class HintPhonePrefab extends Prefab implements FlagReader {
 
   /** Highest number of steps. */
-  public static final int MAX_STEPS = 12;
+  public static final int MAX_STEPS = 16;
 
   static final String TYPE = "hint-phone";
   private static final String DISPLAY_NAME = "Hinweis-Telefon";
@@ -77,6 +79,10 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
   public static final List<PrefabProperty<String>> DETAILS =
       KitaPrefabs.texts(STEPS, MAX_STEPS, "detail", "Genauer Hinweis", i -> "");
 
+  /** Solution of a step, given after the concrete hint. */
+  public static final List<PrefabProperty<String>> SOLUTIONS =
+      KitaPrefabs.texts(STEPS, MAX_STEPS, "solution", "Lösung", i -> "");
+
   private static final List<PrefabProperty<?>> PROPERTIES = propertyList();
 
   /** Creates the hint phone definition. */
@@ -97,7 +103,8 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
   @Override
   public String description() {
     return "Ein Telefon für Hinweise. Es fragt erst, ob man wirklich einen Hinweis möchte, und gibt"
-        + " dann den Tipp zum ersten Schritt, dessen Flag noch fehlt, auf Wunsch genauer.";
+        + " dann den Tipp zum ersten Schritt, dessen Flag noch fehlt. Auf Wunsch folgen ein genauerer"
+        + " Tipp und danach die Lösung.";
   }
 
   @Override
@@ -128,6 +135,25 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
     feedback.point(value(instance, POSITION), instance.name());
   }
 
+  /**
+   * Returns the hint stages of the first step that is not done: hint, concrete hint and solution,
+   * up to the first blank one.
+   *
+   * @param instance the phone
+   * @return the stages, empty once every step is done
+   */
+  static List<String> stages(PrefabInstance instance) {
+    return IntStream.range(0, instance.get(STEPS))
+        .filter(i -> !GameFlags.isSet(instance.get(FLAGS.get(i))))
+        .mapToObj(i ->
+            Stream.of(HINTS, DETAILS, SOLUTIONS)
+                .map(texts -> instance.get(texts.get(i)))
+                .takeWhile(text -> !text.isBlank())
+                .toList())
+        .findFirst()
+        .orElse(List.of());
+  }
+
   private static void ask(PrefabInstance instance, Entity who) {
     choose(
         instance.get(QUESTION),
@@ -136,29 +162,27 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
         who,
         yes -> {
           if (!yes) return;
-          int step =
-              IntStream.range(0, instance.get(STEPS))
-                  .filter(i -> !GameFlags.isSet(instance.get(FLAGS.get(i))))
-                  .findFirst()
-                  .orElse(-1);
-          if (step < 0) {
+          List<String> stages = stages(instance);
+          if (stages.isEmpty()) {
             DialogFactory.showDialogDialog(instance.get(ALL_DONE), () -> {}, who.id());
-            return;
+          } else {
+            show(stages, 0, who);
           }
-          String detail = instance.get(DETAILS.get(step));
-          String hint = instance.get(HINTS.get(step));
-          if (detail.isBlank()) {
-            DialogFactory.showDialogDialog(hint, () -> {}, who.id());
-            return;
-          }
-          choose(
-              hint,
-              KitaText.key("hint-phone.more"),
-              KitaText.key("hint-phone.enough"),
-              who,
-              more -> {
-                if (more) DialogFactory.showDialogDialog(detail, () -> {}, who.id());
-              });
+        });
+  }
+
+  private static void show(List<String> stages, int stage, Entity who) {
+    if (stage == stages.size() - 1) {
+      DialogFactory.showDialogDialog(stages.get(stage), () -> {}, who.id());
+      return;
+    }
+    choose(
+        stages.get(stage),
+        KitaText.key(stage == 0 ? "hint-phone.more" : "hint-phone.solution"),
+        KitaText.key("hint-phone.enough"),
+        who,
+        more -> {
+          if (more) show(stages, stage + 1, who);
         });
   }
 
@@ -187,6 +211,7 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
       properties.add(FLAGS.get(i));
       properties.add(HINTS.get(i));
       properties.add(DETAILS.get(i));
+      properties.add(SOLUTIONS.get(i));
     }
     return List.copyOf(properties);
   }

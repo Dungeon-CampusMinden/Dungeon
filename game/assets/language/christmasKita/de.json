@@ -215,7 +215,8 @@
     "hint-phone": {
       "yes": "Ja, bitte einen Hinweis",
       "no": "Nein, ich knoble selbst",
-      "more": "Noch genauer, bitte",
+      "more": "Noch ein Tipp, bitte",
+      "solution": "Die Lösung, bitte",
       "enough": "Danke, das reicht"
     },
     "riddle": {
@@ -688,30 +689,48 @@
       "hinweis-telefon": {
         "question": "Das Haustelefon. Du könntest Frau Tannberg im Turnraum anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
         "all-done": "Frau Tannberg: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
-        "hint-1": "Frau Tannberg: \"Haben Sie sich die Fotowand in der Ecke bei Gruppenraum I angesehen? Die Fotos fehlen. Vielleicht hat der Glitzer etwas damit zu tun?\"",
-        "detail-1": "Frau Tannberg: \"Folgen Sie der Glitzerspur zum Adventskalender. Hinter einigen Türchen liegen Fotos. In den Rahmen gehört das Bild, auf dem Kinder ganz ohne Ziel und Vorlage spielen. Das Messingschild über dem Rahmen sagt es auch.\"",
-        "hint-2": "Frau Tannberg: \"Mein Büroschlüssel ist weg. Fridolin war bestimmt in Gruppenraum I, da glitzert es am meisten.\"",
-        "detail-2": "Frau Tannberg: \"Schauen Sie in der Kuschelecke von Gruppenraum I nach, zwischen den Kissen.\"",
+        "hint-1": "Frau Tannberg: \"Gruppenraum I geht nicht auf. Haben Sie sich die Tür schon genau angesehen? Daneben hängt ein leerer Bilderrahmen.\"",
+        "detail-1": "Frau Tannberg: \"Lesen Sie das Messingschild über dem Rahmen. Die Fotos von unserer Fotowand sind verschwunden, und die Glitzerspur dort führt zum Adventskalender.\"",
+        "solution-1": "Frau Tannberg: \"Hinter den Türchen 5, 9 und 14 stecken Fotos. In den Rahmen gehört das Foto hinter Türchen 9: Kinder bauen mit Ästen und Zapfen, ganz ohne Ziel und Vorlage.\"",
+        "hint-2": "Frau Tannberg: \"Mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Fridolin war bestimmt in Gruppenraum I.\"",
+        "detail-2": "Frau Tannberg: \"Suchen Sie in Gruppenraum I dort, wo die Kinder es sich gemütlich machen.\"",
+        "solution-2": "Frau Tannberg: \"Der Büroschlüssel liegt in der Kuschelecke von Gruppenraum I, zwischen den Kissen. Damit schließen Sie die Bürotür auf.\"",
         "hint-3": "Frau Tannberg: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lesen Sie mal den Zettel daneben.\"",
-        "detail-3": "Frau Tannberg: \"Etwas zum Mitnehmen lag hinter den Türchen 5, 9, 14 und 17 des Adventskalenders. Der Code ist 591417.\"",
-        "hint-4": "Frau Tannberg: \"Das Theater ist zu. Bringen Sie die Würfel an den Brettspieltisch, und schauen Sie, was auf der Piazza los ist.\"",
-        "detail-4": "Frau Tannberg: \"Fridolin hat die Spielsachen als Päckchen im Stauraum versteckt, die Würfel gehören in Gruppenraum I auf den Brettspieltisch. Und wenn Kinder streiten oder jemand am Rand steht: Helfen Sie so, dass die Kinder ihr Spiel selbst weiterführen können. Läuft das Spiel, taucht der Theaterschlüssel auf.\"",
-        "hint-5": "Frau Tannberg: \"Das Archiv ist zu. Im Theater spielen die Kinder Zauberschule, aber die Hüte fehlen.\"",
-        "detail-5": "Frau Tannberg: \"Hängen Sie die Hüte aus dem Stauraum an die Kleiderstange im Theater und schauen Sie, ob alle Kinder mitzaubern dürfen. Im Zauberhut steckt dann der Archivschlüssel.\"",
-        "hint-6": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Vielleicht ist es in Stücke gegangen?\"",
-        "detail-6": "Frau Tannberg: \"Das Foto ist in vier Stücke gerissen: eins in meinem Büroschrank, eins in der Kostümkiste im Theater, eins hinter Türchen 17 des Adventskalenders und eins im Papierkorb im Archiv. Benutzen Sie ein Stück, um das Bild zusammenzusetzen.\"",
-        "hint-7": "Frau Tannberg: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Die Kinder haben überall Bilder gemalt, die dazu passen.\"",
-        "detail-7": "Frau Tannberg: \"Die Tafel auf der Piazza, der Brief in meinem Büro und die Kritzelei im Flur: Nehmen Sie jeweils das Holzwort, das zum Bild passt, und hängen Sie alle drei der Reihe nach an die Haken: Lernen mit Freude.\"",
-        "hint-8": "Frau Tannberg: \"Die Bauecke ist zu. In Gruppenraum II steht eine Murmelbahn, aber die Murmeln fehlen. Die liegen im Archiv unter dem Memory.\"",
-        "detail-8": "Frau Tannberg: \"Legen Sie die Murmeln auf die Podeste. Dann drehen Sie die Rinnen, bis ein durchgehender Weg zum Stern führt, und lassen die Murmel rollen. Wo sie stecken bleibt, liegt die falsche Rinne. Unter der Bahn liegt dann der Schlüssel zur Bauecke.\"",
-        "hint-9": "Frau Tannberg: \"Der Baum ist noch dunkel, und der Lichterschrank ist abgeschlossen. Schauen Sie mal nach Karla im Garten.\"",
-        "detail-9": "Frau Tannberg: \"Wenn Karla beim Fangen mitspielen darf, findet sie den Schlüssel für den Lichterschrank. Der Schrank steht im Stauraum. Jeder Stecker gehört in die Buchse mit demselben Namen.\"",
-        "hint-10": "Frau Tannberg: \"Fridolin hat eine Seite aus seinem Reimbuch zerschnippelt. Das Buch liegt auf dem Schreibtisch auf der Piazza.\"",
-        "detail-10": "Frau Tannberg: \"Es sind acht Zettel. Fünf liegen offen herum: in Gruppenraum I, auf der Piazza, im Garten, im Theater und im Bauraum. Drei gibt es als Belohnung für das Memory im Archiv, die Kartonbrücke und die Murmelbahn. Zwei Zeilen, die sich reimen, gehören auf dieselbe Seite.\"",
-        "hint-11": "Frau Tannberg: \"Fridolins Tür auf der Piazza hat ein winziges Schlüsselloch. Schauen Sie mal in die Kartonburg in der Bauecke.\"",
-        "detail-11": "Frau Tannberg: \"Die leeren Kartons gehören in die Bauecke zu den Stöckchen und Zapfen. Dann bauen Sie die Brücke über den Tücherfluss am Boden, ganz wie Sie wollen. Wo es beim Testen knackt, war der Karton zu schwach: Dicke Kartons tragen immer, dünne nur über ein kurzes Stück. Und spielen die Kinder am Lego-Tisch wieder zusammen, finden sie den Goldschlüssel. Fridolin nimmt ihn erst, wenn auch Garten, Baum und Reimbuch fertig sind.\"",
-        "hint-12": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
-        "detail-12": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Fridolin hat die Reime auch in sein Tagebuch geschrieben.\""
+        "detail-3": "Frau Tannberg: \"Fridolin meint die Türchen des Adventskalenders, aus denen Sie etwas mitgenommen haben. Es sind vier, und die kleinste Zahl kommt zuerst.\"",
+        "solution-3": "Frau Tannberg: \"Etwas zum Mitnehmen lag hinter den Türchen 5, 9, 14 und 17. Der Code ist 591417.\"",
+        "hint-4": "Frau Tannberg: \"Das Theater ist zu. Den Schlüssel gibt es, sobald auf der Piazza wieder richtig gespielt wird. Lesen Sie die Wunschzettel der Kinder.\"",
+        "detail-4": "Frau Tannberg: \"Ben und Lotta fehlt etwas für ihr Brettspiel. Fridolin hat die Spielsachen als Päckchen im Stauraum versteckt, die Anhänger verraten, was drin ist. Und schauen Sie, warum es auf der Piazza Streit gibt.\"",
+        "solution-4": "Frau Tannberg: \"Legen Sie die Würfel auf den Brettspieltisch in Gruppenraum I. Auf der Piazza bitten Sie Ben und Lotta, an einem anderen Platz weiterzuspielen, damit Theos Turm stehen bleibt. Dann liegt der Theaterschlüssel unter dem Spielbrett.\"",
+        "hint-5": "Frau Tannberg: \"Das Archiv ist zu. Im Theater spielen die Kinder Zauberschule. Schauen Sie mal, was dort fehlt.\"",
+        "detail-5": "Frau Tannberg: \"Auf der Hutkiste im Theater liegt ein Wunschzettel, das passende Päckchen steht im Stauraum. Und achten Sie auf das Kind am Rand.\"",
+        "solution-5": "Frau Tannberg: \"Hängen Sie die Hüte an die Kleiderstange im Theater. Mira steht am Rand: Schlagen Sie Elin vor, ihr eine Rolle im Spiel anzubieten. Dann steckt der Archivschlüssel im Zauberhut.\"",
+        "hint-6": "Frau Tannberg: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Auf meinem Schreibtisch liegt die Liste dazu.\"",
+        "detail-6": "Frau Tannberg: \"Das Foto ist in vier Stücke gerissen. Eins liegt dort, wo ich es aufbewahrt habe, eins im Adventskalender und zwei in Räumen, die Sie gerade erst aufgeschlossen haben.\"",
+        "solution-6": "Frau Tannberg: \"Die Stücke liegen in meinem Büroschrank, in der Kostümkiste im Theater, hinter Türchen 17 und im Papierkorb im Archiv. Benutzen Sie ein Stück an der Pinnwand an der Gartentür und setzen Sie das Bild zusammen.\"",
+        "hint-7": "Frau Tannberg: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Lesen Sie den Zettel am Schild.\"",
+        "detail-7": "Frau Tannberg: \"Neben jedes Holzwort hat Fridolin eine Fälschung gelegt. Das echte erkennen Sie an den Bildern der Kinder: auf der Tafel auf der Piazza, am Brief in meinem Büro und an der Kritzelei im Flur. Die Reihenfolge steht in unserer Konzeption im Archiv.\"",
+        "solution-7": "Frau Tannberg: \"Nehmen Sie LERNEN von der Tafel, MIT vom Brief und FREUDE von der Kritzelei und hängen Sie die Wörter der Reihe nach an die Haken: Lernen mit Freude.\"",
+        "hint-8": "Frau Tannberg: \"Die Bauecke ist zu. In Gruppenraum II wünschen sich die Kinder etwas, das richtig schön klackert.\"",
+        "detail-8": "Frau Tannberg: \"Die Murmeln hat Fridolin in ein Spiel im Archiv geklebt. Wer es löst, bekommt sie.\"",
+        "solution-8": "Frau Tannberg: \"Lösen Sie das Memory im Archiv, darunter liegen die Murmeln. Legen Sie sie auf die Podeste in Gruppenraum II und drehen Sie an der Murmelbahn die Rinnen, bis ein durchgehender Weg zum Stern führt. Wo die Murmel stecken bleibt, liegt die falsche Rinne. Unter der Bahn liegt dann der Schlüssel zur Bauecke.\"",
+        "hint-9": "Frau Tannberg: \"Im Garten spielen die Kinder Fangen. Schauen Sie mal, ob wirklich alle mitspielen dürfen.\"",
+        "detail-9": "Frau Tannberg: \"Karla steht am Rand, die anderen finden sie zu langsam. Die Großen sollen ihr Spiel aber behalten dürfen.\"",
+        "solution-9": "Frau Tannberg: \"Schlagen Sie eine Sonderregel vor, die Karla einbezieht. Dann tritt Karla beim Rennen den Schlüssel für den Lichterschrank aus dem Schnee.\"",
+        "hint-10": "Frau Tannberg: \"Der Weihnachtsbaum auf der Piazza ist noch dunkel. Die Lichterkette liegt im Lichterschrank.\"",
+        "detail-10": "Frau Tannberg: \"Der Lichterschrank steht im Stauraum. Den Schlüssel dafür hat Karla im Garten gefunden.\"",
+        "solution-10": "Frau Tannberg: \"Schließen Sie den Lichterschrank im Stauraum mit Karlas Schlüssel auf und stecken Sie jeden Stecker in die Buchse mit demselben Namen.\"",
+        "hint-11": "Frau Tannberg: \"Fridolins Tür auf der Piazza hat ein winziges Schlüsselloch. Der Schlüssel dafür steckt irgendwo in der Bauecke.\"",
+        "detail-11": "Frau Tannberg: \"Die Bauecke wünscht sich etwas Großes und Leeres zum Bauen. Und am Lego-Tisch streiten sich Ole und Finn.\"",
+        "solution-11": "Frau Tannberg: \"Die Kartons aus dem Stauraum gehören in die Bauecke zu den Stöckchen und Zapfen. Bauen Sie die Brücke über den Tücherfluss: Wo es beim Testen knackt, war der Karton zu schwach, dicke Kartons tragen immer, dünne nur über ein kurzes Stück. Am Lego-Tisch schlagen Sie vor, dass Ole und Finn gemeinsam überlegen, wie sie den Stein nutzen. Dann finden die beiden den Goldschlüssel.\"",
+        "hint-12": "Frau Tannberg: \"Fridolin hat eine Seite aus seinem Reimbuch zerschnippelt. Das Buch liegt auf dem Schreibtisch auf der Piazza.\"",
+        "detail-12": "Frau Tannberg: \"Es sind acht Zettel. Fünf liegen offen in der Kita herum, drei bekommen Sie, wenn Sie ein Spiel geschafft haben. Zwei Zeilen, die sich reimen, gehören auf dieselbe Seite.\"",
+        "solution-12": "Frau Tannberg: \"Die offenen Zettel liegen in Gruppenraum I, auf der Piazza, im Garten, im Theater und im Bauraum, die anderen gibt es für das Memory im Archiv, die Kartonbrücke und die Murmelbahn. Kleben Sie die Zeilen paarweise nach dem Reim ein, zum Beispiel \"Ich spiele mit, wenn ihr mich fragt,\" und \"und folge dem, was ihr mir sagt.\"\"",
+        "hint-13": "Frau Tannberg: \"Fridolin wartet hinter seiner Tür auf der Piazza. Haben Sie seinen Brief davor gelesen?\"",
+        "detail-13": "Frau Tannberg: \"Fridolin nimmt den Goldschlüssel erst, wenn wirklich überall wieder gespielt wird. Gibt er ihn zurück, sagt er Ihnen, was noch fehlt.\"",
+        "solution-13": "Frau Tannberg: \"Der Garten muss offen sein, der Baum leuchten und das Reimbuch fertig sein. Dann stecken Sie den Goldschlüssel ins Schlüsselloch der Wichteltür.\"",
+        "hint-14": "Frau Tannberg: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
+        "detail-14": "Frau Tannberg: \"Fridolin hat seine Reime auch in sein Tagebuch geschrieben. Die vier Seiten liegen versteckt in Gruppenraum I, im Archiv, in der Bauecke und im Garten.\"",
+        "solution-14": "Frau Tannberg: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess.\""
       },
       "leitsatz-schild-text": {
         "text": "Ein Holzschild neben der Tür zu Gruppenraum II. Hier hing der Leitsatz der Kita, drei Wörter aus Holz. Jetzt hängen darunter nur drei leere Haken.[p]Am Schild klebt ein Glitzerzettel: \"Die Wörter hab ich abgehängt und neben jedes eine Fälschung gelegt. Welches echt ist, zeigen euch die Bilder der Kinder. Hängt den Satz wieder auf, dann geht die Tür auf. - F.\""
@@ -921,19 +940,19 @@
         "text": "Die Bauecke aufschließen"
       },
       "aufgabe-spiel-regelspiel": {
-        "text": "Regelspiel - Piazza in Gang bringen (bringt einen Schlüssel)"
+        "text": "Das Regelspiel von Ben und Lotta in Gang bringen"
       },
       "aufgabe-spiel-rollenspiel": {
-        "text": "Rollenspiel - Theater in Gang bringen (bringt einen Schlüssel)"
+        "text": "Das Rollenspiel im Theater in Gang bringen"
       },
       "aufgabe-spiel-funktionsspiel": {
-        "text": "Funktionsspiel - Gruppenraum II in Gang bringen (bringt einen Schlüssel)"
+        "text": "Das Funktionsspiel in Gruppenraum II in Gang bringen"
       },
       "aufgabe-spiel-draussen": {
-        "text": "Draußen - Garten in Gang bringen (bringt einen Schlüssel)"
+        "text": "Das Spiel draußen im Garten in Gang bringen"
       },
       "aufgabe-spiel-konstruktion": {
-        "text": "Konstruktion - Bauecke in Gang bringen (bringt einen Schlüssel)"
+        "text": "Das Konstruktionsspiel in der Bauecke in Gang bringen"
       },
       "aufgabe-baum": {
         "text": "Den Weihnachtsbaum zum Leuchten bringen"
