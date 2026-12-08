@@ -2,7 +2,6 @@ package feature.systems;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.TimeUtils;
 import engine.Entity;
@@ -19,7 +18,6 @@ import engine.level.loader.DungeonLoader;
 import engine.level.loader.DungeonSaver;
 import engine.systems.CameraSystem;
 import engine.systems.DrawSystem;
-import engine.utils.FontHelper;
 import engine.utils.Point;
 import engine.utils.components.draw.DepthLayer;
 import engine.utils.components.draw.shader.OutlineShader;
@@ -41,6 +39,7 @@ import feature.prefabs.PrefabSide;
 import feature.prefabs.PrefabSpawner;
 import feature.utils.EntityUtils;
 import java.io.File;
+import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -54,9 +53,6 @@ public class LevelEditorSystem extends System {
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(LevelEditorSystem.class);
 
-  /** The font used for rendering the level editor text. */
-  public static final BitmapFont FONT = FontHelper.getDefaultFont(24);
-
   private static boolean internalStopped = false;
   private static boolean active = false;
   private static boolean activateOnStart = false;
@@ -67,6 +63,8 @@ public class LevelEditorSystem extends System {
   private static boolean autoSave = true;
   private static boolean defaultAutoSave = true;
   private static String settingsLevelPath;
+  // Level file of a standalone editor project, which owns the save path and always auto-saves.
+  private static Path levelFile;
 
   private boolean debugShaderActive = false;
   private static final String DEBUG_SHADER_KEY = "LevelEditorSystem_debug";
@@ -101,8 +99,8 @@ public class LevelEditorSystem extends System {
     super();
     settingsLevelPath = null;
     defaultSaveFolder = normalizePath(pathToLevels);
-    LevelEditorSystem.pathToLevels = defaultSaveFolder;
     autoSave = defaultAutoSave = true;
+    LevelEditorSystem.pathToLevels = levelFile != null ? levelFile.toString() : defaultSaveFolder;
   }
 
   /** Creates a new LevelEditorSystem. */
@@ -111,6 +109,7 @@ public class LevelEditorSystem extends System {
   }
 
   private static void loadSettingsForCurrentLevel() {
+    if (levelFile != null) return;
     String currentLevelPath = DungeonLoader.currentLevelAssetPath().orElse(null);
     if (Objects.equals(settingsLevelPath, currentLevelPath)) return;
 
@@ -123,6 +122,7 @@ public class LevelEditorSystem extends System {
   }
 
   private static void persistSettings() {
+    if (levelFile != null) return;
     if (settingsLevelPath == null || settingsLevelPath.isBlank()) return;
     LevelEditorSettings.save(
         settingsLevelPath, new LevelEditorSettings.Values(pathToLevels, autoSave));
@@ -140,6 +140,27 @@ public class LevelEditorSystem extends System {
             .orElseGet(() -> DungeonLoader.currentLevel() + "_1.level");
     if (defaultSaveFolder.isBlank()) return levelFileName;
     return new File(defaultSaveFolder, levelFileName).getPath();
+  }
+
+  /**
+   * Makes the editor save every change to one level file, e.g. of a project of the standalone level
+   * editor. The save path and auto-save can not be changed then.
+   *
+   * @param levelFile the level file
+   */
+  public static void levelFile(Path levelFile) {
+    LevelEditorSystem.levelFile = levelFile;
+    pathToLevels = levelFile.toString();
+    autoSave = true;
+  }
+
+  /**
+   * Returns the one level file the editor saves to, see {@link #levelFile(Path)}.
+   *
+   * @return the level file, empty if the save path can be chosen
+   */
+  public static Optional<Path> levelFile() {
+    return Optional.ofNullable(levelFile);
   }
 
   /**

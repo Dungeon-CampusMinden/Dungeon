@@ -75,6 +75,7 @@ import engine.systems.LevelSystem;
 import engine.systems.SnapshotInterpolationSystem;
 import engine.time.PlayClockRuntime;
 import engine.tracking.TrackingRuntime;
+import engine.utils.CustomAssets;
 import engine.utils.Direction;
 import engine.utils.IVoidFunction;
 import engine.utils.components.MissingComponentException;
@@ -258,6 +259,7 @@ public final class GameLoop extends ScreenAdapter {
           new com.badlogic.gdx.Game() {
             @Override
             public void create() {
+              CustomAssets.install();
               GameInput.install();
               if (Gdx.audio != null && !PreRunConfiguration.disableAudio()) {
                 soundPlayer = new GdxSoundPlayer(new AssetManager());

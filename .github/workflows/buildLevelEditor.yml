@@ -1,0 +1,96 @@
+name: Build and Release Dungeon Level Editor
+
+# Builds the standalone level editor for Windows and Linux. Every download also carries the
+# launcher and Java runtime of the other system in export/<system>/ (the app image without its
+# jars), so the editor exports games for both systems from either one, see GameExporter.
+
+on:
+    workflow_dispatch:
+
+jobs:
+    image:
+        runs-on: ${{ matrix.os }}
+        strategy:
+            matrix:
+                include:
+                    - os: windows-latest
+                      system: windows
+                    - os: ubuntu-latest
+                      system: linux
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+            - name: Set up JDK 25
+              uses: actions/setup-java@v6
+              with:
+                  java-version: '25'
+                  distribution: 'temurin'
+                  cache: 'gradle'
+            - name: Build app image
+              run: ./gradlew :game:jpackageImageLevelEditor
+            # Artifacts lose file permissions and symlinks, an archive keeps them.
+            - name: Archive app image
+              shell: bash
+              run: tar -chzf image-${{ matrix.system }}.tar.gz -C game/build/jpackage DungeonLevelEditor
+            - name: Upload app image
+              uses: actions/upload-artifact@v7
+              with:
+                  name: image-${{ matrix.system }}
+                  path: image-${{ matrix.system }}.tar.gz
+                  if-no-files-found: error
+
+    bundle:
+        needs: image
+        runs-on: ubuntu-latest
+        steps:
+            - name: Download app images
+              uses: actions/download-artifact@v8
+              with:
+                  merge-multiple: true
+            - name: Add the export kit of the other system
+              run: |
+                  mkdir windows linux
+                  tar -xzf image-windows.tar.gz -C windows
+                  tar -xzf image-linux.tar.gz -C linux
+                  mkdir -p windows/DungeonLevelEditor/export linux/DungeonLevelEditor/export
+                  cp -a linux/DungeonLevelEditor windows/DungeonLevelEditor/export/linux
+                  cp -a windows/DungeonLevelEditor/. linux/DungeonLevelEditor/export/windows
+                  rm -rf linux/DungeonLevelEditor/export/windows/export
+                  find windows/DungeonLevelEditor/export linux/DungeonLevelEditor/export -name '*.jar' -delete
+            - name: Archive bundles
+              run: |
+                  (cd windows && zip -qr ../DungeonLevelEditor-win-x86_64.zip DungeonLevelEditor)
+                  tar -czf DungeonLevelEditor-linux-x86_64.tar.gz -C linux DungeonLevelEditor
+            - name: Upload bundles
+              uses: actions/upload-artifact@v7
+              with:
+                  name: DungeonLevelEditor
+                  path: DungeonLevelEditor-*
+                  if-no-files-found: error
+
+    deploy:
+        needs: bundle
+        runs-on: ubuntu-latest
+        permissions:
+            actions: read
+            contents: write
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+            - name: Download bundles
+              uses: actions/download-artifact@v8
+              with:
+                  name: DungeonLevelEditor
+            - name: Create draft GitHub release
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  TAG="level-editor-v1.0.${{ github.run_number }}"
+                  gh release create "$TAG" DungeonLevelEditor-* \
+                    --target "${{ github.sha }}" \
+                    --title "Dungeon Level Editor" \
+                    --notes-file ".github/workflows/releaseInstructionsLevelEditor.md" \
+                    --draft=true \
+                    --prerelease=false

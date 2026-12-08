@@ -1,7 +1,5 @@
 package feature.leveleditor;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import engine.Game;
@@ -24,6 +22,7 @@ import feature.prefabs.PrefabInstance;
 import feature.prefabs.PrefabRegistry;
 import feature.systems.LevelEditorSystem;
 import feature.systems.PositionSync;
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -108,6 +107,8 @@ public class SettingsMode extends LevelEditorMode {
     shiftGrid.add();
     content.add(shiftGrid).growX().row();
 
+    // A project of the standalone editor saves itself.
+    if (LevelEditorSystem.levelFile().isPresent()) return;
     content.add(EditorTheme.divider()).growX().height(1f).padTop(10f).padBottom(8f).row();
     content.add(savePathSetting).growX().row();
     content.add(savePathStatusLabel).growX().left().padTop(2f).row();
@@ -258,11 +259,9 @@ public class SettingsMode extends LevelEditorMode {
     if (savePathStatusLabel == null) return;
 
     String savePath = LevelEditorSystem.pathToLevels();
-    FileHandle saveFile =
-        savePath == null || savePath.isBlank()
-            ? null
-            : Gdx.files.local(DungeonSaver.normalizeLevelFilePath(savePath));
-    boolean fileExists = saveFile != null && saveFile.exists() && !saveFile.isDirectory();
+    File saveFile =
+        savePath == null || savePath.isBlank() ? null : DungeonSaver.levelFile(savePath).toFile();
+    boolean fileExists = saveFile != null && saveFile.isFile();
     savePathStatusLabel.setVisible(fileExists);
     savePathStatusLabel.setText(fileExists ? EXISTING_FILE_WARNING : "");
   }

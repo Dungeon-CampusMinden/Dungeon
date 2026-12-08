@@ -2808,9 +2808,19 @@ public final class PrefabMode extends LevelEditorMode {
     return new PrefabOutliner.Group(PrefabOutliner.groupId(group), group, children);
   }
 
-  /* Instances without a world position that are not attached to a prefab in the world. */
+  /*
+   * Instances without a world position that are not attached to a prefab in the world. Prefabs with
+   * only the lifecycle actions, e.g. the game info, apply to the whole level and need no place.
+   */
   private boolean isUnplaced(PrefabInstance instance) {
-    return !chips.containsKey(instance.name()) && !hasWorldPosition(instance);
+    return !chips.containsKey(instance.name())
+        && !hasWorldPosition(instance)
+        && PrefabRegistry.find(instance.type())
+            .map(prefab ->
+                prefab.ports().stream()
+                    .anyMatch(
+                        port -> !(port instanceof PrefabAction action && action.isLifecycle())))
+            .orElse(true);
   }
 
   private List<PrefabOutliner.Item> listItems(

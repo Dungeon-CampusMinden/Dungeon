@@ -123,6 +123,17 @@ public class GdxSoundPlayer implements ISoundPlayer {
             () -> LOGGER.warn("No parser found for sound file: {}", file.path()));
   }
 
+  // Sounds added after the scan, e.g. imported into the standalone level editor, are found later.
+  private Optional<SoundAsset> asset(String soundName) {
+    Optional<SoundAsset> scanned =
+        assets.stream().filter(a -> a.id().equals(soundName)).findFirst();
+    if (scanned.isPresent()) return scanned;
+    FileHandle file = Gdx.files.internal(ASSETS_DIR + "/" + soundName + ".wav");
+    if (!file.exists()) return Optional.empty();
+    processSoundFile(file);
+    return assets.stream().filter(a -> a.id().equals(soundName)).findFirst();
+  }
+
   /**
    * Plays a sound with a unique instance ID for tracking and updates.
    *
@@ -151,8 +162,7 @@ public class GdxSoundPlayer implements ISoundPlayer {
     if (volume < 0f || volume > 1f) {
       throw new IllegalArgumentException("Volume must be between 0.0 and 1.0");
     }
-    SoundAsset asset =
-        assets.stream().filter(a -> a.id().equals(soundName)).findFirst().orElse(null);
+    SoundAsset asset = asset(soundName).orElse(null);
     if (asset == null) {
       LOGGER.warn("Sound asset not found: {}", soundName);
       return Optional.empty();

@@ -108,6 +108,7 @@ public record GameSave(
   void write(Path path) throws IOException {
     Path absolute = path.toAbsolutePath();
     Path temporary = absolute.resolveSibling(absolute.getFileName() + ".tmp");
+    Files.createDirectories(absolute.getParent());
     Files.writeString(temporary, JSON.writerWithDefaultPrettyPrinter().writeValueAsString(this));
     try {
       Files.move(

@@ -6,6 +6,7 @@ import engine.Entity;
 import engine.Game;
 import engine.level.elements.ILevel;
 import engine.sound.SoundSpec;
+import engine.utils.CustomAssets;
 import feature.prefabs.ActionContext;
 import feature.prefabs.Prefab;
 import feature.prefabs.PrefabAction;
@@ -18,6 +19,7 @@ import feature.prefabs.PrefabSide;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * Server-side sound effect that plays whenever {@link #PLAY} runs, e.g. a chime when a puzzle was
@@ -124,24 +126,33 @@ public final class SoundEffectPrefab extends Prefab {
   }
 
   /**
-   * Lists the playable sound assets.
+   * Lists the playable sound assets, the game's and the {@link CustomAssets custom} ones.
    *
    * @return sound names, sorted; empty if the asset list is not available
    */
   static List<String> soundNames() {
-    if (soundNames != null) return soundNames;
     if (Gdx.files == null) return List.of();
-    FileHandle assets = Gdx.files.internal("internal_assets.txt");
-    if (!assets.exists()) return List.of();
-    soundNames =
-        Arrays.stream(assets.readString().split("\n"))
-            .map(String::strip)
-            .filter(path -> path.startsWith(SOUNDS_DIRECTORY) && path.endsWith(SOUND_EXTENSION))
-            .map(path ->
-                path.substring(path.lastIndexOf('/') + 1, path.length() - SOUND_EXTENSION.length()))
-            .distinct()
-            .sorted(String.CASE_INSENSITIVE_ORDER)
-            .toList();
-    return soundNames;
+    if (soundNames == null) {
+      FileHandle assets = Gdx.files.internal("internal_assets.txt");
+      if (!assets.exists()) return List.of();
+      soundNames = soundNames(Arrays.stream(assets.readString().split("\n")));
+    }
+    List<String> custom = soundNames(CustomAssets.paths().stream());
+    if (custom.isEmpty()) return soundNames;
+    return Stream.concat(soundNames.stream(), custom.stream())
+        .distinct()
+        .sorted(String.CASE_INSENSITIVE_ORDER)
+        .toList();
+  }
+
+  private static List<String> soundNames(Stream<String> paths) {
+    return paths
+        .map(String::strip)
+        .filter(path -> path.startsWith(SOUNDS_DIRECTORY) && path.endsWith(SOUND_EXTENSION))
+        .map(path ->
+            path.substring(path.lastIndexOf('/') + 1, path.length() - SOUND_EXTENSION.length()))
+        .distinct()
+        .sorted(String.CASE_INSENSITIVE_ORDER)
+        .toList();
   }
 }
