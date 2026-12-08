@@ -1171,7 +1171,8 @@
         "page-3": "christmasKita.level.intro.page-3",
         "page-4": "christmasKita.level.intro.page-4",
         "page-5": "christmasKita.level.intro.page-5",
-        "font-size": 32
+        "font-size": 32,
+        "pre-survey": true
       }
     },
     {
@@ -5296,7 +5297,9 @@
       "type": "quit-game",
       "group": "finale",
       "properties": {
-        "result": "Solved"
+        "result": "Solved",
+        "credits": "christmas-kita",
+        "post-survey": true
       },
       "inputs": {
         "quit": [

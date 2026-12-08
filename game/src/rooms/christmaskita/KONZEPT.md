@@ -524,3 +524,47 @@ Stauraums.
 **Musik**: nur im Spiel (nicht im Hauptmenü): „Stille Nacht“ (Gruber, gemeinfrei) als Instrumental der Concert Band der United States Air Force Band of the Rockies, Aufnahme gemeinfrei (US-Regierungswerk). Als Mono-WAV `game/assets/sounds/kita_silent_night.wav` (Quelle und Lizenz in `kita_silent_night.license.md`), gespielt vom Prefab `background-music` (Instanz `music` im Level, Schleife, folgt den Lautstärke-Einstellungen).
 
 **Sound (optional)**: Glöckchen beim Türchen, Papierrascheln.
+
+## Studie: Einwilligung, Tracking, Achievements, Umfragen, Credits
+
+Die Kita hat dieselbe Studien-Infrastruktur wie Morph & Co.; der Code liegt in `rooms/christmaskita/meta/`.
+
+**Einwilligung und Lauf**: Das Hauptmenü fragt über `TrackingConsentFeature` (Texte aus `escapeRoom`,
+Block `trackingConsent`, unverändert) nach der Einwilligung, Raum-ID `christmas-kita`. Entscheidung und
+Run-ID stehen in `christmaskita-tracking.json` neben dem Spielstand (`KitaSave`); ein fortgesetzter Lauf
+behält seine Run-ID, die Entscheidung gilt über jeden Neustart. Der Spielstand selbst ist unverändert,
+alte Spielstände laden weiter (und bekommen eine neue Run-ID). Ohne Einwilligung gibt es weder Tracking
+noch Umfragen. Die Datenschutzerklärung steht in den Einstellungen.
+
+**Tracking** (`KitaTracking`, `KitaProgress`, nur Server): Rätsel-IDs sind die Namen aus
+`KitaTracking.Puzzle` in Kleinschreibung mit Bindestrich, etwa `photo-frame`, `keypad`, `scene-lego`,
+`rhyme-3`, `finale`. Ein Telefon-Rätsel gilt als begonnen, sobald der vorige Schritt des Haustelefons
+erledigt ist, die übrigen über eine eigene Tabelle (Geschenke und Memory mit dem Stauraum bzw. Archiv,
+`rhyme-1` mit `sofa-bereit`, jeder weitere Reim mit dem vorigen). Gelöst wird über die Flags des Levels
+bzw. die Prefab-Ereignisse (Adventskalender, Memory, Geschenke, `reim-4`). Versuche: jede Szenenantwort
+(`choice`, Optionsnummer), jede Reimantwort (`text` oder `choice`) und jeder Code am Zahlenschloss.
+Hinweise: jede Stufe des Haustelefons als `hintUsed` mit der Hinweis-ID `<Flag des Schritts>:<Stufe>`,
+etwa `gr1-offen:2`.
+
+**Achievements** (`achievements/christmas-kita.json`, Texte unter `achievements.christmaskita_*` in den
+Kita-Sprachdateien, weil das Popup dieses Präfix fest nutzt): erster Raum, Adventskalender, alle Räume,
+Reimbuch, rechtzeitig, schnell (mehr als 20 Minuten übrig), ohne Haustelefon, nur erste Hinweise, alle
+Reime ohne Fehler. Die Ende-Achievements gibt es nur beim rechtzeitigen Schluss. „Hau den Fridolin“,
+Highscore und Tannbergs Geheimnis (die letzten beiden versteckt) schalten Minispiele und Arcade über
+`KitaAchievements.X.unlock(player)` frei.
+
+**Umfragen** (`surveys/{pre,post}-{a,b}-christmas-kita.json`): Datenerfassung, Ausbildung, Kita-Praxis,
+Spielerfahrung und ein Wissenstest mit acht Fragen (vier Spielformen, Freiwilligkeit, Fantasie, Spiel als
+Lernfeld, Interaktion und Integration). Vorher und nachher stehen dieselben Fragen mit anders gemischten
+Antworten; Variante b stellt sie in anderer Reihenfolge. Die richtige Antwort hat jeweils die Options-ID
+der Frage: `regelspiel`, `funktionsspiel`, `konstruktionsspiel`, `rollenspiel`, `freiwilligkeit`,
+`fantasie`, `lernfeld`, `interaktion`. Nachher kommen Selbsteinschätzung jetzt und rückblickend,
+Lernhilfe, Schwierigkeit, Spaß, eine Bewertung der einzelnen Rätsel und offenes Feedback dazu.
+Die Vorher-Umfrage kommt vor dem Intro, nur bei einem neuen Lauf (`intro`, `pre-survey`).
+
+**Ende**: `ende` (`quit-game`) zeigt nach dem Schlusstext die Credits (`credits/christmas-kita.json`),
+dann die Nachher-Umfrage, dann endet das Spiel; das gilt auch für den späten Schluss.
+
+**Uhrzeit im Schlusstext**: Beim Lösen von `reim-4` schreibt `KitaClock` die Uhrzeit in
+`abschluss.page-1`: 15:00 plus die verbrauchte Zeit des Countdowns, höchstens 15:59, deutsch
+„15:42 Uhr“, englisch „3:42 pm“. Der späte Schluss bleibt bei 16:00.

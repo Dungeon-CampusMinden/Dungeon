@@ -29,6 +29,7 @@ import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaGameNodes.ChoiceNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ObservationNode;
+import rooms.christmaskita.meta.KitaProgress;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
@@ -326,7 +327,9 @@ public final class PlayScenePrefab extends Prefab {
       ActionContext context, boolean[] solved, Entity player, Set<Integer> tried, int chosen) {
     PrefabInstance instance = context.instance();
     PrefabCreationContext creation = context.creationContext();
-    if (chosen + 1 == instance.get(CORRECT)) {
+    boolean correct = chosen + 1 == instance.get(CORRECT);
+    KitaProgress.sceneAnswered(instance.name(), chosen + 1, correct, player);
+    if (correct) {
       if (solved[0]) return;
       solved[0] = true;
       fire(creation, instance, SOLVED, player);
