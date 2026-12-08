@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet (Mitteltöne per Skript aufgehellt, Konturen unverändert)
 - Author: amatutat
 - License: CC0 1.0
 

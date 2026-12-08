@@ -249,49 +249,49 @@
     {
       "type": "KitaDoorFrame",
       "position": {
-        "x": 6.0,
+        "x": 5.875,
         "y": 10.0
       }
     },
     {
       "type": "KitaDoorFrame",
       "position": {
-        "x": 16.0,
+        "x": 15.875,
         "y": 10.0
       }
     },
     {
       "type": "KitaDoorFrame",
       "position": {
-        "x": 22.0,
+        "x": 21.875,
         "y": 10.0
       }
     },
     {
       "type": "KitaDoorFrame",
       "position": {
-        "x": 37.0,
+        "x": 36.875,
         "y": 10.0
       }
     },
     {
       "type": "KitaDoorFrame",
       "position": {
-        "x": 48.0,
+        "x": 47.875,
         "y": 10.0
       }
     },
     {
       "type": "KitaDoorFrame",
       "position": {
-        "x": 38.0,
+        "x": 37.875,
         "y": 14.0
       }
     },
     {
       "type": "KitaDoorFrame",
       "position": {
-        "x": 24.0,
+        "x": 23.875,
         "y": 22.0
       }
     },
@@ -299,35 +299,35 @@
       "type": "KitaDoorFrameSide",
       "position": {
         "x": 13.0,
-        "y": 15.0
+        "y": 14.0
       }
     },
     {
       "type": "KitaDoorFrameSide",
       "position": {
         "x": 35.0,
-        "y": 12.0
+        "y": 11.0
       }
     },
     {
       "type": "KitaDoorFrameSide",
       "position": {
         "x": 42.0,
-        "y": 12.0
+        "y": 11.0
       }
     },
     {
       "type": "KitaDoorFrameSide",
       "position": {
         "x": 35.0,
-        "y": 20.0
+        "y": 19.0
       }
     },
     {
       "type": "KitaDoorFrameSide",
       "position": {
         "x": 24.0,
-        "y": 4.0
+        "y": 3.0
       }
     },
     {
@@ -335,6 +335,13 @@
       "position": {
         "x": 21.65,
         "y": 8.95
+      }
+    },
+    {
+      "type": "KitaDoormat",
+      "position": {
+        "x": 24.125,
+        "y": 23.05
       }
     },
     {
@@ -398,6 +405,13 @@
       "position": {
         "x": 26.9,
         "y": 7.9
+      }
+    },
+    {
+      "type": "KitaSheetOnTable",
+      "position": {
+        "x": 26.35,
+        "y": 5.6
       }
     },
     {
@@ -2107,7 +2121,7 @@
       "properties": {
         "position": {
           "x": 28.0,
-          "y": 14.0
+          "y": 14.4
         },
         "character": "Ben",
         "view-direction": "Down",
@@ -2121,7 +2135,7 @@
       "properties": {
         "position": {
           "x": 30.0,
-          "y": 14.0
+          "y": 14.4
         },
         "character": "Lotta",
         "view-direction": "Down",

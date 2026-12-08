@@ -1,6 +1,7 @@
-- Quelle: Eigenes Christmas-Kita-Asset (schmale Holzzarge für Türen in Nord- und Südwänden, Durchgang 14 Pixel breit), per Skript gezeichnet
+- Quelle: Eigenes Christmas-Kita-Asset (Holzzarge für Türen in Nord- und Südwänden: Sturz und zwei Pfosten, die auf den Nachbar-Wandkacheln stehen, damit die Öffnung eine volle Kachel breit bleibt), per Skript gezeichnet
 - Author: amatutat
 - License: CC0 1.0
+- Hinweis: KI-unterstützt erstelltes Asset.
 
 <details>
 

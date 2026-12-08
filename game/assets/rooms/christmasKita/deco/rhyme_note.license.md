@@ -1,4 +1,4 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Deko Fridolins Reimzettel mit Buntstiftzeilen und Herz, frontale 3/4-Draufsicht, 16 px je Kachel), Pixel für Pixel mit den Pixelwerkzeugen von PixelLab (pixellab.ai) gezeichnet
+- Quelle: Eigenes Christmas-Kita-Asset (Deko Fridolins Reimzettel mit Buntstiftzeilen und Herz, flach auf dem Boden liegend mit weichem Schatten, 3/4-Draufsicht, 16 px je Kachel), Pixel für Pixel per Skript gezeichnet; ersetzt die frühere stehende Fassung aus den Pixelwerkzeugen von PixelLab (pixellab.ai)
 - Author: amatutat
 - License: CC0 1.0
 
