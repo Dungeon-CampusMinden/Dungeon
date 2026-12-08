@@ -30,13 +30,13 @@ import rooms.christmaskita.KitaText;
  * or rather solve the puzzles themselves.
  *
  * <p>The hints are steps in the order of the game. Each step is done once its game flag is set; the
- * phone gives the hint of the first step that is not done. Only on request follows a more concrete
- * tip and after that the solution, so the solution never comes first.
+ * phone gives the hint of the first step that is not done. On request it gives a more concrete tip,
+ * then the solution.
  */
 public final class HintPhonePrefab extends Prefab implements FlagReader {
 
   /** Highest number of steps. */
-  public static final int MAX_STEPS = 16;
+  public static final int MAX_STEPS = 14;
 
   static final String TYPE = "hint-phone";
   private static final String DISPLAY_NAME = "Hinweis-Telefon";
@@ -79,7 +79,7 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
   public static final List<PrefabProperty<String>> DETAILS =
       KitaPrefabs.texts(STEPS, MAX_STEPS, "detail", "Genauer Hinweis", i -> "");
 
-  /** Solution of a step, given after the concrete hint. */
+  /** Solution of a step, given after the concrete hint; a blank concrete hint never offers it. */
   public static final List<PrefabProperty<String>> SOLUTIONS =
       KitaPrefabs.texts(STEPS, MAX_STEPS, "solution", "Lösung", i -> "");
 
@@ -136,8 +136,7 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
   }
 
   /**
-   * Returns the hint stages of the first step that is not done: hint, concrete hint and solution,
-   * up to the first blank one.
+   * Returns hint, concrete hint and solution of the first open step, up to the first blank one.
    *
    * @param instance the phone
    * @return the stages, empty once every step is done
