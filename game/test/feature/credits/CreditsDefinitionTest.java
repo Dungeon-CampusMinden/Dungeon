@@ -59,6 +59,7 @@ class CreditsDefinitionTest {
   void shippedRoomDefinitionsMatchTheirAssetNames() throws IOException {
     assertAssetMatchesRoom("the-last-hour");
     assertAssetMatchesRoom("system-recovery");
+    assertAssetMatchesRoom("christmas-kita");
   }
 
   private void assertAssetMatchesRoom(String roomId) throws IOException {

@@ -10,10 +10,11 @@ import feature.components.InventoryComponent;
 import feature.entities.deco.Deco;
 import java.util.List;
 import java.util.Map;
+import rooms.christmaskita.meta.KitaProgress;
 
 /**
- * Server-side level of the Christmas Kita room. All puzzles are prefabs in the level file, so the
- * level itself needs no code.
+ * Server-side level of the Christmas Kita room. All puzzles are prefabs in the level file; the
+ * level only follows the progress for tracking, achievements and the closing text.
  */
 public class ChristmasKitaLevel extends DungeonLevel {
 
@@ -47,6 +48,11 @@ public class ChristmasKitaLevel extends DungeonLevel {
   public ChristmasKitaLevel(
       LevelElement[][] layout, DesignLabel designLabel, Map<String, Point> namedPoints) {
     super(layout, designLabel, namedPoints, LEVEL_NAME);
+  }
+
+  @Override
+  protected void onFirstTick() {
+    KitaProgress.follow(this);
   }
 
   @Override

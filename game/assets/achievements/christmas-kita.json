@@ -1,0 +1,76 @@
+{
+  "achievements": [
+    {
+      "id": "christmaskita_first_room",
+      "imagePath": "rooms/christmasKita/items/photo_nature.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_advent_calendar",
+      "imagePath": "rooms/christmasKita/deco/advent_calendar.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_all_rooms",
+      "imagePath": "rooms/christmasKita/items/office_key.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_all_rhymes",
+      "imagePath": "rooms/christmasKita/portraits/fridolin_portrait.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_rhyme_book",
+      "imagePath": "rooms/christmasKita/deco/rhyme_note.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_in_time",
+      "imagePath": "rooms/christmasKita/deco/wall_clock.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_quick",
+      "imagePath": "rooms/christmasKita/items/star.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_no_phone",
+      "imagePath": "rooms/christmasKita/deco/certificate.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_phone_level_one",
+      "imagePath": "rooms/christmasKita/deco/wall_phone.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_fridolin_whacked",
+      "imagePath": "items/tools/hammer.png",
+      "unlockForAll": true,
+      "hidden": false
+    },
+    {
+      "id": "christmaskita_highscore",
+      "imagePath": "rooms/christmasKita/items/stamp_crown.png",
+      "unlockForAll": true,
+      "hidden": true
+    },
+    {
+      "id": "christmaskita_tannberg_secret",
+      "imagePath": "rooms/christmasKita/portraits/tannberg_portrait.png",
+      "unlockForAll": true,
+      "hidden": true
+    }
+  ]
+}

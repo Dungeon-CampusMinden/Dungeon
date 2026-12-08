@@ -658,7 +658,7 @@
         "text": "In front of the sofa stands Fridolin with his red pointed hat, the bunch of keys on his belt. He folds his arms.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Children are playing in every room again. I've seen it. But do you also understand what play IS? Now my question from the beginning. Four rhymes, my own. Tell me what they are about, and you'll get your party back."
       },
       "abschluss": {
-        "page-1": "3:58 pm. Fridolin claps his hands. The doors spring open, the tree lights up, and the children storm out of the gym to their play areas.",
+        "page-1": "$2 pm. Fridolin claps his hands. The doors spring open, the tree lights up, and the children storm out of the gym to their play areas.",
         "page-2": "Ms Tannberg puts the demonstration programme away and hangs up Fridolin's party plan instead: \"In every room: play\". When the provider arrives, they see children playing everywhere. Ms Tannberg smiles: \"Then we'll just show how children learn through play.\"",
         "page-3": "Later she says to you: \"Play is voluntary, full of imagination and joy, and it's about the doing, not the result. That's exactly why it's our children's most important field of learning.\"",
         "page-4": "\"In the new year we'll make more time for free play, get more material for role play, building and movement games, and set up separate areas for loud and quiet games. And you passed your practical assignment with flying colours.\"",
@@ -986,6 +986,56 @@
       "help": "Put two lines that rhyme on one page. Found: $1 of $2.",
       "done": "All four rhymes are whole again.",
       "message": "Which lines belong together?"
+    }
+  },
+  "achievements": {
+    "christmaskita_first_room": {
+      "name": "One room back",
+      "description": "Group room I is open again."
+    },
+    "christmaskita_advent_calendar": {
+      "name": "Every door open",
+      "description": "The last door of the advent calendar is open."
+    },
+    "christmaskita_all_rooms": {
+      "name": "All doors open",
+      "description": "Every room of the Kita is open again."
+    },
+    "christmaskita_all_rhymes": {
+      "name": "Rhyme time",
+      "description": "Solved every rhyme at the sofa without a wrong answer."
+    },
+    "christmaskita_rhyme_book": {
+      "name": "Bookbinder",
+      "description": "Fridolin's rhyme book is whole again."
+    },
+    "christmaskita_in_time": {
+      "name": "On the dot",
+      "description": "Saved the party before 4 pm."
+    },
+    "christmaskita_quick": {
+      "name": "Time for cocoa",
+      "description": "Saved the party with more than 20 minutes to spare."
+    },
+    "christmaskita_no_phone": {
+      "name": "No calls",
+      "description": "Saved the party without the house phone."
+    },
+    "christmaskita_phone_level_one": {
+      "name": "Just a small tip",
+      "description": "Saved the party with nothing but first hints from the house phone."
+    },
+    "christmaskita_fridolin_whacked": {
+      "name": "Whack-a-Fridolin",
+      "description": "Caught Fridolin at Whack-a-Fridolin."
+    },
+    "christmaskita_highscore": {
+      "name": "New record",
+      "description": "Beat the high score at the arcade machine."
+    },
+    "christmaskita_tannberg_secret": {
+      "name": "Ms Tannberg's secret",
+      "description": "Discovered Ms Tannberg's secret at the arcade machine."
     }
   }
 }

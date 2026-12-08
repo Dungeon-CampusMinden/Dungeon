@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import rooms.christmaskita.KitaText;
+import rooms.christmaskita.meta.KitaProgress;
 
 /**
  * Server-side riddle answered in free text, with help for players who get stuck.
@@ -206,7 +207,9 @@ public final class RhymeRiddlePrefab extends Prefab {
               payload instanceof DialogResponseMessage.StringValue(String value) ? value : "";
           // Answers count in every language, whichever one the player reads.
           String accepted = String.join("|", KitaText.inAllLanguages(instance.get(ANSWERS)));
-          if (accepts(answer, accepted)) {
+          boolean correct = accepts(answer, accepted);
+          KitaProgress.rhymeAnswered(instance.name(), "text", answer, correct, player);
+          if (correct) {
             solved(context, player);
             return;
           }
@@ -237,8 +240,11 @@ public final class RhymeRiddlePrefab extends Prefab {
         false,
         true,
         payload -> {
-          if (payload instanceof DialogResponseMessage.StringValue(String value)
-              && value.equals("right")) {
+          String value =
+              payload instanceof DialogResponseMessage.StringValue(String chosen) ? chosen : "";
+          KitaProgress.rhymeAnswered(
+              instance.name(), "choice", value, value.equals("right"), player);
+          if (value.equals("right")) {
             solved(context, player);
           } else {
             Map<Integer, Integer> fails =

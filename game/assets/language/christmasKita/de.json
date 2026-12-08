@@ -658,7 +658,7 @@
         "text": "Vor dem Sofa steht Fridolin mit seiner roten Zipfelmütze, den Schlüsselbund am Gürtel. Er verschränkt die Arme.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]In jedem Raum wird wieder gespielt. Das hab ich gesehen. Aber verstehst du auch, was Spiel IST? Jetzt meine Frage vom Anfang. Vier Reime, meine eigenen. Sag mir, wovon sie erzählen, und ihr bekommt eure Feier zurück."
       },
       "abschluss": {
-        "page-1": "15:58 Uhr. Fridolin klatscht in die Hände. Die Türen springen auf, der Baum leuchtet, und aus dem Turnraum stürmen die Kinder zu ihren Spielbereichen.",
+        "page-1": "$1 Uhr. Fridolin klatscht in die Hände. Die Türen springen auf, der Baum leuchtet, und aus dem Turnraum stürmen die Kinder zu ihren Spielbereichen.",
         "page-2": "Frau Tannberg legt das Vorführprogramm weg und hängt stattdessen Fridolins Festplan auf: \"In jedem Raum: spielen\". Als der Träger kommt, sieht er überall spielende Kinder. Frau Tannberg lächelt: \"Dann zeigen wir eben, wie Kinder im Spiel lernen.\"",
         "page-3": "Später sagt sie zu dir: \"Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
         "page-4": "\"Im neuen Jahr schaffen wir mehr Zeit für freies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele. Und Ihre Praxisaufgabe haben Sie mit Bravour bestanden.\"",
@@ -986,6 +986,56 @@
       "help": "Leg zwei Zeilen, die sich reimen, auf eine Seite. Gefunden: $1 von $2.",
       "done": "Alle vier Reime sind wieder ganz.",
       "message": "Welche Zeilen gehören zusammen?"
+    }
+  },
+  "achievements": {
+    "christmaskita_first_room": {
+      "name": "Wieder ein Raum",
+      "description": "Gruppenraum I ist wieder offen."
+    },
+    "christmaskita_advent_calendar": {
+      "name": "Alle Türchen auf",
+      "description": "Das letzte Türchen des Adventskalenders ist offen."
+    },
+    "christmaskita_all_rooms": {
+      "name": "Alle Türen offen",
+      "description": "Jeder Raum der Kita ist wieder zugänglich."
+    },
+    "christmaskita_all_rhymes": {
+      "name": "Reim dich",
+      "description": "Alle Reime am Sofa ohne falsche Antwort gelöst."
+    },
+    "christmaskita_rhyme_book": {
+      "name": "Buchbinderei",
+      "description": "Fridolins Reimbuch ist wieder heil."
+    },
+    "christmaskita_in_time": {
+      "name": "Pünktlich um vier",
+      "description": "Die Feier vor 16 Uhr gerettet."
+    },
+    "christmaskita_quick": {
+      "name": "Zeit für Kakao",
+      "description": "Die Feier mit mehr als 20 Minuten Vorsprung gerettet."
+    },
+    "christmaskita_no_phone": {
+      "name": "Ohne Anruf",
+      "description": "Die Feier ohne das Haustelefon gerettet."
+    },
+    "christmaskita_phone_level_one": {
+      "name": "Nur ein kleiner Tipp",
+      "description": "Die Feier nur mit ersten Hinweisen vom Haustelefon gerettet."
+    },
+    "christmaskita_fridolin_whacked": {
+      "name": "Hau den Fridolin",
+      "description": "Fridolin beim Hau-den-Fridolin erwischt."
+    },
+    "christmaskita_highscore": {
+      "name": "Neuer Rekord",
+      "description": "Den Highscore am Spielautomaten geknackt."
+    },
+    "christmaskita_tannberg_secret": {
+      "name": "Frau Tannbergs Geheimnis",
+      "description": "Frau Tannbergs Geheimnis am Spielautomaten entdeckt."
     }
   }
 }

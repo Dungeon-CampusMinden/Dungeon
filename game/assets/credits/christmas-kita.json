@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "roomId": "christmas-kita",
+  "title": {
+    "de": "Spiel der Spiele: Weihnachten in der Kita",
+    "en": "Game of Games: Christmas at the Kita"
+  },
+  "sections": [
+    {
+      "id": "development",
+      "headline": {
+        "de": "Entwicklung",
+        "en": "Development"
+      },
+      "entries": [
+        {
+          "name": "Andre Matutat",
+          "role": {
+            "de": "Idee und Konzept, Programmierung, Inhalte",
+            "en": "Idea and concept, programming, content"
+          }
+        },
+        {
+          "name": "Benjamin Franke",
+          "role": {
+            "de": "Programmierung",
+            "en": "Programming"
+          }
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "headline": {
+        "de": "Grafik, Musik und Sound",
+        "en": "Graphics, music and sound"
+      },
+      "entries": [
+        {
+          "name": "Andre Matutat",
+          "role": {
+            "de": "Kita-Grafiken",
+            "en": "Kita graphics"
+          },
+          "description": {
+            "de": "Eigene Grafiken, mit dem Werkzeug PixelLab (pixellab.ai) erstellt und nachbearbeitet oder per Skript gezeichnet.",
+            "en": "Own graphics, created and reworked with the PixelLab tool (pixellab.ai) or drawn by script."
+          }
+        },
+        {
+          "name": "Diana Kirzhner",
+          "role": {
+            "de": "Kachel-Vorlagen (Dungeon-Original)",
+            "en": "Tile templates (Dungeon original)"
+          }
+        },
+        {
+          "name": "Robert (0x72)",
+          "role": {
+            "de": "Dungeon Tileset II",
+            "en": "Dungeon Tileset II"
+          }
+        },
+        {
+          "name": "Kenney",
+          "role": {
+            "de": "Interface-Sounds",
+            "en": "Interface sounds"
+          }
+        },
+        {
+          "name": "Franz Xaver Gruber",
+          "role": {
+            "de": "Stille Nacht (Komposition)",
+            "en": "Silent Night (composition)"
+          },
+          "description": {
+            "de": "Aufnahme: Concert Band der United States Air Force Band of the Rockies, gemeinfrei.",
+            "en": "Recording: Concert Band of the United States Air Force Band of the Rockies, public domain."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-notice",
+      "headline": {
+        "de": "KI-Hinweis",
+        "en": "AI Notice"
+      },
+      "entries": [
+        {
+          "description": {
+            "de": "Teile der Grafiken wurden mithilfe von KI generiert oder verändert.",
+            "en": "Some graphics were generated or modified with the help of AI."
+          }
+        }
+      ]
+    },
+    {
+      "id": "funding",
+      "headline": {
+        "de": "Förderung",
+        "en": "Funding"
+      },
+      "entries": [
+        {
+          "name": "Stiftung Innovation in der Hochschullehre",
+          "role": {
+            "de": "Freiraum 2025",
+            "en": "Freiraum 2025"
+          },
+          "description": {
+            "de": "Lehr-Escape-Rooms mit LowCode im Dungeon (L<ESC>ROD), Förderkennzeichen 3003-1271, Laufzeit 04/2025-03/2027.",
+            "en": "Teaching Escape Rooms with LowCode in the Dungeon (L<ESC>ROD), grant number 3003-1271, project period 04/2025-03/2027."
+          }
+        }
+      ]
+    },
+    {
+      "id": "thanks",
+      "headline": {
+        "de": "Danke",
+        "en": "Thanks"
+      },
+      "entries": [
+        {
+          "description": {
+            "de": "Danke fürs Spielen!",
+            "en": "Thanks for playing!"
+          }
+        }
+      ]
+    }
+  ]
+}
