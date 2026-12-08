@@ -613,7 +613,7 @@
     {
       "type": "KitaHatHooks",
       "position": {
-        "x": 36.75,
+        "x": 37.1,
         "y": 14.03
       }
     },
@@ -3032,7 +3032,7 @@
       "group": "gruppenraum2",
       "properties": {
         "position": {
-          "x": 36.2,
+          "x": 36.0,
           "y": 14.25
         },
         "deco": "KitaDanceScribble",
