@@ -386,7 +386,7 @@
         "text": "Auf der Hutkiste liegt ein Wunschzettel der Theatergruppe:[p]\"Wir wollen Könige, Zauberinnen und Piraten sein! Uns fehlt nur noch etwas für den Kopf.\""
       },
       "zeugnis-tafel-frage": {
-        "text": "Eine Tafel mit Kinderzeichnungen: Eine Mauer aus Bausteinen ist umgefallen. Auf dem nächsten Bild liegen breite Steine unten, die Mauer steht. Daneben steht: \"Beim zweiten Mal hat es gehalten!\"[p]Darunter liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks.png width=300]Eine Kinderzeichnung an der Tafel. Darunter liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "option-1": "KOPIEREN",
         "option-2": "LERNEN"
       },
@@ -397,10 +397,10 @@
         "text": "Abgeschaut haben die Kinder nichts. Sie haben selbst etwas verändert, als die Mauer umfiel.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hihi, auf meine Fälschung reingefallen!"
       },
       "zeugnis-tafel-leer": {
-        "text": "Die Tafel mit den Kinderzeichnungen. Das Holzwort LERNEN hast du schon, Fridolins Fälschung lässt du liegen."
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks.png width=300]Die Tafel mit der Kinderzeichnung. Das Holzwort LERNEN hast du schon, Fridolins Fälschung lässt du liegen."
       },
       "zeugnis-brief-frage": {
-        "text": "An Frau Tannbergs Pinnwand hängt ein Brief von Karla und Finn mit einem Bild von einer Hütte: \"Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]Ein Brief von Karla und Finn: \"Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.\" Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "option-1": "MIT",
         "option-2": "FÜR"
       },
@@ -411,10 +411,10 @@
         "text": "FÜR würde aus der Zusammenarbeit einen Auftrag machen. Die beiden bauen zusammen.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Schon wieder meine Fälschung. Ich bin einfach zu gut."
       },
       "zeugnis-brief-leer": {
-        "text": "Der Brief von Karla und Finn. Das Holzwort MIT hast du schon, Fridolins Fälschung lässt du liegen."
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]Der Brief von Karla und Finn. Das Holzwort MIT hast du schon, Fridolins Fälschung lässt du liegen."
       },
       "zeugnis-kritzelei-frage": {
-        "text": "An der Flurwand eine Kritzelei: Nuri erfindet einen Tanz, und die anderen Kinder machen lachend mit. Darunter in Kinderschrift: \"Nuri-Tanz!!!\"[p]Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance.png width=300]Eine Kritzelei an der Flurwand. Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "option-1": "PFLICHT",
         "option-2": "FREUDE"
       },
@@ -425,7 +425,7 @@
         "text": "Pflicht? Keiner musste mittanzen. Schau dir die Gesichter auf der Kritzelei an.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pflicht! Das Wort mag ich am allerwenigsten."
       },
       "zeugnis-kritzelei-leer": {
-        "text": "Nuris Tanz-Kritzelei. Das Holzwort FREUDE hast du schon, Fridolins Fälschung lässt du liegen."
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance.png width=300]Nuris Tanz-Kritzelei. Das Holzwort FREUDE hast du schon, Fridolins Fälschung lässt du liegen."
       },
       "podeste": {
         "title": "Podeste in verschiedenen Höhen",

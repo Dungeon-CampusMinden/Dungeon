@@ -126,13 +126,15 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
    Wörter aus dem Inventar auf ihre Plätze → „Lernen mit Freude“, `gr2-offen`. Ein gelegtes Wort
    bleibt hängen. Die Kita-Konzeption im Archiv (`archiv-regal-text`) nennt den Leitsatz und damit
    die Reihenfolge; ein falsch gelegtes Wort kommt zurück ins Inventar und verweist auf sie
-   (`leitsatz-falsch`).
+   (`leitsatz-falsch`). Jeder Fundort öffnet das Bild der Kinder groß (`[img-block …]` im
+   Fragetext, englisch mit `_en`-Bild, weil `RichLabel` keine Sprachvariante sucht), darunter nur eine
+   kurze Zeile und die Frage; die Lösung erkennt man am Bild.
 
    | Fundort | Bild der Kinder | Holzwörter | Passend |
    | --- | --- | --- | --- |
-   | Tafel auf der Piazza (`zeugnis-tafel`) | Die erste Mauer fiel um, beim zweiten Versuch liegen breite Steine unten. | LERNEN / KOPIEREN | LERNEN |
-   | Brief an der Pinnwand im Büro (`zeugnis-brief`) | „Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.“ | MIT / FÜR | MIT |
-   | Kritzelei im Flur (`zeugnis-kritzelei`) | Nuri erfindet einen Tanz, die anderen machen lachend mit. | FREUDE / PFLICHT | FREUDE |
+   | Tafel auf der Piazza (`zeugnis-tafel`) | `images/drawing_blocks.png`: links der umgefallene Turm, rechts die stehende Mauer mit breiten Steinen unten, „Beim zweiten Mal hat es gehalten!“ | LERNEN / KOPIEREN | LERNEN |
+   | Brief an der Pinnwand im Büro (`zeugnis-brief`) | `images/letter_hut.png`: Karla und Finn bauen zusammen die Hütte; im Text „Karla hält das Dach, Finn baut die Stützen. Finn baut das Dach ___ Karla.“ | MIT / FÜR | MIT |
+   | Kritzelei im Flur (`zeugnis-kritzelei`) | `images/drawing_dance.png`: Nuri tanzt vor, die anderen machen lachend mit, „Nuri-Tanz!!!“ | FREUDE / PFLICHT | FREUDE |
 
 8. **Fünf Spiele in Gang bringen** (siehe unten). Jedes setzt `spiel-…` und gibt einen Schlüssel.
    Die **Bauecke** (`door-lock` `bauecke-schloss`) öffnet der Schlüssel aus dem Funktionsspiel.
@@ -404,10 +406,11 @@ Stauraums.
 | Küchenzeile Gruppenraum II | `Sink`, `CoffeeMaker` | `KitaKitchenette` (`kitchenette.png`) |
 | Kinderbücherregal | `BookShelf` | `KitaBookshelf` (`kids_bookshelf.png`) |
 | Tafel auf der Piazza (Kinderzeichnung einer Bausteinmauer) | `LabWhiteboard` | `KitaDrawingBoard` (`drawing_board.png`) |
+| Zeugnis-Brief im Büro (Brief mit Hüttenbild) und Zeugnis-Kritzelei im Flur (vier tanzende Figuren), Wandobjekte ohne Collider | `SheetWritten1`, `Stickies` | `KitaHutLetter`, `KitaDanceScribble` (`letter_hut.png`, `dance_scribble.png`, von Hand gepixelt) |
 | Zarge offener Türen | – | `KitaDoorFrame`, `KitaDoorFrameSide` (`door_frame.png`, `door_frame_side.png`) |
 | Geschenke (3 Farben) | `FolderRed`, `FolderGreen`, `FolderBlue` | `KitaGiftRed`, `KitaGiftGreen`, `KitaGiftBlue` (`gift_red.png`, `gift_green.png`, `gift_blue.png`) als Wichtelpäckchen im Stauraum; ausgepackt zeigt das Prefab `gift` `KitaGiftOpen` (`gift_open.png`, offene Schachtel mit zerrissenem Papier) |
 | Wandtelefon (Eingang, Hinweis-Telefon) | `Phone` (stand frei auf der Piazza) | `KitaWallPhone` (`wall_phone.png`) |
-| Haftnotiz an der Wand (WC-Zettel, Zeugnis-Kritzelei, Stauraum-Zettel und -Schild) | `Stickies` | `KitaStickyNote` (`sticky_note.png`); der Wunschbaum behält `Stickies` |
+| Haftnotiz an der Wand (WC-Zettel, Stauraum-Zettel und -Schild) | `Stickies` | `KitaStickyNote` (`sticky_note.png`); der Wunschbaum behält `Stickies` |
 | Garderobe Eingang, Flur, Piazza: Infotafel, Garderobe und Schuhbank als Seitenansicht, Hutleiste, Schuhbank, Fächer, Gummistiefel, Fußmatte | – | `KitaNoticeBoard`, `KitaCoatRackSide`, `KitaShoeBenchSide`, `KitaHatHooks`, `KitaShoeBench`, `KitaCubbies`, `KitaBootsRed`, `KitaBootsYellow`, `KitaDoormat` (`notice_board.png`, `coat_rack_side.png`, `shoe_bench_side.png`, `hat_hooks.png`, `shoe_bench.png`, `cubbies.png`, `boots_*.png`, `doormat.png`) |
 | WCs: Kindertoiletten mit Trennwand, Waschbecken mit Spiegeln, Kinderwaschrinne, Wickeltisch, Handtuchhaken, Zahnputzregal, Spiegel, Papierhandtuchspender, Mülleimer, Tritthocker | `Sink` | `KitaToilet`, `KitaToiletPartition`, `KitaBathMat` (flach am Boden, ohne Schatten), `KitaWashbasins` (zugleich das Waschbecken von `wc1-zettel`), `KitaKidsSink`, `KitaChangingTable`, `KitaTowelHooks`, `KitaToothbrushShelf`, `KitaMirrorSquare`, `KitaPaperTowelDispenser`, `KitaTrashBin`, `KitaStepStool` (`toilet.png`, `toilet_partition.png`, `bath_mat.png`, `washbasins.png`, `kids_sink.png`, `changing_table.png`, `towel_hooks.png`, `toothbrush_shelf.png`, `mirror_square.png`, `paper_towel_dispenser.png`, `trash_bin.png`, `step_stool.png`) |
 | Büro und Archiv: Ordnerregal, Archivregal, Aktenkisten, Hängeregistratur, Drucker, Kaffeemaschine, Büropflanze, Wandregal, Urkunde, Wandkalender, Wanduhr | `BookshelfLarge` | `KitaBinderShelf`, `KitaArchiveShelf`, `KitaArchiveBoxes`, `KitaFilingCabinet`, `KitaPrinter`, `KitaCoffeeMachine`, `KitaOfficePlant`, `KitaOfficeWallShelf`, `KitaCertificate`, `KitaWallCalendar`, `KitaWallClock` (`binder_shelf.png`, `archive_shelf.png`, `archive_boxes.png`, `filing_cabinet.png`, `printer.png`, `coffee_machine.png`, `office_plant.png`, `office_wall_shelf.png`, `certificate.png`, `wall_calendar.png`, `wall_clock.png`) |
@@ -429,6 +432,7 @@ Stauraums.
 | Spielmotive Würfel, Krone, Karton, Murmel, Schneemann (Questlog, Erledigt-Icons) | `items/stamp_dice.png`, `items/stamp_crown.png`, `items/stamp_box.png`, `items/stamp_marble.png`, `items/stamp_snowman.png` |
 | Kästchen offen und abgehakt (Questlog) | `menu/task_open.png`, `menu/task_done.png` |
 | Holzwörter LERNEN, MIT, FREUDE (Brettchen mit Pixelschrift in Rot, Grün und Blau) | `items/word_lernen.png`, `items/word_mit.png`, `items/word_freude.png` |
+| Leitsatz-Bilder groß (Bausteinmauer, Brief von Karla und Finn, Nuri-Tanz; Schrift im Bild auf Deutsch und mit `_en` auf Englisch, der Brief trägt nur die Namen und gilt für beide Sprachen) | `images/drawing_blocks.png`, `images/letter_hut.png`, `images/drawing_dance.png` (300 × 224 bzw. 224 × 300) |
 | Murmeln, Hüte, Würfel, leere Kartons | `items/marbles.png`, `items/hats.png`, `items/dice.png`, `items/boxes.png` |
 | Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
