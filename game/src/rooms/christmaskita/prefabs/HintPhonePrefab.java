@@ -24,6 +24,7 @@ import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import rooms.christmaskita.KitaText;
+import rooms.christmaskita.meta.KitaProgress;
 
 /**
  * Server-side phone players can use to ask for a hint. It first asks whether they really want one
@@ -142,8 +143,7 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
    * @return the stages, empty once every step is done
    */
   static List<String> stages(PrefabInstance instance) {
-    return IntStream.range(0, instance.get(STEPS))
-        .filter(i -> !GameFlags.isSet(instance.get(FLAGS.get(i))))
+    return openSteps(instance)
         .mapToObj(i ->
             Stream.of(HINTS, DETAILS, SOLUTIONS)
                 .map(texts -> instance.get(texts.get(i)))
@@ -151,6 +151,11 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
                 .toList())
         .findFirst()
         .orElse(List.of());
+  }
+
+  private static IntStream openSteps(PrefabInstance instance) {
+    return IntStream.range(0, instance.get(STEPS))
+        .filter(i -> !GameFlags.isSet(instance.get(FLAGS.get(i))));
   }
 
   private static void ask(PrefabInstance instance, Entity who) {
@@ -165,12 +170,18 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
           if (stages.isEmpty()) {
             DialogFactory.showDialogDialog(instance.get(ALL_DONE), () -> {}, who.id());
           } else {
-            show(stages, 0, who);
+            String step =
+                openSteps(instance)
+                    .mapToObj(i -> instance.get(FLAGS.get(i)))
+                    .findFirst()
+                    .orElse("");
+            show(step, stages, 0, who);
           }
         });
   }
 
-  private static void show(List<String> stages, int stage, Entity who) {
+  private static void show(String step, List<String> stages, int stage, Entity who) {
+    KitaProgress.hintGiven(step, stage + 1, who);
     if (stage == stages.size() - 1) {
       DialogFactory.showDialogDialog(stages.get(stage), () -> {}, who.id());
       return;
@@ -181,7 +192,7 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
         KitaText.key("hint-phone.enough"),
         who,
         more -> {
-          if (more) show(stages, stage + 1, who);
+          if (more) show(step, stages, stage + 1, who);
         });
   }
 
