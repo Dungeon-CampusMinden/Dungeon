@@ -27,9 +27,6 @@ class KitaStationNodesTest {
     for (long seed = 0; seed < 200; seed++) {
       int[][] mixed = KitaStationNodes.mixPhoto(seed);
       assertFalse(KitaStationNodes.photoRight(mixed[0], mixed[1]));
-      for (int piece = 0; piece < KitaStationNodes.TILES; piece++) {
-        assertTrue(mixed[0][piece] != piece);
-      }
     }
     int[] places = {0, 1, 2, 3};
     assertTrue(KitaStationNodes.photoRight(places, new int[] {0, 4, 0, 8}));

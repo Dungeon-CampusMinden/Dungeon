@@ -11,7 +11,6 @@ import static rooms.christmaskita.canvas.KitaArt.WOOD_DARK;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.utils.Align;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
@@ -76,17 +75,6 @@ public final class KitaStationNodes {
     return nodes;
   }
 
-  private static void done(CanvasNode node) {
-    if (node.canvas() != null) node.canvas().fireServerEvent(KitaCanvasNodes.EVENT_DONE);
-  }
-
-  private static Label centered(int size) {
-    Label label = KitaArt.label("", size, INK, true);
-    label.setWrap(true);
-    label.setAlignment(Align.center);
-    return label;
-  }
-
   /**
    * A node the keyboard frame of {@link KitaKeysNode} presses, like a click with the mouse.
    *
@@ -102,8 +90,19 @@ public final class KitaStationNodes {
      */
     boolean pressable();
 
-    /** Acts as if the node was pressed. */
-    void press();
+    /** Acts as if the node was pressed; by default like a click. */
+    default void press() {
+      onClick(0f, 0f, 0);
+    }
+
+    /**
+     * Reacts to a click, as {@link CanvasNode#onClick} does.
+     *
+     * @param localX x of the click inside the node
+     * @param localY y of the click inside the node
+     * @param button mouse button
+     */
+    void onClick(float localX, float localY, int button);
   }
 
   // ------------------------------------------------------------------ rolling the die
@@ -133,9 +132,9 @@ public final class KitaStationNodes {
   }
 
   /**
-   * The die of the board game. Clicking it rolls the next of its given values; the pawn then moves
-   * exactly that many fields when players click the field it lands on. The pawn stands on a field
-   * of the die, and the fields ask the die where it is.
+   * The die of the board game. Clicking it rolls the next of its given values; players then click
+   * the field exactly that many fields ahead of the pawn to move it there. The die keeps the pawn's
+   * field, and the fields ask the die for it.
    */
   public static final class DieNode extends CanvasNode implements Pressable {
 
@@ -191,11 +190,6 @@ public final class KitaStationNodes {
     }
 
     @Override
-    public void press() {
-      onClick(0f, 0f, 0);
-    }
-
-    @Override
     public void onClick(float localX, float localY, int button) {
       if (finished()) return;
       if (pending) {
@@ -224,7 +218,7 @@ public final class KitaStationNodes {
       next++;
       if (finished()) {
         KitaCanvasNodes.say(this, KitaText.text("ablagespiele.dice-goal"), Mood.GOOD);
-        done(this);
+        KitaGameNodes.done(this);
       } else {
         KitaCanvasNodes.say(this, KitaText.text("ablagespiele.dice-moved"), Mood.GOOD);
       }
@@ -243,9 +237,10 @@ public final class KitaStationNodes {
       KitaArt.fill(batch, SNOW, alpha, x, y, SIZE, SIZE);
       KitaArt.outline(batch, pressable() ? GOLD : INK, alpha, x, y, SIZE, SIZE, 3f);
       if (value == 0) {
-        // Before the first roll the die shows a question mark of pips.
-        for (int i = 0; i < 3; i++)
+        // Before the first roll the die shows a faint row of three pips.
+        for (int i = 0; i < 3; i++) {
           KitaArt.disc(batch, INK, alpha * 0.3f, x + 36f + i * 24f, y + 60f, 7f);
+        }
         return;
       }
       String face = FACES[value];
@@ -324,18 +319,13 @@ public final class KitaStationNodes {
     }
 
     @Override
-    public void press() {
-      onClick(0f, 0f, 0);
-    }
-
-    @Override
     public void onClick(float localX, float localY, int button) {
       die().ifPresent(die -> die.move(index));
     }
 
     @Override
     protected void buildContent() {
-      label = centered(13);
+      label = KitaGameNodes.centered(13, INK);
       if (index == 0) label.setText(KitaText.text("ablagespiele.dice-start"));
       if (goal) label.setText(KitaText.text("ablagespiele.dice-goal-field"));
       addActor(label);
@@ -423,7 +413,7 @@ public final class KitaStationNodes {
 
     @Override
     protected void buildContent() {
-      label = centered(15);
+      label = KitaGameNodes.centered(15, INK);
       label.setText(KitaCanvasNodes.local(name) + "\n" + KitaCanvasNodes.local(role));
       addActor(label);
     }
@@ -623,7 +613,6 @@ public final class KitaStationNodes {
       int[] slots = new int[tiles.size()];
       int[] turned = new int[tiles.size()];
       for (TileNode tile : tiles) {
-        if (tile.piece >= slots.length) return;
         slots[tile.piece] = tile.slot;
         turned[tile.piece] = tile.turns;
       }
@@ -633,7 +622,7 @@ public final class KitaStationNodes {
         tile.movable(false);
       });
       KitaCanvasNodes.say(this, KitaText.text("ablagespiele.photo-right"), Mood.GOOD);
-      done(this);
+      KitaGameNodes.done(this);
     }
 
     @Override
