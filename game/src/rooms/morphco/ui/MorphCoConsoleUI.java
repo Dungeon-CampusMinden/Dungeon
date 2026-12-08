@@ -15,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import engine.Entity;
 import engine.Game;
 import engine.input.ActionId;
 import engine.input.Binding.Pad;
@@ -33,7 +34,10 @@ import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogStateReceiver;
+import feature.timer.WorldTimerComponent;
+import feature.timer.WorldTimerSystem;
 import java.util.List;
+import java.util.Set;
 import rooms.morphco.util.MorphCoText;
 
 /**
@@ -44,6 +48,9 @@ import rooms.morphco.util.MorphCoText;
  * at 1 so texts stay at their size; subclasses place their nodes for the available width in {@link
  * #arrange(float, float)} and the canvas scrolls vertically when they need more height than the
  * window.
+ *
+ * <p>On the right of the header the dialog shows the time left on the shift clock, which it hides
+ * in the game world.
  *
  * <p>A dialog with a help text gets a "?" button next to "Close". It opens a popup with the text
  * above the dialog, which takes the input until it is closed again. The dialog's input context must
@@ -63,6 +70,10 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
   private static final ContextSpec HELP_INPUT =
       UiActions.modal("morphco_help", UiActions.CONFIRM, DISMISS, HELP);
   private static final float MAX_WIDTH = 1240;
+  // Five units per pixel of the clock's eight pixel high display.
+  private static final float CLOCK_HEIGHT = 40;
+  private static final float CLOCK_WIDTH =
+      CLOCK_HEIGHT * WorldTimerSystem.displaySize().x() / WorldTimerSystem.displaySize().y();
 
   private final Table shell = new Table();
   private final Table buttons = new Table();
@@ -118,6 +129,10 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
     plate.add(MorphCoUI.bold(title, 25, MorphCoUI.INK)).growX();
     Table header = new Table();
     header.add(plate).growX().minWidth(0).padRight(16);
+    Game.entities(Set.of(WorldTimerComponent.class))
+        .findFirst()
+        .ifPresent(clock ->
+            header.add(new ShiftClock(clock)).size(CLOCK_WIDTH, CLOCK_HEIGHT).padRight(10));
     if (!help.isBlank())
       header.add(MorphCoUI.button("?", false, this::showHelp)).minSize(46).padRight(10);
     header
@@ -327,6 +342,24 @@ abstract class MorphCoConsoleUI extends CanvasUI implements DialogStateReceiver 
   // Every opening starts with the puzzle's initial layout; nothing goes to the canvas store.
   @Override
   public void flush() {}
+
+  /** The shift clock's red LED display, as the corridor wall shows it. */
+  private static final class ShiftClock extends Actor {
+    private final Entity clock;
+
+    private ShiftClock(Entity clock) {
+      this.clock = clock;
+    }
+
+    @Override
+    public void draw(Batch batch, float alpha) {
+      WorldTimerSystem.displayTexture(clock)
+          .ifPresent(texture -> {
+            batch.setColor(1, 1, 1, alpha * getColor().a);
+            batch.draw(texture, getX(), getY(), getWidth(), getHeight());
+          });
+    }
+  }
 
   /** Warning stripes below the name plate. */
   private static final class Stripes extends Actor {
