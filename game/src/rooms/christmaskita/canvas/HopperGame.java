@@ -49,7 +49,7 @@ final class HopperGame {
   static final float PLAYER_X = 90f;
   static final float PLAYER_WIDTH = 26f;
   static final float PLAYER_HEIGHT = 32f;
-  static final int STAR_POINTS = 10;
+  private static final int STAR_POINTS = 10;
   private static final float PIXELS_PER_POINT = 50f;
   private static final float START_SPEED = 240f;
   private static final float ACCELERATION = 5f;

@@ -1,7 +1,6 @@
 package rooms.christmaskita.prefabs;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -12,7 +11,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Scaling;
-import com.badlogic.gdx.utils.TimeUtils;
 import engine.Entity;
 import engine.Game;
 import engine.sound.Sounds;
@@ -21,6 +19,7 @@ import engine.utils.FontSpec;
 import engine.utils.Scene2dElementFactory;
 import engine.utils.components.draw.TextureMap;
 import engine.utils.components.path.SimpleIPath;
+import feature.achievements.AchievementPopupSystem;
 import feature.components.InventoryComponent;
 import feature.components.ItemComponent;
 import feature.components.UIComponent;
@@ -41,8 +40,9 @@ import rooms.christmaskita.KitaText;
 
 /**
  * Tells a player about a new item: a short sound and a card "Neu im Rucksack: …" with the item's
- * icon above the bottom edge; the icon then flies to the corner and fades. Cards of items received
- * in quick succession follow one another.
+ * icon above the bottom edge; the icon then flies to the corner and fades. The cards wait in the
+ * queue of the {@link AchievementPopupSystem}, so cards of items received in quick succession
+ * follow one another.
  *
  * <p>The server shows the card only to the receiving player, see {@link #show}. Items handed over
  * by prefabs announce themselves through {@link KitaPrefabs#give}, items picked up from the floor
@@ -54,7 +54,6 @@ public final class ItemNotice {
   private static final String KEY_TEXT = "christmasKita.item-notice.text";
   private static final String KEY_ICON = "christmasKita.item-notice.icon";
   private static final String FONT = "fonts/Roboto-Bold.ttf";
-  private static final String FALLBACK_ICON = "items/rpg/item_sack.png";
   private static final float ICON_SIZE = 48f;
   private static final float BOTTOM_MARGIN = 120f;
   private static final float FADE_SECONDS = 0.2f;
@@ -62,10 +61,9 @@ public final class ItemNotice {
   private static final float FLY_SECONDS = 0.7f;
   // The transport dialog only carries the card to the client, which then shows it on its own.
   private static final long TRANSPORT_MILLIS = 1_000;
+  private static final long CARD_MILLIS = 2_200;
   private static final Set<InventoryComponent> WATCHED =
       Collections.newSetFromMap(new WeakHashMap<>());
-  // When the last queued card is gone on this client; later cards wait until then.
-  private static long freeAt;
 
   private enum Type implements DialogType {
     ITEM_NOTICE;
@@ -84,7 +82,9 @@ public final class ItemNotice {
   }
 
   /**
-   * Shows the card of a new item to one player.
+   * Shows the card of a new item to one player. The name travels as the item's untranslated name
+   * key, which the client resolves; all Kita items are {@link HintItem}s and keep it in their data.
+   * Other items fall back to their name in the server's language.
    *
    * @param who receiving player
    * @param item the new item
@@ -135,16 +135,18 @@ public final class ItemNotice {
             .getCurrentTranslator()
             .translate(context.require(KEY_TEXT, String.class));
     if (Game.isHeadless()) return new HeadlessDialogGroup("", text);
-    Stage stage = Game.stage().orElse(null);
-    if (stage != null) stage.addActor(card(stage, text, context.require(KEY_ICON, String.class)));
+    String icon = context.require(KEY_ICON, String.class);
+    Game.system(
+        AchievementPopupSystem.class,
+        system -> system.enqueue(Type.ITEM_NOTICE.type(), CARD_MILLIS, () -> card(text, icon)));
     return new HeadlessDialogGroup();
   }
 
-  private static BaseContainerUI card(Stage stage, String text, String iconPath) {
+  private static BaseContainerUI card(String text, String iconPath) {
     Table card = new Table(UIUtils.defaultSkin());
     card.setBackground("window_background_big");
     card.pad(10f, 14f, 10f, 18f);
-    Image icon = new Image(texture(iconPath));
+    Image icon = new Image(TextureMap.instance().textureAt(new SimpleIPath(iconPath)));
     icon.setScaling(Scaling.fit);
     card.add(icon).size(ICON_SIZE).padRight(10f);
     card.add(Scene2dElementFactory.createLabel(text, FontSpec.of(FONT, 20, Color.BLACK)));
@@ -153,23 +155,19 @@ public final class ItemNotice {
         new BaseContainerUI(card, Align.bottom, 0f, BOTTOM_MARGIN, false, false);
     container.setTouchable(Touchable.disabled);
     container.getColor().a = 0f;
-    long now = TimeUtils.millis();
-    float wait = Math.max(0f, (freeAt - now) / 1000f);
-    freeAt = now + (long) ((wait + FADE_SECONDS + SHOW_SECONDS + FLY_SECONDS) * 1000f);
+    Sounds.playUi(KitaSounds.ITEM);
     container.addAction(
         Actions.sequence(
-            Actions.delay(wait),
-            Actions.run(() -> Sounds.playUi(KitaSounds.ITEM)),
             Actions.fadeIn(FADE_SECONDS),
             Actions.delay(SHOW_SECONDS),
-            Actions.run(() -> fly(stage, icon)),
-            Actions.fadeOut(FLY_SECONDS / 2f),
-            Actions.removeActor()));
+            Actions.run(() -> fly(icon)),
+            Actions.fadeOut(FLY_SECONDS / 2f)));
     return container;
   }
 
   // A copy of the icon leaves the card and shrinks into the lower right corner.
-  private static void fly(Stage stage, Image icon) {
+  private static void fly(Image icon) {
+    Stage stage = icon.getStage();
     Vector2 start = icon.localToStageCoordinates(new Vector2(0f, 0f));
     Image flying = new Image(icon.getDrawable());
     flying.setScaling(Scaling.fit);
@@ -186,12 +184,5 @@ public final class ItemNotice {
                 Actions.sequence(
                     Actions.delay(FLY_SECONDS * 0.6f), Actions.fadeOut(FLY_SECONDS * 0.4f))),
             Actions.removeActor()));
-  }
-
-  private static Texture texture(String path) {
-    Texture texture = TextureMap.instance().textureAt(new SimpleIPath(path));
-    return texture != null
-        ? texture
-        : TextureMap.instance().textureAt(new SimpleIPath(FALLBACK_ICON));
   }
 }

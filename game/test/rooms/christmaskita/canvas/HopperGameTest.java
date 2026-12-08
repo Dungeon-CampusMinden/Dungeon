@@ -27,7 +27,7 @@ class HopperGameTest {
     game.add(Kind.SNOWBALL, FRONT + 100f, 0f);
     while (!game.over()) game.step(FRAME, false);
     assertEquals(1, game.stars());
-    assertEquals((int) (game.distance() / 50f) + HopperGame.STAR_POINTS, game.score());
+    assertEquals((int) (game.distance() / 50f) + 10, game.score());
     float distance = game.distance();
     game.step(FRAME, false);
     assertEquals(distance, game.distance());

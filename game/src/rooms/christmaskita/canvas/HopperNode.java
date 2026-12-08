@@ -21,7 +21,6 @@ import engine.network.messages.c2s.DialogResponseMessage;
 import engine.sound.Sounds;
 import feature.canvas.CanvasNode;
 import feature.canvas.NodeState;
-import feature.hud.dialogs.DialogInput;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -55,7 +54,7 @@ public final class HopperNode extends CanvasNode {
   static final String TYPE = "kita.hopper";
   private static final Map<String, Integer> FILLERS =
       Map.of("TAN", TANNBERG, "MIA", 610, "BEN", 420, "ELI", 260);
-  private static final float WIDTH = 780f;
+  private static final float WIDTH = HopperGame.FIELD_WIDTH;
   private static final float HEIGHT = 400f;
   private static final float GROUND = 44f;
   private static final float PIXEL = 2f;
@@ -151,7 +150,7 @@ public final class HopperNode extends CanvasNode {
   @Override
   public void act(float delta) {
     super.act(delta);
-    listenToKeys();
+    dialog = KitaCanvasNodes.listenToDialogKeys(this, dialog, this::jumpKey);
     if (game == null || game.over()) {
       restartIn -= delta;
       return;
@@ -166,20 +165,7 @@ public final class HopperNode extends CanvasNode {
     }
   }
 
-  // Dialogs lie directly on the stage and receive the keys there, see DialogInput; the jump keys
-  // must not reach the buttons of the dialog.
-  private void listenToKeys() {
-    if (getStage() == null) return;
-    Actor top = this;
-    while (top.getParent() != null && top.getParent() != getStage().getRoot()) {
-      top = top.getParent();
-    }
-    if (top == dialog) return;
-    dialog = top;
-    dialog.addListener(
-        event -> event instanceof DialogInput.UiActionEvent action && jumpKey(action.action()));
-  }
-
+  // The jump keys must not reach the buttons of the dialog.
   private boolean jumpKey(ActionId action) {
     if (!action.equals(UiActions.PRESS) && !action.equals(UiActions.NAV_UP)) return false;
     press();
@@ -212,9 +198,7 @@ public final class HopperNode extends CanvasNode {
     best = Math.max(best, score);
     restartIn = RESTART_DELAY;
     invalidateLayout();
-    if (canvas() != null) {
-      canvas().fireServerEvent(EVENT_SCORE, new DialogResponseMessage.IntValue(score));
-    }
+    canvas().fireServerEvent(EVENT_SCORE, new DialogResponseMessage.IntValue(score));
   }
 
   @Override

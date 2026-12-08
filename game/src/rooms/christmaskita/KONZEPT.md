@@ -269,11 +269,12 @@ zu spät `abschluss-spaet`. Beide beenden das Spiel als gelöst.
 Jeder neue Gegenstand meldet sich beim Spieler, der ihn bekommt: ein kurzer Klang und eine Karte
 „Neu im Rucksack: <Name>“ mit dem Icon über dem unteren Rand; danach fliegt das Icon in die rechte
 untere Ecke (die Kita hat keine Hotbar) und blendet aus. Kommen mehrere Gegenstände kurz
-hintereinander, folgen die Karten einander (`ItemNotice`). Prefabs melden ihre Gaben über
+hintereinander, folgen die Karten einander, in derselben Schlange wie die Achievement-Popups
+(`ItemNotice`, `AchievementPopupSystem`). Prefabs melden ihre Gaben über
 `KitaPrefabs.give` (Adventskalender, `kita-item`, Stationsschlüssel, Päckchen), Gegenstände vom
-Boden meldet der Level. Zurückgegebene Gegenstände (`KitaPrefabs.giveBack`, z. B. nach einem
-falschen Versuch an Wichteltür oder Leitsatz-Schild), Ablagen und geladene Spielstände bleiben
-stumm.
+Boden meldet der Level. Zurückgegebene Gegenstände (`KitaPrefabs.giveWithoutNotice`, z. B.
+nach einem falschen Versuch an Wichteltür oder Leitsatz-Schild), Ablagen und geladene Spielstände
+bleiben stumm.
 
 ### Geheimnis im Büro: der Arcade-Automat
 
@@ -286,11 +287,11 @@ hohen Sterne). Ein Treffer beendet die Runde. Punkte: eins je 50 Pixel Strecke, 
 Eine Runde dauert 30–90 s, der Countdown läuft weiter, ESC schließt.
 
 Die Bestenliste führt Frau Tannberg mit 880 Punkten an, dahinter drei Kinder und die beste Runde
-des Spielers (im Spielstand). Eine gute Runde von 60–90 s schlägt sie. Auf ihrem Schreibtisch
-klebt ein Zettel „Nur noch EINE Runde. – T.“ (`tannberg-zettel`). Wer ihren Rekord zum ersten Mal
-knackt, bekommt beim Schließen eine Handy-Nachricht von ihr. Der Automat meldet `played` (erste
-Runde einer Öffnung) und `record-broken` (Rekord geknackt) für versteckte Achievements. Questlog,
-Haustelefon und Frau Tannbergs Dialoge erwähnen ihn nicht.
+des Spielers (im Spielstand). Eine gute Runde von 60–90 s schlägt ihren Rekord. Wer das zum
+ersten Mal schafft, bekommt beim Schließen eine Handy-Nachricht von ihr. Auf ihrem Schreibtisch
+klebt ein Zettel „Nur noch EINE Runde. – T.“ (`tannberg-zettel`). Der Automat meldet `played`
+(erste Runde einer Öffnung) und `record-broken` (Rekord geknackt) für versteckte Achievements.
+Questlog, Haustelefon und Frau Tannbergs Dialoge erwähnen ihn nicht.
 
 ### Spieldauer
 
