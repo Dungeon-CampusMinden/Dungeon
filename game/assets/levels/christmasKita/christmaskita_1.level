@@ -611,13 +611,6 @@
       }
     },
     {
-      "type": "KitaHatHooks",
-      "position": {
-        "x": 37.1,
-        "y": 14.03
-      }
-    },
-    {
       "type": "KitaShoeBench",
       "position": {
         "x": 39.1,
@@ -3033,7 +3026,7 @@
       "properties": {
         "position": {
           "x": 36.0,
-          "y": 14.25
+          "y": 14.1
         },
         "deco": "KitaDanceScribble",
         "scale": {
