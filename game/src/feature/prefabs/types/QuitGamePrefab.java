@@ -7,6 +7,7 @@ import engine.game.PreRunConfiguration;
 import engine.level.elements.ILevel;
 import engine.network.messages.s2c.GameOverEvent;
 import engine.time.PlayClock;
+import feature.credits.CreditsFeature;
 import feature.prefabs.ActionContext;
 import feature.prefabs.Prefab;
 import feature.prefabs.PrefabAction;
@@ -16,16 +17,18 @@ import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import feature.save.GameSaves;
+import feature.survey.SurveyFeature;
 import feature.systems.LevelEditorSystem;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Server-side logic prefab that ends the game for all players.
  *
  * <p>The result decides how the play time ends: a solved game also deletes the save, a failed one
- * keeps it, so the players can try again from there. While editing levels, quitting is only shown
- * as a message.
+ * keeps it, so the players can try again from there. Before the game ends, the room's credits and
+ * its post-game survey can follow. While editing levels, quitting is only shown as a message.
  */
 public final class QuitGamePrefab extends Prefab {
 
@@ -40,10 +43,20 @@ public final class QuitGamePrefab extends Prefab {
       PrefabProperty.selection(
           "result", "Result", RESULT_SOLVED, List.of(RESULT_SOLVED, RESULT_FAILED));
 
+  /** Room ID of the credits file shown before the game ends; empty shows none. */
+  public static final PrefabProperty<String> CREDITS =
+      PrefabProperty.string("credits", "Credits Room ID (empty = none)", "", value -> true);
+
+  /** Whether the post-game survey of the tracked room follows the credits. */
+  public static final PrefabProperty<Boolean> POST_SURVEY =
+      PrefabProperty.bool("post-survey", "Post-Game Survey", false);
+
   /** Quits the game. */
   public static final PrefabAction QUIT = PrefabAction.of("quit", "Quit", QuitGamePrefab::quit);
 
-  private static final List<PrefabProperty<?>> PROPERTIES = List.of(RESULT);
+  private static final List<PrefabProperty<?>> PROPERTIES = List.of(RESULT, CREDITS, POST_SURVEY);
+  // Whether the ending of an instance runs; every player who finishes an outro quits again.
+  private static final SpawnState<AtomicBoolean> ENDING = new SpawnState<>();
 
   /** Creates the quit-game definition. */
   public QuitGamePrefab() {
@@ -82,7 +95,13 @@ public final class QuitGamePrefab extends Prefab {
 
   @Override
   public List<Entity> create(PrefabCreationContext context, PrefabInstance instance) {
+    ENDING.start(context.level(), instance.name(), new AtomicBoolean());
     return List.of();
+  }
+
+  @Override
+  public void onDespawn(PrefabCreationContext context, PrefabInstance instance) {
+    ENDING.end(context.level(), instance.name());
   }
 
   @Override
@@ -98,9 +117,25 @@ public final class QuitGamePrefab extends Prefab {
           Color.YELLOW);
       return;
     }
+    boolean ending =
+        ENDING
+            .get(context.level(), context.instance().name())
+            .map(started -> started.getAndSet(true))
+            .orElse(false);
+    if (ending) return;
     Game.playClock().end(solved ? PlayClock.Outcome.SUCCESS : PlayClock.Outcome.FAILURE);
     // A solved game cannot be continued, a failed one restarts from its last save.
     if (solved) GameSaves.delete();
+    Runnable end =
+        context.value(POST_SURVEY)
+            ? () -> SurveyFeature.show(SurveyFeature.Phase.POST, QuitGamePrefab::complete)
+            : QuitGamePrefab::complete;
+    String credits = context.value(CREDITS);
+    if (credits.isBlank()) end.run();
+    else CreditsFeature.showAfterGame(credits, end);
+  }
+
+  private static void complete() {
     if (PreRunConfiguration.multiplayerEnabled()) {
       Game.network().broadcast(new GameOverEvent(REASON), true);
     }

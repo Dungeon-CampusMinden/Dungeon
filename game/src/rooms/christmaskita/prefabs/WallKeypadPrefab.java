@@ -17,8 +17,10 @@ import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import feature.prefabs.types.KeypadPrefab;
+import feature.tasks.TaskComponent;
 import java.util.List;
 import java.util.Optional;
+import rooms.christmaskita.meta.KitaTracking;
 import tools.jackson.databind.JsonNode;
 
 /**
@@ -92,6 +94,10 @@ public final class WallKeypadPrefab extends Prefab {
     draw.depth(DepthLayer.BackgroundDeco.depth());
     KeypadComponent state = keypad.fetch(KeypadComponent.class).orElseThrow();
     state.submitWhenFull(true);
+    keypad
+        .fetch(TaskComponent.class)
+        .orElseThrow()
+        .tracking(KitaTracking.task(KitaTracking.Puzzle.KEYPAD, instance.name()));
     // A loaded save restores an unlocked keypad without the signal a correct code sends.
     if (state.unlocked()) draw.sendSignal("open");
     keypad.add(draw);

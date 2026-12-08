@@ -13,6 +13,8 @@ import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProblem;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
+import feature.survey.SurveyFeature;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -30,8 +32,9 @@ import tools.jackson.databind.node.ObjectNode;
  *
  * <p>The intro starts on a black screen, so joining players never see the level before it. Play
  * time only runs for players who finished the intro. Resetting or activating the intro during the
- * game shows it to the players in the game again. While editing levels, the intro is skipped. A
- * level should have at most one intro.
+ * game shows it to the players in the game again. The pre-game survey of the tracked room can come
+ * before the intro; a continued game does not ask again. While editing levels, the intro is
+ * skipped. A level should have at most one intro.
  */
 public final class IntroTextPrefab extends Prefab {
 
@@ -46,7 +49,11 @@ public final class IntroTextPrefab extends Prefab {
   // Pages of the intro.
   private static final PrefabPages PAGES = PrefabPages.create();
 
-  private static final List<PrefabProperty<?>> PROPERTIES = PAGES.properties();
+  /** Whether players who have not seen the intro answer the pre-game survey first. */
+  public static final PrefabProperty<Boolean> PRE_SURVEY =
+      PrefabProperty.bool("pre-survey", "Pre-Game Survey", false);
+
+  private static final List<PrefabProperty<?>> PROPERTIES = propertyList();
 
   /** Creates the intro-text definition. */
   public IntroTextPrefab() {
@@ -95,6 +102,7 @@ public final class IntroTextPrefab extends Prefab {
     Optional<JsonNode> saved = restoredState(context, instance);
     saved.ifPresent(
         state -> state.path(STATE_SEEN).forEach(name -> intro.seen.add(name.asString())));
+    intro.continued = saved.isPresent();
     if (LevelEditing.active()) return List.of();
     // Play time waits until the players finished the intro.
     Game.playClock().playingParticipants(intro.playing);
@@ -114,7 +122,27 @@ public final class IntroTextPrefab extends Prefab {
       play(intro, player);
       return;
     }
-    if (intro.showing.containsKey(player.id())) return;
+    if (intro.showing.containsKey(player.id()) || !intro.surveying.add(player.id())) return;
+    if (value(instance, PRE_SURVEY) && !intro.continued) {
+      SurveyFeature.show(
+          SurveyFeature.Phase.PRE,
+          () -> {
+            if (INTROS.get(context.level(), instance.name()).orElse(null) != intro) return;
+            show(context, instance, intro, player, name);
+          },
+          player.id());
+    } else {
+      show(context, instance, intro, player, name);
+    }
+  }
+
+  private void show(
+      PrefabCreationContext context,
+      PrefabInstance instance,
+      Intro intro,
+      Entity player,
+      String name) {
+    intro.surveying.remove(player.id());
     intro.showing.put(
         player.id(),
         BlackFadeCutscene.show(
@@ -161,6 +189,12 @@ public final class IntroTextPrefab extends Prefab {
     return Optional.of(PAGES.summary(instance));
   }
 
+  private static List<PrefabProperty<?>> propertyList() {
+    List<PrefabProperty<?>> properties = new ArrayList<>(PAGES.properties());
+    properties.add(PRE_SURVEY);
+    return List.copyOf(properties);
+  }
+
   private static void play(Intro intro, Entity player) {
     intro.playing.add(player.id());
     Game.playClock().playingParticipants(intro.playing);
@@ -174,5 +208,9 @@ public final class IntroTextPrefab extends Prefab {
     private final Map<Integer, UIComponent> showing = new HashMap<>();
     // Entities of the players whose play time runs.
     private final Set<Integer> playing = new HashSet<>();
+    // Entities of the players who answer the pre-game survey right now.
+    private final Set<Integer> surveying = new HashSet<>();
+    // Restored from a save; a continued game does not ask the pre-game survey again.
+    private boolean continued;
   }
 }
