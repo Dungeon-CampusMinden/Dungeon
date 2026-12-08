@@ -598,8 +598,8 @@
         "repair-f04": "F-04 reparieren.",
         "restart": "Produktion vor dem Totalstopp neu starten: Gehe zurück in den Kontrollraum an den Computer.",
         "restart-done": "Produktion neu gestartet. All systems nominal.",
-        "restart-open": "Produktion vor dem Totalstopp neu starten - am Computer im Kontrollraum, sobald F-04 und A-12 wieder laufen.",
-        "restart-hint": "Hinweis: Wenn du dir noch etwas ansehen willst, ist jetzt der richtige Zeitpunkt. Der Neustart beendet deine Mission."
+        "restart-hint": "Hinweis: Wenn du dir noch etwas ansehen willst, ist jetzt der richtige Zeitpunkt. Der Neustart beendet deine Mission.",
+        "restart-open": "Produktion vor dem Totalstopp neu starten - am Computer im Kontrollraum, sobald F-04 und A-12 wieder laufen."
       }
     },
     "f04": {
