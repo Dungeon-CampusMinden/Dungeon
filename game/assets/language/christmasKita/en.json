@@ -986,6 +986,21 @@
       "help": "Put two lines that rhyme on one page. Found: $1 of $2.",
       "done": "All four rhymes are whole again.",
       "message": "Which lines belong together?"
+    },
+    "arcade": {
+      "title": "Gnome Hopper",
+      "help": "Space, up arrow or click: jump. Hold to jump higher. Collect stars and dodge snowballs and gifts.",
+      "ready": "Press space to start!",
+      "running": "Run, gnome, run!",
+      "score": "Points: $1",
+      "stars": "Stars: $1",
+      "you": "YOU",
+      "over": "Ouch! $1 points. Press space for a new round.",
+      "over-record": "$1 points! Ms Tannberg's record is broken!",
+      "locked": "An old arcade cabinet. The screen is dark.",
+      "note": "A yellow sticky note on the desk:[p]\"Just ONE more round. – T.\"",
+      "message": "Your phone buzzes. A message from Ms Tannberg:[p]\"I hear my record on the arcade cabinet has fallen. That stays between us, all right? And now back to work!\"",
+      "new-item": "New in your backpack: $1"
     }
   }
 }
