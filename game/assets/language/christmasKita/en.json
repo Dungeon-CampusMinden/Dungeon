@@ -35,7 +35,7 @@
       "placed": "It fits!",
       "marble-rolling": "The marble starts rolling ...",
       "marble-hit": "Clack! The marble hits the star.",
-      "marble-stuck": "The marble gets stuck. Turn the chute where it's stuck.",
+      "marble-stuck": "The marble gets stuck. Swap or turn the tile where it's stuck.",
       "look-first": "Look at all the cards first.",
       "choose-again": "Choose again",
       "continue": "Continue",
@@ -70,7 +70,6 @@
     "repair": {
       "lay-message": "Drag the pieces into place.",
       "slide-message": "Click a piece next to the gap to slide it in.",
-      "search-message": "Click the hiding places.",
       "invitation": {
         "help": "Mira doesn't dare to ask. Write her an invitation from the three: the question at the top, the costume in the middle, the names at the bottom.",
         "question-slot": "Question",
@@ -102,66 +101,6 @@
         "help": "Fridolin muddled up the sign at the snow path! Slide the pieces until it says SNOWPATH again.",
         "word": "SNOWPATH",
         "start": "NTSP WHAO"
-      },
-      "cape": {
-        "help": "Fridolin hid Mira's cloak in the theatre. Find it so Mira can join in!",
-        "place-1": "Curtain",
-        "place-1-text": "Only dust and a cardboard star.",
-        "place-2": "Costume box",
-        "place-2-text": "Hats, a beard, a crown. No cloak.",
-        "place-3": "Prop basket",
-        "place-3-text": "Magic wands, but no cloak.",
-        "place-4": "Under the stage",
-        "place-4-text": "Something's glittering! Mira's cloak!",
-        "place-5": "Mirror",
-        "place-5-text": "You only see yourself.",
-        "place-6": "Hat box",
-        "place-6-text": "A top hat. Nothing else."
-      },
-      "brick": {
-        "help": "Fridolin hid the last blue brick in the building room. Find it so Ole and Finn can carry on building!",
-        "place-1": "Brick box",
-        "place-1-text": "Only red and yellow bricks.",
-        "place-2": "Carpet",
-        "place-2-text": "A Lego figure without a head.",
-        "place-3": "Pile of boxes",
-        "place-3-text": "Empty boxes, nothing else.",
-        "place-4": "Windowsill",
-        "place-4-text": "A cress plant.",
-        "place-5": "Wood store",
-        "place-5-text": "Between the planks: the blue brick!",
-        "place-6": "Under the table",
-        "place-6-text": "Crumbs and a sock."
-      },
-      "dice": {
-        "help": "Fridolin kicked the die away from the board game. Look for it on the piazza!",
-        "place-1": "Christmas tree",
-        "place-1-text": "Only needles and tinsel.",
-        "place-2": "Under the sofa",
-        "place-2-text": "There it is! The die!",
-        "place-3": "Advent calendar",
-        "place-3-text": "The doors are shut.",
-        "place-4": "Games box",
-        "place-4-text": "Cards and a spinning top.",
-        "place-5": "Coat rack",
-        "place-5-text": "Hats and scarves.",
-        "place-6": "Cone table",
-        "place-6-text": "Cones, sticks, no dice."
-      },
-      "hat": {
-        "help": "Fridolin hid Karla's hat in the snow. Find it so Karla doesn't get cold!",
-        "place-1": "Snow mound",
-        "place-1-text": "Only snow. Cold!",
-        "place-2": "Sandpit",
-        "place-2-text": "A frozen spade.",
-        "place-3": "Tree trunk",
-        "place-3-text": "A squirrel is looking at you.",
-        "place-4": "Slide",
-        "place-4-text": "Smooth as a mirror.",
-        "place-5": "Bench",
-        "place-5-text": "A forgotten glove.",
-        "place-6": "Bushes",
-        "place-6-text": "There it is! Karla's hat!"
       },
       "board": {
         "help": "Fridolin tipped over the game board! Put the pieces back in their homes so Yusuf, Ben and Lotta can carry on playing.",
@@ -230,15 +169,24 @@
     },
     "workshop": {
       "progress": "Run $1 of $2: ",
-      "help": "$1$2. Click a chute to turn it.",
-      "run-1": "First bend",
-      "run-2": "Round the snow pile",
-      "run-3": "Uphill to the star",
+      "help": "$1$2. Click two tiles one after the other to swap them. Click a selected tile again to turn it.",
+      "run-1": "Practice run",
+      "run-2": "The fuse is burning",
       "message": "Try it, let it roll, change it again.",
       "release": "Release the marble",
+      "fuse-message": "When the fuse has burnt down, the marble rolls by itself.",
+      "shuffled": "Stuck! Fridolin mixes up the tiles, and the fuse burns again.",
       "bridge-help": "Build a bridge across the river that the gift sledge can cross. Use whichever boxes you like.",
       "bridge-message": "Build, test, rebuild: as often as you like.",
       "test": "Test the sledge"
+    },
+    "whack": {
+      "title": "Whack Fridolin",
+      "help": "Whack Fridolin when he peeks out of a snow hill: click him or press the number of his hill.",
+      "message": "Hit him $1 times. He gets faster with every hit!",
+      "miss": "Missed! He isn't peeking out there.",
+      "hit": "Bong! Hit $1 of $2.",
+      "done": "Ouch! Fridolin gives up."
     },
     "quest-tab": {
       "party": "Save the party"
@@ -712,7 +660,7 @@
         "solution-7": "Ms Tannberg: \"Take LEARNING from the board, WITH from the letter and JOY from the scribble, and hang the words on the hooks in order: Learning with joy.\"",
         "hint-8": "Ms Tannberg: \"The building corner is locked. In Group Room II the children wish for something that clatters really nicely.\"",
         "detail-8": "Ms Tannberg: \"Fridolin has hidden the marbles in a game. Whoever solves it gets them. He likes games where you have to remember things.\"",
-        "solution-8": "Ms Tannberg: \"Solve the memory game in the archive, the marbles are underneath. Put them on the platforms in Group Room II and turn the chutes of the marble run until an unbroken path leads to the star. Where the marble gets stuck, that's the wrong chute. Then the key to the building corner is under the run.\"",
+        "solution-8": "Ms Tannberg: \"Solve the memory game in the archive, the marbles are underneath. Put them on the platforms in Group Room II and swap and turn the tiles of the marble run until an unbroken path leads to the star. Where the marble gets stuck, that's the wrong tile. Then the key to the building corner is under the run.\"",
         "hint-9": "Ms Tannberg: \"In the garden the children are playing tag. See whether everyone really gets to join in.\"",
         "detail-9": "Ms Tannberg: \"Karla is standing at the edge, the others think she is too slow. Think about how everyone could play together.\"",
         "solution-9": "Ms Tannberg: \"Suggest a special rule that includes Karla. Then Karla kicks the key to the light cupboard out of the snow while she runs.\"",
@@ -839,20 +787,20 @@
         "find-text": "The marble has pushed a note out of the last chute:"
       },
       "streich-lego": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]You just decide who gets the brick? Then I get to decide something too: the last blue brick is gone! How does it feel when someone else decides about your game?",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]There it is again. Ole and Finn don't need anyone to hand out the brick or take it away. A teacher watches first and lets the two of them work out for themselves how to use it."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]You just decide who gets the brick? Then I get to decide something too: we're playing my game, Whack Fridolin! How does it feel when someone else decides about your game?",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, all right! Ole and Finn don't need anyone to hand out the brick or take it away. A teacher watches first and lets the two of them work out for themselves how to use it."
       },
       "streich-zauberschule": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Mira has to wait, or gets a role handed to her from outside? Then the whole school of magic can wait now: I've hidden Mira's cape!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]The cape is back. A teacher doesn't sort out the game from outside. She gets the children talking, so that Elin offers Mira a role herself."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Mira has to wait, or gets a role handed to her from outside? Then you wait now too: for me to peek out of a snow hill. Whack Fridolin!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, you got me! A teacher doesn't sort out the game from outside. She gets the children talking, so that Elin offers Mira a role herself."
       },
       "streich-remmidemmi": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Forbid it, send someone away or do nothing at all? Then I'll join in too: the die is gone, and nobody is playing any more!",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Found it! Loud and quiet both work, just not in the same spot. A teacher gives each kind of play its own area."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Forbid it, send someone away or do nothing at all? Then I'll join in too and make a racket in the snow hills. Whack Fridolin, if you can catch me!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, all right! Loud and quiet both work, just not in the same spot. A teacher gives each kind of play its own area."
       },
       "streich-fangen": {
-        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla stays outside the game? Then her hat stays outside too, hidden in the snow! Let's see what it's like when you don't belong.",
-        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla has her hat back. Someone standing at the edge doesn't need a substitute game away from the group. A teacher helps the group find a rule that lets Karla join in."
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla stays outside the game? Let's see what it's like to run after the others and never get a turn: I'm hiding in the snow hills. Whack Fridolin!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, got me! Someone standing at the edge doesn't need a substitute game away from the group. A teacher helps the group find a rule that lets Karla join in."
       },
       "fridolin-intro": {
         "dialog-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Oh. Caught. Hee hee. I'm Fridolin, the elf of this daycare. For thirty years I've lived behind the little door on the piazza. And these are all the keys. Every door is locked.",

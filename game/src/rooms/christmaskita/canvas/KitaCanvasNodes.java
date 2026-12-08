@@ -26,11 +26,16 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
+import engine.input.ActionId;
+import engine.input.UiActions;
 import engine.network.messages.c2s.DialogResponseMessage;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
+import feature.hud.dialogs.DialogInput;
+import feature.hud.dialogs.DialogType;
+import feature.interaction.phone.Dialer;
 import java.util.List;
 import java.util.Optional;
 import rooms.christmaskita.KitaText;
@@ -92,6 +97,11 @@ public final class KitaCanvasNodes {
     CanvasNodeType.register(BookNode.TYPE, state -> new BookNode(state.id()));
     KitaPuzzleNodes.register();
     KitaGameNodes.register();
+    CanvasNodeType.register(WhackNode.TYPE, state -> new WhackNode(state.id()));
+    // Number keys hit the hills of Hau den Fridolin.
+    DialogInput.register(
+        DialogType.DefaultTypes.CANVAS,
+        UiActions.DIALOG.takes(Dialer.DIGITS.subList(1, 10).toArray(ActionId[]::new)));
     CanvasNodeType.register(KitaKeysNode.TYPE, state -> new KitaKeysNode(state.id()));
   }
 

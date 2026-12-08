@@ -167,7 +167,7 @@ und übergibt den Schlüssel (`kita-item`, Aktion *Übergeben*).
 | --- | --- | --- | --- | --- |
 | Regelspiel (Würfel) | Würfel → Brettspieltisch, Gruppenraum I | Szene Remmidemmi | `spiel-regelspiel` | `theaterschluessel` → Theater |
 | Rollenspiel (Krone) | Hüte → Kleiderstange, Theater | Szene Zauberschule | `spiel-rollenspiel` | `archivschluessel` → Archiv |
-| Funktionsspiel (Murmel) | Murmeln → Podeste, Gruppenraum II | eine Murmelbahn (`workshop`, eine Runde) | `spiel-funktionsspiel` | `baueckeschluessel` → Bauecke |
+| Funktionsspiel (Murmel) | Murmeln → Podeste, Gruppenraum II | eine Murmelbahn (`workshop`, zwei Runden) | `spiel-funktionsspiel` | `baueckeschluessel` → Bauecke |
 | Draußen (Schneemann) | Garten offen | Szene Fangenspielen | `spiel-draussen` | `lichterschrankschluessel` → Lichterschrank |
 | Konstruktion (Karton) | Kartons → Boxen, Bauecke | Kartonbrücke (`kartonbruecke`, `workshop`, frei bauen) und Szene Lego-Stein | `spiel-konstruktion` | `goldschluessel` → Wichteltür |
 
@@ -289,11 +289,11 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | --- | --- | --- | --- |
 | Adventskalender | `advent-calendar` | 24 Türchen in fester, gemischter Anordnung öffnen: drei Fotos, ein Bildstück, Wichtelsprüche, Spiel-Fakten. Türchen 24 öffnet erst im Finale. | 3–5 min |
 | Freies Bauen | `repair` | nach einem falschen Foto auf einer leeren Wiese frei bauen, was man will: jedes Teil passt auf jedes Feld, der Knopf „Fertig gebaut“ erscheint erst ab drei Teilen. Früher legte man Begriffe in beschriftete Felder; der freie Bau ersetzt das, weil der Abschluss-Satz Bauen ohne Vorlage meint | 20–40 s |
-| Wichtelstreich | `repair` (Suchen) | nach der ersten falschen Antwort einer Szene den versteckten Stein, Umhang, Würfel oder die Mütze suchen; danach kommt die Frage erneut | 30–60 s |
+| Hau den Fridolin | `whack-fridolin` | nach der ersten falschen Antwort einer Szene Fridolin hauen, wenn er aus einem der neun Schneehügel guckt; danach kommt die Frage erneut | 15–30 s |
 | Wichtelpäckchen | `gift` | Geschenkpapier wegziehen, bis der Inhalt frei liegt; der Anhänger beschreibt die Spielform | je 20–30 s |
 | Spielzeug-Memory | `memory` | 6 Paare, jedes Paar nennt seine Spielform; darunter liegen die Murmeln | 60–90 s |
 | Bücherregal | `bookshelf` | Buchrücken anklicken und lesen (Bilder- und Bastelbücher, Förderplan) | 1 min |
-| Murmelbahn | `workshop` | Rinnen drehen, Murmel loslassen, eine Bahn | 1–2 min |
+| Murmelbahn | `workshop` | Kacheln tauschen und drehen, Murmel loslassen; zwei Bahnen, die zweite mit Zündschnur | 2–4 min |
 | Kartonbrücke | `workshop` | frei eine Brücke aus beschriftungslosen Kartons über den Fluss bauen und mit dem Schlitten testen; dicke Kartons tragen immer, dünne nur über ein Feld, viele Bauten sind richtig | 45–90 s |
 | Reimbuch | `rhyme-book` | gefundene Zeilen paarweise auf vier Seiten legen | 30–60 s |
 | Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann im selben Bild antworten | je 30 s |
@@ -310,11 +310,33 @@ Vorhandene Minigames, die wiederverwendet werden: **Bildpuzzle** (Garten), **Pap
 
 **Tastatur:** Alle Kita-Minigames lassen sich auch mit der Tastatur spielen (`KitaKeysNode`):
 Pfeiltasten bewegen einen goldenen Rahmen zum nächsten Ziel in ihrer Richtung, Enter/Leertaste
-deckt auf, schiebt weg, sucht, drückt oder hebt ein Teil auf; mit einem Teil in der Hand wandert
+deckt auf, schiebt weg, drückt oder hebt ein Teil auf; mit einem Teil in der Hand wandert
 der Rahmen über die Plätze, ein Druck legt es ab, ein Druck auf das Teil selbst legt es an seinen Startplatz zurück.
 Die Maus funktioniert weiter, das Gamepad behält seinen Cursor.
 
 Nicht mehr im Level, aber noch im Code: die übrigen Varianten von `repair`.
+
+### Hau den Fridolin und die Murmelbahn
+
+**Hau den Fridolin** (`whack-fridolin`, `WhackNode`) ersetzt die Suchstreiche nach einer falschen
+Szenenantwort. Fridolin guckt aus einem von neun Schneehügeln. Man haut ihn mit einem Klick oder
+mit der Zahl seines Hügels (1–9, Reihe für Reihe von oben links). Bei einem Treffer saust ein
+Spielzeughammer herunter, Sterne fliegen, ein Klang ertönt, und oben rechts zählen Sterne die
+Treffer. Mit jedem Treffer wird Fridolin schneller. Die erste Runde braucht 3 Treffer, jede
+weitere Runde derselben Person einen mehr, höchstens 5; gezählt wird über alle vier Szenen. Das
+Event *Erledigt* führt zu *Erneut fragen* und ist zugleich die Stelle für ein späteres
+Achievement „Fridolin gehauen“.
+
+**Murmelbahn** (`MarbleNode`, Logik in `MarbleBoard`): Ein zufälliger Weg führt vom Start links
+zum Stern; die übrigen Felder sind Schnee oder Köder, darunter immer ein T-Stück und eine
+Kreuzung. Das Brett wird nur mit Tauschen und Drehen gemischt, ist also immer lösbar. Zwei lose
+Kacheln nacheinander anklicken tauscht sie, ein zweiter Klick auf die gewählte Kachel dreht sie.
+Start, Ziel und Schnee liegen fest; festgenagelte Kacheln tragen Nägel in den Ecken. Die Murmel
+rollt geradeaus, wo sie kann, und bleibt in einem T-Stück stehen, das sie von unten erreicht.
+Runde 1 (5 × 4) hat kein Zeitlimit. Runde 2 (7 × 5) hat eine Zündschnur links neben dem Brett:
+Nach 75 Sekunden rollt die Murmel von selbst, und bleibt sie stecken, mischt Fridolin die Kacheln
+neu und die Schnur brennt wieder. Mit der Tastatur wandert der Rahmen Kachel für Kachel über das
+Brett, Enter klickt die Kachel, am Rand geht es weiter zum Knopf.
 
 ## Prefabs für den Level-Editor
 
@@ -330,8 +352,9 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `bookshelf` | Regal mit bis zu 8 Büchern (Titel und Text) | Event *Geöffnet* |
 | `play-scene` (Spielszene) | Szene, bis zu 4 Beobachtungen, 2–4 Antworten mit Folge und Feedback, Kommentare bei wiederholter Antwort | Aktionen *Szene zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
 | `rhyme-riddle` (Reimrätsel) | Freitext mit Toleranzliste, Hinweis, Zwei-Optionen-Fallback | Aktion *Rätsel zeigen*, *Erneut fragen*, Events *Gelöst*, *Falsch beantwortet* |
-| `repair` (Wiedergutmachung) | Minigame in 13 Varianten (Legen, Schieben, Hanoi, Suchen, freies Bauen), bis zu drei Stufen, nicht schließbar; im Level das freie Bauen und die vier Wichtelstreiche | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
-| `workshop` (Werkstatt) | Murmelbahn mit einstellbarer Zahl an Runden (1–3) oder Kartonbrücke (ein freier Bau), öffnet ab einem Flag | Event *Fertig* |
+| `repair` (Wiedergutmachung) | Minigame in 9 Varianten (Legen, Schieben, Hanoi, freies Bauen), bis zu drei Stufen, nicht schließbar; im Level das freie Bauen | Aktion *Wiedergutmachung starten*, Event *Erledigt* |
+| `workshop` (Werkstatt) | Murmelbahn mit einstellbarer Zahl an Runden (1–2) oder Kartonbrücke (ein freier Bau), öffnet ab einem Flag | Event *Fertig* |
+| `whack-fridolin` (Hau den Fridolin) | Streich nach einer falschen Antwort, nicht schließbar; Treffer beim ersten Mal und Steigerung pro weiterer Runde einstellbar | Aktion *Hau den Fridolin starten*, Event *Erledigt* |
 | `gift` (Wichtelpäckchen) | eingepackter Gegenstand mit Anhänger; Papier wegziehen, dann kommt der gehaltene Gegenstand ins Inventar | Slot *Inhalt*, Event *Ausgepackt* |
 | `memory` (Memory) | 2 bis 8 Bildpaare mit je einem Satz, Preis im Slot | Slot *Preis*, Event *Gelöst* |
 | `rhyme-line` (Reimzeile) | Zettel mit einer Zeile; sichtbar zum Aufheben oder unsichtbar, dann per Aktion gefunden | Aktion *Finden* |

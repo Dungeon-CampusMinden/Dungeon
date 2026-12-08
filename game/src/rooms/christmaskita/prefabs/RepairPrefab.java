@@ -28,7 +28,6 @@ import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaGameNodes.HanoiNode;
 import rooms.christmaskita.canvas.KitaGameNodes.SlideNode;
-import rooms.christmaskita.canvas.KitaGameNodes.SpotNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
@@ -53,13 +52,9 @@ public final class RepairPrefab extends Prefab {
   static final String TRACK = "Rundkurs";
   static final String DEN = "Höhle";
   static final String POSTER = "Plakat";
-  static final String CAPE = "Umhang suchen";
   static final String BRICK_LABEL = "Kistenetikett";
-  static final String BRICK = "Stein suchen";
   static final String BOARD = "Spielbrett";
-  static final String DICE = "Würfel suchen";
   static final String SIGN = "Laufbahn-Schild";
-  static final String HAT = "Mütze suchen";
 
   /** Highest number of stages. */
   public static final int MAX_STAGES = 3;
@@ -255,58 +250,6 @@ public final class RepairPrefab extends Prefab {
       case SIGN -> {
         return slide("sign", KitaCanvasNodes.Style.SNOWFIELD);
       }
-      case CAPE -> {
-        return search(
-            "cape",
-            style,
-            "items/rpg/armor_chest_gold.png",
-            3,
-            "items/rpg/item_paper_map.png",
-            "items/rpg/item_sack.png",
-            "items/rpg/item_stick_wizardly.png",
-            "items/rpg/item_torch.png",
-            "items/rpg/item_mirror.png",
-            "items/rpg/armor_helmet_crusty.png");
-      }
-      case BRICK -> {
-        return search(
-            "brick",
-            style,
-            "items/rpg/item_gem_sapphire.png",
-            4,
-            "items/rpg/item_sack.png",
-            "items/rpg/item_paper_map.png",
-            "items/rpg/item_sack.png",
-            "items/rpg/item_mirror.png",
-            "items/rpg/item_stick.png",
-            "items/rpg/item_torch.png");
-      }
-      case DICE -> {
-        return search(
-            "dice",
-            style,
-            "items/rpg/item_gem_quartz.png",
-            1,
-            "items/rpg/item_stick.png",
-            "items/rpg/item_torch.png",
-            "items/rpg/item_paper_map.png",
-            "items/rpg/item_sack.png",
-            "items/rpg/armor_helmet_crusty.png",
-            "items/rpg/item_mirror.png");
-      }
-      case HAT -> {
-        return search(
-            "hat",
-            KitaCanvasNodes.Style.SNOWFIELD,
-            "items/rpg/armor_helmet_crusty.png",
-            5,
-            "items/rpg/item_paper_map.png",
-            "items/rpg/item_sack.png",
-            "items/rpg/item_stick.png",
-            "items/rpg/item_mirror.png",
-            "items/rpg/item_torch.png",
-            "items/rpg/item_stick_wizardly.png");
-      }
       case BOARD -> {
         help = key("board.help");
         String[][] colors = {
@@ -477,48 +420,9 @@ public final class RepairPrefab extends Prefab {
         SlideNode.of(key(name + ".word"), key(name + ".start")).position(274f, 104f));
   }
 
-  /**
-   * Search on a board: six hiding places, one of them hides what is looked for.
-   *
-   * <p>Help and the title and text of every place are texts under {@code repair.<name>}.
-   *
-   * @param name name of the search's texts
-   * @param style look of the board
-   * @param found icon shown when the right place is found
-   * @param hidden index of the place that hides what is looked for
-   * @param icons icon of every place
-   * @return the nodes of the puzzle
-   */
-  private static List<CanvasNode> search(
-      String name, KitaCanvasNodes.Style style, String found, int hidden, String... icons) {
-    List<CanvasNode> nodes = new ArrayList<>();
-    nodes.add(KitaCanvasNodes.BoardNode.of(style, key(name + ".help"), key("search-message")));
-    for (int i = 0; i < icons.length; i++) {
-      String place = name + ".place-" + (i + 1);
-      nodes.add(
-          SpotNode.of(i, key(place), icons[i], key(place + "-text"), i == hidden)
-              .found(found)
-              .position(105f + (i % 3) * 230f, 300f - (i / 3) * 180f));
-    }
-    return nodes;
-  }
-
   private static List<PrefabProperty<String>> modes() {
     List<String> choices =
-        List.of(
-            SKETCH,
-            INVITATION,
-            TOWER,
-            TRACK,
-            DEN,
-            POSTER,
-            CAPE,
-            BRICK_LABEL,
-            BRICK,
-            BOARD,
-            DICE,
-            SIGN,
-            HAT);
+        List.of(SKETCH, INVITATION, TOWER, TRACK, DEN, POSTER, BRICK_LABEL, BOARD, SIGN);
     List<PrefabProperty<String>> modes = new ArrayList<>(MAX_STAGES);
     for (int index = 0; index < MAX_STAGES; index++) {
       int number = index + 1;

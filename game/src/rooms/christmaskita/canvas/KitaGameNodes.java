@@ -10,7 +10,6 @@ import static rooms.christmaskita.canvas.KitaArt.NIGHT_LIGHT;
 import static rooms.christmaskita.canvas.KitaArt.SNOW;
 import static rooms.christmaskita.canvas.KitaArt.SNOW_SHADE;
 import static rooms.christmaskita.canvas.KitaArt.STOP;
-import static rooms.christmaskita.canvas.KitaArt.WOOD;
 import static rooms.christmaskita.canvas.KitaArt.WOOD_DARK;
 
 import com.badlogic.gdx.graphics.Color;
@@ -33,7 +32,7 @@ import rooms.christmaskita.canvas.KitaPuzzleNodes.ObservationNode;
 
 /**
  * Canvas node types of the Christmas Kita play scenes and repairs: choosing a reaction inside a
- * scene, the tower of cones (Tower of Hanoi), the sliding poster and searching a hidden cape.
+ * scene, the tower of cones (Tower of Hanoi) and the sliding poster.
  *
  * <p>Like {@link KitaCanvasNodes}, every node reads its content from its state and tells the server
  * only the outcome.
@@ -50,7 +49,6 @@ public final class KitaGameNodes {
     CanvasNodeType.register(ChoiceNode.TYPE, state -> new ChoiceNode(state.id()));
     CanvasNodeType.register(HanoiNode.TYPE, state -> new HanoiNode(state.id()));
     CanvasNodeType.register(SlideNode.TYPE, state -> new SlideNode(state.id()));
-    CanvasNodeType.register(SpotNode.TYPE, state -> new SpotNode(state.id()));
   }
 
   private static void done(CanvasNode node) {
@@ -637,127 +635,6 @@ public final class KitaGameNodes {
       word = state.prop("word", "ZAUBEREI");
       start = state.prop("start", "");
       build();
-      rebuildContent();
-    }
-  }
-
-  // ------------------------------------------------------------------ searching a hidden thing
-
-  /**
-   * A place something may hide at, e.g. behind the curtain. Clicking it looks there; the place
-   * where it hides finishes the search.
-   */
-  public static final class SpotNode extends CanvasNode {
-
-    static final String TYPE = "kita.spot";
-    private static final float SIZE = 150f;
-
-    private String title = "";
-    private String icon = "";
-    private String text = "";
-    private boolean hidden;
-    private String found = "";
-    private boolean searched;
-    private Label label;
-
-    SpotNode(String id) {
-      super(id, SIZE, SIZE);
-    }
-
-    /**
-     * Creates a place to search.
-     *
-     * @param index index of the place, also its id
-     * @param title name of the place
-     * @param icon picture of the place
-     * @param text what one finds there
-     * @param hidden whether the sought thing hides here
-     * @return the place
-     */
-    public static SpotNode of(int index, String title, String icon, String text, boolean hidden) {
-      SpotNode spot = KitaCanvasNodes.fixed(new SpotNode("spot-" + index));
-      spot.title = title;
-      spot.icon = icon;
-      spot.text = text;
-      spot.hidden = hidden;
-      return spot;
-    }
-
-    /**
-     * Sets the picture shown once the sought thing was found here.
-     *
-     * @param icon picture of the found thing
-     * @return this place
-     */
-    public SpotNode found(String icon) {
-      found = icon;
-      return this;
-    }
-
-    @Override
-    public String typeId() {
-      return TYPE;
-    }
-
-    boolean searched() {
-      return searched;
-    }
-
-    @Override
-    public void onClick(float localX, float localY, int button) {
-      if (KitaCanvasNodes.all(this, SpotNode.class).stream().anyMatch(s -> s.hidden && s.searched))
-        return;
-      searched = true;
-      KitaCanvasNodes.say(this, title + ": " + text, hidden ? Mood.GOOD : Mood.NEUTRAL);
-      if (hidden) done(this);
-    }
-
-    @Override
-    protected void buildContent() {
-      label = centered(15, INK);
-      label.setText(KitaCanvasNodes.local(title));
-      addActor(label);
-    }
-
-    @Override
-    protected void layoutContent() {
-      label.setBounds(6f, 6f, getWidth() - 12f, 34f);
-    }
-
-    @Override
-    protected void drawBackground(Batch batch, float alpha) {
-      float x = getX();
-      float y = getY();
-      float s = getWidth();
-      KitaArt.shadow(batch, alpha, x, y, s, s, searched ? 2f : 5f);
-      KitaArt.fill(batch, searched ? SNOW_SHADE : CARD, alpha, x, y, s, s);
-      KitaArt.fill(batch, WOOD, alpha * 0.25f, x + 2f, y + 2f, s - 4f, 40f);
-      if (searched && hidden && !found.isBlank()) {
-        KitaArt.disc(batch, GOLD, alpha * 0.4f, x + s / 2f, y + s / 2f + 20f, 50f);
-        KitaArt.image(batch, found, alpha, x + 30f, y + 44f, s - 60f, s - 54f);
-      } else {
-        float shade = searched ? 0.45f : 1f;
-        KitaArt.image(batch, icon, alpha * shade, x + 30f, y + 44f, s - 60f, s - 54f);
-      }
-      KitaArt.outline(batch, searched && hidden ? GO : INK, alpha, x, y, s, s, 2f);
-    }
-
-    @Override
-    protected void writeProps(NodeState.Props props) {
-      props.put("title", title);
-      props.put("icon", icon);
-      props.put("text", text);
-      props.put("hidden", hidden);
-      props.put("found", found);
-    }
-
-    @Override
-    protected void readProps(NodeState state) {
-      title = state.prop("title", "");
-      icon = state.prop("icon", "");
-      text = state.prop("text", "");
-      hidden = state.boolProp("hidden", false);
-      found = state.prop("found", "");
       rebuildContent();
     }
   }
