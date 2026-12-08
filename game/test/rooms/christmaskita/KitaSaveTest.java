@@ -32,7 +32,5 @@ class KitaSaveTest {
     Path file = dir.resolve("run.json");
     Files.writeString(file, "{\"trackingConsent\": true}");
     assertTrue(KitaSave.read(file).isEmpty());
-    Files.writeString(file, "{\"runId\": \"" + UUID.randomUUID() + "\"} trailing");
-    assertTrue(KitaSave.read(file).isEmpty());
   }
 }

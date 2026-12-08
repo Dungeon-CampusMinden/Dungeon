@@ -37,9 +37,11 @@ import java.util.Optional;
 import java.util.Set;
 import rooms.christmaskita.meta.KitaTracking.Puzzle;
 import rooms.christmaskita.prefabs.AdventCalendarPrefab;
+import rooms.christmaskita.prefabs.ArcadePrefab;
 import rooms.christmaskita.prefabs.GiftPrefab;
 import rooms.christmaskita.prefabs.MemoryPrefab;
 import rooms.christmaskita.prefabs.RhymeRiddlePrefab;
+import rooms.christmaskita.prefabs.WhackFridolinPrefab;
 
 /**
  * Follows the progress of the Christmas Kita on the server: records puzzle starts and solutions,
@@ -50,8 +52,7 @@ import rooms.christmaskita.prefabs.RhymeRiddlePrefab;
  */
 public final class KitaProgress {
 
-  // The steps of the house phone in game order and the puzzle each step is about. A puzzle of the
-  // phone becomes accessible once the step before it is done.
+  // The steps of the house phone in game order and the puzzle each step is about.
   private static final List<Map.Entry<String, Puzzle>> PHONE_STEPS =
       List.of(
           Map.entry("gr1-offen", PHOTO_FRAME),
@@ -69,16 +70,26 @@ public final class KitaProgress {
           Map.entry("wichteltuer-offen", ELF_DOOR),
           Map.entry("fertig", FINALE));
 
-  // Puzzles off the phone and the flag that opens them.
-  private static final Map<String, List<Puzzle>> OTHER_STARTS =
-      Map.of(
-          "stauraum-offen", List.of(GIFT_DICE, GIFT_HATS, GIFT_BOXES),
-          "archiv-offen", List.of(MEMORY),
-          "bauecke-offen", List.of(SCENE_LEGO),
-          "sofa-bereit", List.of(RHYME_1),
-          "reim-1-geloest", List.of(RHYME_2),
-          "reim-2-geloest", List.of(RHYME_3),
-          "reim-3-geloest", List.of(RHYME_4));
+  // The puzzles a flag makes accessible: first the next puzzle of the phone, then those off it.
+  private static final Map<String, List<Puzzle>> STARTS =
+      Map.ofEntries(
+          Map.entry("gr1-offen", List.of(OFFICE)),
+          Map.entry("buero-offen", List.of(KEYPAD)),
+          Map.entry("stauraum-offen", List.of(SCENE_UPROAR, GIFT_DICE, GIFT_HATS, GIFT_BOXES)),
+          Map.entry("theater-offen", List.of(SCENE_WIZARD_SCHOOL)),
+          Map.entry("archiv-offen", List.of(IMAGE_PUZZLE, MEMORY)),
+          Map.entry("garten-offen", List.of(MOTTO)),
+          Map.entry("gr2-offen", List.of(MARBLE_RUN)),
+          Map.entry("bauecke-offen", List.of(SCENE_TAG, SCENE_LEGO)),
+          Map.entry("spiel-draussen", List.of(CABLES)),
+          Map.entry("lichterkette", List.of(CARDBOARD_BRIDGE)),
+          Map.entry("spiel-konstruktion", List.of(RHYME_BOOK)),
+          Map.entry("reime-komplett", List.of(ELF_DOOR)),
+          Map.entry("wichteltuer-offen", List.of(FINALE)),
+          Map.entry("sofa-bereit", List.of(RHYME_1)),
+          Map.entry("reim-1-geloest", List.of(RHYME_2)),
+          Map.entry("reim-2-geloest", List.of(RHYME_3)),
+          Map.entry("reim-3-geloest", List.of(RHYME_4)));
 
   private static final Map<String, Puzzle> SOLVED_BY_FLAG =
       Map.ofEntries(
@@ -117,6 +128,9 @@ public final class KitaProgress {
       Map.of("reim-1", RHYME_1, "reim-2", RHYME_2, "reim-3", RHYME_3, "reim-4", RHYME_4);
   private static final Map<String, Puzzle> GIFTS =
       Map.of("paket-wuerfel", GIFT_DICE, "paket-huete", GIFT_HATS, "paket-kartons", GIFT_BOXES);
+  private static final List<String> PRANKS =
+      List.of("streich-lego", "streich-zauberschule", "streich-remmidemmi", "streich-fangen");
+  private static final String ARCADE = "arcade-automat";
 
   // Flags of this class itself; flags keep them in the savegame for the achievements at the end.
   private static final String HINT_FLAG = "telefon-hinweis";
@@ -138,9 +152,8 @@ public final class KitaProgress {
     // Flag listeners outlive the level, so a restarted game must not count twice.
     unsubscribe.run();
     Set<String> flags = new HashSet<>(SOLVED_BY_FLAG.keySet());
-    flags.addAll(OTHER_STARTS.keySet());
+    flags.addAll(STARTS.keySet());
     flags.addAll(ACHIEVEMENT_BY_FLAG.keySet());
-    PHONE_STEPS.forEach(step -> flags.add(step.getKey()));
     unsubscribe = GameFlags.listen(flags, KitaProgress::flagsChanged);
 
     KitaTracking.started(PHOTO_FRAME);
@@ -159,6 +172,13 @@ public final class KitaProgress {
         PrefabRuntime.listen(
             level, gift, GiftPrefab.UNWRAPPED_EVENT, player -> KitaTracking.solved(puzzle)));
     PrefabRuntime.listen(level, "reim-4", RhymeRiddlePrefab.SOLVED, player -> finished(level));
+    PRANKS.forEach(prank ->
+        PrefabRuntime.listen(
+            level, prank, WhackFridolinPrefab.DONE, KitaAchievements.FRIDOLIN_WHACKED::unlock));
+    PrefabRuntime.listen(
+        level, ARCADE, ArcadePrefab.PLAYED, KitaAchievements.TANNBERG_SECRET::unlock);
+    PrefabRuntime.listen(
+        level, ARCADE, ArcadePrefab.RECORD_BROKEN, KitaAchievements.HIGHSCORE::unlock);
   }
 
   /**
@@ -219,12 +239,7 @@ public final class KitaProgress {
         .flags()
         .forEach((flag, exists) -> {
           if (!exists) return;
-          for (int i = 0; i < PHONE_STEPS.size() - 1; i++) {
-            if (PHONE_STEPS.get(i).getKey().equals(flag)) {
-              KitaTracking.started(PHONE_STEPS.get(i + 1).getValue());
-            }
-          }
-          OTHER_STARTS.getOrDefault(flag, List.of()).forEach(KitaTracking::started);
+          STARTS.getOrDefault(flag, List.of()).forEach(KitaTracking::started);
           Optional.ofNullable(SOLVED_BY_FLAG.get(flag)).ifPresent(KitaTracking::solved);
           Optional.ofNullable(ACHIEVEMENT_BY_FLAG.get(flag)).ifPresent(KitaAchievements::unlock);
         });

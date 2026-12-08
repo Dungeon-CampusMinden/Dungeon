@@ -43,7 +43,14 @@ class HopperGameTest {
       }
       assertFalse(game.over(), "seed " + seed);
       assertTrue(game.time() >= 60f && game.time() <= 90f, "seed " + seed + ": " + game.time());
+      assertTrue(HopperNode.possible(game.score(), (long) (game.time() * 1000)), "seed " + seed);
     }
+  }
+
+  @Test
+  void pointsNoRoundCanEarnInTheTimeAreImpossible() {
+    assertFalse(HopperNode.possible(HopperNode.TANNBERG + 1, 10_000));
+    assertFalse(HopperNode.possible(-1, 60_000));
   }
 
   private static HopperGame jumpOver(Kind kind, boolean held) {

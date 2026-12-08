@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
+import engine.language.Translation;
 import engine.utils.BaseContainerUI;
 import engine.utils.Scene2dElementFactory;
 import engine.utils.logging.DungeonLogger;
@@ -44,6 +45,7 @@ import java.util.stream.Collectors;
 public class CanvasUI extends Group {
 
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(CanvasUI.class);
+  private static final Translation TRANSLATION = new Translation("dialog.canvas_dialog");
 
   /** Callback key fired when the player presses the close button. */
   public static final String EVENT_CLOSE = "canvasClose";
@@ -185,7 +187,8 @@ public class CanvasUI extends Group {
 
     controls.add().growX();
 
-    TextButton close = Scene2dElementFactory.createButton("Close", "red-outline", 18);
+    TextButton close =
+        Scene2dElementFactory.createButton(TRANSLATION.text("close"), "red-outline", 18);
     close.addListener(
         new ChangeListener() {
           @Override

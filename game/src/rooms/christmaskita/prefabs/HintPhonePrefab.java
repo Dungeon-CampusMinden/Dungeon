@@ -20,6 +20,7 @@ import feature.prefabs.PrefabSide;
 import feature.prefabs.types.FlagReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -137,25 +138,29 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
   }
 
   /**
-   * Returns hint, concrete hint and solution of the first open step, up to the first blank one.
+   * Returns the first step whose flag is not set yet.
    *
    * @param instance the phone
-   * @return the stages, empty once every step is done
+   * @return index of the step, empty once every step is done
    */
-  static List<String> stages(PrefabInstance instance) {
-    return openSteps(instance)
-        .mapToObj(i ->
-            Stream.of(HINTS, DETAILS, SOLUTIONS)
-                .map(texts -> instance.get(texts.get(i)))
-                .takeWhile(text -> !text.isBlank())
-                .toList())
-        .findFirst()
-        .orElse(List.of());
+  static OptionalInt openStep(PrefabInstance instance) {
+    return IntStream.range(0, instance.get(STEPS))
+        .filter(i -> !GameFlags.isSet(instance.get(FLAGS.get(i))))
+        .findFirst();
   }
 
-  private static IntStream openSteps(PrefabInstance instance) {
-    return IntStream.range(0, instance.get(STEPS))
-        .filter(i -> !GameFlags.isSet(instance.get(FLAGS.get(i))));
+  /**
+   * Returns hint, concrete hint and solution of a step, up to the first blank one.
+   *
+   * @param instance the phone
+   * @param step index of the step
+   * @return the stages of the step
+   */
+  static List<String> stages(PrefabInstance instance, int step) {
+    return Stream.of(HINTS, DETAILS, SOLUTIONS)
+        .map(texts -> instance.get(texts.get(step)))
+        .takeWhile(text -> !text.isBlank())
+        .toList();
   }
 
   private static void ask(PrefabInstance instance, Entity who) {
@@ -166,16 +171,12 @@ public final class HintPhonePrefab extends Prefab implements FlagReader {
         who,
         yes -> {
           if (!yes) return;
-          List<String> stages = stages(instance);
-          if (stages.isEmpty()) {
+          OptionalInt step = openStep(instance);
+          if (step.isEmpty()) {
             DialogFactory.showDialogDialog(instance.get(ALL_DONE), () -> {}, who.id());
           } else {
-            String step =
-                openSteps(instance)
-                    .mapToObj(i -> instance.get(FLAGS.get(i)))
-                    .findFirst()
-                    .orElse("");
-            show(step, stages, 0, who);
+            int index = step.getAsInt();
+            show(instance.get(FLAGS.get(index)), stages(instance, index), 0, who);
           }
         });
   }

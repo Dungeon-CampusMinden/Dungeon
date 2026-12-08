@@ -2,8 +2,8 @@ package rooms.christmaskita.meta;
 
 import engine.Game;
 import engine.level.elements.ILevel;
-import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabRuntime;
+import feature.prefabs.types.OutroTextPrefab;
 import feature.timer.WorldTimerComponent;
 import java.util.List;
 import java.util.Locale;
@@ -15,16 +15,14 @@ import rooms.christmaskita.KitaText;
  * Puts the time of day at which the party was saved into the first page of the closing text.
  *
  * <p>The game starts at 15:00, so the time is 15:00 plus the time the countdown used, never later
- * than 15:59. The page gets a transport key whose arguments are the time in both formats, the
- * German text uses {@code $1}, the English one {@code $2}.
+ * than 15:59; without a countdown it is 15:59. The page gets a transport key whose arguments are
+ * the time in both formats, the German text uses {@code $1}, the English one {@code $2}.
  */
 final class KitaClock {
 
   private static final String COUNTDOWN = "countdown";
   private static final String ENDING = "abschluss";
   private static final String FIRST_PAGE_KEY = "level.abschluss.page-1";
-  private static final PrefabProperty<String> FIRST_PAGE =
-      PrefabProperty.string("page-1", "Seite 1", "", value -> true);
   private static final long MINUTE_MS = 60_000;
 
   private KitaClock() {}
@@ -35,12 +33,13 @@ final class KitaClock {
    * @param level current level
    */
   static void showEndTime(ILevel level) {
-    countdown()
-        .ifPresent(timer -> {
-          long usedMs = timer.duration() * 1000L - timer.remainingMs();
-          String page = KitaText.key(FIRST_PAGE_KEY, times(usedMs).toArray());
-          PrefabRuntime.update(level, ENDING, instance -> instance.with(FIRST_PAGE, page));
-        });
+    long usedMs =
+        countdown()
+            .map(timer -> timer.duration() * 1000L - timer.remainingMs())
+            .orElse(Long.MAX_VALUE);
+    String page = KitaText.key(FIRST_PAGE_KEY, times(usedMs).toArray());
+    PrefabRuntime.update(
+        level, ENDING, instance -> instance.with(OutroTextPrefab.FIRST_PAGE, page));
   }
 
   /**

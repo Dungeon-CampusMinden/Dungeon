@@ -1,6 +1,8 @@
 package rooms.christmaskita.prefabs;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -32,6 +34,7 @@ import feature.inventory.Item;
 import feature.inventory.items.HintItem;
 import feature.prefabs.ItemArtifact;
 import feature.systems.EventScheduler;
+import java.util.BitSet;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -47,7 +50,7 @@ import rooms.christmaskita.KitaText;
  * <p>The server shows the card only to the receiving player, see {@link #show}. Items handed over
  * by prefabs announce themselves through {@link KitaPrefabs#give}, items picked up from the floor
  * through {@link #watchPickups}. Items laid into a receptacle, given back after a wrong try or
- * restored from a save game make no card.
+ * restored from a save game make no card, and every item makes its card only once.
  */
 public final class ItemNotice {
 
@@ -64,6 +67,8 @@ public final class ItemNotice {
   private static final long CARD_MILLIS = 2_200;
   private static final Set<InventoryComponent> WATCHED =
       Collections.newSetFromMap(new WeakHashMap<>());
+  // Items that had their card; dropping and picking one up again makes no second card.
+  private static final Set<Item> ANNOUNCED = Collections.newSetFromMap(new WeakHashMap<>());
 
   private enum Type implements DialogType {
     ITEM_NOTICE;
@@ -82,14 +87,16 @@ public final class ItemNotice {
   }
 
   /**
-   * Shows the card of a new item to one player. The name travels as the item's untranslated name
-   * key, which the client resolves; all Kita items are {@link HintItem}s and keep it in their data.
-   * Other items fall back to their name in the server's language.
+   * Shows the card of a new item to one player, unless the item had its card before. The name
+   * travels as the item's untranslated name key, which the client resolves; all Kita items are
+   * {@link HintItem}s and keep it in their data. Other items fall back to their name in the
+   * server's language.
    *
    * @param who receiving player
    * @param item the new item
    */
   static void show(Entity who, Item item) {
+    if (!ANNOUNCED.add(item)) return;
     String name = item.itemData().getOrDefault(HintItem.DATA_KEY_NAME, item.displayName());
     DialogContext context =
         DialogContext.builder()
@@ -146,7 +153,7 @@ public final class ItemNotice {
     Table card = new Table(UIUtils.defaultSkin());
     card.setBackground("window_background_big");
     card.pad(10f, 14f, 10f, 18f);
-    Image icon = new Image(TextureMap.instance().textureAt(new SimpleIPath(iconPath)));
+    Image icon = new Image(visible(TextureMap.instance().textureAt(new SimpleIPath(iconPath))));
     icon.setScaling(Scaling.fit);
     card.add(icon).size(ICON_SIZE).padRight(10f);
     card.add(Scene2dElementFactory.createLabel(text, FontSpec.of(FONT, 20, Color.BLACK)));
@@ -163,6 +170,23 @@ public final class ItemNotice {
             Actions.run(() -> fly(icon)),
             Actions.fadeOut(FLY_SECONDS / 2f)));
     return container;
+  }
+
+  // The opaque part of an icon: world sprites can sit small on a larger transparent area, such as
+  // the office key, which would look tiny on the card.
+  private static TextureRegion visible(Texture texture) {
+    int width = texture.getWidth();
+    BitSet opaque = TextureMap.instance().opaquePixels(texture).orElse(null);
+    if (opaque == null || opaque.isEmpty()) return new TextureRegion(texture);
+    int left = width;
+    int right = 0;
+    int top = opaque.nextSetBit(0) / width;
+    int bottom = opaque.previousSetBit(opaque.length()) / width;
+    for (int pixel = opaque.nextSetBit(0); pixel >= 0; pixel = opaque.nextSetBit(pixel + 1)) {
+      left = Math.min(left, pixel % width);
+      right = Math.max(right, pixel % width);
+    }
+    return new TextureRegion(texture, left, top, right - left + 1, bottom - top + 1);
   }
 
   // A copy of the icon leaves the card and shrinks into the lower right corner.

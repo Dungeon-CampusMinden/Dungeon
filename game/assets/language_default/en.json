@@ -266,6 +266,9 @@
             "wrong": "$1 still wrong",
             "solved": "Everything sorted correctly!"
         },
+        "canvas_dialog": {
+            "close": "Close"
+        },
         "cables_dialog": {
             "title": "Cables",
             "help": "Drag every cable end into the socket it belongs to. Or click a cable end first and then the socket. Controller: the D-pad selects, A takes a cable end and plugs it in.",

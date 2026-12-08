@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset für „Spiel der Spiele – Weihnachten in der Kita“ (Kita-Leiterin Frau Tannberg in Wintermantel und Schal, Stehen mit Atmen und Gehen in vier Richtungen), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Asset für „Spiel der Spiele – Weihnachten in der Kita“ (Kita-Leiterin Tanja in Wintermantel und Schal, Stehen mit Atmen und Gehen in vier Richtungen), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
 - Author: amatutat
 - Modified by: amatutat (zu einem Spritesheet mit 32x32 Pixeln je Bild zusammengesetzt, die linke Ansicht ist die gespiegelte rechte; alle Ansichten per Skript auf höchstens 14 Pixel Breite verschmälert, Vorder- und Rückansicht mit abfallenden Schultern und nach unten ausgestelltem Mantel)
 - License: CC0 1.0

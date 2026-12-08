@@ -47,7 +47,7 @@ class MarbleBoardTest {
   @Test
   void swapAndTurnMoveOnlyLooseTiles() {
     MarbleBoard board = MarbleBoard.of(5, 4, 7L);
-    int start = board.startRow() * board.columns();
+    int start = board.startRow() * 5;
     List<Integer> loose = new ArrayList<>();
     for (int cell = 0; cell < 20; cell++) {
       if (board.movable(cell)) loose.add(cell);
@@ -63,6 +63,7 @@ class MarbleBoardTest {
 
     int startOpenings = board.openings(start);
     assertFalse(board.swap(start, first));
+    assertFalse(board.swap(first, start));
     assertFalse(board.rotate(board.goal()));
     assertEquals(startOpenings, board.openings(start));
     assertEquals(secondOpenings, board.openings(first));

@@ -9,20 +9,20 @@ um.
 **Kita Sternschnuppe, 23. Dezember, 15:00 Uhr. Um vier beginnt die Weihnachtsfeier.**
 Du bist Praktikantin oder Praktikant, in deiner letzten Praxiswoche. Zur Feier kommen Kinder, Eltern
 und zum ersten Mal der Träger: Sie soll zeigen, wofür die Kita das Fördergeld braucht. Frau
-Tannberg, Leiterin und deine Anleiterin, hat Vorführstationen geplant („Zahlenland“,
+Tanja, Leiterin und deine Anleiterin, hat Vorführstationen geplant („Zahlenland“,
 „Schwungübungen“). Doch als du ankommst, ist die Kita verschlossen, der Baum dunkel, überall liegt
 Glitzer.
 
-Im Eingang steht **Fridolin**, der Kita-Wichtel, mit allen Schlüsseln und Tannbergs Ordner
+Im Eingang steht **Fridolin**, der Kita-Wichtel, mit allen Schlüsseln und Tanjas Ordner
 „Förderantrag Weihnachtsfeier“. Sein Motiv sagt er gleich: Heute zählt nur, was Geld bringt, sogar
 die Feier ist eine Vorführung für den Träger, und gespielt wird nicht mehr. Also fällt die Feier
 aus, außer du zeigst ihm, wozu die Räume da sind. Seine Regel: **Einen Raum bekommt zurück, wer
 zeigt, wozu er da ist.** Jeder Raum, in dem wieder gespielt wird, bringt den nächsten Schlüssel.
 Dazu gibt er dir seinen ersten Reim als Frage mit, dann verschwindet er hinter seiner Tür auf der
-Piazza. Erst danach spricht Frau Tannberg: Sie muss mit den Kindern in den Turnraum, du holst die
+Piazza. Erst danach spricht Tanja: Sie muss mit den Kindern in den Turnraum, du holst die
 Räume zurück.
 
-Im Finale legt Tannberg das Vorführprogramm weg und hängt Fridolins Festplan auf: „In jedem Raum:
+Im Finale legt Tanja das Vorführprogramm weg und hängt Fridolins Festplan auf: „In jedem Raum:
 spielen“. Der Träger sieht spielende Kinder.
 
 ### Grundsätze
@@ -38,7 +38,7 @@ spielen“. Der Träger sieht spielende Kinder.
   nächsten Raum, der letzte Fridolins Tür.
 - **Fehler kosten Zeit, keine Strafe.** Falsch abgelegt oder falsch geantwortet gibt es Feedback und
   einen Satz von Fridolin, dann sofort einen neuen Versuch.
-- **Die Zeit drängt.** Über der Piazza läuft ein Countdown von 60 Minuten. Frau Tannberg schreibt
+- **Die Zeit drängt.** Über der Piazza läuft ein Countdown von 60 Minuten. Tanja schreibt
   nach 15, 30, 45 und 55 Minuten. Läuft die Zeit ab, spielt man weiter und bekommt am Ende den
   traurigen Schluss.
 - **Wunschzettel führen zu den Szenen.** Am Weihnachtsbaum hängen die Wunschzettel der Kinder („Dass
@@ -48,13 +48,13 @@ spielen“. Der Träger sieht spielende Kinder.
 
 | Akt | Inhalt | Gefühl |
 | --- | --- | --- |
-| Ankunft (15:00) | Intro, Fridolin mit Motiv und Reim 1, Frau Tannberg, „Noch 60 Minuten“ | Dringlichkeit |
+| Ankunft (15:00) | Intro, Fridolin mit Motiv und Reim 1, Tanja, „Noch 60 Minuten“ | Dringlichkeit |
 | Spurensuche | Wichteltür mit Fridolins Brief, Glitzerspur, leere Fotowand | Neugier |
 | Räume zurückholen | Gruppenraum I, Büro, Stauraum, Theater, Archiv, Garten, Gruppenraum II, Bauecke | Fortschritt, Aha |
 | Spiele in Gang bringen | Spielsachen an ihren Platz, Szenen mit den Kindern, fünf Schlüssel | Mitgefühl, Fridolin verstehen |
 | Der Baum leuchtet, Fridolins Tür | Lichterkette, Goldschlüssel in die Wichteltür, Fridolin erscheint vor dem Sofa | Finale kündigt sich an |
 | Konfrontation | Fridolin stellt seine Frage vom Anfang und drei weitere Reime (Merkmale) | Höhepunkt |
-| Ende | Rechtzeitig: Tannberg legt das Vorführprogramm weg, die Feier beginnt. Zu spät: Das Fest beginnt verspätet, du versprichst Fridolin, es nächstes Jahr besser zu machen. | Erleichterung oder Wehmut |
+| Ende | Rechtzeitig: Tanja legt das Vorführprogramm weg, die Feier beginnt. Zu spät: Das Fest beginnt verspätet, du versprichst Fridolin, es nächstes Jahr besser zu machen. | Erleichterung oder Wehmut |
 
 ## Raumplan
 
@@ -71,7 +71,7 @@ Der Plan folgt der Skizze. Der Level ist 58 × 32 Kacheln groß, y = 0 ist unten
       │ tisch      │                                        ├───────┼─🔒Leitsatz-Schild       │
  y=10 ├───D────────┼──D─────┬──D──┬─────────────────┬──D────┤ Flur  │──────────D──────────────┤
       │ Theater-   │ WC     │Ein- │ Büro            │Archiv │       │ Bauecke                 │
-      │ raum       │        │gang D Frau Tannberg   │Papier-│       │ Lego-Tisch, Boxen       │
+      │ raum       │        │gang D Tanja           │Papier-│       │ Lego-Tisch, Boxen       │
       │ Bühne,     │        │ ★   │ Schrank         │korb   │       │ mit Stöckchen           │
       │ Kleiderst. │        │Start│                 │       │       │                         │
  y=0  └────────────┴────────┴─────┴─────────────────┴───────┴───────┴─────────────────────────┘
@@ -86,10 +86,10 @@ umbauen.
 
 Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten bleiben.
 
-1. **Eingang, Fridolin und Frau Tannberg.** Nach dem Intro spricht dich Fridolin an
+1. **Eingang, Fridolin und Tanja.** Nach dem Intro spricht dich Fridolin an
    (`leaving-npc` `fridolin-intro`, Figur „Fridolin“): wer er ist, warum die Türen zu sind, was er
    will, dazu Reim 1. Dann läuft er über die Piazza zur Wichteltür und verschwindet. Sein Event
-   *Ausgeredet* startet Frau Tannberg (`leaving-npc` `tannberg`). Nach ihrem letzten Dialog setzt
+   *Ausgeredet* startet Tanja (`leaving-npc` `tannberg`). Nach ihrem letzten Dialog setzt
    sie `auftrag`: Das Questlog zeigt den Tab „Die Feier retten“. Dann läuft sie mittig durch die
    Nordtür und über die Piazza durch die Gartentür, die hinter ihr wieder zugeht, und den
    verschneiten Gartenweg nach Osten entlang, „die Kinder im Turnraum hinhalten“. Am Ende des Wegs
@@ -103,7 +103,7 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
    entscheiden die Kinder selbst, was und wie sie spielen.“ Ein falsches Foto führt zum freien Bauen
    (`hoehle`, `repair` im Modus *Höhle*): auf einer leeren Wiese ohne Vorlage bauen, dann neu
    wählen. Danach `gr1-offen`. Im Gruppenraum liegt der Büroschlüssel.
-4. **Büro** (`door-lock`, Schlüssel): Tannbergs Notiz, Mehlspur zum Schrank mit einem Bildstück.
+4. **Büro** (`door-lock`, Schlüssel): Tanjas Notiz, Mehlspur zum Schrank mit einem Bildstück.
 5. **Stauraum** (`kita-wall-keypad`, Code `591417` = alle Türchen mit etwas zum Mitnehmen,
    kleinste zuerst; der Zettel daneben verrät das). Vor dem Regal stehen drei Wichtelpäckchen (`paket-wuerfel`, `paket-huete`,
    `paket-kartons`, Prefab `gift`): Fridolin hat Würfel, Hüte und Kartons als Geschenke verpackt.
@@ -250,7 +250,7 @@ auf der Piazza steht nur die zerschnippelte Seite „Wie Große mitspielen“ (s
 
 Im Eingang hängt ein Telefon an der Wand, rechts neben der Tür zur Piazza (`hint-phone`
 `hinweis-telefon`). Es fragt zuerst: *„Möchtest du wirklich einen Hinweis? Oder knobelst du lieber
-selbst weiter?“* Erst bei „Ja“ gibt Frau Tannberg einen Tipp zum ersten offenen Schritt. Jeder
+selbst weiter?“* Erst bei „Ja“ gibt Tanja einen Tipp zum ersten offenen Schritt. Jeder
 Schritt hat drei Stufen: (1) das Ziel oder wo man suchen sollte, (2) auf „Noch ein Tipp, bitte“ einen
 konkreteren Tipp, (3) auf „Die Lösung, bitte“ die Lösung. Die Lösung kommt also nie zuerst.
 Hinweise kosten keine Zeit. Die vierzehn Schritte sind Flags in Spielreihenfolge: `gr1-offen`,
@@ -260,7 +260,7 @@ Hinweise kosten keine Zeit. Die vierzehn Schritte sind Flags in Spielreihenfolge
 
 ### Zeit abgelaufen: der traurige Schluss
 
-Läuft der Countdown ab, schreibt Frau Tannberg, dass die Eltern da sind (Flag `zu-spaet`). Das
+Läuft der Countdown ab, schreibt Tanja, dass die Eltern da sind (Flag `zu-spaet`). Das
 Spiel geht weiter. Nach dem letzten Reim wählt `ende-check` den Schluss: rechtzeitig `abschluss`,
 zu spät `abschluss-spaet`. Beide beenden das Spiel als gelöst.
 
@@ -278,7 +278,7 @@ bleiben stumm.
 
 ### Geheimnis im Büro: der Arcade-Automat
 
-An der Ostwand von Frau Tannbergs Büro steht ein kleiner Arcade-Automat (`kita-arcade`
+An der Ostwand von Tanjas Büro steht ein kleiner Arcade-Automat (`kita-arcade`
 `arcade-automat`, Deko `KitaArcadeMachine`). Er läuft erst, wenn das Büro offen ist
 (`buero-offen`). Auf ihm läuft **Wichtel-Hüpfer**: Fridolin rennt auf der Stelle, Schneebälle,
 Geschenke und ab 15 s Geschenkstapel kommen ihm immer schneller entgegen. Leertaste, Pfeil hoch
@@ -286,12 +286,12 @@ oder Klick springt, gedrückt halten springt höher (nur so kommt er über einen
 hohen Sterne). Ein Treffer beendet die Runde. Punkte: eins je 50 Pixel Strecke, zehn je Stern.
 Eine Runde dauert 30–90 s, der Countdown läuft weiter, ESC schließt.
 
-Die Bestenliste führt Frau Tannberg mit 880 Punkten an, dahinter drei Kinder und die beste Runde
+Die Bestenliste führt Tanja mit 880 Punkten an, dahinter drei Kinder und die beste Runde
 des Spielers (im Spielstand). Eine gute Runde von 60–90 s schlägt ihren Rekord. Wer das zum
 ersten Mal schafft, bekommt beim Schließen eine Handy-Nachricht von ihr. Auf ihrem Schreibtisch
 klebt ein Zettel „Nur noch EINE Runde. – T.“ (`tannberg-zettel`). Der Automat meldet `played`
 (erste Runde einer Öffnung) und `record-broken` (Rekord geknackt) für versteckte Achievements.
-Questlog, Haustelefon und Frau Tannbergs Dialoge erwähnen ihn nicht.
+Questlog, Haustelefon und Tanjas Dialoge erwähnen ihn nicht.
 
 ### Spieldauer
 
@@ -299,7 +299,7 @@ Geschätzt für eine Gruppe, die den Raum nicht kennt.
 
 | Phase | Inhalt | Dauer |
 | --- | --- | --- |
-| Ankunft, Spurensuche | Intro, Fridolin, Frau Tannberg, Wichteltür, Glitzerspur | 3–5 min |
+| Ankunft, Spurensuche | Intro, Fridolin, Tanja, Wichteltür, Glitzerspur | 3–5 min |
 | Gruppenraum I, Büro, Stauraum | Adventskalender, Bilderrahmen, Schlüssel, Zahlenschloss | 6–9 min |
 | Garten | vier Bildstücke, Papierkorb, Puzzle, Pinnwand | 5–7 min |
 | Gruppenraum II | drei Holzwörter, Leitsatz-Schild | 4–6 min |
@@ -418,7 +418,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `rhyme-line` (Reimzeile) | Zettel mit einer Zeile; sichtbar zum Aufheben oder unsichtbar, dann per Aktion gefunden | Aktion *Finden* |
 | `rhyme-book` (Reimbuch) | legt die gefundenen Zeilen paarweise auf Seiten, setzt ein Flag | Event *Vollständig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch ein konkreterer Tipp und danach die Lösung | – |
-| `kita-arcade` (Arcade-Automat) | Wichtel-Hüpfer mit Frau Tannbergs Rekord in der Bestenliste, öffnet ab einem Flag, beste Runde im Spielstand | Events *Gespielt*, *Rekord geknackt* |
+| `kita-arcade` (Arcade-Automat) | Wichtel-Hüpfer mit Tanjas Rekord in der Bestenliste, öffnet ab einem Flag, beste Runde im Spielstand | Events *Gespielt*, *Rekord geknackt* |
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 7 Wegpunkte davonläuft und am letzten Wegpunkt verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
@@ -449,8 +449,8 @@ Alle Assets sind umgesetzt. Generierte Bilder stammen von PixelLab (CC0), jede D
 | Kinder-NPCs | 13 benannte Kinder unter `character/kita_<name>/`, etwa zwei Drittel so groß wie die Spielfigur, mit Atmen im Stehen und Laufanimation; die vier Kinder im Garten mit Mütze und Jacke |
 | Tätigkeiten der Kinder | Stehanimation in der Blickrichtung: Basteln (Ben, Lotta), Winken (Theo, Pia), Zaubern und Theaterspielen (Elin, Noah), Lego bauen (Ole, Finn), Fangenspielen (Jonas, Ida, Femi); Mira und Karla stehen nur |
 | Fridolin (Wichtel) | `character/kita_fridolin/`, so groß wie die Vorschulkinder, rote Zipfelmütze; Stehen in vier Richtungen, nach vorn kichernd (sechs Bilder), Laufanimation; im `kita-child` als Figur `Fridolin` |
-| Frau Tannberg (NPC) | `character/kita_tannberg/`, so groß wie die Spielfigur und schmal genug für eine Tür, mit Atmen und Laufanimation, im `leaving-npc` als `Kita-Leiterin` |
-| Porträts Fridolin und Frau Tannberg, 1:1 | `rooms/christmasKita/portraits/fridolin_portrait.png`, `rooms/christmasKita/portraits/tannberg_portrait.png` |
+| Tanja (NPC) | `character/kita_tannberg/`, so groß wie die Spielfigur und schmal genug für eine Tür, mit Atmen und Laufanimation, im `leaving-npc` als `Kita-Leiterin` |
+| Porträts Fridolin und Tanja, 1:1 | `rooms/christmasKita/portraits/fridolin_portrait.png`, `rooms/christmasKita/portraits/tannberg_portrait.png` |
 
 **Dekorationen (Deco)**
 
@@ -477,7 +477,7 @@ Büro-Sprites hängen an der Wand, dort verdeckt die Wand ihren Schatten.
 Wandstreifen; die Zarge macht sie als Durchgang lesbar. Die Nord- und Südzarge gleicht Pixel für
 Pixel der Zarge der geschlossenen Tür und liegt unter den Figuren, fällt auf einer geschlossenen Tür
 also nicht auf und bleibt, wenn die Tür im Spiel aufgeht. In Nord- und Südwänden ist der Pfosten nur
-1 Pixel breit, der Durchgang also 14 Pixel: So passt Frau Tannberg (14 Pixel) zwischen die Pfosten.
+1 Pixel breit, der Durchgang also 14 Pixel: So passt Tanja (14 Pixel) zwischen die Pfosten.
 Die Zarge in Seitenwänden ist zwei Kacheln hoch: Unten liegt nur die Schwelle, oben auf der
 Wandkachel über der Tür das Wandende aus dem Wandatlas. Die Engine verbindet die Wand durch die Tür
 hindurch. Ohne das Wandende liefe sie über der offenen Tür ohne Abschluss weiter, und eine Leiste
@@ -486,7 +486,7 @@ quer über der Öffnung läge unter der Figur.
 Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,
 Haftnotizen) haben keinen Collider; Möbel am Boden haben einen flachen Collider an ihrer Unterkante.
-Frau Tannbergs Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ein Wegpunkt
+Tanjas Abgangsweg (Eingang x22 bis zur Gartentür, auf der Piazza x22 bis x25; ein Wegpunkt
 liegt in der Gartentür, die dafür kurz aufgeht, die übrigen liegen auf dem Gartenweg; der letzte
 liegt hinter der großen verschneiten Tanne, dort verschwindet sie aus dem Blick) bleibt frei
 von Möbeln und Collidern, ebenso der Gang vor der Bürotür und die Felder vor dem Zahlenschloss des
@@ -561,7 +561,7 @@ Die Kita hat dieselbe Studien-Infrastruktur wie Morph & Co.; der Code liegt in `
 
 **Einwilligung und Lauf**: Das Hauptmenü fragt über `TrackingConsentFeature` (Texte aus `escapeRoom`,
 Block `trackingConsent`, unverändert) nach der Einwilligung, Raum-ID `christmas-kita`. Entscheidung und
-Run-ID stehen in `christmaskita-tracking.json` neben dem Spielstand (`KitaSave`); ein fortgesetzter Lauf
+Run-ID stehen in `christmaskita-run-save.json` neben dem Spielstand (`KitaSave`); ein fortgesetzter Lauf
 behält seine Run-ID, die Entscheidung gilt über jeden Neustart. Der Spielstand selbst ist unverändert,
 alte Spielstände laden weiter (und bekommen eine neue Run-ID). Ohne Einwilligung gibt es weder Tracking
 noch Umfragen. Die Datenschutzerklärung steht in den Einstellungen.
@@ -580,7 +580,7 @@ etwa `gr1-offen:2`.
 Kita-Sprachdateien, weil das Popup dieses Präfix fest nutzt): erster Raum, Adventskalender, alle Räume,
 Reimbuch, rechtzeitig, schnell (mehr als 20 Minuten übrig), ohne Haustelefon, nur erste Hinweise, alle
 Reime ohne Fehler. Die Ende-Achievements gibt es nur beim rechtzeitigen Schluss. „Hau den Fridolin“,
-Highscore und Tannbergs Geheimnis (die letzten beiden versteckt) schalten Minispiele und Arcade über
+Highscore und Tanjas Geheimnis (die letzten beiden versteckt) schalten Minispiele und Arcade über
 `KitaAchievements.X.unlock(player)` frei.
 
 **Umfragen** (`surveys/{pre,post}-{a,b}-christmas-kita.json`): Datenerfassung, Ausbildung, Kita-Praxis,

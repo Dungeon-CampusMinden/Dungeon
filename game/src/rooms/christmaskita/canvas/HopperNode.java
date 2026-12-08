@@ -37,7 +37,7 @@ import rooms.christmaskita.canvas.KitaCanvasNodes.Mood;
  * the score shows Ms Tannberg's record, three children and the player's best round.
  *
  * <p>The round runs on the client alone; at its end the node sends the points as {@link
- * #EVENT_SCORE}, and the server keeps the best round in the save game.
+ * #EVENT_SCORE}, and the server keeps the best round in the save game if it was {@link #possible}.
  */
 public final class HopperNode extends CanvasNode {
 
@@ -88,6 +88,18 @@ public final class HopperNode extends CanvasNode {
     node.best = best;
     node.position((KitaCanvasNodes.BOARD_WIDTH - WIDTH) / 2f, 84f);
     return node;
+  }
+
+  /**
+   * Tells whether a round can have earned the points in the given time, e.g. since the cabinet was
+   * opened or the last round ended.
+   *
+   * @param score reported points
+   * @param millis longest possible length of the round
+   * @return whether the points are possible
+   */
+  public static boolean possible(int score, long millis) {
+    return score >= 0 && score <= HopperGame.MOST_POINTS_PER_SECOND * (millis / 1000 + 1);
   }
 
   @Override

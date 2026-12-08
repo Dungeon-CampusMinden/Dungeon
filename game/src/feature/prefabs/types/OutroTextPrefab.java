@@ -51,6 +51,9 @@ public final class OutroTextPrefab extends Prefab {
   // Pages of the outro.
   private static final PrefabPages PAGES = PrefabPages.create();
 
+  /** Text of the first page, for a room that fills it in while the game runs. */
+  public static final PrefabProperty<String> FIRST_PAGE = PAGES.pages().getFirst();
+
   private static final List<PrefabProperty<?>> PROPERTIES = propertyList();
 
   /** Creates the outro-text definition. */

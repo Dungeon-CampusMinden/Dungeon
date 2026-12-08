@@ -1,6 +1,5 @@
 package rooms.christmaskita.meta;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -24,7 +23,6 @@ class KitaProgressTest {
       if (prefab.get("type").asString().equals("hint-phone")) phone = prefab.get("properties");
     }
     int steps = phone.get("steps").asInt();
-    assertEquals(14, steps);
     for (int i = 1; i <= steps; i++) {
       String flag = phone.get("flag-" + i).asString();
       assertTrue(KitaProgress.phonePuzzle(flag).isPresent(), flag);

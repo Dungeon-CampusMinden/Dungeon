@@ -2,8 +2,10 @@ package rooms.christmaskita;
 
 import engine.utils.logging.DungeonLogger;
 import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Optional;
 import java.util.UUID;
 import tools.jackson.databind.DeserializationFeature;
@@ -18,7 +20,7 @@ import tools.jackson.databind.json.JsonMapper;
  * once. Old savegames without this file continue as a new run ID.
  */
 final class KitaSave {
-  private static final Path PATH = Path.of("christmaskita-tracking.json");
+  private static final Path PATH = Path.of("christmaskita-run-save.json");
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(KitaSave.class);
   private static final JsonMapper JSON =
       JsonMapper.builder()
@@ -57,8 +59,19 @@ final class KitaSave {
   }
 
   static void write(Path path, RunData data) {
+    Path absolute = path.toAbsolutePath();
+    Path temporary = absolute.resolveSibling(absolute.getFileName() + ".tmp");
     try {
-      Files.writeString(path, JSON.writerWithDefaultPrettyPrinter().writeValueAsString(data));
+      Files.writeString(temporary, JSON.writerWithDefaultPrettyPrinter().writeValueAsString(data));
+      try {
+        Files.move(
+            temporary,
+            absolute,
+            StandardCopyOption.REPLACE_EXISTING,
+            StandardCopyOption.ATOMIC_MOVE);
+      } catch (AtomicMoveNotSupportedException ignored) {
+        Files.move(temporary, absolute, StandardCopyOption.REPLACE_EXISTING);
+      }
     } catch (IOException exception) {
       LOGGER.warn("Could not write Christmas Kita run data: {}", exception.getMessage());
     }

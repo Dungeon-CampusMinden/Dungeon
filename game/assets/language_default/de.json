@@ -266,6 +266,9 @@
             "wrong": "$1 noch falsch",
             "solved": "Alles richtig zugeordnet!"
         },
+        "canvas_dialog": {
+            "close": "Schließen"
+        },
         "cables_dialog": {
             "title": "Kabel",
             "help": "Ziehe jedes Kabelende in die passende Buchse. Oder klicke erst ein Kabelende an und dann die Buchse. Controller: Das Steuerkreuz wählt aus, A nimmt ein Kabelende und steckt es ein.",

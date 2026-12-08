@@ -8,6 +8,7 @@ import feature.prefabs.PrefabInstance;
 import feature.prefabs.PrefabRegistry;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.node.IntNode;
@@ -36,11 +37,13 @@ class HintPhonePrefabTest {
             .withProperty("hint-2", StringNode.valueOf("Tipp 2"))
             .withProperty("solution-2", StringNode.valueOf("Lösung 2"));
 
-    assertEquals(List.of("Tipp", "Genauer", "Lösung"), HintPhonePrefab.stages(phone));
+    assertEquals(OptionalInt.of(0), HintPhonePrefab.openStep(phone));
+    assertEquals(List.of("Tipp", "Genauer", "Lösung"), HintPhonePrefab.stages(phone, 0));
     // A blank concrete hint ends the step, so its solution is never offered first.
     GameFlags.set("a", Optional.empty());
-    assertEquals(List.of("Tipp 2"), HintPhonePrefab.stages(phone));
+    assertEquals(OptionalInt.of(1), HintPhonePrefab.openStep(phone));
+    assertEquals(List.of("Tipp 2"), HintPhonePrefab.stages(phone, 1));
     GameFlags.set("b", Optional.empty());
-    assertTrue(HintPhonePrefab.stages(phone).isEmpty());
+    assertTrue(HintPhonePrefab.openStep(phone).isEmpty());
   }
 }
