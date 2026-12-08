@@ -386,7 +386,7 @@
         "text": "On the hat box lies a wish list from the theatre group:[p]\"We want to be kings, sorceresses and pirates! All we need is something for our heads.\""
       },
       "zeugnis-tafel-frage": {
-        "text": "A board with children's drawings: a wall of building blocks has fallen over. In the next picture the wide blocks are at the bottom and the wall stands. Next to it is written: \"The second time it held!\"[p]Below lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks_en.png width=300]A child's drawing on the board. Below lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "COPYING",
         "option-2": "LEARNING"
       },
@@ -397,10 +397,10 @@
         "text": "The children didn't copy anything. They changed something themselves when the wall fell over.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee, you fell for my fake!"
       },
       "zeugnis-tafel-leer": {
-        "text": "The board with the children's drawings. You already have the wooden word LEARNING, so you leave Fridolin's fake where it is."
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks_en.png width=300]The board with the child's drawing. You already have the wooden word LEARNING, so you leave Fridolin's fake where it is."
       },
       "zeugnis-brief-frage": {
-        "text": "On Ms Tannberg's pinboard hangs a letter from Karla and Finn with a picture of a hut: \"Karla holds the roof, Finn builds the posts. Finn builds the roof ___ Karla.\"[p]Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]A letter from Karla and Finn: \"Karla holds the roof, Finn builds the posts. Finn builds the roof ___ Karla.\" Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "WITH",
         "option-2": "FOR"
       },
@@ -411,10 +411,10 @@
         "text": "FOR would turn working together into an order. The two of them build together.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]My fake again. I'm just too good."
       },
       "zeugnis-brief-leer": {
-        "text": "Karla and Finn's letter. You already have the wooden word WITH, so you leave Fridolin's fake where it is."
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]Karla and Finn's letter. You already have the wooden word WITH, so you leave Fridolin's fake where it is."
       },
       "zeugnis-kritzelei-frage": {
-        "text": "A scribble on the hallway wall: Nuri makes up a dance, and the other children laugh and join in. Underneath, in a child's writing: \"Nuri dance!!!\"[p]Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance_en.png width=300]A scribble on the hallway wall. Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
         "option-1": "DUTY",
         "option-2": "JOY"
       },
@@ -425,7 +425,7 @@
         "text": "Duty? Nobody had to dance along. Look at the faces in the scribble.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Duty! That's the word I like least of all."
       },
       "zeugnis-kritzelei-leer": {
-        "text": "Nuri's dance scribble. You already have the wooden word JOY, so you leave Fridolin's fake where it is."
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance_en.png width=300]Nuri's dance scribble. You already have the wooden word JOY, so you leave Fridolin's fake where it is."
       },
       "podeste": {
         "title": "Platforms of different heights",
