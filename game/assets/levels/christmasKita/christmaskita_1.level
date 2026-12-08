@@ -5563,45 +5563,65 @@
           "y": 10.03
         },
         "deco": "KitaWallPhone",
-        "steps": 12,
+        "steps": 14,
         "question": "christmasKita.level.hinweis-telefon.question",
         "all-done": "christmasKita.level.hinweis-telefon.all-done",
         "flag-1": "gr1-offen",
         "hint-1": "christmasKita.level.hinweis-telefon.hint-1",
         "detail-1": "christmasKita.level.hinweis-telefon.detail-1",
+        "solution-1": "christmasKita.level.hinweis-telefon.solution-1",
         "flag-2": "buero-offen",
         "hint-2": "christmasKita.level.hinweis-telefon.hint-2",
         "detail-2": "christmasKita.level.hinweis-telefon.detail-2",
+        "solution-2": "christmasKita.level.hinweis-telefon.solution-2",
         "flag-3": "stauraum-offen",
         "hint-3": "christmasKita.level.hinweis-telefon.hint-3",
         "detail-3": "christmasKita.level.hinweis-telefon.detail-3",
+        "solution-3": "christmasKita.level.hinweis-telefon.solution-3",
         "flag-4": "theater-offen",
         "hint-4": "christmasKita.level.hinweis-telefon.hint-4",
         "detail-4": "christmasKita.level.hinweis-telefon.detail-4",
+        "solution-4": "christmasKita.level.hinweis-telefon.solution-4",
         "flag-5": "archiv-offen",
         "hint-5": "christmasKita.level.hinweis-telefon.hint-5",
         "detail-5": "christmasKita.level.hinweis-telefon.detail-5",
+        "solution-5": "christmasKita.level.hinweis-telefon.solution-5",
         "flag-6": "garten-offen",
         "hint-6": "christmasKita.level.hinweis-telefon.hint-6",
         "detail-6": "christmasKita.level.hinweis-telefon.detail-6",
+        "solution-6": "christmasKita.level.hinweis-telefon.solution-6",
         "flag-7": "gr2-offen",
         "hint-7": "christmasKita.level.hinweis-telefon.hint-7",
         "detail-7": "christmasKita.level.hinweis-telefon.detail-7",
+        "solution-7": "christmasKita.level.hinweis-telefon.solution-7",
         "flag-8": "bauecke-offen",
         "hint-8": "christmasKita.level.hinweis-telefon.hint-8",
         "detail-8": "christmasKita.level.hinweis-telefon.detail-8",
-        "flag-9": "lichterkette",
+        "solution-8": "christmasKita.level.hinweis-telefon.solution-8",
+        "flag-9": "spiel-draussen",
         "hint-9": "christmasKita.level.hinweis-telefon.hint-9",
         "detail-9": "christmasKita.level.hinweis-telefon.detail-9",
-        "flag-10": "reime-komplett",
+        "solution-9": "christmasKita.level.hinweis-telefon.solution-9",
+        "flag-10": "lichterkette",
         "hint-10": "christmasKita.level.hinweis-telefon.hint-10",
         "detail-10": "christmasKita.level.hinweis-telefon.detail-10",
-        "flag-11": "wichteltuer-offen",
+        "solution-10": "christmasKita.level.hinweis-telefon.solution-10",
+        "flag-11": "spiel-konstruktion",
         "hint-11": "christmasKita.level.hinweis-telefon.hint-11",
         "detail-11": "christmasKita.level.hinweis-telefon.detail-11",
-        "flag-12": "fertig",
+        "solution-11": "christmasKita.level.hinweis-telefon.solution-11",
+        "flag-12": "reime-komplett",
         "hint-12": "christmasKita.level.hinweis-telefon.hint-12",
-        "detail-12": "christmasKita.level.hinweis-telefon.detail-12"
+        "detail-12": "christmasKita.level.hinweis-telefon.detail-12",
+        "solution-12": "christmasKita.level.hinweis-telefon.solution-12",
+        "flag-13": "wichteltuer-offen",
+        "hint-13": "christmasKita.level.hinweis-telefon.hint-13",
+        "detail-13": "christmasKita.level.hinweis-telefon.detail-13",
+        "solution-13": "christmasKita.level.hinweis-telefon.solution-13",
+        "flag-14": "fertig",
+        "hint-14": "christmasKita.level.hinweis-telefon.hint-14",
+        "detail-14": "christmasKita.level.hinweis-telefon.detail-14",
+        "solution-14": "christmasKita.level.hinweis-telefon.solution-14"
       }
     },
     {
@@ -6538,7 +6558,7 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-wichteltuer.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "spiel-konstruktion",
         "done-flag": "wichteltuer-offen"
       }
     },
@@ -6549,19 +6569,8 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-reimbuch.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "gr1-offen",
         "done-flag": "reime-komplett"
-      }
-    },
-    {
-      "name": "aufgabe-baum",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "christmasKita.quest-tab.party",
-        "text": "christmasKita.level.aufgabe-baum.text",
-        "visible-flag": "auftrag",
-        "done-flag": "lichterkette"
       }
     },
     {
@@ -6571,9 +6580,20 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-spiel-konstruktion.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "bauecke-offen",
         "done-flag": "spiel-konstruktion",
         "done-icon": "rooms/christmasKita/items/stamp_box.png"
+      }
+    },
+    {
+      "name": "aufgabe-baum",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-baum.text",
+        "visible-flag": "spiel-draussen",
+        "done-flag": "lichterkette"
       }
     },
     {
@@ -6583,45 +6603,9 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-spiel-draussen.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "garten-offen",
         "done-flag": "spiel-draussen",
         "done-icon": "rooms/christmasKita/items/stamp_snowman.png"
-      }
-    },
-    {
-      "name": "aufgabe-spiel-funktionsspiel",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "christmasKita.quest-tab.party",
-        "text": "christmasKita.level.aufgabe-spiel-funktionsspiel.text",
-        "visible-flag": "auftrag",
-        "done-flag": "spiel-funktionsspiel",
-        "done-icon": "rooms/christmasKita/items/stamp_marble.png"
-      }
-    },
-    {
-      "name": "aufgabe-spiel-rollenspiel",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "christmasKita.quest-tab.party",
-        "text": "christmasKita.level.aufgabe-spiel-rollenspiel.text",
-        "visible-flag": "auftrag",
-        "done-flag": "spiel-rollenspiel",
-        "done-icon": "rooms/christmasKita/items/stamp_crown.png"
-      }
-    },
-    {
-      "name": "aufgabe-spiel-regelspiel",
-      "type": "kita-task",
-      "group": "aufgaben",
-      "properties": {
-        "tab": "christmasKita.quest-tab.party",
-        "text": "christmasKita.level.aufgabe-spiel-regelspiel.text",
-        "visible-flag": "auftrag",
-        "done-flag": "spiel-regelspiel",
-        "done-icon": "rooms/christmasKita/items/stamp_dice.png"
       }
     },
     {
@@ -6631,8 +6615,20 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-bauecke.text",
-        "visible-flag": "gr2-offen",
+        "visible-flag": "spiel-funktionsspiel",
         "done-flag": "bauecke-offen"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-funktionsspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-funktionsspiel.text",
+        "visible-flag": "gr2-offen",
+        "done-flag": "spiel-funktionsspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_marble.png"
       }
     },
     {
@@ -6642,7 +6638,7 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-gr2.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "archiv-offen",
         "done-flag": "gr2-offen"
       }
     },
@@ -6653,7 +6649,7 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-garten.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "buero-offen",
         "done-flag": "garten-offen"
       }
     },
@@ -6664,8 +6660,20 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-archiv.text",
-        "visible-flag": "theater-offen",
+        "visible-flag": "spiel-rollenspiel",
         "done-flag": "archiv-offen"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-rollenspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-rollenspiel.text",
+        "visible-flag": "theater-offen",
+        "done-flag": "spiel-rollenspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_crown.png"
       }
     },
     {
@@ -6675,8 +6683,20 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-theater.text",
-        "visible-flag": "gr1-offen",
+        "visible-flag": "spiel-regelspiel",
         "done-flag": "theater-offen"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-regelspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-regelspiel.text",
+        "visible-flag": "stauraum-offen",
+        "done-flag": "spiel-regelspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_dice.png"
       }
     },
     {
@@ -6686,7 +6706,7 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-stauraum.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "gr1-offen",
         "done-flag": "stauraum-offen"
       }
     },
@@ -6697,7 +6717,7 @@
       "properties": {
         "tab": "christmasKita.quest-tab.party",
         "text": "christmasKita.level.aufgabe-buero.text",
-        "visible-flag": "auftrag",
+        "visible-flag": "gr1-offen",
         "done-flag": "buero-offen"
       }
     },
