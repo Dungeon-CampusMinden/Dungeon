@@ -216,15 +216,16 @@ public final class WorkshopPrefab extends Prefab {
   }
 
   /**
-   * Returns the progress before the task of a round, e.g. "Bahn 2 von 3: ".
+   * Returns the title of a round, e.g. "Bahn 2 von 3: Zum Üben".
    *
    * @param round round, counted from 1
    * @param rounds number of rounds played
-   * @return transport key of the progress, empty for a single round
+   * @return transport key of the title, without the progress for a single round
    */
-  static String progress(int round, int rounds) {
-    if (rounds == 1) return "";
-    return KitaText.key("workshop.progress", round - firstRound(rounds) + 1, rounds);
+  static String title(int round, int rounds) {
+    String run = KitaText.key("workshop.run-" + round);
+    if (rounds == 1) return run;
+    return KitaText.key("workshop.progress", round - firstRound(rounds) + 1, rounds, run);
   }
 
   private static List<CanvasNode> marble(int round, int rounds) {
@@ -238,8 +239,7 @@ public final class WorkshopPrefab extends Prefab {
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ROOM,
-            KitaText.key(
-                "workshop.help", progress(round, rounds), KitaText.key("workshop.run-" + round)),
+            KitaText.key("workshop.help", title(round, rounds)),
             KitaText.key(last ? "workshop.fuse-message" : "workshop.message")));
     nodes.add(
         MarbleNode.of(columns, rows, new Random().nextLong(), last ? FUSE_SECONDS : 0f)

@@ -168,8 +168,8 @@
       "opposite": "Nein, das Gegenteil! Lies den Reim noch einmal."
     },
     "workshop": {
-      "progress": "Bahn $1 von $2: ",
-      "help": "$1$2. Klick zwei Kacheln nacheinander, um sie zu tauschen. Klick eine gewählte Kachel noch einmal, um sie zu drehen.",
+      "progress": "Bahn $1 von $2: $3",
+      "help": "$1. Klick zwei Kacheln nacheinander, um sie zu tauschen. Klick eine gewählte Kachel noch einmal, um sie zu drehen.",
       "run-1": "Zum Üben",
       "run-2": "Die Zündschnur brennt",
       "message": "Ausprobieren, rollen lassen, wieder ändern.",

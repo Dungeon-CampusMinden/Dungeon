@@ -99,7 +99,7 @@ public final class WhackNode extends CanvasNode {
   }
 
   private static float hillY(int index) {
-    return 40f + (index / 3) * 100f;
+    return 48f + (index / 3) * 100f;
   }
 
   @Override
@@ -197,12 +197,12 @@ public final class WhackNode extends CanvasNode {
         float cy = y + hillY(index);
         // Fridolin sits behind the dome, so it hides his legs while he looks out.
         if (index == hill) drawWichtel(batch, alpha, cx, cy);
-        KitaArt.disc(batch, Color.BLACK, alpha * 0.12f, cx + 6f, cy - 4f, 54f);
-        KitaArt.disc(batch, SNOW_SHADE, alpha, cx, cy, 52f);
-        KitaArt.disc(batch, SNOW, alpha, cx - 6f, cy + 5f, 45f);
+        KitaArt.disc(batch, Color.BLACK, alpha * 0.12f, cx + 5f, cy - 4f, 48f);
+        KitaArt.disc(batch, SNOW_SHADE, alpha, cx, cy, 46f);
+        KitaArt.disc(batch, SNOW, alpha, cx - 5f, cy + 4f, 40f);
         // The lower half of the dome lies in the snow; the number of the hill stands on it.
-        KitaArt.fill(batch, GROUND, alpha, cx - 62f, cy - 36f, 124f, 34f);
-        KitaArt.fill(batch, SNOW_SHADE, alpha, cx - 52f, cy - 4f, 104f, 4f);
+        KitaArt.fill(batch, GROUND, alpha, cx - 56f, cy - 52f, 112f, 50f);
+        KitaArt.fill(batch, SNOW_SHADE, alpha, cx - 46f, cy - 4f, 92f, 4f);
         if (burst > 0f && index == burstHill) drawBurst(batch, alpha, cx, cy);
       }
     }
