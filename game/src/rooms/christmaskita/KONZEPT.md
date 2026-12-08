@@ -474,14 +474,9 @@ Collider: Sie hängen an der Wand und werfen keinen Schatten auf den Boden. Klei
 Büro-Sprites hängen an der Wand, dort verdeckt die Wand ihren Schatten.
 Über jeder Tür liegt eine Holzzarge ohne Collider (`KitaDoorFrame` in Nord- und Südwänden,
 `KitaDoorFrameSide` in Seitenwänden). Die Tür-Kacheln der vier Kita-Bodenstile zeigen geschlossen
-ein Holzblatt über die volle Kachel; offen ist die Seitentür ganz durchsichtig, die Nord- und
-Südtür trägt nur die Wandkappe, einen Sturz und einen Schatten, darunter liegt der Boden des
-eigenen Stils. Die Nord- und Südzarge ist 1,25 Kacheln breit und liegt 0,125 Kacheln links der
-Tür: Ihre Pfosten stehen auf den Nachbarkacheln, der Durchgang bleibt eine volle Kachel breit.
-Die Zarge in Seitenwänden ist drei Kacheln hoch und liegt eine Kachel unter der Tür: oben das
-Wandende aus dem Wandatlas, in der Mitte die freie Türkachel, unten der Kopf der Wand darunter,
-beide Kanten mit Holz eingefasst. Die Engine verbindet die Wand durch die Tür hindurch; ohne
-diese Abschlüsse liefe sie über der offenen Tür weiter.
+ein Holzblatt, offen den Boden des eigenen Stils. Die Zarge fasst den Durchgang ein, ohne ihn
+zu verengen, und schließt die Wand an der Tür ab, die die Engine sonst über die offene Tür
+hinweg weiterführen würde.
 
 Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,

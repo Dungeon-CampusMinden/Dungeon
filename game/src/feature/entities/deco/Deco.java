@@ -1038,7 +1038,8 @@ public enum Deco {
       new Rectangle(0.70f, 0.40f, 0.15f, 0.00f)),
   /**
    * Wooden frame of a door in a north or south wall: lintel and two posts on the neighbouring wall
-   * tiles, so the opening keeps the full tile width. Placed 0.125 tiles left of the door tile.
+   * tiles, so the opening keeps the full tile width. The frame is wider than the door tile and is
+   * shifted left by half the excess so it sits centred on the door.
    */
   KitaDoorFrame(
       "rooms/christmasKita/deco/door_frame.png",
