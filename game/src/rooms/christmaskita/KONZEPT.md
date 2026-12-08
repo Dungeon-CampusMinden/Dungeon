@@ -183,10 +183,32 @@ oder Pirat - ganz wie es gefällt.“
 
 Das Questlog besteht aus `kita-task`-Einträgen in einem Tab, „Die Feier retten“. Ein Eintrag
 erscheint ab einem Flag und wird abgehakt, sobald ein zweites gesetzt ist. Weil er nur den Flags
-folgt, baut ein geladener Spielstand dieselbe Liste wieder auf. Ab `auftrag`: die Räume (Theater ab
-`gr1-offen`, Archiv ab `theater-offen`, Bauecke ab `gr2-offen`), die fünf Spiele („… in Gang
-bringen (bringt einen Schlüssel)“, erledigt mit dem Spielmotiv statt Häkchen), der Baum, das
-Reimbuch und „Fridolins Tür öffnen“; ab `sofa-bereit` „Fridolin antworten“.
+folgt, baut ein geladener Spielstand dieselbe Liste wieder auf. Jeder Raum und jedes Spiel hat einen
+Eintrag, der nur das Ziel nennt, nie Code, Antwort oder Fundort. Ein Eintrag erscheint erst, wenn er
+dran ist, meist sobald der Schritt davor geschafft ist; der neueste steht oben.
+
+| Eintrag | Sichtbar ab | Erledigt bei |
+| --- | --- | --- |
+| Gruppenraum I öffnen | `auftrag` | `gr1-offen` |
+| Das Büro aufschließen | `gr1-offen` | `buero-offen` |
+| Den Stauraum öffnen | `gr1-offen` | `stauraum-offen` |
+| Das Regelspiel von Ben und Lotta in Gang bringen | `stauraum-offen` | `spiel-regelspiel` |
+| Das Theater aufschließen | `spiel-regelspiel` | `theater-offen` |
+| Das Rollenspiel im Theater in Gang bringen | `theater-offen` | `spiel-rollenspiel` |
+| Das Archiv aufschließen | `spiel-rollenspiel` | `archiv-offen` |
+| Die Gartentür öffnen | `buero-offen` | `garten-offen` |
+| Gruppenraum II öffnen | `archiv-offen` | `gr2-offen` |
+| Das Funktionsspiel in Gruppenraum II in Gang bringen | `gr2-offen` | `spiel-funktionsspiel` |
+| Die Bauecke aufschließen | `spiel-funktionsspiel` | `bauecke-offen` |
+| Das Spiel draußen im Garten in Gang bringen | `garten-offen` | `spiel-draussen` |
+| Den Weihnachtsbaum zum Leuchten bringen | `spiel-draussen` | `lichterkette` |
+| Das Konstruktionsspiel in der Bauecke in Gang bringen | `bauecke-offen` | `spiel-konstruktion` |
+| Fridolins Reimbuch zusammenkleben | `gr1-offen` | `reime-komplett` |
+| Fridolins Tür öffnen | `spiel-konstruktion` | `wichteltuer-offen` |
+| Fridolin antworten | `sofa-bereit` | `fertig` |
+
+Ein erledigter Eintrag bleibt abgehakt stehen, die Spiele mit ihrem Spielmotiv statt Häkchen. Ist
+ein Erledigt-Flag schon gesetzt, erscheint der Eintrag auch ohne sein Sichtbar-Flag.
 
 ### Spielszenen
 
@@ -228,10 +250,13 @@ auf der Piazza steht nur die zerschnippelte Seite „Wie Große mitspielen“ (s
 
 Im Eingang hängt ein Telefon an der Wand, rechts neben der Tür zur Piazza (`hint-phone`
 `hinweis-telefon`). Es fragt zuerst: *„Möchtest du wirklich einen Hinweis? Oder knobelst du lieber
-selbst weiter?“* Erst bei „Ja“ gibt Frau Tannberg einen Tipp zum ersten offenen Schritt, auf Wunsch
-einen genaueren. Hinweise kosten keine Zeit. Die zwölf Schritte sind Flags in Spielreihenfolge:
-`gr1-offen`, `buero-offen`, `stauraum-offen`, `theater-offen`, `archiv-offen`, `garten-offen`,
-`gr2-offen`, `bauecke-offen`, `lichterkette`, `reime-komplett`, `wichteltuer-offen`, `fertig`.
+selbst weiter?“* Erst bei „Ja“ gibt Frau Tannberg einen Tipp zum ersten offenen Schritt. Jeder
+Schritt hat drei Stufen: (1) das Ziel oder wo man suchen sollte, (2) auf „Noch ein Tipp, bitte“ einen
+konkreteren Tipp, (3) auf „Die Lösung, bitte“ die Lösung. Die Lösung kommt also nie zuerst.
+Hinweise kosten keine Zeit. Die vierzehn Schritte sind Flags in Spielreihenfolge: `gr1-offen`,
+`buero-offen`, `stauraum-offen`, `theater-offen` (Regelspiel), `archiv-offen` (Rollenspiel),
+`garten-offen`, `gr2-offen`, `bauecke-offen` (Funktionsspiel), `spiel-draussen`, `lichterkette`,
+`spiel-konstruktion`, `reime-komplett`, `wichteltuer-offen`, `fertig`.
 
 ### Zeit abgelaufen: der traurige Schluss
 
@@ -311,7 +336,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `memory` (Memory) | 2 bis 8 Bildpaare mit je einem Satz, Preis im Slot | Slot *Preis*, Event *Gelöst* |
 | `rhyme-line` (Reimzeile) | Zettel mit einer Zeile; sichtbar zum Aufheben oder unsichtbar, dann per Aktion gefunden | Aktion *Finden* |
 | `rhyme-book` (Reimbuch) | legt die gefundenen Zeilen paarweise auf Seiten, setzt ein Flag | Event *Vollständig* |
-| `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch genauer | – |
+| `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch ein konkreterer Tipp und danach die Lösung | – |
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 7 Wegpunkte davonläuft und am letzten Wegpunkt verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
