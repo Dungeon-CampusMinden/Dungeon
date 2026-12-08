@@ -39,6 +39,7 @@ public class ModePanel extends Table {
     defaults().height(TAB_HEIGHT).padLeft(1f).padRight(1f);
 
     for (Mode mode : Mode.values()) {
+      if (!mode.available()) continue;
       Button button = new Button(EditorTheme.tabStyle(false));
       button.setUserObject(Cursors.INTERACT);
       button.pad(0f, 10f, 0f, 10f);

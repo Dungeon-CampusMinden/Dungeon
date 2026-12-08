@@ -12,12 +12,12 @@ import engine.components.PositionComponent;
 import engine.input.GameInput;
 import engine.input.InputContext;
 import engine.level.DungeonLevel;
-import engine.level.Tile;
 import engine.level.elements.ILevel;
 import engine.level.loader.DungeonLoader;
 import engine.level.loader.DungeonSaver;
 import engine.systems.CameraSystem;
 import engine.systems.DrawSystem;
+import engine.utils.CursorUtil;
 import engine.utils.Point;
 import engine.utils.components.draw.DepthLayer;
 import engine.utils.components.draw.shader.OutlineShader;
@@ -26,6 +26,7 @@ import engine.utils.logging.DungeonLogger;
 import feature.components.HealthComponent;
 import feature.leveleditor.DecoMode;
 import feature.leveleditor.EditorActions;
+import feature.leveleditor.LevelBounds;
 import feature.leveleditor.LevelEditorMode;
 import feature.leveleditor.LevelEditorSettings;
 import feature.leveleditor.LevelProblems;
@@ -71,6 +72,7 @@ public class LevelEditorSystem extends System {
 
   // The editor opens in prefab mode, later it reopens in the mode that was used last.
   private static Mode currentMode = Mode.Prefabs;
+  private static final LevelBounds bounds = new LevelBounds(LevelEditorSystem::levelChanged);
   private static LevelEditorMode currentModeInstance =
       currentMode.getModeInstance(LevelEditorSystem::levelChanged);
 
@@ -194,6 +196,7 @@ public class LevelEditorSystem extends System {
       editorCamera.add(new PositionComponent(EntityUtils.getPosition(player)));
       editorCamera.add(editorCameraComponent);
       LevelEditorSystem.active = true;
+      CursorUtil.clearWorldCursor();
       GameInput.activate(EDITOR_INPUT);
       player
           .fetch(HealthComponent.class)
@@ -322,7 +325,7 @@ public class LevelEditorSystem extends System {
    * @param mode the mode to switch to.
    */
   public static void currentMode(Mode mode) {
-    if (mode == null || mode == currentMode) return;
+    if (mode == null || mode == currentMode || !mode.available()) return;
     currentMode = mode;
     currentModeInstance.onExit();
     currentModeInstance = mode.getModeInstance(LevelEditorSystem::levelChanged);
@@ -405,11 +408,7 @@ public class LevelEditorSystem extends System {
   public void render(float delta) {
     if (!active) return;
 
-    // Draw level boundaries in green with alpha 0.3f
-    Tile[][] layout = Game.currentLevel().orElseThrow().layout();
-    DebugDrawSystem.drawRectangleOutline(
-        0, 0, layout[0].length, layout.length, new Color(0, 1, 0, 0.3f));
-
+    editedLevel().ifPresent(bounds::render);
     currentModeInstance.render();
   }
 
@@ -428,11 +427,15 @@ public class LevelEditorSystem extends System {
     if (active) loadSettingsForCurrentLevel();
     updateUI();
 
-    if (!active) return;
+    if (!active) {
+      bounds.cancel();
+      return;
+    }
     Entity editorCamera = editorCameraEntity();
 
     // Dialogs and text fields above the editor own the input.
     if (GameInput.covered(EDITOR_INPUT)) {
+      bounds.cancel();
       currentModeInstance.onCursorLeaveWorld();
       return;
     }
@@ -441,8 +444,9 @@ public class LevelEditorSystem extends System {
       toggleDebugShader();
     }
 
-    boolean cursorCaptured = uiCapturesCursor();
+    boolean cursorCaptured = uiCapturesCursor() && !bounds.dragging();
     if (cursorCaptured) {
+      bounds.cancel();
       currentModeInstance.onCursorLeaveWorld();
     }
     if (!internalStopped) currentModeInstance.executeShortcuts();
@@ -455,9 +459,18 @@ public class LevelEditorSystem extends System {
 
     if (!internalStopped || previousMode != currentMode) {
       if (!cursorCaptured) {
-        currentModeInstance.execute();
+        // The level boundary can be dragged in every mode and goes before the mode's own tools.
+        if (editedLevel().map(bounds::execute).orElse(false)) {
+          currentModeInstance.onCursorLeaveWorld();
+        } else {
+          currentModeInstance.execute();
+        }
       }
     }
+  }
+
+  private static Optional<DungeonLevel> editedLevel() {
+    return Game.currentLevel().filter(DungeonLevel.class::isInstance).map(DungeonLevel.class::cast);
   }
 
   private static void updateFreeCamera(Entity editorCamera, boolean allowZoom) {
@@ -652,6 +665,16 @@ public class LevelEditorSystem extends System {
         throw new IllegalArgumentException("Invalid mode number: " + number);
       }
       return values()[number];
+    }
+
+    /**
+     * Checks whether the mode is offered. A project of the standalone editor saves itself and is
+     * resized by dragging its boundary, so it has no settings.
+     *
+     * @return true if the mode can be selected
+     */
+    public boolean available() {
+      return this != Settings || levelFile == null;
     }
 
     /**
