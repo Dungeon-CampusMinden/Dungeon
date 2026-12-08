@@ -14,6 +14,7 @@ import engine.input.InputDevice;
 import engine.input.UiActions;
 import feature.canvas.CanvasNode;
 import feature.hud.dialogs.DialogInput;
+import feature.interaction.phone.Dialer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -21,7 +22,6 @@ import java.util.Optional;
 import rooms.christmaskita.canvas.KitaCanvasNodes.BoxNode;
 import rooms.christmaskita.canvas.KitaCanvasNodes.CardNode;
 import rooms.christmaskita.canvas.KitaCanvasNodes.PaperNode;
-import rooms.christmaskita.canvas.KitaGameNodes.SpotNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.LineNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PageNode;
@@ -30,9 +30,10 @@ import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
 
 /**
  * Plays the minigames of a Kita canvas with the keyboard: the arrow keys move a golden frame to the
- * nearest card, scrap of paper, piece, rhyme line, hiding place or button in their direction,
- * {@link UiActions#PRESS} turns the card, pushes the paper off the box, searches the hiding place,
- * presses the button, or picks up the piece or line. With a piece or line in hand the frame moves
+ * nearest card, scrap of paper, piece, rhyme line, marble run or button in their direction, {@link
+ * UiActions#PRESS} turns the card, pushes the paper off the box, presses the button, or picks up
+ * the piece or line. On the marble run the frame walks tile by tile and the press clicks the tile.
+ * The number keys hit the hills of Hau den Fridolin. With a piece or line in hand the frame moves
  * over the slots or pages and the press lays it there; pressing on the held piece itself puts it
  * back where it started. The mouse keeps working, and the pad keeps its cursor, like the cable
  * puzzle.
@@ -91,6 +92,12 @@ public final class KitaKeysNode extends CanvasNode {
   }
 
   private boolean key(ActionId action) {
+    int number = Dialer.DIGITS.indexOf(action);
+    if (number > 0) {
+      List<WhackNode> gardens = KitaCanvasNodes.all(this, WhackNode.class);
+      gardens.forEach(garden -> garden.hit(WhackNode.hillOf(number)));
+      return !gardens.isEmpty();
+    }
     List<CanvasNode> targets = targets();
     if (targets.isEmpty()) return false;
     if (action.equals(UiActions.PRESS)) {
@@ -110,6 +117,8 @@ public final class KitaKeysNode extends CanvasNode {
     else if (action.equals(UiActions.NAV_UP)) dy = 1f;
     else if (action.equals(UiActions.NAV_DOWN)) dy = -1f;
     else return false;
+    // On the marble run the frame walks over the tiles and leaves the grid at its edge.
+    if (focus instanceof MarbleNode marble && marble.moveCursor((int) dx, (int) dy)) return true;
     focus = focus == null || !targets.contains(focus) ? targets.getFirst() : step(targets, dx, dy);
     return true;
   }
@@ -133,7 +142,7 @@ public final class KitaKeysNode extends CanvasNode {
     switch (focus) {
       case CardNode card -> card.onClick(0f, 0f, 0);
       case ButtonNode button -> button.onClick(0f, 0f, 0);
-      case SpotNode spot -> spot.onClick(0f, 0f, 0);
+      case MarbleNode marble -> marble.pressCursor();
       case PaperNode paper -> pushAside(paper);
       default -> {
         held = focus;
@@ -176,7 +185,7 @@ public final class KitaKeysNode extends CanvasNode {
             case PieceNode piece -> piece.movable();
             case LineNode line -> line.movable();
             case ButtonNode button -> button.shown();
-            case SpotNode spot -> !spot.searched();
+            case MarbleNode marble -> marble.playable();
             default -> false;
           };
       if (target) targets.add(node);
@@ -227,19 +236,14 @@ public final class KitaKeysNode extends CanvasNode {
 
   @Override
   protected void drawBackground(Batch batch, float alpha) {
-    if (held != null) frame(batch, alpha, held, GO);
-    if (focus != null && focus.canvas() != null) frame(batch, alpha, focus, GOLD);
+    if (held != null) frame(batch, alpha, held.bounds(), GO);
+    if (focus == null || focus.canvas() == null) return;
+    Rectangle marked = focus instanceof MarbleNode marble ? marble.cursor() : focus.bounds();
+    frame(batch, alpha, marked, GOLD);
   }
 
-  private static void frame(Batch batch, float alpha, CanvasNode node, Color color) {
+  private static void frame(Batch batch, float alpha, Rectangle area, Color color) {
     KitaArt.outline(
-        batch,
-        color,
-        alpha,
-        node.getX() - 5f,
-        node.getY() - 5f,
-        node.getWidth() + 10f,
-        node.getHeight() + 10f,
-        4f);
+        batch, color, alpha, area.x - 5f, area.y - 5f, area.width + 10f, area.height + 10f, 4f);
   }
 }
