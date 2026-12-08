@@ -97,7 +97,7 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
 2. **Piazza, Wichteltür** (`wichteltuer`, Prefab `kita-elf-door`): Fridolins Brief mit Regel und
    Motiv zum Nachlesen, darunter ein winziges Schlüsselloch (siehe Schritt 11).
 3. **Gruppenraum I (Funktion Freiheit).** Die Fotowand ist leer, die Fotos stecken im
-   Adventskalender (Türchen 5, 9, 14). Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
+   Adventskalender (Türchen 5, 9, 14); beim Öffnen erscheint das Foto groß. Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
    auf dem Kinder ohne Ziel und Vorlage spielen (Naturmaterial). Das Messingschild darüber
    (`messingschild`) nennt die Funktion: „Hier entscheiden die Kinder selbst, was und wie sie
    spielen.“ Ein falsches Foto führt zum freien Bauen
@@ -434,7 +434,7 @@ Stauraums.
 | Holzwörter LERNEN, MIT, FREUDE (Brettchen mit Pixelschrift in Rot, Grün und Blau) | `items/word_lernen.png`, `items/word_mit.png`, `items/word_freude.png` |
 | Leitsatz-Bilder groß (Bausteinmauer, Brief von Karla und Finn, Nuri-Tanz; Schrift im Bild auf Deutsch und mit `_en` auf Englisch, der Brief trägt nur die Namen und gilt für beide Sprachen) | `images/drawing_blocks.png`, `images/letter_hut.png`, `images/drawing_dance.png` (300 × 224 bzw. 224 × 300) |
 | Murmeln, Hüte, Würfel, leere Kartons | `items/marbles.png`, `items/hats.png`, `items/dice.png`, `items/boxes.png` |
-| Foto (3×) + Bild je Foto (Naturmaterial, Origami-Boot, Brettspiel) | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
+| Foto (3×) + Bild je Foto (Naturmaterial: Stöcke und Zapfen ohne Vorlage; Origami-Boot neben der Faltvorlage; Brettspiel mit Würfel), das Icon zeigt dasselbe Merkmal wie das Bild | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
 | Büroschlüssel (Schlüssel mit rotem Anhänger) | im Level und im Inventar `items/office_key_world.png` (16 px auf 32 px Fläche, damit er als Weltobjekt schlüsselgroß bleibt), beim Benutzen `items/office_key.png` |
 | Minigame-Sprites Fridolin, Stern, Schlitten der Kartonbrücke | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/star.png`, `items/sled.png` (fährt nach bestandenem Test über die Brücke, dann schließt die Oberfläche) |

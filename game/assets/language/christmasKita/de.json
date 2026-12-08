@@ -300,9 +300,9 @@
         "description": "Schachteln in allen Größen."
       },
       "adventskalender": {
-        "reward-text-1": "Ein Foto! Kinder falten ein Origami-Boot.",
-        "reward-text-2": "Ein Foto! Kinder bauen mit Ästen und Zapfen.",
-        "reward-text-3": "Ein Foto! Kinder würfeln bei einem Brettspiel.",
+        "reward-text-1": "Ein Foto! Du steckst es ein.",
+        "reward-text-2": "Ein Foto! Du steckst es ein.",
+        "reward-text-3": "Ein Foto! Du steckst es ein.",
         "reward-text-4": "Ein zerrissenes Bildstück! Hinten steht: 17.",
         "last-locked-text": "Türchen 24 klemmt. Jemand hat mit Glitzerstift \"Nö.\" draufgekritzelt.",
         "last-text": "Ein winziger Zettel: \"Na gut. Du hast es bis hierher geschafft. Mein Thron wartet. - F.\""
@@ -324,7 +324,7 @@
       },
       "bilderrahmen": {
         "title": "Gruppenraum I - Hier entscheiden die Kinder selbst, was und wie sie spielen.",
-        "done-text": "Im Rahmen hängt das Foto: Kinder bauen mit Ästen und Zapfen, ganz ohne Vorlage."
+        "done-text": "[img-block path=rooms/christmasKita/images/photo_nature.png width=300]Im Rahmen hängt das Foto."
       },
       "bilderrahmen-richtig": {
         "text": "Das Foto passt in den Rahmen: Kinder bauen mit Naturmaterialien - ohne Ziel, ohne Vorlage. Genau das ist freies, zweckfreies Spiel: Freiheit und Selbstentfaltung.[p]Klick! Die Tür zu Gruppenraum I springt auf."
@@ -414,7 +414,7 @@
         "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]Der Brief von Karla und Finn. Das Holzwort MIT hast du schon, Fridolins Fälschung lässt du liegen."
       },
       "zeugnis-kritzelei-frage": {
-        "text": "[img-block path=rooms/christmasKita/images/drawing_dance.png width=300]Eine Kritzelei an der Flurwand. Daneben liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance.png width=300]Eine Kritzelei an der Flurwand. Darunter liegen zwei Holzwörter, eins davon ist Fridolins Fälschung. Welches passt zum Bild?",
         "option-1": "PFLICHT",
         "option-2": "FREUDE"
       },
@@ -500,7 +500,7 @@
       },
       "pinnwand": {
         "title": "Pinnwand an der Gartentür",
-        "done-text": "An der Pinnwand hängt das Foto vom Hüttenbau. Die Gartentür steht offen."
+        "done-text": "[img-block path=rooms/christmasKita/images/picture_hut.png width=256]An der Pinnwand hängt das Foto. Die Gartentür steht offen."
       },
       "pinnwand-richtig": {
         "text": "Das Foto hängt an der Pinnwand: Kinder bauen gemeinsam eine Hütte. Interaktion und Integration: Im Spiel kommen Kinder zusammen, handeln aus, helfen sich und gehören dazu.[p]Die Gartentür geht auf!"
