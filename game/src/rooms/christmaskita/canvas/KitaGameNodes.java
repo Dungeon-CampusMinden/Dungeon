@@ -53,7 +53,7 @@ public final class KitaGameNodes {
     CanvasNodeType.register(SpotNode.TYPE, state -> new SpotNode(state.id()));
   }
 
-  private static void done(CanvasNode node) {
+  static void done(CanvasNode node) {
     if (node.canvas() != null) node.canvas().fireServerEvent(KitaCanvasNodes.EVENT_DONE);
   }
 
@@ -65,7 +65,7 @@ public final class KitaGameNodes {
     return value.isEmpty() ? List.of() : List.of(value.split(SEPARATOR, -1));
   }
 
-  private static Label centered(int size, Color color) {
+  static Label centered(int size, Color color) {
     Label label = KitaArt.label("", size, color, true);
     label.setWrap(true);
     label.setAlignment(Align.center);

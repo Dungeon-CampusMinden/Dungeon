@@ -154,7 +154,7 @@ public final class KitaMinigamePrefab extends Prefab {
                   if (done[0]) {
                     DialogFactory.showDialogDialog(value(instance, DONE_TEXT), () -> {}, who.id());
                   } else {
-                    play(context, instance, who);
+                    play(context, instance, done, who);
                   }
                 },
                 INTERACTION_RADIUS)));
@@ -184,26 +184,30 @@ public final class KitaMinigamePrefab extends Prefab {
   private static void start(ActionContext context) {
     context
         .player()
-        .ifPresent(player -> play(context.creationContext(), context.instance(), player));
+        .ifPresent(player -> {
+          PrefabCreationContext creation = context.creationContext();
+          PrefabInstance instance = context.instance();
+          boolean[] done = DONE_STATE.get(creation.level(), instance.name()).orElseThrow();
+          play(creation, instance, done, player);
+        });
   }
 
   // Shows the intro, then the board; the first finish raises DONE after the done sentence.
-  private static void play(PrefabCreationContext context, PrefabInstance instance, Entity who) {
-    String mode = instance.get(MODE);
-    String game = game(mode);
+  private static void play(
+      PrefabCreationContext context, PrefabInstance instance, boolean[] done, Entity who) {
+    Game game = game(instance.get(MODE));
     DialogFactory.showDialogDialog(
-        KitaText.key("ablagespiele." + game + "-intro"),
+        KitaText.key("ablagespiele." + game.key() + "-intro"),
         () -> {
-          UIComponent ui = KitaCanvases.open(canvas(mode), nodes(mode), who);
+          UIComponent ui = KitaCanvases.open(game.canvas(), game.nodes(), who);
           ui.registerCallback(
               KitaCanvasNodes.EVENT_DONE,
               payload -> {
                 UIUtils.closeDialog(ui, true);
-                boolean[] done = DONE_STATE.get(context.level(), instance.name()).orElse(null);
-                boolean first = done != null && !done[0];
-                if (done != null) done[0] = true;
+                boolean first = !done[0];
+                done[0] = true;
                 DialogFactory.showDialogDialog(
-                    KitaText.key("ablagespiele." + game + "-done"),
+                    KitaText.key("ablagespiele." + game.key() + "-done"),
                     () -> {
                       if (first) fire(context, instance, DONE, who);
                     },
@@ -213,28 +217,24 @@ public final class KitaMinigamePrefab extends Prefab {
         who.id());
   }
 
-  private static String game(String mode) {
-    return switch (mode) {
-      case DRESS -> "dress";
-      case PHOTO -> "photo";
-      default -> "dice";
-    };
-  }
+  /**
+   * One minigame as it is opened.
+   *
+   * @param key part of its text keys, e.g. "dice"
+   * @param canvas its board
+   * @param nodes the nodes on the board
+   */
+  private record Game(String key, CanvasDefinition canvas, List<CanvasNode> nodes) {}
 
-  private static CanvasDefinition canvas(String mode) {
+  // Rolls and the photo are mixed anew on every opening.
+  private static Game game(String mode) {
     return switch (mode) {
-      case DRESS -> KitaCanvases.DRESS;
-      case PHOTO -> KitaCanvases.PHOTO;
-      default -> KitaCanvases.DICE;
-    };
-  }
-
-  private static List<CanvasNode> nodes(String mode) {
-    long seed = ThreadLocalRandom.current().nextLong();
-    return switch (mode) {
-      case DRESS -> dress();
-      case PHOTO -> photo(seed);
-      default -> dice(seed);
+      case DICE ->
+          new Game("dice", KitaCanvases.DICE, dice(ThreadLocalRandom.current().nextLong()));
+      case DRESS -> new Game("dress", KitaCanvases.DRESS, dress());
+      case PHOTO ->
+          new Game("photo", KitaCanvases.PHOTO, photo(ThreadLocalRandom.current().nextLong()));
+      default -> throw new IllegalArgumentException("Unknown minigame: " + mode);
     };
   }
 

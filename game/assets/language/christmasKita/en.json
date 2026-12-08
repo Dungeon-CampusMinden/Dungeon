@@ -994,7 +994,7 @@
       "dice-intro": "Ben hands you the die: \"Want a practice round? You roll, then you move exactly that many squares.\"",
       "dice-help": "Click the die, then move exactly that many squares. Three rolls to reach the goal.",
       "dice-message": "Roll first, then count.",
-      "dice-rolled": "A $1! Move $1 squares.",
+      "dice-rolled": "You rolled a $1! Move $1 squares.",
       "dice-move": "You rolled a $1. Click the square where you land.",
       "dice-first": "Roll first!",
       "dice-wrong": "Count again: exactly $1 squares.",
@@ -1011,7 +1011,7 @@
       "dress-elin": "Elin",
       "dress-role-crown": "plays the queen",
       "dress-role-top": "plays the ringmaster",
-      "dress-role-wizard": "plays the witch",
+      "dress-role-wizard": "plays the wizard",
       "dress-slot": "Hat goes here",
       "dress-hat-crown": "Crown",
       "dress-hat-top": "Top hat",
@@ -1023,7 +1023,7 @@
       "photo-message": "Turn and swap until the picture is right.",
       "photo-picked": "Piece picked. Press again to turn it, or pick another piece to swap.",
       "photo-right": "The picture is right!",
-      "photo-done": "The photo hangs straight again. In it, children build with sticks and stones, with no plan: in free play they decide for themselves what comes out of it."
+      "photo-done": "The photo hangs straight again. It shows children building with sticks and pine cones, with no template: in free play they decide for themselves what comes out of it."
     }
   }
 }

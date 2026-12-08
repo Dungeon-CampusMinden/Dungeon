@@ -991,10 +991,10 @@
       "title-dice": "Würfelglück",
       "title-dress": "Verkleiden",
       "title-photo": "Foto zurechtrücken",
-      "dice-intro": "Ben hält dir den Würfel hin: \"Einmal Probe spielen? Du würfelst, und dann ziehst du genau so viele Felder.\"",
-      "dice-help": "Klick den Würfel und zieh dann genau so viele Felder weit. Drei Würfe bis ins Ziel.",
+      "dice-intro": "Ben hält dir den Würfel hin: „Einmal Probe spielen? Du würfelst, und dann ziehst du genau so viele Felder.“",
+      "dice-help": "Klick den Würfel und zieh dann genau so viele Felder vor. Drei Würfe bis ins Ziel.",
       "dice-message": "Erst würfeln, dann zählen.",
-      "dice-rolled": "Eine $1! Zieh $1 Felder weit.",
+      "dice-rolled": "Eine $1! Zieh $1 Felder vor.",
       "dice-move": "Du hast eine $1 gewürfelt. Klick das Feld, auf dem du landest.",
       "dice-first": "Erst würfeln!",
       "dice-wrong": "Zähl noch mal: genau $1 Felder.",
@@ -1002,7 +1002,7 @@
       "dice-goal": "Im Ziel!",
       "dice-start": "Start",
       "dice-goal-field": "Ziel",
-      "dice-done": "Geschafft! Beim Regelspiel lernen Kinder ganz nebenbei: würfeln, zählen, warten, bis sie dran sind, und die Regeln einhalten.",
+      "dice-done": "Geschafft! Beim Regelspiel lernen Kinder ganz nebenbei würfeln und zählen, warten, bis sie dran sind, und sich an Regeln halten.",
       "dress-intro": "Pia, Noah und Elin wollen Theater spielen, aber wer bekommt welchen Hut?",
       "dress-help": "Setz jedem Kind den Hut auf, der zu seiner Rolle passt.",
       "dress-message": "Wer spielt wen?",
@@ -1023,7 +1023,7 @@
       "photo-message": "Drehen und tauschen, bis das Bild stimmt.",
       "photo-picked": "Teil gewählt. Noch mal drücken dreht es, ein anderes Teil tauscht.",
       "photo-right": "Das Bild stimmt!",
-      "photo-done": "Das Foto hängt wieder gerade. Auf dem Bild bauen Kinder mit Stöcken und Steinen, ohne Vorgabe: Beim freien Spiel bestimmen sie selbst, was entsteht."
+      "photo-done": "Das Foto hängt wieder gerade. Auf dem Bild bauen Kinder mit Stöcken und Zapfen, ganz ohne Vorlage: Beim freien Spiel bestimmen sie selbst, was entsteht."
     }
   }
 }
