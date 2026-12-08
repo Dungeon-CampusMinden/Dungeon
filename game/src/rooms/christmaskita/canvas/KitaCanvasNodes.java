@@ -92,6 +92,7 @@ public final class KitaCanvasNodes {
     CanvasNodeType.register(BookNode.TYPE, state -> new BookNode(state.id()));
     KitaPuzzleNodes.register();
     KitaGameNodes.register();
+    KitaStationNodes.register();
     CanvasNodeType.register(KitaKeysNode.TYPE, state -> new KitaKeysNode(state.id()));
   }
 

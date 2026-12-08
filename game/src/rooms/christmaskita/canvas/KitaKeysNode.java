@@ -27,15 +27,16 @@ import rooms.christmaskita.canvas.KitaPuzzleNodes.LineNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PageNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
+import rooms.christmaskita.canvas.KitaStationNodes.Pressable;
 
 /**
  * Plays the minigames of a Kita canvas with the keyboard: the arrow keys move a golden frame to the
- * nearest card, scrap of paper, piece, rhyme line, hiding place or button in their direction,
- * {@link UiActions#PRESS} turns the card, pushes the paper off the box, searches the hiding place,
- * presses the button, or picks up the piece or line. With a piece or line in hand the frame moves
- * over the slots or pages and the press lays it there; pressing on the held piece itself puts it
- * back where it started. The mouse keeps working, and the pad keeps its cursor, like the cable
- * puzzle.
+ * nearest card, scrap of paper, piece, rhyme line, hiding place, button or {@link Pressable} in
+ * their direction, {@link UiActions#PRESS} turns the card, pushes the paper off the box, searches
+ * the hiding place, presses the button or the pressable, or picks up the piece or line. With a
+ * piece or line in hand the frame moves over the slots or pages and the press lays it there;
+ * pressing on the held piece itself puts it back where it started. The mouse keeps working, and the
+ * pad keeps its cursor, like the cable puzzle.
  *
  * <p>Every Kita canvas gets this node, see {@link KitaCanvases}; a canvas without such nodes leaves
  * the keys to the dialog.
@@ -135,6 +136,7 @@ public final class KitaKeysNode extends CanvasNode {
       case ButtonNode button -> button.onClick(0f, 0f, 0);
       case SpotNode spot -> spot.onClick(0f, 0f, 0);
       case PaperNode paper -> pushAside(paper);
+      case Pressable pressable -> pressable.press();
       default -> {
         held = focus;
         focus = nearest(targets());
@@ -177,6 +179,7 @@ public final class KitaKeysNode extends CanvasNode {
             case LineNode line -> line.movable();
             case ButtonNode button -> button.shown();
             case SpotNode spot -> !spot.searched();
+            case Pressable pressable -> pressable.pressable();
             default -> false;
           };
       if (target) targets.add(node);

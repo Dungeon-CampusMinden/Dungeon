@@ -2235,6 +2235,12 @@
             "source": "foto-natur",
             "port": "item"
           }
+        ],
+        "deactivate": [
+          {
+            "source": "bilderrahmen-tausch",
+            "port": "triggered"
+          }
         ]
       }
     },
@@ -2250,8 +2256,8 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "bilderrahmen",
-            "port": "required-item-placed"
+            "source": "bilderrahmen-spiel",
+            "port": "done"
           }
         ]
       }
@@ -2285,8 +2291,8 @@
       "inputs": {
         "apply": [
           {
-            "source": "bilderrahmen",
-            "port": "required-item-placed"
+            "source": "bilderrahmen-spiel",
+            "port": "done"
           }
         ]
       }
@@ -2339,8 +2345,8 @@
       "inputs": {
         "open": [
           {
-            "source": "bilderrahmen",
-            "port": "required-item-placed"
+            "source": "bilderrahmen-spiel",
+            "port": "done"
           }
         ]
       }
@@ -2511,6 +2517,12 @@
             "source": "wuerfel",
             "port": "item"
           }
+        ],
+        "deactivate": [
+          {
+            "source": "brettspieltisch-tausch",
+            "port": "triggered"
+          }
         ]
       }
     },
@@ -2526,8 +2538,8 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "brettspieltisch",
-            "port": "required-item-placed"
+            "source": "brettspieltisch-spiel",
+            "port": "done"
           }
         ]
       }
@@ -2621,6 +2633,12 @@
             "source": "huete",
             "port": "item"
           }
+        ],
+        "deactivate": [
+          {
+            "source": "kleiderstange-tausch",
+            "port": "triggered"
+          }
         ]
       }
     },
@@ -2636,8 +2654,8 @@
       "inputs": {
         "show-dialog": [
           {
-            "source": "kleiderstange",
-            "port": "required-item-placed"
+            "source": "kleiderstange-spiel",
+            "port": "done"
           }
         ]
       }
@@ -6024,7 +6042,7 @@
       "group": "logik",
       "properties": {
         "flag-count": 2,
-        "flag-1": "wuerfel",
+        "flag-1": "wuerfelglueck",
         "flag-2": "szene-remmidemmi",
         "when": "Are Active"
       }
@@ -6093,7 +6111,7 @@
       "group": "logik",
       "properties": {
         "flag-count": 2,
-        "flag-1": "huete",
+        "flag-1": "verkleidet",
         "flag-2": "szene-zauberschule",
         "when": "Are Active"
       }
@@ -6723,6 +6741,177 @@
         "text": "christmasKita.level.aufgabe-gr1.text",
         "visible-flag": "auftrag",
         "done-flag": "gr1-offen"
+      }
+    },
+    {
+      "name": "bilderrahmen-foto",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "bilderrahmen-foto",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "bilderrahmen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-tausch",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum1",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "bilderrahmen-foto",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "bilderrahmen-spiel",
+      "type": "kita-minigame",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 14.0,
+          "y": 16.0
+        },
+        "deco": "KitaPictureFrame",
+        "mode": "Foto zurechtrücken",
+        "done-text": "christmasKita.level.bilderrahmen.done-text"
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "bilderrahmen-tausch",
+            "port": "triggered"
+          }
+        ],
+        "start": [
+          {
+            "source": "bilderrahmen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-tausch",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum1",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "wuerfel",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "brettspieltisch-spiel",
+      "type": "kita-minigame",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 7.0,
+          "y": 15.0
+        },
+        "deco": "KitaBoardGameTable",
+        "mode": "Würfelglück",
+        "done-text": "christmasKita.level.brettspieltisch.done-text"
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "brettspieltisch-tausch",
+            "port": "triggered"
+          }
+        ],
+        "start": [
+          {
+            "source": "brettspieltisch",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-gewuerfelt",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "wuerfelglueck",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "brettspieltisch-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-tausch",
+      "type": "flag-and-trigger",
+      "group": "theater",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "huete",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "kleiderstange-spiel",
+      "type": "kita-minigame",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 9.0,
+          "y": 7.0
+        },
+        "deco": "KitaClothesRack",
+        "mode": "Verkleiden",
+        "done-text": "christmasKita.level.kleiderstange.done-text"
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "kleiderstange-tausch",
+            "port": "triggered"
+          }
+        ],
+        "start": [
+          {
+            "source": "kleiderstange",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-verkleidet",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "verkleidet",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "kleiderstange-spiel",
+            "port": "done"
+          }
+        ]
       }
     }
   ]

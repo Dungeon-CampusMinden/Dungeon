@@ -316,6 +316,34 @@ Die Maus funktioniert weiter, das Gamepad behält seinen Cursor.
 
 Nicht mehr im Level, aber noch im Code: die übrigen Varianten von `repair`.
 
+## Minispiele an den Ablagen
+
+Nach jeder Ablage folgt ein kurzes Spiel, das zum Gegenstand passt. Erst danach gibt die Station
+ihren Stempel oder die Tür öffnet sich. Das Prefab `kita-minigame` (Kita-Minispiel) steht inaktiv
+an derselben Stelle und mit derselben Deko wie die Ablage. Ein `flag-and-trigger` mit
+`trigger-on-restore` (`<ablage>-tausch`) auf das Ablage-Flag schaltet die Ablage ab und das
+Minispiel an. Gestartet wird es direkt vom Ablegen der Ablage (*required-item-placed*), also für die
+Person, die abgelegt hat. Das Minispiel steht in der Prefab-Liste hinter dem Flag-Set der Ablage,
+so ist es beim Start schon aktiv. Wer abbricht (ESC oder Schließen), startet es
+per Interaktion neu; der Gegenstand bleibt abgelegt, auch nach Speichern und Laden. Im
+Mehrspielermodus reicht es, wenn eine Person das Spiel löst. Der Richtig-Dialog der Ablage kommt
+erst nach dem Spiel.
+
+| Ablage | Gegenstand | Minispiel | danach |
+| --- | --- | --- | --- |
+| Brettspieltisch | Würfel | **Würfelglück:** dreimal würfeln (2–6), jeweils genau so viele Felder ziehen; ein falsches Feld kostet nichts | Flag `wuerfelglueck` → `station-regelspiel` |
+| Kleiderstange | Hüte | **Verkleiden:** Pia (Königin), Noah (Zirkusdirektor) und Elin (Zauberin) bekommen Krone, Zylinder und Zauberhut; ein falscher Hut fällt zurück | Flag `verkleidet` → `station-rollenspiel` |
+| Bilderrahmen | Foto „Naturmaterial“ | **Foto zurechtrücken:** 2×2 Teile, vertauscht und verdreht; Klick dreht, Ziehen tauscht | Flag `gr1-offen`, Tür Gruppenraum I |
+| Podeste | Murmeln | Murmelbahn (`workshop`), schon vorhanden | – |
+| Kartons | Kartons | Kartonbrücke (`workshop`), schon vorhanden | – |
+| Lichterschrank | Lichterschrank-Schlüssel | Kabel (`cables`), schon vorhanden | – |
+| Pinnwand | fertiges Puzzlebild | Bildpuzzle (`image-puzzle`) kommt davor, schon vorhanden | – |
+
+Jedes Spiel dauert 30–60 Sekunden und geht auch mit der Tastatur: Würfel und Felder drückt man
+wie Knöpfe, ein Fototeil wird mit dem ersten Druck gewählt, ein zweiter Druck auf dasselbe Teil
+dreht es, auf ein anderes tauscht beide. Die Würfe und die Mischung des Fotos lost der Server bei
+jedem Start neu aus.
+
 ## Prefabs für den Level-Editor
 
 Alle Rätsel sind Prefabs und im Level-Editor (`./gradlew :game:runChristmasKitaLevelEditor`, `F4`)
@@ -340,6 +368,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 7 Wegpunkte davonläuft und am letzten Wegpunkt verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
+| `kita-minigame` (Kita-Minispiel) | Würfelglück, Verkleiden oder Foto zurechtrücken an einer Ablage; neu startbar bis zum Erfolg, danach Erledigt-Text | Aktion *Minispiel starten*, Event *Geschafft* |
 
 Die Spieltexte liegen in `game/assets/language/christmasKita/{de,en}.json`; Level und Raumcode
 geben nur Schlüssel weiter, die `KitaText` baut und `KitaTranslator` erst auf dem anzeigenden
@@ -459,6 +488,7 @@ Stauraums.
 | Holzwörter LERNEN, MIT, FREUDE (Brettchen mit Pixelschrift in Rot, Grün und Blau) | `items/word_lernen.png`, `items/word_mit.png`, `items/word_freude.png` |
 | Leitsatz-Bilder groß (Bausteinmauer, Brief von Karla und Finn, Nuri-Tanz; Schrift im Bild auf Deutsch und mit `_en` auf Englisch, der Brief trägt nur die Namen und gilt für beide Sprachen) | `images/drawing_blocks.png`, `images/letter_hut.png`, `images/drawing_dance.png` (300 × 224 bzw. 224 × 300) |
 | Murmeln, Hüte, Würfel, leere Kartons | `items/marbles.png`, `items/hats.png`, `items/dice.png`, `items/boxes.png` |
+| Krone, Zylinder, Zauberhut einzeln (PixelLab, Minispiel Verkleiden) | `items/hat_crown.png`, `items/hat_top.png`, `items/hat_wizard.png` |
 | Foto (3×) + Bild je Foto (Naturmaterial: Stöcke und Zapfen ohne Vorlage; Origami-Boot neben der Faltvorlage; Brettspiel mit Würfel), das Icon zeigt dasselbe Merkmal wie das Bild | Icons `items/photo_*.png`, Bilder `images/photo_*.png` |
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
 | Büroschlüssel (Schlüssel mit rotem Anhänger) | im Level und im Inventar `items/office_key_world.png` (16 px auf 32 px Fläche, damit er als Weltobjekt schlüsselgroß bleibt), beim Benutzen `items/office_key.png` |
