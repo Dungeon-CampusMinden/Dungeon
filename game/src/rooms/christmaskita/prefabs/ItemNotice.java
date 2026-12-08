@@ -1,8 +1,6 @@
 package rooms.christmaskita.prefabs;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -34,7 +32,6 @@ import feature.inventory.Item;
 import feature.inventory.items.HintItem;
 import feature.prefabs.ItemArtifact;
 import feature.systems.EventScheduler;
-import java.util.BitSet;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -98,12 +95,13 @@ public final class ItemNotice {
   static void show(Entity who, Item item) {
     if (!ANNOUNCED.add(item)) return;
     String name = item.itemData().getOrDefault(HintItem.DATA_KEY_NAME, item.displayName());
+    String image = item.itemData().get(HintItem.DATA_KEY_IMAGE_PATH);
     DialogContext context =
         DialogContext.builder()
             .type(Type.ITEM_NOTICE)
             .center(false)
             .put(KEY_TEXT, KitaText.key("arcade.new-item", name))
-            .put(KEY_ICON, KitaPrefabs.icon(ItemArtifact.of(item)))
+            .put(KEY_ICON, image != null ? image : KitaPrefabs.icon(ItemArtifact.of(item)))
             .build();
     UIComponent ui = DialogFactory.show(context, false, false, who.id());
     EventScheduler.scheduleAction(() -> UIUtils.closeDialog(ui, true), TRANSPORT_MILLIS);
@@ -153,7 +151,7 @@ public final class ItemNotice {
     Table card = new Table(UIUtils.defaultSkin());
     card.setBackground("window_background_big");
     card.pad(10f, 14f, 10f, 18f);
-    Image icon = new Image(visible(TextureMap.instance().textureAt(new SimpleIPath(iconPath))));
+    Image icon = new Image(TextureMap.instance().textureAt(new SimpleIPath(iconPath)));
     icon.setScaling(Scaling.fit);
     card.add(icon).size(ICON_SIZE).padRight(10f);
     card.add(Scene2dElementFactory.createLabel(text, FontSpec.of(FONT, 20, Color.BLACK)));
@@ -170,23 +168,6 @@ public final class ItemNotice {
             Actions.run(() -> fly(icon)),
             Actions.fadeOut(FLY_SECONDS / 2f)));
     return container;
-  }
-
-  // The opaque part of an icon: world sprites can sit small on a larger transparent area, such as
-  // the office key, which would look tiny on the card.
-  private static TextureRegion visible(Texture texture) {
-    int width = texture.getWidth();
-    BitSet opaque = TextureMap.instance().opaquePixels(texture).orElse(null);
-    if (opaque == null || opaque.isEmpty()) return new TextureRegion(texture);
-    int left = width;
-    int right = 0;
-    int top = opaque.nextSetBit(0) / width;
-    int bottom = opaque.previousSetBit(opaque.length()) / width;
-    for (int pixel = opaque.nextSetBit(0); pixel >= 0; pixel = opaque.nextSetBit(pixel + 1)) {
-      left = Math.min(left, pixel % width);
-      right = Math.max(right, pixel % width);
-    }
-    return new TextureRegion(texture, left, top, right - left + 1, bottom - top + 1);
   }
 
   // A copy of the icon leaves the card and shrinks into the lower right corner.

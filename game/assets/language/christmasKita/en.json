@@ -4,7 +4,7 @@
       "door-1": "A chocolate coin. Yummy! Fridolin has already taken a bite.",
       "door-2": "Playing is the children's favourite work, says Fridolin.",
       "door-3": "A note: \"I hid the scissors in the craft cupboard. Hee hee. – F.\"",
-      "door-4": "Did you know? Children of daycare age often play for several hours a day.",
+      "door-4": "Did you know? Children of Kita age often play for several hours a day.",
       "door-5": "A tiny elf hat. Sadly it doesn't fit you.",
       "door-6": "St Nicholas was here! There's a nut behind the door.",
       "door-7": "\"Play needs time, space and someone who watches instead of interrupting.\" – F.",
@@ -194,9 +194,9 @@
     "level": {
       "intro": {
         "page-1": "Shooting Star Daycare.\n23 December, 3:00 pm.",
-        "page-2": "It is your last week as a trainee. At four the daycare is celebrating Christmas: with the children, the parents and, for the first time, the provider. The party is meant to show what the daycare needs the funding for.",
-        "page-3": "Tanja, the head of the daycare and your mentor, has planned demonstration stations: \"Number Land\" and \"Pre-Writing Drills\", plus photos for the application. You are supposed to help her. Everything should be running by four o'clock.",
-        "page-4": "But when you open the door, the daycare is quiet. Far too quiet.",
+        "page-2": "It is your last week as a trainee. At four the Kita is celebrating Christmas: with the children, the parents and, for the first time, the provider. The party is meant to show what the Kita needs the funding for.",
+        "page-3": "Tanja, the head of the Kita and your mentor, has planned demonstration stations: \"Number Land\" and \"Pre-Writing Drills\", plus photos for the application. You are supposed to help her. Everything should be running by four o'clock.",
+        "page-4": "But when you open the door, the Kita is quiet. Far too quiet.",
         "page-5": "60 minutes until the Christmas party."
       },
       "tannberg": {
@@ -215,7 +215,7 @@
         "key-question": "Do you want to unlock the office with the office key?"
       },
       "fotowand-text": {
-        "text": "The display wall in the corner by Group Room I. Photos of everyday daycare life used to hang here, now there is only empty sticky tape on the wall. Over at the door of Group Room I hangs an empty picture frame under a brass sign.[p]A thin trail glitters on the floor. It runs along the wall to the Advent calendar."
+        "text": "The display wall in the corner by Group Room I. Photos of everyday Kita life used to hang here, now there is only empty sticky tape on the wall. Over at the door of Group Room I hangs an empty picture frame under a brass sign.[p]A thin trail glitters on the floor. It runs along the wall to the Advent calendar."
       },
       "wunschbaum-text": {
         "text": "The children's wish lists hang on the Christmas tree, in scrawly writing:[p]\"That Mira can join in the magic.\" - \"More time for building. Ole\" - \"That I can play tag too. Karla\"[p]Right at the bottom, with lots of exclamation marks: \"That the party will be lovely!!!\""
@@ -266,7 +266,7 @@
         "text": "A sign on the door: \"Storeroom. Toys for the group rooms.\" The toys have labels on them, but they are all mixed up: \"For Group Room I and the theatre\" is stuck on the boxes, of all things.[p]Below it, in tiny scrawl: \"The children know where everything belongs. Read their wish lists! - F.\""
       },
       "sofa-noch-nicht": {
-        "text": "The sofa is buried under mountains of wrapping paper. A cardboard sign sticks out of the top: \"Throne of the Elf King. No entry until the daycare plays again.\"[p]Something rustles under the paper. When you look, everything is still."
+        "text": "The sofa is buried under mountains of wrapping paper. A cardboard sign sticks out of the top: \"Throne of the Elf King. No entry until the Kita plays again.\"[p]Something rustles under the paper. When you look, everything is still."
       },
       "sofa-fertig": {
         "text": "A cosy sofa. Merry Christmas!"
@@ -300,7 +300,7 @@
         "text-6": "We wish you a merry Christmas, we wish you a merry Christmas ..."
       },
       "tagebuch-1-text": {
-        "text": "On top of the craft trolley lies a tiny, closely written sheet:[p]\"Elf diary, 1 December. For thirty years now I have lived behind the little door. I have seen knights and princesses, rockets made of boxes and castles made of sand. I love this daycare.\"[p]Below, in neat handwriting: \"A rhyme for my book: I bring a laugh and a tickle inside, I'm never a chore, just joy far and wide.\""
+        "text": "On top of the craft trolley lies a tiny, closely written sheet:[p]\"Elf diary, 1 December. For thirty years now I have lived behind the little door. I have seen knights and princesses, rockets made of boxes and castles made of sand. I love this Kita.\"[p]Below, in neat handwriting: \"A rhyme for my book: I bring a laugh and a tickle inside, I'm never a chore, just joy far and wide.\""
       },
       "kuschelecke-text": {
         "text": "The cosy corner. Between the cushions lie chestnuts, ribbons and a pine-cone hedgehog. Nobody set a task here, and yet something has been made."
@@ -677,18 +677,18 @@
         "detail-13": "Tanja: \"Fridolin only takes the golden key once there is play everywhere again. If he hands it back, he tells you what is still missing.\"",
         "solution-13": "Tanja: \"The garden has to be open, the tree lit and the rhyme book finished. Then put the golden key into the keyhole of the elf door.\"",
         "hint-14": "Tanja: \"Fridolin is waiting at the sofa. Listen carefully to what his rhymes describe.\"",
-        "detail-14": "Tanja: \"Fridolin also wrote his rhymes in his diary. The four pages are well hidden, but all of them are here in the daycare.\"",
+        "detail-14": "Tanja: \"Fridolin also wrote his rhymes in his diary. The four pages are well hidden, but all of them are here in the Kita.\"",
         "solution-14": "Tanja: \"His rhymes tell of four features of play: joy, free choice, imagination and the process. The diary pages are in Group Room I, the archive, the building corner and the garden.\""
       },
       "leitsatz-schild-text": {
-        "text": "A wooden sign next to the door to Group Room II. The daycare's guiding principle used to hang here, three words made of wood. Now there are only three empty hooks below it.[p]A glitter note is stuck to the sign: \"I took the words down and put a fake next to each one. The children's pictures will show you which one is real. Hang the sentence back up, and the door will open. - F.\""
+        "text": "A wooden sign next to the door to Group Room II. The Kita's guiding principle used to hang here, three words made of wood. Now there are only three empty hooks below it.[p]A glitter note is stuck to the sign: \"I took the words down and put a fake next to each one. The children's pictures will show you which one is real. Hang the sentence back up, and the door will open. - F.\""
       },
       "leitsatz-schild": {
         "title": "Principle sign",
-        "done-text": "The daycare's guiding principle hangs on the sign: LEARNING WITH JOY."
+        "done-text": "The Kita's guiding principle hangs on the sign: LEARNING WITH JOY."
       },
       "leitsatz-falsch": {
-        "text": "That doesn't fit on this hook, so you take it back. The guiding principle is made of three words that form a sentence together. The daycare wrote it down in its concept in the archive.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee. But that doesn't make any sense like that."
+        "text": "That doesn't fit on this hook, so you take it back. The guiding principle is made of three words that form a sentence together. The Kita wrote it down in its concept in the archive.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee. But that doesn't make any sense like that."
       },
       "holzwort-lernen": {
         "name": "Wooden word LEARNING",
@@ -737,7 +737,7 @@
         "done-text": "The sledge rolls over the bridge, and the children cheer. Build, test, improve until it holds: that is construction play."
       },
       "fridolins-reimbuch": {
-        "empty-text": "A book with a green cover. On the front, in scrawly writing: \"Fridolin's rhymes. HANDS OFF!\" The page \"How grown-ups join in\" has been cut to pieces.[p]On the inside it says: \"I stick my rhymes about play into my diary. I scattered the lines for the grown-ups around the daycare. Whoever sticks them back together may join me on the sofa. - F.\""
+        "empty-text": "A book with a green cover. On the front, in scrawly writing: \"Fridolin's rhymes. HANDS OFF!\" The page \"How grown-ups join in\" has been cut to pieces.[p]On the inside it says: \"I stick my rhymes about play into my diary. I scattered the lines for the grown-ups around the Kita. Whoever sticks them back together may join me on the sofa. - F.\""
       },
       "reimbuch-fertig": {
         "text": "The page \"How grown-ups join in\" is whole again: watch, give time and materials, play along when the children invite you, and include everyone.[p]At the bottom of the page it says: \"A deal is a deal. Once everything else is done too, unlock my door. - F.\""
@@ -803,13 +803,13 @@
         "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, got me! Someone standing at the edge doesn't need a substitute game away from the group. A teacher helps the group find a rule that lets Karla join in."
       },
       "fridolin-intro": {
-        "dialog-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Oh. Caught. Hee hee. I'm Fridolin, the elf of this daycare. For thirty years I've lived behind the little door on the piazza. And these are all the keys. Every door is locked.",
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Oh. Caught. Hee hee. I'm Fridolin, the elf of this Kita. For thirty years I've lived behind the little door on the piazza. And these are all the keys. Every door is locked.",
         "dialog-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]There used to be building, dressing up and romping around here. Today all that counts is what brings in money: funding applications, support plans, evidence. Even your party is a show for the provider. Number Land! Pre-Writing Drills! Nobody plays there.",
         "dialog-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]So the party's off. Unless you show me what these rooms are for. Every room where children play again brings you the next key. And take my question with you. I want to hear the answer at the end:[p]I bring a laugh and a tickle inside,\nI'm never a chore, just joy far and wide.\nWhat do you feel when you're deep in me?"
       },
       "wichteltuer": {
         "title": "Keyhole of the elf door",
-        "text": "A tiny wooden door in the wall, hardly bigger than your hand. In front of it lie glitter, biscuit crumbs and a letter in tiny, scrawly writing:[p]\"Dear grown-ups! For thirty years I have lived in this daycare. Now all that counts is money and funding, and nobody plays any more. That's why I locked your rooms.[p]My rule: whoever shows what a room is for gets it back. Every room where children play again brings the next key. The last one fits here. - F.\"[p]Below the door knob there is a tiny keyhole.",
+        "text": "A tiny wooden door in the wall, hardly bigger than your hand. In front of it lie glitter, biscuit crumbs and a letter in tiny, scrawly writing:[p]\"Dear grown-ups! For thirty years I have lived in this Kita. Now all that counts is money and funding, and nobody plays any more. That's why I locked your rooms.[p]My rule: whoever shows what a room is for gets it back. Every room where children play again brings the next key. The last one fits here. - F.\"[p]Below the door knob there is a tiny keyhole.",
         "done-text": "The elf door is open. Behind it: a tiny bed, a tin of biscuits and a painted picture of children playing.",
         "missing-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]No way. It's still quiet in the garden.",
         "missing-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]No way. The tree is dark.",

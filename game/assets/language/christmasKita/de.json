@@ -200,10 +200,10 @@
         "page-5": "Noch 60 Minuten bis zur Weihnachtsfeier."
       },
       "tannberg": {
-        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Tanja\"]Haben Sie das gesehen? Der Wichtel! Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer!",
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Tanja\"]Hast du das gesehen? Der Wichtel! Alle Türen zu, die Schlüssel weg, der Baum dunkel - und überall liegt Glitzer!",
         "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Tanja\"]Um vier kommen Eltern und Träger. Ohne Räume keine Feier, und die Kinder freuen sich seit Wochen darauf.",
         "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Tanja\"](leiser) Ganz unrecht hat er nicht. Seit dem Antrag reden wir nur noch über Nachweise.",
-        "dialog-4": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Tanja\"]Ich muss zu den Kindern in den Turnraum. Die Vorschulkinder dürfen hierbleiben, die Fangen-Gruppe ist mit meiner Kollegin draußen. Holen Sie die Räume zurück, einen nach dem anderen. Meine Liste finden Sie im Questlog. Und wenn Sie nicht weiterkommen: Mit dem Haustelefon hier im Eingang erreichen Sie mich im Turnraum."
+        "dialog-4": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Tanja\"]Ich muss zu den Kindern in den Turnraum. Die Vorschulkinder dürfen hierbleiben, die Fangen-Gruppe ist mit meiner Kollegin draußen. Hol die Räume zurück, einen nach dem anderen. Meine Liste findest du im Questlog. Und wenn du nicht weiterkommst: Mit dem Haustelefon hier im Eingang erreichst du mich im Turnraum."
       },
       "bueroschluessel": {
         "name": "Büroschlüssel",
@@ -609,7 +609,7 @@
         "page-1": "$1 Uhr. Fridolin klatscht in die Hände. Die Türen springen auf, der Baum leuchtet, und aus dem Turnraum stürmen die Kinder zu ihren Spielbereichen.",
         "page-2": "Tanja legt das Vorführprogramm weg und hängt stattdessen Fridolins Festplan auf: \"In jedem Raum: spielen\". Als der Träger kommt, sieht er überall spielende Kinder. Tanja lächelt: \"Dann zeigen wir eben, wie Kinder im Spiel lernen.\"",
         "page-3": "Später sagt sie zu dir: \"Spiel ist freiwillig, voller Fantasie und Freude, und es geht ums Tun, nicht ums Ergebnis. Gerade deshalb ist es das wichtigste Lernfeld unserer Kinder.\"",
-        "page-4": "\"Im neuen Jahr schaffen wir mehr Zeit für freies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele. Und Ihre Praxisaufgabe haben Sie mit Bravour bestanden.\"",
+        "page-4": "\"Im neuen Jahr schaffen wir mehr Zeit für freies Spiel, mehr Material für Rollen-, Bau- und Bewegungsspiele und eigene Bereiche für laute und leise Spiele. Und deine Praxisaufgabe hast du mit Bravour bestanden.\"",
         "page-5": "Hinter der kleinen Tür auf der Piazza kichert es.\nFrohe Weihnachten!"
       },
       "abschluss-spaet": {
@@ -620,7 +620,7 @@
         "page-5": "Fridolin nickt. \"Ich werde euch beobachten.\"\nFrohe Weihnachten."
       },
       "nachricht-15": {
-        "text": "Dein Handy summt. Eine Nachricht von Tanja:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen im Turnraum noch eine Geschichte vor. Wie viele Räume haben Sie schon zurück?\""
+        "text": "Dein Handy summt. Eine Nachricht von Tanja:[p]\"Die Kinder fragen, warum sie nicht in ihre Gruppenräume dürfen. Ich lese ihnen im Turnraum noch eine Geschichte vor. Wie viele Räume hast du schon zurück?\""
       },
       "nachricht-30": {
         "text": "Dein Handy summt. Eine Nachricht von Tanja:[p]\"Halbzeit! Die ersten Eltern rufen an. Im Turnraum fließen die ersten Tränen.\""
@@ -632,51 +632,51 @@
         "text": "Dein Handy summt. Eine Nachricht von Tanja:[p]\"Fünf Minuten! Ich höre die Kinder im Turnraum schon singen ...\""
       },
       "zu-spaet": {
-        "text": "16:00 Uhr. Draußen hupen die ersten Autos.[p]Dein Handy summt. Tanja:[p]\"Die Eltern sind da und die Kinder werden unruhig. Wir fangen später an. Bitte, beeilen Sie sich!\""
+        "text": "16:00 Uhr. Draußen hupen die ersten Autos.[p]Dein Handy summt. Tanja:[p]\"Die Eltern sind da und die Kinder werden unruhig. Wir fangen später an. Bitte beeil dich!\""
       },
       "hinweis-telefon": {
         "question": "Das Haustelefon. Du könntest Tanja im Turnraum anrufen und um einen Tipp bitten.[p]Möchtest du wirklich einen Hinweis? Oder knobelst du lieber selbst weiter?",
-        "all-done": "Tanja: \"Sie haben alles geschafft! Ich bin so erleichtert.\"",
-        "hint-1": "Tanja: \"Gruppenraum I geht nicht auf. Haben Sie sich die Tür schon genau angesehen? Daneben hängt ein leerer Bilderrahmen.\"",
-        "detail-1": "Tanja: \"Lesen Sie das Messingschild über dem Rahmen. Die Fotos von unserer Fotowand sind verschwunden, und die Glitzerspur dort führt zum Adventskalender.\"",
+        "all-done": "Tanja: \"Du hast alles geschafft! Ich bin so erleichtert.\"",
+        "hint-1": "Tanja: \"Gruppenraum I geht nicht auf. Hast du dir die Tür schon genau angesehen? Daneben hängt ein leerer Bilderrahmen.\"",
+        "detail-1": "Tanja: \"Lies das Messingschild über dem Rahmen. Die Fotos von unserer Fotowand sind verschwunden, und die Glitzerspur dort führt zum Adventskalender.\"",
         "solution-1": "Tanja: \"Hinter den Türchen 5, 9 und 14 stecken Fotos. In den Rahmen gehört das Foto hinter Türchen 9: Kinder bauen mit Ästen und Zapfen, ganz ohne Ziel und Vorlage.\"",
         "hint-2": "Tanja: \"Mein Büro ist abgeschlossen, und mein Schlüssel ist weg. Fridolin war bestimmt in Gruppenraum I.\"",
-        "detail-2": "Tanja: \"Suchen Sie in Gruppenraum I dort, wo die Kinder es sich gemütlich machen.\"",
-        "solution-2": "Tanja: \"Der Büroschlüssel liegt in der Kuschelecke von Gruppenraum I, zwischen den Kissen. Damit schließen Sie die Bürotür auf.\"",
-        "hint-3": "Tanja: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lesen Sie mal den Zettel daneben.\"",
-        "detail-3": "Tanja: \"Fridolin meint die Türchen des Adventskalenders, aus denen Sie etwas mitgenommen haben. Die Reihenfolge ergibt sich aus den Zahlen.\"",
+        "detail-2": "Tanja: \"Such in Gruppenraum I dort, wo die Kinder es sich gemütlich machen.\"",
+        "solution-2": "Tanja: \"Der Büroschlüssel liegt in der Kuschelecke von Gruppenraum I, zwischen den Kissen. Damit schließt du die Bürotür auf.\"",
+        "hint-3": "Tanja: \"Der Stauraum neben der Piazza hat plötzlich ein Zahlenschloss. Lies mal den Zettel daneben.\"",
+        "detail-3": "Tanja: \"Fridolin meint die Türchen des Adventskalenders, aus denen du etwas mitgenommen hast. Die Reihenfolge ergibt sich aus den Zahlen.\"",
         "solution-3": "Tanja: \"Etwas zum Mitnehmen lag hinter den Türchen 5, 9, 14 und 17. Der Code ist 591417.\"",
-        "hint-4": "Tanja: \"Das Theater ist zu. Den Schlüssel gibt es, sobald auf der Piazza wieder richtig gespielt wird. Lesen Sie die Wunschzettel der Kinder.\"",
-        "detail-4": "Tanja: \"Ben und Lotta fehlt etwas für ihr Brettspiel. Fridolin hat die Spielsachen als Päckchen im Stauraum versteckt, die Anhänger verraten, was drin ist. Und schauen Sie, warum es auf der Piazza Streit gibt.\"",
-        "solution-4": "Tanja: \"Legen Sie die Würfel auf den Brettspieltisch in Gruppenraum I. Auf der Piazza bitten Sie Ben und Lotta, an einem anderen Platz weiterzuspielen, damit Theos Turm stehen bleibt. Dann liegt der Theaterschlüssel unter dem Spielbrett.\"",
-        "hint-5": "Tanja: \"Das Archiv ist zu. Im Theater spielen die Kinder Zauberschule. Schauen Sie mal, was dort fehlt.\"",
-        "detail-5": "Tanja: \"Auf der Hutkiste im Theater liegt ein Wunschzettel, das passende Päckchen steht im Stauraum. Und achten Sie auf das Kind am Rand.\"",
-        "solution-5": "Tanja: \"Hängen Sie die Hüte an die Kleiderstange im Theater. Mira steht am Rand: Schlagen Sie Elin vor, ihr eine Rolle im Spiel anzubieten. Dann steckt der Archivschlüssel im Zauberhut.\"",
+        "hint-4": "Tanja: \"Das Theater ist zu. Den Schlüssel gibt es, sobald auf der Piazza wieder richtig gespielt wird. Lies die Wunschzettel der Kinder.\"",
+        "detail-4": "Tanja: \"Ben und Lotta fehlt etwas für ihr Brettspiel. Fridolin hat die Spielsachen als Päckchen im Stauraum versteckt, die Anhänger verraten, was drin ist. Und schau, warum es auf der Piazza Streit gibt.\"",
+        "solution-4": "Tanja: \"Leg die Würfel auf den Brettspieltisch in Gruppenraum I. Auf der Piazza bittest du Ben und Lotta, an einem anderen Platz weiterzuspielen, damit Theos Turm stehen bleibt. Dann liegt der Theaterschlüssel unter dem Spielbrett.\"",
+        "hint-5": "Tanja: \"Das Archiv ist zu. Im Theater spielen die Kinder Zauberschule. Schau mal, was dort fehlt.\"",
+        "detail-5": "Tanja: \"Auf der Hutkiste im Theater liegt ein Wunschzettel, das passende Päckchen steht im Stauraum. Und achte auf das Kind am Rand.\"",
+        "solution-5": "Tanja: \"Häng die Hüte an die Kleiderstange im Theater. Mira steht am Rand: Schlag Elin vor, ihr eine Rolle im Spiel anzubieten. Dann steckt der Archivschlüssel im Zauberhut.\"",
         "hint-6": "Tanja: \"An der Gartentür fehlt das Foto von unserem Hüttenbau. Auf meinem Schreibtisch liegt die Liste dazu.\"",
-        "detail-6": "Tanja: \"Das Foto ist in vier Stücke gerissen. Eins liegt dort, wo ich es aufbewahrt habe, eins im Adventskalender und zwei in Räumen, die Sie gerade erst aufgeschlossen haben.\"",
-        "solution-6": "Tanja: \"Die Stücke liegen in meinem Büroschrank, in der Kostümkiste im Theater, hinter Türchen 17 und im Papierkorb im Archiv. Benutzen Sie ein Stück an der Pinnwand an der Gartentür und setzen Sie das Bild zusammen.\"",
-        "hint-7": "Tanja: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Lesen Sie den Zettel am Schild.\"",
-        "detail-7": "Tanja: \"Neben jedes Holzwort hat Fridolin eine Fälschung gelegt. Das echte erkennen Sie an den Bildern der Kinder: auf der Tafel auf der Piazza, am Brief in meinem Büro und an der Kritzelei im Flur. Die Reihenfolge steht in unserer Konzeption im Archiv.\"",
-        "solution-7": "Tanja: \"Nehmen Sie LERNEN von der Tafel, MIT vom Brief und FREUDE von der Kritzelei und hängen Sie die Wörter der Reihe nach an die Haken: Lernen mit Freude.\"",
+        "detail-6": "Tanja: \"Das Foto ist in vier Stücke gerissen. Eins liegt dort, wo ich es aufbewahrt habe, eins im Adventskalender und zwei in Räumen, die du gerade erst aufgeschlossen hast.\"",
+        "solution-6": "Tanja: \"Die Stücke liegen in meinem Büroschrank, in der Kostümkiste im Theater, hinter Türchen 17 und im Papierkorb im Archiv. Benutz ein Stück an der Pinnwand an der Gartentür und setz das Bild zusammen.\"",
+        "hint-7": "Tanja: \"Neben der Tür zu Gruppenraum II hing unser Leitsatz aus drei Holzwörtern. Lies den Zettel am Schild.\"",
+        "detail-7": "Tanja: \"Neben jedes Holzwort hat Fridolin eine Fälschung gelegt. Das echte erkennst du an den Bildern der Kinder: auf der Tafel auf der Piazza, am Brief in meinem Büro und an der Kritzelei im Flur. Die Reihenfolge steht in unserer Konzeption im Archiv.\"",
+        "solution-7": "Tanja: \"Nimm LERNEN von der Tafel, MIT vom Brief und FREUDE von der Kritzelei und häng die Wörter der Reihe nach an die Haken: Lernen mit Freude.\"",
         "hint-8": "Tanja: \"Die Bauecke ist zu. In Gruppenraum II wünschen sich die Kinder etwas, das richtig schön klackert.\"",
         "detail-8": "Tanja: \"Fridolin hat die Murmeln in einem Spiel versteckt. Wer es löst, bekommt sie. Er mag Spiele, bei denen man sich etwas merken muss.\"",
-        "solution-8": "Tanja: \"Lösen Sie das Memory im Archiv, darunter liegen die Murmeln. Legen Sie sie auf die Podeste in Gruppenraum II und tauschen und drehen Sie an der Murmelbahn die Kacheln, bis ein durchgehender Weg zum Stern führt. Wo die Murmel stecken bleibt, liegt die falsche Kachel. Unter der Bahn liegt dann der Schlüssel zur Bauecke.\"",
-        "hint-9": "Tanja: \"Im Garten spielen die Kinder Fangen. Schauen Sie mal, ob wirklich alle mitspielen dürfen.\"",
-        "detail-9": "Tanja: \"Karla steht am Rand, die anderen finden sie zu langsam. Überlegen Sie, wie alle zusammen spielen können.\"",
-        "solution-9": "Tanja: \"Schlagen Sie eine Sonderregel vor, die Karla einbezieht. Dann tritt Karla beim Rennen den Schlüssel für den Lichterschrank aus dem Schnee.\"",
+        "solution-8": "Tanja: \"Lös das Memory im Archiv, darunter liegen die Murmeln. Leg sie auf die Podeste in Gruppenraum II und tausch und dreh an der Murmelbahn die Kacheln, bis ein durchgehender Weg zum Stern führt. Wo die Murmel stecken bleibt, liegt die falsche Kachel. Unter der Bahn liegt dann der Schlüssel zur Bauecke.\"",
+        "hint-9": "Tanja: \"Im Garten spielen die Kinder Fangen. Schau mal, ob wirklich alle mitspielen dürfen.\"",
+        "detail-9": "Tanja: \"Karla steht am Rand, die anderen finden sie zu langsam. Überleg, wie alle zusammen spielen können.\"",
+        "solution-9": "Tanja: \"Schlag eine Sonderregel vor, die Karla einbezieht. Dann tritt Karla beim Rennen den Schlüssel für den Lichterschrank aus dem Schnee.\"",
         "hint-10": "Tanja: \"Der Weihnachtsbaum auf der Piazza ist noch dunkel. Die Lichterkette liegt im Lichterschrank.\"",
-        "detail-10": "Tanja: \"Der Lichterschrank steht im Stauraum. Den Schlüssel dafür bekommen Sie, wenn draußen wieder gespielt wird.\"",
-        "solution-10": "Tanja: \"Karla hat beim Fangen im Garten den Schlüssel gefunden. Schließen Sie damit den Lichterschrank im Stauraum auf und stecken Sie jeden Stecker in die Buchse mit demselben Namen.\"",
+        "detail-10": "Tanja: \"Der Lichterschrank steht im Stauraum. Den Schlüssel dafür bekommst du, wenn draußen wieder gespielt wird.\"",
+        "solution-10": "Tanja: \"Karla hat beim Fangen im Garten den Schlüssel gefunden. Schließ damit den Lichterschrank im Stauraum auf und steck jeden Stecker in die Buchse mit demselben Namen.\"",
         "hint-11": "Tanja: \"Fridolins Tür auf der Piazza hat ein winziges Schlüsselloch. Der Schlüssel dafür steckt irgendwo in der Bauecke.\"",
         "detail-11": "Tanja: \"Die Bauecke wünscht sich etwas Großes und Leeres zum Bauen. Und am Lego-Tisch streiten sich Ole und Finn.\"",
-        "solution-11": "Tanja: \"Die Kartons aus dem Stauraum gehören in die Bauecke zu den Stöckchen und Zapfen. Bauen Sie die Brücke über den Tücherfluss: Wo es beim Testen knackt, war der Karton zu schwach, dicke Kartons tragen immer, dünne nur über ein kurzes Stück. Am Lego-Tisch schlagen Sie vor, dass Ole und Finn gemeinsam überlegen, wie sie den Stein nutzen. Dann finden die beiden den Goldschlüssel.\"",
+        "solution-11": "Tanja: \"Die Kartons aus dem Stauraum gehören in die Bauecke zu den Stöckchen und Zapfen. Bau die Brücke über den Tücherfluss: Wo es beim Testen knackt, war der Karton zu schwach, dicke Kartons tragen immer, dünne nur über ein kurzes Stück. Am Lego-Tisch schlägst du vor, dass Ole und Finn gemeinsam überlegen, wie sie den Stein nutzen. Dann finden die beiden den Goldschlüssel.\"",
         "hint-12": "Tanja: \"Fridolin hat eine Seite aus seinem Reimbuch zerschnippelt. Das Buch liegt auf dem Schreibtisch auf der Piazza.\"",
-        "detail-12": "Tanja: \"Es sind acht Zettel. Fünf liegen offen in der Kita herum, drei bekommen Sie, wenn Sie ein Spiel geschafft haben. Zwei Zeilen, die sich reimen, gehören auf dieselbe Seite.\"",
-        "solution-12": "Tanja: \"Die offenen Zettel liegen in Gruppenraum I, auf der Piazza, im Garten, im Theater und in der Bauecke, die anderen gibt es für das Memory im Archiv, die Kartonbrücke und die Murmelbahn. Kleben Sie die Zeilen paarweise nach dem Reim ein, zum Beispiel ‚Ich spiele mit, wenn ihr mich fragt,‘ und ‚und folge dem, was ihr mir sagt.‘\"",
-        "hint-13": "Tanja: \"Fridolin wartet hinter seiner Tür auf der Piazza. Haben Sie seinen Brief davor gelesen?\"",
-        "detail-13": "Tanja: \"Fridolin nimmt den Goldschlüssel erst, wenn wirklich überall wieder gespielt wird. Gibt er ihn zurück, sagt er Ihnen, was noch fehlt.\"",
-        "solution-13": "Tanja: \"Der Garten muss offen sein, der Baum leuchten und das Reimbuch fertig sein. Dann stecken Sie den Goldschlüssel ins Schlüsselloch der Wichteltür.\"",
-        "hint-14": "Tanja: \"Fridolin wartet am Sofa. Hören Sie genau hin, was seine Reime beschreiben.\"",
+        "detail-12": "Tanja: \"Es sind acht Zettel. Fünf liegen offen in der Kita herum, drei bekommst du, wenn du ein Spiel geschafft hast. Zwei Zeilen, die sich reimen, gehören auf dieselbe Seite.\"",
+        "solution-12": "Tanja: \"Die offenen Zettel liegen in Gruppenraum I, auf der Piazza, im Garten, im Theater und in der Bauecke, die anderen gibt es für das Memory im Archiv, die Kartonbrücke und die Murmelbahn. Kleb die Zeilen paarweise nach dem Reim ein, zum Beispiel ‚Ich spiele mit, wenn ihr mich fragt,‘ und ‚und folge dem, was ihr mir sagt.‘\"",
+        "hint-13": "Tanja: \"Fridolin wartet hinter seiner Tür auf der Piazza. Hast du seinen Brief davor gelesen?\"",
+        "detail-13": "Tanja: \"Fridolin nimmt den Goldschlüssel erst, wenn wirklich überall wieder gespielt wird. Gibt er ihn zurück, sagt er dir, was noch fehlt.\"",
+        "solution-13": "Tanja: \"Der Garten muss offen sein, der Baum leuchten und das Reimbuch fertig sein. Dann steckst du den Goldschlüssel ins Schlüsselloch der Wichteltür.\"",
+        "hint-14": "Tanja: \"Fridolin wartet am Sofa. Hör genau hin, was seine Reime beschreiben.\"",
         "detail-14": "Tanja: \"Fridolin hat seine Reime auch in sein Tagebuch geschrieben. Die vier Seiten sind gut versteckt, aber alle hier in der Kita.\"",
         "solution-14": "Tanja: \"Seine Reime erzählen von vier Merkmalen des Spiels: Freude, Freiwilligkeit, Fantasie und dem Prozess. Die Tagebuchseiten liegen in Gruppenraum I, im Archiv, in der Bauecke und im Garten.\""
       },

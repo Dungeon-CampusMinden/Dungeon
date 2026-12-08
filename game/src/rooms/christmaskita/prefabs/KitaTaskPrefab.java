@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- * Server-side task in the quest log, e.g. "Open group room I" on Frau Tannberg's list.
+ * Server-side task in the quest log, e.g. "Open group room I" on Tanja's list.
  *
  * <p>The entry appears once its visible flag is set and gets a ticked box once its done flag is
  * set. Because it follows the flags, a loaded savegame rebuilds the same entries. The order of the
