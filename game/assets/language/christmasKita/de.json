@@ -986,6 +986,21 @@
       "help": "Leg zwei Zeilen, die sich reimen, auf eine Seite. Gefunden: $1 von $2.",
       "done": "Alle vier Reime sind wieder ganz.",
       "message": "Welche Zeilen gehören zusammen?"
+    },
+    "arcade": {
+      "title": "Wichtel-Hüpfer",
+      "help": "Leertaste, Pfeil hoch oder Klick: springen. Gedrückt halten springt höher. Sammle Sterne und weich Schneebällen und Geschenken aus.",
+      "ready": "Drück die Leertaste zum Starten!",
+      "running": "Lauf, Wichtel, lauf!",
+      "score": "Punkte: $1",
+      "stars": "Sterne: $1",
+      "you": "DU",
+      "over": "Autsch! $1 Punkte. Leertaste für eine neue Runde.",
+      "over-record": "$1 Punkte! Frau Tannbergs Rekord ist geknackt!",
+      "locked": "Ein alter Arcade-Automat. Der Bildschirm ist dunkel.",
+      "note": "Auf dem Schreibtisch klebt ein gelber Zettel:[p]\"Nur noch EINE Runde. – T.\"",
+      "message": "Dein Handy summt. Eine Nachricht von Frau Tannberg:[p]\"Ich habe gehört, mein Rekord am Automaten ist gefallen. Das bleibt unter uns, ja? Und jetzt zurück an die Arbeit!\"",
+      "new-item": "Neu im Rucksack: $1"
     }
   }
 }

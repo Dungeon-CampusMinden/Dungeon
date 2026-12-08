@@ -1338,6 +1338,11 @@ public enum Deco {
       "rooms/christmasKita/deco/coffee_machine.png",
       new AnimationConfig().scaleX(0.90f),
       new Rectangle(0.77f, 0.60f, 0.07f, 0.00f)),
+  /** Small retro arcade cabinet with a glowing screen, hidden in the office of the Kita. */
+  KitaArcadeMachine(
+      "rooms/christmasKita/deco/arcade_machine.png",
+      new AnimationConfig().scaleX(0.85f),
+      new Rectangle(0.75f, 0.48f, 0.05f, 0.00f)),
   /** Green potted plant in the Christmas Kita. */
   KitaOfficePlant(
       "rooms/christmasKita/deco/office_plant.png",

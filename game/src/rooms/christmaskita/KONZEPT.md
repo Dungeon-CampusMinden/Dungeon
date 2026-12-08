@@ -264,6 +264,34 @@ Läuft der Countdown ab, schreibt Frau Tannberg, dass die Eltern da sind (Flag `
 Spiel geht weiter. Nach dem letzten Reim wählt `ende-check` den Schluss: rechtzeitig `abschluss`,
 zu spät `abschluss-spaet`. Beide beenden das Spiel als gelöst.
 
+### Neu im Rucksack
+
+Jeder neue Gegenstand meldet sich beim Spieler, der ihn bekommt: ein kurzer Klang und eine Karte
+„Neu im Rucksack: <Name>“ mit dem Icon über dem unteren Rand; danach fliegt das Icon in die rechte
+untere Ecke (die Kita hat keine Hotbar) und blendet aus. Kommen mehrere Gegenstände kurz
+hintereinander, folgen die Karten einander (`ItemNotice`). Prefabs melden ihre Gaben über
+`KitaPrefabs.give` (Adventskalender, `kita-item`, Stationsschlüssel, Päckchen), Gegenstände vom
+Boden meldet der Level. Zurückgegebene Gegenstände (`KitaPrefabs.giveBack`, z. B. nach einem
+falschen Versuch an Wichteltür oder Leitsatz-Schild), Ablagen und geladene Spielstände bleiben
+stumm.
+
+### Geheimnis im Büro: der Arcade-Automat
+
+An der Ostwand von Frau Tannbergs Büro steht ein kleiner Arcade-Automat (`kita-arcade`
+`arcade-automat`, Deko `KitaArcadeMachine`). Er läuft erst, wenn das Büro offen ist
+(`buero-offen`). Auf ihm läuft **Wichtel-Hüpfer**: Fridolin rennt auf der Stelle, Schneebälle,
+Geschenke und ab 15 s Geschenkstapel kommen ihm immer schneller entgegen. Leertaste, Pfeil hoch
+oder Klick springt, gedrückt halten springt höher (nur so kommt er über einen Stapel und an die
+hohen Sterne). Ein Treffer beendet die Runde. Punkte: eins je 50 Pixel Strecke, zehn je Stern.
+Eine Runde dauert 30–90 s, der Countdown läuft weiter, ESC schließt.
+
+Die Bestenliste führt Frau Tannberg mit 880 Punkten an, dahinter drei Kinder und die beste Runde
+des Spielers (im Spielstand). Eine gute Runde von 60–90 s schlägt sie. Auf ihrem Schreibtisch
+klebt ein Zettel „Nur noch EINE Runde. – T.“ (`tannberg-zettel`). Wer ihren Rekord zum ersten Mal
+knackt, bekommt beim Schließen eine Handy-Nachricht von ihr. Der Automat meldet `played` (erste
+Runde einer Öffnung) und `record-broken` (Rekord geknackt) für versteckte Achievements. Questlog,
+Haustelefon und Frau Tannbergs Dialoge erwähnen ihn nicht.
+
 ### Spieldauer
 
 Geschätzt für eine Gruppe, die den Raum nicht kennt.
@@ -297,6 +325,7 @@ sie über Prefab-Eigenschaften frei konfigurierbar. Der Server entscheidet über
 | Kartonbrücke | `workshop` | frei eine Brücke aus beschriftungslosen Kartons über den Fluss bauen und mit dem Schlitten testen; dicke Kartons tragen immer, dünne nur über ein Feld, viele Bauten sind richtig | 45–90 s |
 | Reimbuch | `rhyme-book` | gefundene Zeilen paarweise auf vier Seiten legen | 30–60 s |
 | Szenenbild | `play-scene` | drei Beobachtungskarten anklicken, dann im selben Bild antworten | je 30 s |
+| Wichtel-Hüpfer | `kita-arcade` | geheimes Jump-and-Run im Büro, Sterne sammeln und über Schneebälle und Geschenke springen | 30–90 s |
 
 **Optik:** Die Minigames folgen dem Look der vorhandenen Dungeon-Minigames (z. B. Kabel):
 Papier-Paneele mit Schlagschatten, dunkle Tinten-Schrift, das Spiel scheint dahinter durch. Jedes
@@ -337,6 +366,7 @@ verdrahtet. Texte, Antworten, Bilder und Belohnungen sind Eigenschaften.
 | `rhyme-line` (Reimzeile) | Zettel mit einer Zeile; sichtbar zum Aufheben oder unsichtbar, dann per Aktion gefunden | Aktion *Finden* |
 | `rhyme-book` (Reimbuch) | legt die gefundenen Zeilen paarweise auf Seiten, setzt ein Flag | Event *Vollständig* |
 | `hint-phone` (Hinweis-Telefon) | Rückfrage, dann Hinweis zum ersten offenen Schritt, auf Wunsch ein konkreterer Tipp und danach die Lösung | – |
+| `kita-arcade` (Arcade-Automat) | Wichtel-Hüpfer mit Frau Tannbergs Rekord in der Bestenliste, öffnet ab einem Flag, beste Runde im Spielstand | Events *Gespielt*, *Rekord geknackt* |
 | `leaving-npc` (Abgehende Figur) | Figur, die einmal anspricht, dann über bis zu 7 Wegpunkte davonläuft und am letzten Wegpunkt verschwindet, sobald sie niemand mehr sieht; liegt ein Wegpunkt auf einer geschlossenen Tür, öffnet sie sich für die Figur und schließt sich hinter ihr wieder | Aktion *Ansprechen*, Events *Ausgeredet* (nach dem letzten Dialog, bevor sie losgeht), *Gegangen* |
 | `kita-child` (Kita-Kind) | eines der 13 Kinder oder Fridolin, mit Blickrichtung; ein beschäftigtes Kind zeigt seine Tätigkeit als Stehanimation in dieser Richtung | Event *Angesprochen* |
 | `kita-wall-keypad` (Wand-Zahlenschloss) | Keypad mit denselben Einstellungen, als schmale Seitenansicht an einer Seitenwand ohne Schatten | Events *Correct Code*, *Wrong Code* |
@@ -463,6 +493,7 @@ Stauraums.
 | Puzzlebild „Kinder bauen zusammen eine Hütte“ (quadratisch, **höchstens 300 px**: das Puzzle-UI ist 3,4-mal so breit wie das Bild und passt sonst nicht ins Fenster) | `images/picture_hut.png` (256 px) |
 | Büroschlüssel (Schlüssel mit rotem Anhänger) | im Level und im Inventar `items/office_key_world.png` (16 px auf 32 px Fläche, damit er als Weltobjekt schlüsselgroß bleibt), beim Benutzen `items/office_key.png` |
 | Minigame-Sprites Fridolin, Stern, Schlitten der Kartonbrücke | `items/wichtel.png` (Fridolin kichert, sechs Bilder nebeneinander), `items/star.png`, `items/sled.png` (fährt nach bestandenem Test über die Brücke, dann schließt die Oberfläche) |
+| Wichtel-Hüpfer: Arcade-Automat (PixelLab), Schneeball, Geschenk, Geschenkstapel (PixelLab) | `deco/arcade_machine.png`, `items/snowball.png`, `items/gift.png`, `items/gift_stack.png` |
 | Hintergrund des Hauptmenüs (960 × 540, verschneite Kita am Abend, Weihnachtsbaum, Wichteltür; Mitte frei für Titel und Menü) | `menu/menu_background.png`; die Akzentfarbe des Menüs (Spieltitel) ist Goldgelb |
 | Floor-Design „Kita“ (Holzboden) und Schnee draußen | `KITA` als Grunddesign (Eichendielen, Putzwände mit Holzsockel, Holztüren mit Fenster (Nord/Süd füllen die ganze Wandkachel, in den Seitenwänden sind sie ein Durchgang mit Schwelle, geschlossen mit Türblatt von oben)); per `design-label-region` `KITA_CARPET` in den Gruppenräumen, `KITA_TILES` in den WCs und der Küchenecke, `KITA_LINOLEUM` in Büro und Archiv, `SNOW` im Garten mit Holzzaun, `SNOW_PATH` als Weg, `KITA_GARDEN_DOOR` für die Gartentür (Kita-Tür, offen mit Pflaster und Schnee wie `SNOW_PATH`); Böden mit Varianten, Schachbrettmuster aus |
 

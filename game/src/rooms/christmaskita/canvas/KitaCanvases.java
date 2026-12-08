@@ -96,6 +96,17 @@ public final class KitaCanvases {
       define(
           "kita-rhymes", KitaText.key("canvas.title-rhymes"), true, KitaCanvases::rhymePrototypes);
 
+  /** Wichtel-Hüpfer on the arcade cabinet in the office. */
+  public static final CanvasDefinition ARCADE =
+      define(
+          "kita-arcade",
+          KitaText.key("arcade.title"),
+          true,
+          nodes -> {
+            nodes.add(new HopperNode("hopper"));
+            return nodes;
+          });
+
   private KitaCanvases() {}
 
   /**

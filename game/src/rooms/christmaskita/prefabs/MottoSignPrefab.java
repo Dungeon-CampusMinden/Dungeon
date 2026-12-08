@@ -169,7 +169,7 @@ public final class MottoSignPrefab extends Prefab {
         fire(context, instance, WORD_PLACED.get(place), player);
       } else if (player != null) {
         places.remove(place);
-        KitaPrefabs.give(player, item);
+        KitaPrefabs.giveBack(player, item);
         fire(context, instance, WRONG_ITEM, player);
       }
     });
