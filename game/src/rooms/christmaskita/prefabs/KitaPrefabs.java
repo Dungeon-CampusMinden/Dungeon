@@ -146,18 +146,21 @@ public final class KitaPrefabs {
    * @param item item to give
    */
   static void give(Entity who, Item item) {
-    if (giveBack(who, item)) ItemNotice.show(who, item);
+    if (addOrDrop(who, item)) ItemNotice.show(who, item);
   }
 
   /**
-   * Gives an item back to a player without a notice, e.g. after a wrong try, or drops it at the
+   * Gives an item to a player without a notice, e.g. back after a wrong try, or drops it at the
    * player's feet if the inventory is full.
    *
    * @param who receiving player
-   * @param item item to give back
-   * @return whether the item went into the inventory
+   * @param item item to give
    */
-  static boolean giveBack(Entity who, Item item) {
+  static void giveWithoutNotice(Entity who, Item item) {
+    addOrDrop(who, item);
+  }
+
+  private static boolean addOrDrop(Entity who, Item item) {
     boolean added =
         who.fetch(InventoryComponent.class).map(inventory -> inventory.add(item)).orElse(false);
     if (!added) {

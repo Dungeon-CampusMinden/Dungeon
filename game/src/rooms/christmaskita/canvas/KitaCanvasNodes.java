@@ -22,17 +22,21 @@ import static rooms.christmaskita.canvas.KitaArt.WOOD_DARK;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
+import engine.input.ActionId;
 import engine.network.messages.c2s.DialogResponseMessage;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
+import feature.hud.dialogs.DialogInput;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import rooms.christmaskita.KitaText;
 
 /**
@@ -125,6 +129,28 @@ public final class KitaCanvasNodes {
         .replaceAll("[‚‘’]", "'")
         .replaceAll("[–—]", "-")
         .replace("…", "...");
+  }
+
+  /**
+   * Hands the keys of the dialog a node lies in to a handler. Dialogs lie directly on the stage and
+   * receive the keys there, see {@link DialogInput}; call this every frame, it attaches the handler
+   * once per dialog.
+   *
+   * @param node node inside the dialog
+   * @param attached dialog the handler was last attached to, null at first
+   * @param handler takes a key and returns true if it used it
+   * @return the dialog the handler is attached to now, null while the node is not on a stage
+   */
+  static Actor listenToDialogKeys(Actor node, Actor attached, Predicate<ActionId> handler) {
+    if (node.getStage() == null) return attached;
+    Actor top = node;
+    while (top.getParent() != null && top.getParent() != node.getStage().getRoot()) {
+      top = top.getParent();
+    }
+    if (top == attached) return attached;
+    top.addListener(event ->
+        event instanceof DialogInput.UiActionEvent action && handler.test(action.action()));
+    return top;
   }
 
   static void say(CanvasNode node, String text, Mood mood) {

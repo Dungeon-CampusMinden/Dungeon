@@ -22,6 +22,7 @@ import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.HopperNode;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
@@ -62,7 +63,7 @@ public final class ArcadePrefab extends Prefab {
 
   /** Text while the cabinet can not be used. */
   public static final PrefabProperty<String> LOCKED_TEXT =
-      KitaPrefabs.lockedText("Der Automat ist aus.");
+      KitaPrefabs.lockedText("Ein alter Arcade-Automat. Der Bildschirm ist dunkel.");
 
   /** Raised with the player when the first round of an opening ends. */
   public static final PrefabEvent<Entity> PLAYED = PrefabEvent.withPlayer("played", "Gespielt");
@@ -174,26 +175,22 @@ public final class ArcadePrefab extends Prefab {
                 KitaText.key("arcade.ready")),
             HopperNode.of(scores.best));
     UIComponent ui = KitaCanvases.open(KitaCanvases.ARCADE, nodes, who);
-    // Index 0: a round was finished in this opening, index 1: Ms Tannberg was beaten in it.
-    boolean[] opening = new boolean[2];
+    AtomicBoolean played = new AtomicBoolean();
+    AtomicBoolean beaten = new AtomicBoolean();
     ui.registerCallback(
         HopperNode.EVENT_SCORE,
         payload -> {
           if (!(payload instanceof DialogResponseMessage.IntValue(int score))) return;
           scores.best = Math.max(scores.best, score);
-          if (!opening[0]) {
-            opening[0] = true;
-            fire(context, instance, PLAYED, who);
-          }
-          if (score > HopperNode.TANNBERG && !opening[1]) {
-            opening[1] = true;
+          if (!played.getAndSet(true)) fire(context, instance, PLAYED, who);
+          if (score > HopperNode.TANNBERG && !beaten.getAndSet(true)) {
             fire(context, instance, RECORD_BROKEN, who);
           }
         });
     ui.registerCallback(
         DialogContextKeys.ON_CLOSE,
         data -> {
-          if (!opening[1] || scores.messaged) return;
+          if (!beaten.get() || scores.messaged) return;
           scores.messaged = true;
           DialogFactory.showDialogDialog(KitaText.key("arcade.message"), () -> {}, who.id());
         });
