@@ -4,6 +4,7 @@ import engine.network.messages.c2s.DialogResponseMessage;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogContext;
+import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogType;
 import java.util.List;
@@ -104,6 +105,9 @@ public final class CanvasDefinition {
             .put(CanvasDialog.KEY_DEFAULT_NODES, new CanvasSnapshot(defaults))
             .put(CanvasDialog.KEY_LAYOUT, layout)
             .put(CanvasDialog.KEY_PROVIDER_CLASS, providerClass)
+            // Without it a canvas that neither pauses nor closes gets no input context and keys
+            // reach the hero instead.
+            .put(DialogContextKeys.BLOCKS_GAMEPLAY_INPUT, !closable)
             .build();
 
     UIComponent ui = DialogFactory.show(context, pauseGame, closable, targetEntityIds);
