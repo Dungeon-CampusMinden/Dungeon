@@ -1365,7 +1365,7 @@ public final class PrefabMode extends LevelEditorMode {
         () -> {
           GroupChoice choice = box.getSelected();
           if (choice.create()) {
-            String group = createGroupWithSelection();
+            String group = groupPrefabs(List.of(name));
             if (outliner != null) outliner.renameLater(group);
           } else {
             movePrefab(name, choice.group(), null, false);
@@ -2912,15 +2912,25 @@ public final class PrefabMode extends LevelEditorMode {
   }
 
   /**
-   * Adds a group with the selected prefab, along with the prefabs nested below it. The group is
-   * added inside the group the prefab is listed in, e.g. for a puzzle in a room.
+   * Adds a group with prefabs, along with the prefabs nested below them. If they are all in the
+   * same group, the new group is added inside of it, e.g. for a puzzle in a room.
    *
+   * @param names instance names, may be empty for an empty group
    * @return name of the new group, or {@code null} if it could not be added
    */
-  private String createGroupWithSelection() {
-    String name = selectedName;
-    String group = createGroup(groupForNew());
-    if (group != null && name != null) movePrefab(name, group, null, false);
+  private String groupPrefabs(List<String> names) {
+    List<String> members = names.stream().filter(this::containsName).toList();
+    Set<String> parents = new HashSet<>();
+    for (String name : members) parents.add(hierarchy.groupOf(name).orElse(null));
+    String parent = parents.size() == 1 ? parents.iterator().next() : null;
+    String group = createGroup(parent);
+    if (group == null || members.isEmpty()) return group;
+    PrefabGroups moved = getLevel().prefabGroups().copy();
+    for (String name : members) {
+      for (String nested : hierarchy.descendants(name)) moved.assign(nested, group);
+      moved.assign(name, group);
+    }
+    applyChange(() -> getLevel().prefabGroups().set(moved));
     return group;
   }
 
@@ -3596,6 +3606,11 @@ public final class PrefabMode extends LevelEditorMode {
     @Override
     public String createGroup(String parent) {
       return PrefabMode.this.createGroup(parent);
+    }
+
+    @Override
+    public String groupPrefabs(List<String> names) {
+      return PrefabMode.this.groupPrefabs(names);
     }
 
     @Override

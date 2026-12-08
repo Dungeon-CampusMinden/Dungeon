@@ -22,12 +22,14 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.DragAndDrop;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.FocusListener;
+import com.badlogic.gdx.scenes.scene2d.utils.UIUtils;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.TimeUtils;
 import engine.utils.Cursors;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -212,12 +214,21 @@ public final class PrefabOutliner extends Table {
     void hoverGroup(List<String> names);
 
     /**
-     * Invoked when a new group button is clicked, to add an empty group.
+     * Invoked when the new group button of a group is clicked, to add an empty group.
      *
      * @param parent group to add it into, or {@code null} to add it outside of all groups
      * @return name of the new group, which is then renamed in place, or {@code null}
      */
     String createGroup(String parent);
+
+    /**
+     * Invoked when the new group button above the list is clicked, to add a group with the selected
+     * prefabs.
+     *
+     * @param names selected instance names, may be empty
+     * @return name of the new group, which is then renamed in place, or {@code null}
+     */
+    String groupPrefabs(List<String> names);
 
     /**
      * Invoked when a group is renamed.
@@ -349,6 +360,12 @@ public final class PrefabOutliner extends Table {
   private final Vector2 tmp = new Vector2();
   private List<Item> items = List.of();
   private String selectedName;
+  // Instances selected in the list, with the selected instance. Ctrl and Shift add to it.
+  private final Set<String> selection = new LinkedHashSet<>();
+  // Instance a Shift click selects up to.
+  private String rangeStart;
+  // Instances in the order the list shows them, for Shift clicks.
+  private final List<String> shownNames = new ArrayList<>();
   private boolean loadOrder;
   private Actor pendingScrollTarget;
   private float autoScrollDirection;
@@ -378,8 +395,16 @@ public final class PrefabOutliner extends Table {
     header.add(count).left().padLeft(8f).padTop(2f).growX();
     ImageButton newGroup =
         EditorTheme.iconButton(
-            EditorTheme.icon("folder-plus"), EditorTheme.Variant.GHOST, "New group");
-    EditorTheme.onChange(newGroup, () -> renameLater(listener.createGroup(null)));
+            EditorTheme.icon("folder-plus"),
+            EditorTheme.Variant.GHOST,
+            "New group with the selected prefabs. Ctrl or Shift click to select more.");
+    EditorTheme.onChange(
+        newGroup,
+        () -> {
+          String group = listener.groupPrefabs(List.copyOf(selection));
+          if (group != null && !selection.isEmpty()) expanded.add(groupId(group));
+          renameLater(group);
+        });
     header.add(newGroup).size(28f);
     ImageButton expand =
         EditorTheme.iconButton(
@@ -559,6 +584,9 @@ public final class PrefabOutliner extends Table {
     boolean orderChanged = loadOrder != this.loadOrder;
     this.items = List.copyOf(items);
     this.selectedName = selectedName;
+    if ((selectionChanged && !selectedHere) || selectedName == null) selection.clear();
+    if (selectedName != null) selection.add(selectedName);
+    selection.retainAll(entries(this.items).stream().map(Entry::name).toList());
     this.loadOrder = loadOrder;
     Set<String> expandable = new HashSet<>();
     collectExpandable(this.items, expandable);
@@ -644,6 +672,7 @@ public final class PrefabOutliner extends Table {
     sources.clear();
     list.clearChildren();
     lines.clear();
+    shownNames.clear();
     pendingScrollTarget = null;
     clearSearch.setVisible(!search.getText().isEmpty());
     // The rows under the cursor are replaced, they report hovering again when the cursor moves.
@@ -665,6 +694,7 @@ public final class PrefabOutliner extends Table {
         if (matches(entry, query)) matches.add(entry);
       }
       for (Entry entry : matches) {
+        shownNames.add(entry.name());
         Actor row = flatRow(entry);
         list.add(row).height(EditorTheme.ROW_HEIGHT).row();
         if (entry.name().equals(selectedName)) pendingScrollTarget = row;
@@ -728,6 +758,7 @@ public final class PrefabOutliner extends Table {
       case Entry entry -> {
         boolean open = !entry.children().isEmpty() && expanded.contains(entry.id());
         Row row = entryRow(entry, depth, open, inDetached);
+        shownNames.add(entry.name());
         addLine(new Line(LineKind.ENTRY, entry, parentId, group, depth, row));
         addSource(row, entry.name());
         if (entry.name().equals(selectedName)) pendingScrollTarget = row;
@@ -821,7 +852,7 @@ public final class PrefabOutliner extends Table {
 
   /* A search result: the entry with its group and type. */
   private Row flatRow(Entry entry) {
-    boolean selected = entry.name().equals(selectedName);
+    boolean selected = selection.contains(entry.name());
     Row row = new Row(selected ? Highlight.SELECTED : Highlight.NONE, entry.name());
     row.padLeft(6f);
     row.add(entry.icon().get()).size(ICON).padRight(7f);
@@ -843,7 +874,7 @@ public final class PrefabOutliner extends Table {
   }
 
   private Row entryRow(Entry entry, int depth, boolean open, boolean inDetached) {
-    boolean selected = entry.name().equals(selectedName);
+    boolean selected = selection.contains(entry.name());
     Row row = new Row(selected ? Highlight.SELECTED : Highlight.NONE, entry.name());
     if (!open && containsEntry(entry.children(), selectedName)) row.base(hiddenSelection());
     row.padLeft(6f + depth * INDENT);
@@ -901,14 +932,53 @@ public final class PrefabOutliner extends Table {
               toggle(id);
               return;
             }
-            if (isDoubleClick(name)) {
+            if (UIUtils.ctrl()) {
+              toggleSelected(name);
+            } else if (UIUtils.shift() && rangeStart != null) {
+              selectRange(name);
+            } else if (isDoubleClick(name)) {
               listener.frame(name);
             } else {
-              clickedName = name;
-              listener.select(name);
+              selection.clear();
+              selection.add(name);
+              rangeStart = name;
+              select(name);
             }
           }
         });
+  }
+
+  private void toggleSelected(String name) {
+    rangeStart = name;
+    if (selection.add(name)) {
+      select(name);
+    } else {
+      selection.remove(name);
+      // Another selected instance takes over the details.
+      select(
+          name.equals(selectedName)
+              ? selection.stream().reduce((a, b) -> b).orElse(null)
+              : selectedName);
+    }
+  }
+
+  // Selects the instances shown from the last clicked one to this one.
+  private void selectRange(String name) {
+    int from = shownNames.indexOf(rangeStart);
+    int to = shownNames.indexOf(name);
+    if (from < 0 || to < 0) {
+      toggleSelected(name);
+      return;
+    }
+    selection.clear();
+    selection.addAll(shownNames.subList(Math.min(from, to), Math.max(from, to) + 1));
+    select(name);
+  }
+
+  private void select(String name) {
+    clickedName = name;
+    if (Objects.equals(name, selectedName)) rebuild(false);
+    else listener.select(name);
   }
 
   /**
