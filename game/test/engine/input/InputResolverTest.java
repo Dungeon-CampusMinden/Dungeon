@@ -304,6 +304,21 @@ class InputResolverTest {
   }
 
   @Test
+  void pressedByMouseTellsAClickFromAKeyEvenAfterAQuickRelease() {
+    resolver.touchDown(10, 10, 0, Buttons.LEFT);
+    resolver.touchUp(10, 10, 0, Buttons.LEFT);
+    resolver.advance(0);
+    assertTrue(resolver.justPressed(ATTACK));
+    assertTrue(resolver.pressedByMouse(ATTACK));
+
+    resolver.advance(0);
+    resolver.keyDown(Keys.Q);
+    resolver.advance(0);
+    assertTrue(resolver.justPressed(ATTACK));
+    assertFalse(resolver.pressedByMouse(ATTACK));
+  }
+
+  @Test
   void resetBindingCancelsHeldInput() {
     resolver.rebind(ATTACK, List.of(key(Keys.F)));
     resolver.keyDown(Keys.F);

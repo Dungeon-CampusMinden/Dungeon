@@ -9,10 +9,12 @@ import engine.input.GameInput;
 import engine.input.InputContext;
 import engine.level.elements.ILevel;
 import engine.network.messages.c2s.InputMessage;
+import engine.utils.Point;
 import engine.utils.Vector2;
 import feature.entities.HeroController;
 import feature.hud.dialogs.PauseDialog;
 import feature.questlog.QuestLogUI;
+import feature.utils.EntityUtils;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -58,8 +60,18 @@ public final class GameplayInputSystem extends System {
     Game.system(ControlsDialogSystem.class, system -> system.showControlsFor(hero));
   }
 
+  // A click uses only what lies under the cursor, so a click beside an object does nothing. A key
+  // or pad button falls back to the nearest object in range, for players who walk without aiming
+  // the mouse. It sends the centre of that object, which the server resolves to it as to a click.
   private static void interact(Entity hero) {
-    HeroController.requestInteraction(hero, CursorUtils.positionInWorld());
+    Point cursor = CursorUtils.positionInWorld();
+    Point target =
+        GameInput.pressedByMouse(CoreActions.INTERACT)
+            ? cursor
+            : HeroController.findInteractableOrNearest(hero, cursor)
+                .map(EntityUtils::getPosition)
+                .orElse(cursor);
+    HeroController.requestInteraction(hero, target);
   }
 
   @Override
