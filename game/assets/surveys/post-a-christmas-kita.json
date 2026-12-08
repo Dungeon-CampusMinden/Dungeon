@@ -237,7 +237,7 @@
     {
       "title": {
         "de": "Wissenstest: Spiel in der Kita (1/2)",
-        "en": "Knowledge test: play at the kita (1/2)"
+        "en": "Knowledge test: play at the Kita (1/2)"
       },
       "questions": [
         {
@@ -395,8 +395,8 @@
             {
               "id": "rollenspiel",
               "text": {
-                "de": "Fantasie- und Rollenspiel",
-                "en": "Pretend play and role play"
+                "de": "Rollenspiel",
+                "en": "Role play"
               }
             },
             {
@@ -413,7 +413,7 @@
     {
       "title": {
         "de": "Wissenstest: Spiel in der Kita (2/2)",
-        "en": "Knowledge test: play at the kita (2/2)"
+        "en": "Knowledge test: play at the Kita (2/2)"
       },
       "questions": [
         {
@@ -474,8 +474,8 @@
             {
               "id": "fantasie",
               "text": {
-                "de": "Fantasie: Dinge werden im Als-ob zu Symbolen für etwas anderes",
-                "en": "Imagination: in pretend play, things become symbols for something else"
+                "de": "Fantasie: Ein Ding steht für etwas anderes",
+                "en": "Imagination: one thing stands for another"
               }
             },
             {
@@ -500,7 +500,7 @@
           "required": true,
           "text": {
             "de": "Welche Aussage über Spiel und Lernen in der Kita trifft zu?",
-            "en": "Which statement about play and learning at the kita is true?"
+            "en": "Which statement about play and learning at the Kita is true?"
           },
           "options": [
             {
@@ -513,8 +513,8 @@
             {
               "id": "lernfeld",
               "text": {
-                "de": "Im Spiel lernen Kinder, auch ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.",
-                "en": "Children learn in play even when nobody sets them a task. Play is their most important field of learning."
+                "de": "Kinder lernen im Spiel, auch ohne dass jemand eine Aufgabe stellt.",
+                "en": "Children learn in play even when nobody sets them a task."
               }
             },
             {
@@ -607,7 +607,7 @@
           "max": 5,
           "text": {
             "de": "Die Spielszenen mit den Kindern haben mit dem Alltag in einer Kita zu tun.",
-            "en": "The play scenes with the children relate to everyday life at a kita."
+            "en": "The play scenes with the children relate to everyday life at a Kita."
           },
           "minLabel": {
             "de": "Trifft gar nicht zu",
@@ -690,7 +690,7 @@
           "min": 1,
           "max": 5,
           "text": {
-            "de": "Die Uhr bis zum Fest hat mich unter Zeitdruck gesetzt.",
+            "de": "Die Uhr bis zur Feier hat mich unter Zeitdruck gesetzt.",
             "en": "The clock counting down to the party put me under time pressure."
           },
           "minLabel": {
@@ -877,6 +877,41 @@
               "text": {
                 "de": "Reime am Sofa",
                 "en": "Rhymes at the sofa"
+              }
+            },
+            {
+              "id": "paeckchen",
+              "text": {
+                "de": "Wichtelpäckchen auspacken",
+                "en": "Unwrapping the elf parcels"
+              }
+            },
+            {
+              "id": "fridolin",
+              "text": {
+                "de": "Hau den Fridolin",
+                "en": "Whack-a-Fridolin"
+              }
+            },
+            {
+              "id": "reimbuch",
+              "text": {
+                "de": "Fridolins Reimbuch kleben",
+                "en": "Gluing Fridolin's rhyme book"
+              }
+            },
+            {
+              "id": "kabel",
+              "text": {
+                "de": "Kabel für die Lichterkette",
+                "en": "Cables for the fairy lights"
+              }
+            },
+            {
+              "id": "wichteltuer",
+              "text": {
+                "de": "Wichteltür mit Fridolins Brief",
+                "en": "Elf door with Fridolin's letter"
               }
             }
           ],

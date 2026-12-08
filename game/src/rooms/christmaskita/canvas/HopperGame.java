@@ -65,6 +65,11 @@ final class HopperGame {
   private static final float FIRST_GAP = 1.7f;
   private static final float LAST_GAP = 1.05f;
   private static final float GAP_SHRINK = 0.012f;
+
+  /** Most points a second can bring: full speed and a star after every obstacle. */
+  static final int MOST_POINTS_PER_SECOND =
+      (int) Math.ceil(MAX_SPEED / PIXELS_PER_POINT + STAR_POINTS / LAST_GAP);
+
   private static final float GAP_SPREAD = 0.6f;
   private static final float STACKS_FROM = 15f;
   private static final float STAR_CHANCE = 0.6f;

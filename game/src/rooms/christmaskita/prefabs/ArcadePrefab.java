@@ -1,5 +1,6 @@
 package rooms.christmaskita.prefabs;
 
+import com.badlogic.gdx.utils.TimeUtils;
 import engine.Entity;
 import engine.level.elements.ILevel;
 import engine.network.messages.c2s.DialogResponseMessage;
@@ -23,6 +24,7 @@ import feature.prefabs.PrefabSide;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.HopperNode;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
@@ -39,7 +41,8 @@ import tools.jackson.databind.node.JsonNodeFactory;
  * her record falls, she sends a message once the cabinet is closed.
  *
  * <p>As in the other Kita minigames, the client plays the round and reports only its points through
- * {@link HopperNode#EVENT_SCORE}; the server trusts it.
+ * {@link HopperNode#EVENT_SCORE}. The server ignores points no round could have earned since the
+ * cabinet was opened or the last round ended, see {@link HopperNode#possible}.
  */
 public final class ArcadePrefab extends Prefab {
 
@@ -98,7 +101,7 @@ public final class ArcadePrefab extends Prefab {
 
   @Override
   public String description() {
-    return "Ein Arcade-Automat mit dem Jump-and-Run Wichtel-Hüpfer und Frau Tannbergs Rekord in der"
+    return "Ein Arcade-Automat mit dem Jump-and-Run Wichtel-Hüpfer und Tanjas Rekord in der"
         + " Bestenliste. Meldet das erste Spiel und das Knacken des Rekords.";
   }
 
@@ -177,10 +180,13 @@ public final class ArcadePrefab extends Prefab {
     UIComponent ui = KitaCanvases.open(KitaCanvases.ARCADE, nodes, who);
     AtomicBoolean played = new AtomicBoolean();
     AtomicBoolean beaten = new AtomicBoolean();
+    AtomicLong roundSince = new AtomicLong(TimeUtils.millis());
     ui.registerCallback(
         HopperNode.EVENT_SCORE,
         payload -> {
           if (!(payload instanceof DialogResponseMessage.IntValue(int score))) return;
+          long now = TimeUtils.millis();
+          if (!HopperNode.possible(score, now - roundSince.getAndSet(now))) return;
           scores.best = Math.max(scores.best, score);
           if (!played.getAndSet(true)) fire(context, instance, PLAYED, who);
           if (score > HopperNode.TANNBERG && !beaten.getAndSet(true)) {

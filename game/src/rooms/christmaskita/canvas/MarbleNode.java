@@ -41,7 +41,7 @@ public final class MarbleNode extends CanvasNode {
   private float fuse;
   private float burning;
   private int attempt;
-  private MarbleBoard board = MarbleBoard.of(columns, rows, seed);
+  private MarbleBoard board;
   private int selected = -1;
   private int cursor;
   private List<Integer> route = List.of();
@@ -84,10 +84,6 @@ public final class MarbleNode extends CanvasNode {
     return TYPE;
   }
 
-  private boolean busy() {
-    return rolled >= 0f || finished;
-  }
-
   @Override
   public void onClick(float localX, float localY, int button) {
     int column = (int) (localX / CELL);
@@ -99,7 +95,7 @@ public final class MarbleNode extends CanvasNode {
 
   // Picks a tile, swaps it with the picked one, or turns the picked one.
   private void pick(int cell) {
-    if (busy()) return;
+    if (!playable()) return;
     if (!board.movable(cell)) {
       selected = -1;
     } else if (selected < 0) {
@@ -147,12 +143,12 @@ public final class MarbleNode extends CanvasNode {
    * @return false while the marble rolls and after it reached the star
    */
   boolean playable() {
-    return !busy();
+    return rolled < 0f && !finished;
   }
 
   /** Lets the marble roll and works out how far it gets. */
   void release() {
-    if (busy()) return;
+    if (!playable()) return;
     selected = -1;
     MarbleBoard.Run run = board.roll();
     route = run.cells();

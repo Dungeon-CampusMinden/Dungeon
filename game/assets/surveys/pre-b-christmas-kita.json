@@ -23,7 +23,7 @@
           },
           "description": {
             "de": "Dieser Fragebogen enthält Angaben zu deinen bisherigen Erfahrungen und einen kurzen Wissenstest zum Spiel in der Kita (Spielformen, Merkmale und Funktionen des Spiels). Bitte beantworte die Wissensfragen selbstständig. Bei Fragen zu deinen persönlichen Erfahrungen gibt es keine richtigen oder falschen Antworten.",
-            "en": "This questionnaire asks about your previous experience and contains a short knowledge test about play at the kita (forms, characteristics and functions of play). Please answer the knowledge questions on your own. For questions about your personal experience there are no right or wrong answers."
+            "en": "This questionnaire asks about your previous experience and contains a short knowledge test about play at the Kita (forms, characteristics and functions of play). Please answer the knowledge questions on your own. For questions about your personal experience there are no right or wrong answers."
           }
         }
       ]
@@ -125,7 +125,7 @@
           },
           "description": {
             "de": "Im nächsten Abschnitt geht es um deine Ausbildung, deine Praxis in der Kita und deine Erfahrung mit Spielen. Es gibt keine richtigen oder falschen Antworten. Gib keine Namen oder Kontaktdaten an.",
-            "en": "The next section is about your training, your practice at a kita and your experience with games. There are no right or wrong answers. Do not enter names or contact details."
+            "en": "The next section is about your training, your practice at a Kita and your experience with games. There are no right or wrong answers. Do not enter names or contact details."
           }
         },
         {
@@ -173,7 +173,7 @@
           "required": true,
           "text": {
             "de": "Wie viel praktische Erfahrung in einer Kita hast du (Praktika eingeschlossen)?",
-            "en": "How much practical experience at a kita do you have (including internships)?"
+            "en": "How much practical experience at a Kita do you have (including internships)?"
           },
           "options": [
             {
@@ -327,7 +327,7 @@
     {
       "title": {
         "de": "Wissenstest: Spiel in der Kita (1/2)",
-        "en": "Knowledge test: play at the kita (1/2)"
+        "en": "Knowledge test: play at the Kita (1/2)"
       },
       "questions": [
         {
@@ -387,7 +387,7 @@
           "required": true,
           "text": {
             "de": "Welche Aussage über Spiel und Lernen in der Kita trifft zu?",
-            "en": "Which statement about play and learning at the kita is true?"
+            "en": "Which statement about play and learning at the Kita is true?"
           },
           "options": [
             {
@@ -414,8 +414,8 @@
             {
               "id": "lernfeld",
               "text": {
-                "de": "Im Spiel lernen Kinder, auch ohne dass jemand eine Aufgabe stellt. Spiel ist ihr wichtigstes Lernfeld.",
-                "en": "Children learn in play even when nobody sets them a task. Play is their most important field of learning."
+                "de": "Kinder lernen im Spiel, auch ohne dass jemand eine Aufgabe stellt.",
+                "en": "Children learn in play even when nobody sets them a task."
               }
             }
           ]
@@ -503,7 +503,7 @@
     {
       "title": {
         "de": "Wissenstest: Spiel in der Kita (2/2)",
-        "en": "Knowledge test: play at the kita (2/2)"
+        "en": "Knowledge test: play at the Kita (2/2)"
       },
       "questions": [
         {
@@ -578,8 +578,8 @@
             {
               "id": "fantasie",
               "text": {
-                "de": "Fantasie: Dinge werden im Als-ob zu Symbolen für etwas anderes",
-                "en": "Imagination: in pretend play, things become symbols for something else"
+                "de": "Fantasie: Ein Ding steht für etwas anderes",
+                "en": "Imagination: one thing stands for another"
               }
             }
           ]
@@ -649,8 +649,8 @@
             {
               "id": "rollenspiel",
               "text": {
-                "de": "Fantasie- und Rollenspiel",
-                "en": "Pretend play and role play"
+                "de": "Rollenspiel",
+                "en": "Role play"
               }
             },
             {

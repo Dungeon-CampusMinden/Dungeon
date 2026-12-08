@@ -11,6 +11,7 @@ import feature.entities.deco.Deco;
 import feature.entities.deco.DecoFactory;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogFactory;
+import feature.hud.dialogs.DialogType;
 import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
 import feature.prefabs.ActionContext;
@@ -187,6 +188,9 @@ public final class KitaMinigamePrefab extends Prefab {
         .ifPresent(player -> {
           PrefabCreationContext creation = context.creationContext();
           PrefabInstance instance = context.instance();
+          // The item was just put into the receptacle; its inventory would stay open behind the
+          // intro.
+          UIUtils.closeDialogs(DialogType.DefaultTypes.DUAL_INVENTORY, player);
           boolean[] done = DONE_STATE.get(creation.level(), instance.name()).orElseThrow();
           play(creation, instance, done, player);
         });

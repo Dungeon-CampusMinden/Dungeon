@@ -45,7 +45,7 @@ public final class WhackNode extends CanvasNode {
   private float stay;
   private float wait = 0.8f;
   private float rise;
-  private boolean hit;
+  private boolean struck;
   // Seconds left of the stars and the hammer of the last hit, and where they show.
   private float burst;
   private int burstHill;
@@ -115,7 +115,7 @@ public final class WhackNode extends CanvasNode {
       } while (hill == lastHill);
       stay = 1.15f / speed(hits);
       rise = 0f;
-      hit = false;
+      struck = false;
       return;
     }
     rise = Math.min(1f, rise + delta * 6f);
@@ -145,12 +145,12 @@ public final class WhackNode extends CanvasNode {
    * @param index index of the hill, rows counted from the bottom
    */
   void hit(int index) {
-    if (hits >= needed || hit || canvas() == null) return;
+    if (hits >= needed || struck || canvas() == null) return;
     if (index != hill) {
       KitaCanvasNodes.say(this, KitaText.text("whack.miss"), Mood.BAD);
       return;
     }
-    hit = true;
+    struck = true;
     hits++;
     burst = BURST;
     burstHill = hill;
@@ -217,9 +217,9 @@ public final class WhackNode extends CanvasNode {
   private void drawWichtel(Batch batch, float alpha, float cx, float cy) {
     float width = KitaArt.spriteWidth(KitaArt.WICHTEL, PIXEL);
     // He looks out from behind the dome: only head and hat come up over it; a hit ducks him.
-    float bottom = cy - 20f + 46f * KitaArt.ease(rise) - (hit ? 12f : 0f);
+    float bottom = cy - 20f + 46f * KitaArt.ease(rise) - (struck ? 12f : 0f);
     KitaArt.sprite(
-        batch, KitaArt.WICHTEL, hit ? alpha * 0.6f : alpha, cx - width / 2f, bottom, PIXEL);
+        batch, KitaArt.WICHTEL, struck ? alpha * 0.6f : alpha, cx - width / 2f, bottom, PIXEL);
   }
 
   // The toy hammer comes down on Fridolin's hat, and stars fly off where it hit.

@@ -35,7 +35,7 @@ import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
 /**
  * Server-side consequence of a wrong answer that fits the situation: Fridolin breaks something, and
  * the player puts it right again in a minigame before going on, e.g. the torn sketch of the Lego
- * scene. The minigame can not be closed.
+ * scene. Closing the minigame gives up without {@link #DONE}; the player may start it again.
  *
  * <p>A repair has up to {@link #MAX_STAGES} stages, each with its own minigame and texts. Every
  * start of a player takes the next stage, the last one repeats; so later mistakes in a scene can
@@ -166,7 +166,11 @@ public final class RepairPrefab extends Prefab {
             UIComponent ui =
                 KitaCanvases.open(
                     KitaCanvases.REPAIR, nodes(instance.get(MODES.get(stage))), player);
-            ui.registerCallback(CanvasUI.EVENT_CLOSE, payload -> {});
+            ui.registerCallback(
+                CanvasUI.EVENT_CLOSE,
+                payload -> {
+                  if (running.remove(player.id())) UIUtils.closeDialog(ui, true);
+                });
             ui.registerCallback(
                 KitaCanvasNodes.EVENT_DONE,
                 payload -> {

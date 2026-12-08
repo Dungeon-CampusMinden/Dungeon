@@ -152,14 +152,6 @@ final class MarbleBoard {
     } while (roll().reached());
   }
 
-  int columns() {
-    return columns;
-  }
-
-  int rows() {
-    return rows;
-  }
-
   int startRow() {
     return startRow;
   }
