@@ -104,6 +104,7 @@ public final class KitaCanvasNodes {
     DialogInput.register(
         DialogType.DefaultTypes.CANVAS,
         UiActions.DIALOG.takes(Dialer.DIGITS.subList(1, 10).toArray(ActionId[]::new)));
+    KitaStationNodes.register();
     CanvasNodeType.register(KitaKeysNode.TYPE, state -> new KitaKeysNode(state.id()));
   }
 
