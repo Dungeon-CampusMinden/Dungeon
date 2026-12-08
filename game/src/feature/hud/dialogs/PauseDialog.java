@@ -377,11 +377,11 @@ public class PauseDialog extends Table {
               super.enter(event, x, y, pointer, fromActor);
             }
           });
-      settingsTable.add(actor).width(500).align(Align.center).pad(0, 10, 20, 10).row();
+      settingsTable.add(actor).width(560).align(Align.center).pad(0, 10, 20, 10).row();
     });
 
     ScrollPane scrollPane = createMenuScrollPane(settingsTable);
-    menu.add(scrollPane).width(550).height(400).align(Align.center).row();
+    menu.add(scrollPane).width(610).height(400).align(Align.center).row();
 
     menu.add(Scene2dElementFactory.createHorizontalDivider()).growX().padTop(5).row();
     menu.add(backBtn).width(300).align(Align.center).padTop(15).padBottom(15).row();
