@@ -60,6 +60,8 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new MottoSignPrefab(), MottoSignPrefab::new);
     PrefabRegistry.register(new ElfDoorPrefab(), ElfDoorPrefab::new);
     PrefabRegistry.register(new WhackFridolinPrefab(), WhackFridolinPrefab::new);
+    PrefabRegistry.register(new ArcadePrefab(), ArcadePrefab::new);
+    ItemNotice.register();
   }
 
   /**
@@ -138,16 +140,34 @@ public final class KitaPrefabs {
   }
 
   /**
-   * Gives an item to a player, or drops it at the player's feet if the inventory is full.
+   * Gives a new item to a player and shows the player the {@link ItemNotice}, or drops the item at
+   * the player's feet if the inventory is full.
    *
    * @param who receiving player
    * @param item item to give
    */
   static void give(Entity who, Item item) {
+    if (addOrDrop(who, item)) ItemNotice.show(who, item);
+  }
+
+  /**
+   * Gives an item to a player without a notice, e.g. back after a wrong try, or drops it at the
+   * player's feet if the inventory is full.
+   *
+   * @param who receiving player
+   * @param item item to give
+   */
+  static void giveWithoutNotice(Entity who, Item item) {
+    addOrDrop(who, item);
+  }
+
+  private static boolean addOrDrop(Entity who, Item item) {
     boolean added =
         who.fetch(InventoryComponent.class).map(inventory -> inventory.add(item)).orElse(false);
-    if (added) return;
-    who.fetch(PositionComponent.class).ifPresent(position -> item.drop(position.position()));
+    if (!added) {
+      who.fetch(PositionComponent.class).ifPresent(position -> item.drop(position.position()));
+    }
+    return added;
   }
 
   /**

@@ -181,14 +181,14 @@ public final class ElfDoorPrefab extends Prefab implements FlagReader {
       if (player == null) return;
       if (key.value().filter(kind -> kind.matches(item)).isEmpty()) {
         keyhole.remove(item);
-        KitaPrefabs.give(player, item);
+        KitaPrefabs.giveWithoutNotice(player, item);
         fire(context, instance, WRONG_ITEM, player);
         return;
       }
       Optional<String> missing = missing(instance);
       if (missing.isPresent()) {
         keyhole.remove(item);
-        KitaPrefabs.give(player, item);
+        KitaPrefabs.giveWithoutNotice(player, item);
         DialogFactory.showDialogDialog(missing.get(), () -> {}, player.id());
         return;
       }

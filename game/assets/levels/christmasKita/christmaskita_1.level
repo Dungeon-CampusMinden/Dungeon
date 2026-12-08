@@ -6716,6 +6716,53 @@
         "visible-flag": "auftrag",
         "done-flag": "gr1-offen"
       }
+    },
+    {
+      "name": "arcade-automat",
+      "type": "kita-arcade",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 30.1,
+          "y": 4.5
+        },
+        "required-flag": "buero-offen",
+        "locked-text": "christmasKita.arcade.locked"
+      }
+    },
+    {
+      "name": "tannberg-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 27.35,
+          "y": 1.55
+        },
+        "deco": "KitaNoteOnTable",
+        "scale": {
+          "x": 0.8,
+          "y": 0.8
+        }
+      }
+    },
+    {
+      "name": "tannberg-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.arcade.note",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tannberg-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
     }
   ]
 }
