@@ -250,9 +250,10 @@ public final class AdventCalendarPrefab extends Prefab {
     if (reward >= 0 && state.given.add(reward)) {
       Optional<Item> item = rewards.get(reward).value().flatMap(ItemArtifact::create);
       if (item.isPresent()) {
-        KitaPrefabs.give(who, item.get());
+        Item given = item.get();
+        KitaPrefabs.give(who, given);
         // A photo shows itself large right away instead of only a caption.
-        if (item.get() instanceof HintItem photo) photo.use(who);
+        if (given instanceof HintItem photo) photo.use(who);
         fire(context, instance, REWARD_FOUND, who);
       }
     }

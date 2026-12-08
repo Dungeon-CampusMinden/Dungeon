@@ -301,9 +301,9 @@
         "description": "Boxes of all sizes."
       },
       "adventskalender": {
-        "reward-text-1": "A photo! You take it with you.",
-        "reward-text-2": "A photo! You take it with you.",
-        "reward-text-3": "A photo! You take it with you.",
+        "reward-text-1": "A photo! You pocket it.",
+        "reward-text-2": "A photo! You pocket it.",
+        "reward-text-3": "A photo! You pocket it.",
         "reward-text-4": "A torn piece of a picture! On the back it says: 17.",
         "last-locked-text": "Door 24 is stuck. Someone has scribbled \"Nope.\" on it in glitter pen.",
         "last-text": "A tiny note: \"All right then. You made it this far. My throne is waiting. - F.\""

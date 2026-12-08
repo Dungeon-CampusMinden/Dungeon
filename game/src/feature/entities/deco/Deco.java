@@ -1387,7 +1387,7 @@ public enum Deco {
   KitaLightsCupboard(
       "rooms/christmasKita/deco/lights_cupboard.png",
       new AnimationConfig().scaleX(1.667f),
-      new Rectangle(1.42f, 0.60f, 0.12f, 0.00f)),
+      new Rectangle(1.42f, 1.60f, 0.12f, 0.00f)),
   /** Stack of children's chairs in the Christmas Kita. */
   KitaChairStack(
       "rooms/christmasKita/deco/chair_stack.png",

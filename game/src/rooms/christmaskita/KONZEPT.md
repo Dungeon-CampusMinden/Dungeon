@@ -97,12 +97,12 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
 2. **Piazza, Wichteltür** (`wichteltuer`, Prefab `kita-elf-door`): Fridolins Brief mit Regel und
    Motiv zum Nachlesen, darunter ein winziges Schlüsselloch (siehe Schritt 11).
 3. **Gruppenraum I (Funktion Freiheit).** Die Fotowand ist leer, die Fotos stecken im
-   Adventskalender (Türchen 5, 9, 14); beim Öffnen erscheint das Foto groß. Ins Foto an den Bilderrahmen neben der Tür gehört das Bild,
-   auf dem Kinder ohne Ziel und Vorlage spielen (Naturmaterial). Das Messingschild darüber
-   (`messingschild`) nennt die Funktion: „Hier entscheiden die Kinder selbst, was und wie sie
-   spielen.“ Ein falsches Foto führt zum freien Bauen
-   (`hoehle`, `repair` im Modus *Höhle*): auf einer leeren Wiese ohne Vorlage bauen, dann neu wählen. Danach
-   `gr1-offen`. Im Gruppenraum liegt der Büroschlüssel.
+   Adventskalender (Türchen 5, 9, 14); beim Öffnen erscheint das Foto groß. Ins Foto an den
+   Bilderrahmen neben der Tür gehört das Bild, auf dem Kinder ohne Ziel und Vorlage spielen
+   (Naturmaterial). Das Messingschild darüber (`messingschild`) nennt die Funktion: „Hier
+   entscheiden die Kinder selbst, was und wie sie spielen.“ Ein falsches Foto führt zum freien Bauen
+   (`hoehle`, `repair` im Modus *Höhle*): auf einer leeren Wiese ohne Vorlage bauen, dann neu
+   wählen. Danach `gr1-offen`. Im Gruppenraum liegt der Büroschlüssel.
 4. **Büro** (`door-lock`, Schlüssel): Tannbergs Notiz, Mehlspur zum Schrank mit einem Bildstück.
 5. **Stauraum** (`kita-wall-keypad`, Code `591417` = alle Türchen mit etwas zum Mitnehmen,
    kleinste zuerst; der Zettel daneben verrät das). Vor dem Regal stehen drei Wichtelpäckchen (`paket-wuerfel`, `paket-huete`,
