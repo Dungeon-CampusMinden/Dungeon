@@ -223,6 +223,16 @@ public final class GameInput {
   }
 
   /**
+   * Checks whether the last press of an action came from a mouse button.
+   *
+   * @param action the action
+   * @return true if a mouse button pressed it
+   */
+  public static boolean pressedByMouse(ActionId action) {
+    return resolver.pressedByMouse(action);
+  }
+
+  /**
    * Checks whether a release of an action reached this frame.
    *
    * @param action the action

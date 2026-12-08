@@ -34,6 +34,7 @@ import feature.skills.projectile.ProjectileSkill;
 import feature.systems.EventScheduler;
 import feature.utils.EntityUtils;
 import java.nio.charset.StandardCharsets;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -291,6 +292,24 @@ public class HeroController {
                 <= e.fetch(InteractionComponent.class).orElseThrow().interaction().range()
                     * e.fetch(InteractionComponent.class).orElseThrow().interaction().range())
         .toList();
+  }
+
+  /**
+   * Finds the entity a key press uses: the interactable entity under the point as {@link
+   * #findInteractable} finds it, otherwise the interactable entity in range closest to the hero.
+   *
+   * @param hero the hero entity attempting the interaction
+   * @param point the cursor position
+   * @return the entity to use, or {@link Optional#empty()} if none is in range
+   */
+  public static Optional<Entity> findInteractableOrNearest(Entity hero, Point point) {
+    Point heroPos = EntityUtils.getPosition(hero);
+    return findInteractable(hero, point)
+        .or(() ->
+            findInteractablesInRange(hero).stream()
+                .min(
+                    Comparator.comparingDouble(
+                        e -> heroPos.distanceSquared(EntityUtils.getPosition(e)))));
   }
 
   /**
