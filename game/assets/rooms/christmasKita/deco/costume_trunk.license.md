@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet (gelbe Beschläge per Skript zu Messing abgedunkelt)
 - Author: amatutat
 - License: CC0 1.0
 

@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Asset, per Skript (Python, Pillow) neu gezeichnet; ersetzt die fast schwarze PixelLab-Vorlage in gleicher Größe (15x13)
 - Author: amatutat
 - License: CC0 1.0
 

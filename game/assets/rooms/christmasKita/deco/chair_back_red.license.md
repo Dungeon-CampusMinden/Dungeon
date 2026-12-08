@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Asset, mit PixelLab (pixellab.ai) generiert und nachbearbeitet; per Skript zur Rückansicht umgebaut (Lehne reicht über den Sitz, Rückseite einen Ton dunkler)
 - Author: amatutat
 - License: CC0 1.0
 

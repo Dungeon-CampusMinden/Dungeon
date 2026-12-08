@@ -473,15 +473,15 @@ Adventskalender, Wichteltür, Fotowand, Bilderrahmen, Pinnwand und Leitsatz-Schi
 Collider: Sie hängen an der Wand und werfen keinen Schatten auf den Boden. Kleine Wandobjekte mit
 Büro-Sprites hängen an der Wand, dort verdeckt die Wand ihren Schatten.
 Über jeder Tür liegt eine Holzzarge ohne Collider (`KitaDoorFrame` in Nord- und Südwänden,
-`KitaDoorFrameSide` in Seitenwänden). Die Engine zeichnet offene Türen nur als Lücke im
-Wandstreifen; die Zarge macht sie als Durchgang lesbar. Die Nord- und Südzarge gleicht Pixel für
-Pixel der Zarge der geschlossenen Tür und liegt unter den Figuren, fällt auf einer geschlossenen Tür
-also nicht auf und bleibt, wenn die Tür im Spiel aufgeht. In Nord- und Südwänden ist der Pfosten nur
-1 Pixel breit, der Durchgang also 14 Pixel: So passt Tanja (14 Pixel) zwischen die Pfosten.
-Die Zarge in Seitenwänden ist zwei Kacheln hoch: Unten liegt nur die Schwelle, oben auf der
-Wandkachel über der Tür das Wandende aus dem Wandatlas. Die Engine verbindet die Wand durch die Tür
-hindurch. Ohne das Wandende liefe sie über der offenen Tür ohne Abschluss weiter, und eine Leiste
-quer über der Öffnung läge unter der Figur.
+`KitaDoorFrameSide` in Seitenwänden). Die Tür-Kacheln der vier Kita-Bodenstile zeigen geschlossen
+ein Holzblatt über die volle Kachel; offen ist die Seitentür ganz durchsichtig, die Nord- und
+Südtür trägt nur die Wandkappe, einen Sturz und einen Schatten, darunter liegt der Boden des
+eigenen Stils. Die Nord- und Südzarge ist 1,25 Kacheln breit und liegt 0,125 Kacheln links der
+Tür: Ihre Pfosten stehen auf den Nachbarkacheln, der Durchgang bleibt eine volle Kachel breit.
+Die Zarge in Seitenwänden ist drei Kacheln hoch und liegt eine Kachel unter der Tür: oben das
+Wandende aus dem Wandatlas, in der Mitte die freie Türkachel, unten der Kopf der Wand darunter,
+beide Kanten mit Holz eingefasst. Die Engine verbindet die Wand durch die Tür hindurch; ohne
+diese Abschlüsse liefe sie über der offenen Tür weiter.
 
 Die Einrichtung (Garderoben, WCs, Büro, Archiv, Stauraum, Theater, Gruppenräume, Bauecke, Garten)
 nutzt Kindermöbel im selben Maßstab. Wandobjekte (Poster, Haken, Spiegel, Uhr, Wandtelefon,

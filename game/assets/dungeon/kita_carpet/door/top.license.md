@@ -1,4 +1,4 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Holztür mit Fenster und schmaler Zarge, Durchgang 14 Pixel breit, füllt die ganze Wandkachel), per Skript Pixel für Pixel gezeichnet, Farben aus dem Wandatlas der Kita
+- Quelle: Eigenes Christmas-Kita-Asset (offene Tür in Nord-/Südwand: Wandkappe läuft als Sturz durch, darunter Holzsturz und Schattenverlauf, der Rest bleibt frei, damit der Boden durchscheint), per Skript Pixel für Pixel gezeichnet, Farben aus dem Wandatlas der Kita
 - Author: amatutat
 - License: CC0 1.0
 - Hinweis: KI-unterstützt erstelltes Asset.

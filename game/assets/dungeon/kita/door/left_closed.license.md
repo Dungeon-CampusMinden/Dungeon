@@ -1,4 +1,4 @@
-- Quelle: Eigenes Christmas-Kita-Asset (Durchgang im Wandstreifen mit Zarge und Schwelle, geschlossen mit Türblatt von oben gesehen), per Skript Pixel für Pixel gezeichnet, Farben aus dem Wandatlas der Kita
+- Quelle: Eigenes Christmas-Kita-Asset (geschlossene Holztür in Seitenwand, Blatt über die volle Kachel mit senkrechten Brettern, Scharnieren und Klinken auf beiden Seiten), per Skript Pixel für Pixel gezeichnet, Farben aus dem Wandatlas der Kita
 - Author: amatutat
 - License: CC0 1.0
 - Hinweis: KI-unterstützt erstelltes Asset.
