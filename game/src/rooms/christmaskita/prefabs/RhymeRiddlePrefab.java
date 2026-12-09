@@ -24,6 +24,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import rooms.christmaskita.KitaText;
+import rooms.christmaskita.meta.KitaProgress;
 
 /**
  * Server-side riddle answered in free text, with help for players who get stuck.
@@ -192,26 +194,30 @@ public final class RhymeRiddlePrefab extends Prefab {
       return;
     }
     String text = instance.get(RHYME);
-    if (failed > 0) text += "\n\nHinweis: " + instance.get(HINT);
+    if (failed > 0) text += "\n\n" + KitaText.key("riddle.hint", instance.get(HINT));
     DialogFactory.showInputDialog(
         text,
         instance.get(TITLE),
         "",
-        "Deine Antwort",
-        "Antworten",
-        "Später",
+        KitaText.key("riddle.placeholder"),
+        KitaText.key("riddle.answer"),
+        KitaText.key("riddle.later"),
         payload -> {
           String answer =
               payload instanceof DialogResponseMessage.StringValue(String value) ? value : "";
-          if (accepts(answer, instance.get(ANSWERS))) {
+          // Answers count in every language, whichever one the player reads.
+          String accepted = String.join("|", KitaText.inAllLanguages(instance.get(ANSWERS)));
+          boolean correct = accepts(answer, accepted);
+          KitaProgress.rhymeAnswered(instance.name(), "text", answer, correct, player);
+          if (correct) {
             solved(context, player);
             return;
           }
           int now = fails.merge(player.id(), 1, Integer::sum);
           String reply =
               now >= FAILS_UNTIL_CHOICE
-                  ? "Hm, noch nicht. Ich mach's dir leichter - such dir eins aus!"
-                  : "Das ist es nicht. Hier ein Hinweis: " + instance.get(HINT);
+                  ? KitaText.key("riddle.choose")
+                  : KitaText.key("riddle.wrong", instance.get(HINT));
           DialogFactory.showDialogDialog(
               reply, () -> answeredWrong(context, fails, player), player.id());
         },
@@ -234,14 +240,17 @@ public final class RhymeRiddlePrefab extends Prefab {
         false,
         true,
         payload -> {
-          if (payload instanceof DialogResponseMessage.StringValue(String value)
-              && value.equals("right")) {
+          String value =
+              payload instanceof DialogResponseMessage.StringValue(String chosen) ? chosen : "";
+          KitaProgress.rhymeAnswered(
+              instance.name(), "choice", value, value.equals("right"), player);
+          if (value.equals("right")) {
             solved(context, player);
           } else {
             Map<Integer, Integer> fails =
                 FAILS.get(context.level(), instance.name()).orElseGet(HashMap::new);
             DialogFactory.showDialogDialog(
-                "Nein, das Gegenteil! Lies den Reim noch einmal.",
+                KitaText.key("riddle.opposite"),
                 () -> answeredWrong(context, fails, player),
                 player.id());
           }

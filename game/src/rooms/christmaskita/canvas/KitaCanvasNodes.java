@@ -8,7 +8,6 @@ import static rooms.christmaskita.canvas.KitaArt.GOLD;
 import static rooms.christmaskita.canvas.KitaArt.GOLD_DARK;
 import static rooms.christmaskita.canvas.KitaArt.GREEN;
 import static rooms.christmaskita.canvas.KitaArt.INK;
-import static rooms.christmaskita.canvas.KitaArt.MUTED;
 import static rooms.christmaskita.canvas.KitaArt.NIGHT;
 import static rooms.christmaskita.canvas.KitaArt.NIGHT_LIGHT;
 import static rooms.christmaskita.canvas.KitaArt.PANEL;
@@ -23,16 +22,25 @@ import static rooms.christmaskita.canvas.KitaArt.WOOD_DARK;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
+import engine.Game;
+import engine.input.ActionId;
+import engine.input.UiActions;
 import engine.network.messages.c2s.DialogResponseMessage;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
+import feature.hud.dialogs.DialogInput;
+import feature.hud.dialogs.DialogType;
+import feature.interaction.phone.Dialer;
 import java.util.List;
-import java.util.Random;
+import java.util.Optional;
+import java.util.function.Predicate;
+import rooms.christmaskita.KitaText;
 
 /**
  * Canvas node types of the Christmas Kita minigames.
@@ -68,7 +76,7 @@ public final class KitaCanvasNodes {
   /** Server event of a book, with the book index as {@link DialogResponseMessage.IntValue}. */
   public static final String EVENT_BOOK = "kita-book";
 
-  /** Server event raised when a minigame was finished, e.g. a prank or a repair. */
+  /** Server event raised when a minigame was finished, e.g. a repair. */
   public static final String EVENT_DONE = "kita-done";
 
   /**
@@ -89,11 +97,15 @@ public final class KitaCanvasNodes {
     CanvasNodeType.register(PaperNode.TYPE, state -> new PaperNode(state.id()));
     CanvasNodeType.register(BoxNode.TYPE, state -> new BoxNode(state.id()));
     CanvasNodeType.register(BookNode.TYPE, state -> new BookNode(state.id()));
-    CanvasNodeType.register(ToyNode.TYPE, state -> new ToyNode(state.id()));
-    CanvasNodeType.register(CrateNode.TYPE, state -> new CrateNode(state.id()));
-    CanvasNodeType.register(FieldNode.TYPE, state -> new FieldNode(state.id()));
     KitaPuzzleNodes.register();
     KitaGameNodes.register();
+    CanvasNodeType.register(WhackNode.TYPE, state -> new WhackNode(state.id()));
+    // Number keys hit the hills of Hau den Fridolin.
+    DialogInput.register(
+        DialogType.DefaultTypes.CANVAS,
+        UiActions.DIALOG.takes(Dialer.DIGITS.subList(1, 10).toArray(ActionId[]::new)));
+    KitaStationNodes.register();
+    CanvasNodeType.register(KitaKeysNode.TYPE, state -> new KitaKeysNode(state.id()));
   }
 
   /**
@@ -111,25 +123,53 @@ public final class KitaCanvasNodes {
   }
 
   /**
-   * Replaces typographic characters the game fonts can not show, e.g. German quotes and dashes.
+   * Resolves the room's translation keys for this client, turns page breaks into line breaks and
+   * replaces typographic characters the game fonts can not show, e.g. German quotes and dashes.
    *
-   * @param text text to show on a canvas
-   * @return the text with plain quotes, hyphens and dots
+   * @param text text to show on a canvas, may contain translation keys
+   * @return the text in the language of this client with plain quotes, hyphens and dots
    */
-  public static String plain(String text) {
-    return text.replaceAll("[„“”]", "\"")
+  static String local(String text) {
+    return Game.localization()
+        .getCurrentTranslator()
+        .translate(text)
+        .replace("[p]", "\n")
+        .replaceAll("[„“”]", "\"")
         .replaceAll("[‚‘’]", "'")
         .replaceAll("[–—]", "-")
         .replace("…", "...");
   }
 
+  /**
+   * Hands the keys of the dialog a node lies in to a handler. Dialogs lie directly on the stage and
+   * receive the keys there, see {@link DialogInput}; call this every frame, it attaches the handler
+   * once per dialog.
+   *
+   * @param node node inside the dialog
+   * @param attached dialog the handler was last attached to, null at first
+   * @param handler takes a key and returns true if it used it
+   * @return the dialog the handler is attached to now, null while the node is not on a stage
+   */
+  static Actor listenToDialogKeys(Actor node, Actor attached, Predicate<ActionId> handler) {
+    if (node.getStage() == null) return attached;
+    Actor top = node;
+    while (top.getParent() != null && top.getParent() != node.getStage().getRoot()) {
+      top = top.getParent();
+    }
+    if (top == attached) return attached;
+    top.addListener(event ->
+        event instanceof DialogInput.UiActionEvent action && handler.test(action.action()));
+    return top;
+  }
+
   static void say(CanvasNode node, String text, Mood mood) {
+    board(node).ifPresent(board -> board.feedback(text, mood));
+  }
+
+  private static Optional<BoardNode> board(CanvasNode node) {
     CanvasArea area = node.canvas();
-    if (area == null) return;
-    area.nodeById(BOARD_ID)
-        .filter(BoardNode.class::isInstance)
-        .map(BoardNode.class::cast)
-        .ifPresent(board -> board.feedback(text, mood));
+    if (area == null) return Optional.empty();
+    return area.nodeById(BOARD_ID).filter(BoardNode.class::isInstance).map(BoardNode.class::cast);
   }
 
   static <N extends CanvasNode> List<N> all(CanvasNode node, Class<N> type) {
@@ -154,8 +194,6 @@ public final class KitaCanvasNodes {
     MEMORY,
     /** A bookshelf with an open book next to it. */
     SHELF,
-    /** Fridolin's mess on the Kita floor. */
-    CHAOS,
     /** A snowy garden Fridolin hides in. */
     SNOWFIELD,
     /** The Kita floor, e.g. behind a play scene or a repair. */
@@ -170,10 +208,11 @@ public final class KitaCanvasNodes {
 
     static final String TYPE = "kita.board";
 
-    private Style style = Style.GIFT;
+    private Style style = Style.ROOM;
     private String help = "";
     private String message = "";
     private Mood mood = Mood.NEUTRAL;
+    private float noteY = 14f;
     private Label helpLabel;
     private Label messageLabel;
 
@@ -193,17 +232,33 @@ public final class KitaCanvasNodes {
     public static BoardNode of(Style style, String help, String message) {
       BoardNode board = fixed(new BoardNode(BOARD_ID));
       board.style = style;
-      board.help = plain(help);
-      board.message = plain(message);
+      board.help = help;
+      board.message = message;
       board.position(0f, 0f);
       board.z(-1000);
       return board;
     }
 
+    /**
+     * Moves the message note up from the bottom edge, e.g. above an answer field.
+     *
+     * @param y bottom edge of the note
+     * @return this board
+     */
+    public BoardNode noteAt(float y) {
+      noteY = y;
+      return this;
+    }
+
     void feedback(String text, Mood newMood) {
-      message = plain(text);
+      message = text;
       mood = newMood;
-      if (messageLabel != null) messageLabel.setText(message);
+      if (messageLabel != null) messageLabel.setText(local(message));
+    }
+
+    void heading(String text) {
+      help = text;
+      if (helpLabel != null) helpLabel.setText(local(help));
     }
 
     private boolean dark() {
@@ -236,7 +291,7 @@ public final class KitaCanvasNodes {
       if (style == Style.SHELF) {
         messageLabel.setBounds(w * 0.6f + 30f, 92f, w * 0.4f - 74f, h - 200f);
       } else {
-        messageLabel.setBounds(60f, 20f, w - 120f, 44f);
+        messageLabel.setBounds(60f, noteY + 6f, w - 120f, 44f);
       }
     }
 
@@ -251,19 +306,18 @@ public final class KitaCanvasNodes {
         case MEMORY -> drawFelt(batch, alpha, x, y, w, h);
         case SHELF -> drawShelf(batch, alpha, x, y, w, h);
         case SNOWFIELD -> drawSnowfield(batch, alpha, x, y, w, h);
-        case CHAOS -> drawChaos(batch, alpha, x, y, w, h, true);
-        case ROOM -> drawChaos(batch, alpha, x, y, w, h, false);
-        default -> drawTable(batch, alpha, x, y, w, h);
+        case ROOM -> drawRoom(batch, alpha, x, y, w, h);
+        case GIFT -> drawTable(batch, alpha, x, y, w, h);
       }
       if (style != Style.SHELF) drawMessageNote(batch, alpha, x, y, w);
     }
 
     private void drawMessageNote(Batch batch, float alpha, float x, float y, float w) {
-      KitaArt.panel(batch, CARD, alpha, x + 40f, y + 14f, w - 80f, 56f);
+      KitaArt.panel(batch, CARD, alpha, x + 40f, y + noteY, w - 80f, 56f);
       if (mood != Mood.NEUTRAL && !message.isEmpty()) {
         Color tint = mood == Mood.GOOD ? GO : STOP;
-        KitaArt.fill(batch, tint, alpha * 0.22f, x + 42f, y + 16f, w - 84f, 52f);
-        KitaArt.fill(batch, tint, alpha, x + 42f, y + 16f, 8f, 52f);
+        KitaArt.fill(batch, tint, alpha * 0.22f, x + 42f, y + noteY + 2f, w - 84f, 52f);
+        KitaArt.fill(batch, tint, alpha, x + 42f, y + noteY + 2f, 8f, 52f);
       }
     }
 
@@ -343,8 +397,7 @@ public final class KitaCanvasNodes {
       KitaArt.holly(batch, alpha, x + w - 34f, y + h - 30f);
     }
 
-    private void drawChaos(
-        Batch batch, float alpha, float x, float y, float w, float h, boolean wichtel) {
+    private void drawRoom(Batch batch, float alpha, float x, float y, float w, float h) {
       KitaArt.panel(batch, PANEL, alpha, x, y, w, h);
       for (int row = 0; row * 48f < h - 4f; row++) {
         for (int column = 0; column * 48f < w - 4f; column++) {
@@ -361,7 +414,6 @@ public final class KitaCanvasNodes {
               tileHeight);
         }
       }
-      if (wichtel) KitaArt.sprite(batch, KitaArt.WICHTEL, alpha, x + w - 76f, y + h - 104f, 4f);
     }
 
     private void drawSnowfield(Batch batch, float alpha, float x, float y, float w, float h) {
@@ -376,13 +428,15 @@ public final class KitaCanvasNodes {
       props.put("style", style.name());
       props.put("help", help);
       props.put("message", message);
+      props.put("note-y", noteY);
     }
 
     @Override
     protected void readProps(NodeState state) {
-      style = Style.valueOf(state.prop("style", Style.GIFT.name()));
+      style = Style.valueOf(state.prop("style", Style.ROOM.name()));
       help = state.prop("help", "");
       message = state.prop("message", "");
+      noteY = state.floatProp("note-y", 14f);
       rebuildContent();
     }
   }
@@ -409,7 +463,7 @@ public final class KitaCanvasNodes {
      */
     public static NoteNode of(String id, String text) {
       NoteNode note = fixed(new NoteNode(id));
-      note.text = plain(text);
+      note.text = text;
       return note;
     }
 
@@ -498,8 +552,8 @@ public final class KitaCanvasNodes {
       door.opened = opened;
       door.locked = locked;
       door.image = image;
-      door.text = plain(text);
-      door.lockedText = plain(lockedText);
+      door.text = text;
+      door.lockedText = lockedText;
       return door;
     }
 
@@ -520,7 +574,10 @@ public final class KitaCanvasNodes {
           canvas().fireServerEvent(EVENT_DOOR, new DialogResponseMessage.IntValue(number));
         }
       }
-      say(this, "Türchen " + number + ": " + text, image.isBlank() ? Mood.NEUTRAL : Mood.GOOD);
+      say(
+          this,
+          KitaText.text("advent.door", number, text),
+          image.isBlank() ? Mood.NEUTRAL : Mood.GOOD);
     }
 
     @Override
@@ -626,6 +683,7 @@ public final class KitaCanvasNodes {
 
     private int pair;
     private String front = "";
+    private String info = "";
     private boolean solved;
     private boolean faceUp;
     private boolean matched;
@@ -646,18 +704,20 @@ public final class KitaCanvasNodes {
      * @param index position of the card, also its id
      * @param pair pair number
      * @param front picture of the pair
+     * @param info text shown when the pair is found, may be empty or a translation key
      * @param solved whether the memory was solved before, which shows every card
      * @return the card
      */
-    public static CardNode of(int index, int pair, String front, boolean solved) {
+    public static CardNode of(int index, int pair, String front, String info, boolean solved) {
       CardNode card = fixed(new CardNode("card-" + index));
       card.pair = pair;
       card.front = front;
+      card.info = info;
       card.solved = solved;
       return card;
     }
 
-    private boolean shown() {
+    boolean shown() {
       return solved || matched || faceUp;
     }
 
@@ -684,11 +744,12 @@ public final class KitaCanvasNodes {
         matched = true;
         other.matched = true;
         boolean done = all(this, CardNode.class).stream().allMatch(card -> card.matched);
-        say(this, done ? "Alle Paare gefunden!" : "Ein Paar!", Mood.GOOD);
+        String found = info.isBlank() ? KitaText.text("canvas.memory-pair") : local(info);
+        say(this, done ? found + " " + KitaText.text("canvas.memory-done") : found, Mood.GOOD);
         if (done) canvas().fireServerEvent(EVENT_MEMORY_SOLVED);
         return;
       }
-      say(this, "Kein Paar. Merk dir die Bilder!", Mood.NEUTRAL);
+      say(this, KitaText.text("canvas.memory-miss"), Mood.NEUTRAL);
       flipBackLater();
       other.flipBackLater();
     }
@@ -761,6 +822,7 @@ public final class KitaCanvasNodes {
     protected void writeProps(NodeState.Props props) {
       props.put("pair", pair);
       props.put("front", front);
+      props.put("info", info);
       props.put("solved", solved);
     }
 
@@ -768,21 +830,20 @@ public final class KitaCanvasNodes {
     protected void readProps(NodeState state) {
       pair = state.intProp("pair", 0);
       front = state.prop("front", "");
+      info = state.prop("info", "");
       solved = state.boolProp("solved", false);
       side = solved ? 1f : 0f;
     }
   }
 
   /**
-   * The gift box under the wrapping paper. Once every scrap lies well away from it, outside a
-   * margin around the box, the lid comes off and the content rises out of the box.
+   * The gift box under the wrapping paper. Once no scrap lies on the box any more, the lid comes
+   * off and the content rises out of the box.
    */
   public static final class BoxNode extends CanvasNode {
 
     static final String TYPE = "kita.box";
     static final float SIZE = 230f;
-    // Paper has to lie this far away from the box, not just next to it.
-    static final float MARGIN = 60f;
     private static final float REVEAL_SECONDS = 0.8f;
 
     private String image = "";
@@ -801,14 +862,14 @@ public final class KitaCanvasNodes {
      * Creates the box.
      *
      * @param image picture of the content, or empty for an empty box
-     * @param content name of the content
+     * @param content text shown once the box is open, may be a translation key
      * @param unwrapped whether the gift was unwrapped before
      * @return the box
      */
     public static BoxNode of(String image, String content, boolean unwrapped) {
       BoxNode box = fixed(new BoxNode("box"));
       box.image = image;
-      box.content = plain(content);
+      box.content = content;
       box.unwrapped = unwrapped;
       box.z(-500);
       return box;
@@ -819,23 +880,16 @@ public final class KitaCanvasNodes {
       return TYPE;
     }
 
-    /** Reveals the content once the last paper lies outside the margin around the box. */
+    /** Reveals the content once the last paper is off the box. */
     void checkUncovered() {
       if (unwrapped || revealing || canvas() == null) return;
-      Rectangle bounds = new Rectangle(bounds());
-      bounds.set(
-          bounds.x - MARGIN,
-          bounds.y - MARGIN,
-          bounds.width + 2f * MARGIN,
-          bounds.height + 2f * MARGIN);
+      Rectangle bounds = bounds();
       boolean covered =
           all(this, PaperNode.class).stream().anyMatch(paper -> paper.bounds().overlaps(bounds));
       if (covered) return;
       revealing = true;
-      say(
-          this,
-          content.isBlank() ? "Das Geschenk ist leer." : "Im Geschenk: " + content + "!",
-          Mood.GOOD);
+      board(this).ifPresent(board -> board.heading(KitaText.text("gift.opened")));
+      say(this, content.isBlank() ? KitaText.text("canvas.gift-empty") : local(content), Mood.GOOD);
       canvas().fireServerEvent(EVENT_UNWRAPPED);
     }
 
@@ -859,16 +913,6 @@ public final class KitaCanvasNodes {
       float bodyHeight = s * 0.72f;
       KitaArt.shadow(batch, alpha, x, y, s, bodyHeight, 6f);
       if (progress <= 0f) {
-        // The area the paper has to leave.
-        KitaArt.outline(
-            batch,
-            GOLD,
-            alpha * 0.6f,
-            x - MARGIN,
-            y - MARGIN,
-            s + 2f * MARGIN,
-            s + 2f * MARGIN,
-            2f);
         // A wrapped box: red with a golden ribbon and a bow on the lid.
         KitaArt.fill(batch, RED, alpha, x, y, s, bodyHeight);
         KitaArt.fill(batch, RED_DARK, alpha, x - 8f, y + bodyHeight - 30f, s + 16f, 34f);
@@ -926,6 +970,10 @@ public final class KitaCanvasNodes {
   public static final class PaperNode extends CanvasNode {
 
     static final String TYPE = "kita.paper";
+    // Just above the message line of the board.
+    private static final float MESSAGE_TOP = 76f;
+    // Margin to the edge of the table.
+    private static final float EDGE = 16f;
     private static final Color[] PAPERS = {RED, GREEN, Color.valueOf("2e6da4ff"), GOLD_DARK};
 
     private int pattern;
@@ -962,6 +1010,15 @@ public final class KitaCanvasNodes {
     @Override
     public void onDrop(float worldX, float worldY) {
       if (canvas() == null) return;
+      // Scraps stay clear of the gift tag, then on the table above the message line.
+      canvas()
+          .nodeById("tag")
+          .map(CanvasNode::bounds)
+          .filter(tag -> tag.overlaps(bounds()))
+          .ifPresent(tag -> position(tag.x + tag.width + 8f, y()));
+      position(
+          Math.clamp(x(), EDGE, BOARD_WIDTH - EDGE - getWidth()),
+          Math.clamp(y(), MESSAGE_TOP, BOARD_HEIGHT - EDGE - getHeight()));
       canvas()
           .nodeById("box")
           .filter(BoxNode.class::isInstance)
@@ -1051,8 +1108,8 @@ public final class KitaCanvasNodes {
     public static BookNode of(int index, String title, String text) {
       BookNode book = fixed(new BookNode("book-" + index));
       book.index = index;
-      book.title = plain(title);
-      book.text = plain(text);
+      book.title = title;
+      book.text = text;
       return book;
     }
 
@@ -1115,366 +1172,6 @@ public final class KitaCanvasNodes {
       title = state.prop("title", "");
       text = state.prop("text", "");
       rebuildContent();
-    }
-  }
-
-  /**
-   * A toy Fridolin threw on the floor. Players drag it into the crate of its kind; a wrong crate
-   * throws it back.
-   */
-  public static final class ToyNode extends CanvasNode {
-
-    static final String TYPE = "kita.toy";
-    static final float SIZE = 64f;
-
-    private int kind;
-    private String icon = "";
-    private float homeX = Float.NaN;
-    private float homeY;
-    private boolean stored;
-
-    ToyNode(String id) {
-      super(id, SIZE, SIZE);
-    }
-
-    /**
-     * Creates a toy.
-     *
-     * @param index index of the toy, also its id
-     * @param kind crate the toy belongs in
-     * @param icon picture of the toy
-     * @return the toy
-     */
-    public static ToyNode of(int index, int kind, String icon) {
-      ToyNode toy = new ToyNode("toy-" + index);
-      toy.kind = kind;
-      toy.icon = icon;
-      toy.selectable(true);
-      toy.deletable(false);
-      return toy;
-    }
-
-    @Override
-    public String typeId() {
-      return TYPE;
-    }
-
-    @Override
-    public void onAdd(CanvasArea area) {
-      if (Float.isNaN(homeX)) {
-        homeX = x();
-        homeY = y();
-      }
-    }
-
-    @Override
-    public void onDrop(float worldX, float worldY) {
-      if (stored || canvas() == null) return;
-      float cx = x() + getWidth() / 2f;
-      float cy = y() + getHeight() / 2f;
-      CrateNode crate =
-          all(this, CrateNode.class).stream()
-              .filter(candidate -> candidate.bounds().contains(cx, cy))
-              .findFirst()
-              .orElse(null);
-      if (crate == null) return;
-      if (crate.kind != kind) {
-        say(this, "Das gehört nicht in die " + crate.label + "!", Mood.BAD);
-        position(homeX, homeY);
-        return;
-      }
-      stored = true;
-      setVisible(false);
-      setTouchable(Touchable.disabled);
-      crate.stored++;
-      boolean done = all(this, ToyNode.class).stream().allMatch(toy -> toy.stored);
-      say(this, done ? "Alles aufgeräumt!" : "Richtig, ab in die " + crate.label + "!", Mood.GOOD);
-      if (done) canvas().fireServerEvent(EVENT_DONE);
-    }
-
-    @Override
-    protected void buildContent() {
-      // A toy shows no text.
-    }
-
-    @Override
-    protected void drawBackground(Batch batch, float alpha) {
-      float x = getX();
-      float y = getY();
-      float s = getWidth();
-      KitaArt.disc(batch, Color.BLACK, alpha * 0.15f, x + s / 2f + 4f, y + s / 2f - 4f, s * 0.48f);
-      KitaArt.disc(batch, CARD, alpha, x + s / 2f, y + s / 2f, s * 0.48f);
-      KitaArt.image(batch, icon, alpha, x + 10f, y + 10f, s - 20f, s - 20f);
-      if (selected()) KitaArt.outline(batch, GOLD, alpha, x, y, s, s, 2f);
-    }
-
-    @Override
-    protected void writeProps(NodeState.Props props) {
-      props.put("kind", kind);
-      props.put("icon", icon);
-    }
-
-    @Override
-    protected void readProps(NodeState state) {
-      kind = state.intProp("kind", 0);
-      icon = state.prop("icon", "");
-    }
-  }
-
-  /** A wooden crate toys of one kind are put into. */
-  public static final class CrateNode extends CanvasNode {
-
-    static final String TYPE = "kita.crate";
-    static final float WIDTH = 210f;
-    static final float HEIGHT = 140f;
-
-    private int kind;
-    private String label = "";
-    private String icon = "";
-    private int needed;
-    private int stored;
-    private Label nameLabel;
-    private Label countLabel;
-
-    CrateNode(String id) {
-      super(id, WIDTH, HEIGHT);
-      setTouchable(Touchable.disabled);
-    }
-
-    /**
-     * Creates a crate.
-     *
-     * @param kind kind of toys the crate takes
-     * @param label name of the crate
-     * @param icon picture on the crate
-     * @param needed number of toys of its kind
-     * @return the crate
-     */
-    public static CrateNode of(int kind, String label, String icon, int needed) {
-      CrateNode crate = fixed(new CrateNode("crate-" + kind));
-      crate.kind = kind;
-      crate.label = plain(label);
-      crate.icon = icon;
-      crate.needed = needed;
-      crate.z(-400);
-      return crate;
-    }
-
-    @Override
-    public String typeId() {
-      return TYPE;
-    }
-
-    @Override
-    protected void buildContent() {
-      nameLabel = KitaArt.label(label, 16, INK, true);
-      nameLabel.setAlignment(Align.center);
-      addActor(nameLabel);
-      countLabel = KitaArt.label("", 15, MUTED, true);
-      countLabel.setAlignment(Align.center);
-      addActor(countLabel);
-    }
-
-    @Override
-    protected void layoutContent() {
-      nameLabel.setBounds(20f, 30f, getWidth() - 40f, 24f);
-      countLabel.setBounds(20f, 8f, getWidth() - 40f, 22f);
-    }
-
-    @Override
-    public void act(float delta) {
-      super.act(delta);
-      if (countLabel != null) countLabel.setText(stored + " / " + needed);
-    }
-
-    @Override
-    protected void drawBackground(Batch batch, float alpha) {
-      float x = getX();
-      float y = getY();
-      float w = getWidth();
-      float h = getHeight();
-      boolean full = stored >= needed;
-      KitaArt.shadow(batch, alpha, x, y, w, h, 6f);
-      KitaArt.fill(batch, WOOD, alpha, x, y, w, h);
-      for (float plank = y + h / 3f; plank < y + h; plank += h / 3f) {
-        KitaArt.fill(batch, WOOD_DARK, alpha, x, plank, w, 3f);
-      }
-      KitaArt.fill(batch, WOOD_DARK, alpha, x + 8f, y, 8f, h);
-      KitaArt.fill(batch, WOOD_DARK, alpha, x + w - 16f, y, 8f, h);
-      KitaArt.panel(batch, CARD, alpha, x + 16f, y + 6f, w - 32f, 52f);
-      KitaArt.disc(batch, CARD, alpha, x + w / 2f, y + h - 30f, 26f);
-      KitaArt.image(batch, icon, alpha, x + w / 2f - 18f, y + h - 48f, 36f, 36f);
-      KitaArt.outline(batch, full ? GO : INK, alpha, x, y, w, h, full ? 4f : 2f);
-    }
-
-    @Override
-    protected void writeProps(NodeState.Props props) {
-      props.put("kind", kind);
-      props.put("label", label);
-      props.put("icon", icon);
-      props.put("needed", needed);
-    }
-
-    @Override
-    protected void readProps(NodeState state) {
-      kind = state.intProp("kind", 0);
-      label = state.prop("label", "");
-      icon = state.prop("icon", "");
-      needed = state.intProp("needed", 1);
-      rebuildContent();
-    }
-  }
-
-  /**
-   * A snowy garden with nine snow hills Fridolin pops out of. Players catch him by clicking him
-   * while he looks out; every catch makes him a little faster.
-   */
-  public static final class FieldNode extends CanvasNode {
-
-    static final String TYPE = "kita.field";
-    static final float WIDTH = 780f;
-    static final float HEIGHT = 380f;
-    private static final int HILLS = 9;
-    private static final float PIXEL = 4f;
-    private static final Color GROUND = Color.valueOf("e8f1faff");
-
-    private int needed;
-    private int caught;
-    private int hill = -1;
-    private int lastHill = -1;
-    // Seconds Fridolin stays out, seconds until he comes out again, and how far he is out.
-    private float stay;
-    private float wait = 0.8f;
-    private float rise;
-    private boolean hit;
-    private final Random random = new Random();
-
-    FieldNode(String id) {
-      super(id, WIDTH, HEIGHT);
-    }
-
-    /**
-     * Creates the garden.
-     *
-     * @param needed number of catches needed
-     * @return the garden
-     */
-    public static FieldNode of(int needed) {
-      FieldNode field = fixed(new FieldNode("field"));
-      field.needed = needed;
-      return field;
-    }
-
-    @Override
-    public String typeId() {
-      return TYPE;
-    }
-
-    private float speed() {
-      return 1f + 0.12f * caught;
-    }
-
-    private float hillX(int index) {
-      return 130f + (index % 3) * 260f;
-    }
-
-    private float hillY(int index) {
-      return 40f + (index / 3) * 100f;
-    }
-
-    @Override
-    public void act(float delta) {
-      super.act(delta);
-      if (caught >= needed) return;
-      if (hill < 0) {
-        wait -= delta;
-        if (wait > 0f) return;
-        do {
-          hill = random.nextInt(HILLS);
-        } while (hill == lastHill);
-        stay = 1.15f / speed();
-        rise = 0f;
-        hit = false;
-        return;
-      }
-      rise = Math.min(1f, rise + delta * 6f);
-      stay -= delta;
-      if (stay <= 0f) {
-        lastHill = hill;
-        hill = -1;
-        wait = (0.35f + random.nextFloat() * 0.5f) / speed();
-      }
-    }
-
-    @Override
-    public void onClick(float localX, float localY, int button) {
-      if (hill < 0 || hit || caught >= needed || canvas() == null) return;
-      float dx = localX - hillX(hill);
-      float dy = localY - (hillY(hill) + 10f + 50f * rise);
-      if (dx * dx + dy * dy > 60f * 60f) {
-        say(this, "Daneben! Fridolin kichert.", Mood.BAD);
-        return;
-      }
-      hit = true;
-      caught++;
-      stay = Math.min(stay, 0.25f);
-      if (caught >= needed) {
-        say(this, "Erwischt! Fridolin gibt auf.", Mood.GOOD);
-        canvas().fireServerEvent(EVENT_DONE);
-      } else {
-        say(this, "Erwischt! " + caught + " von " + needed + ".", Mood.GOOD);
-      }
-    }
-
-    @Override
-    protected void buildContent() {
-      // The garden shows no text.
-    }
-
-    @Override
-    protected void drawBackground(Batch batch, float alpha) {
-      float x = getX();
-      float y = getY();
-      for (int row = 2; row >= 0; row--) {
-        for (int column = 0; column < 3; column++) {
-          int index = row * 3 + column;
-          float cx = x + hillX(index);
-          float cy = y + hillY(index);
-          // Fridolin sits behind the dome, so it hides his legs while he looks out.
-          if (index == hill) drawWichtel(batch, alpha, cx, cy);
-          KitaArt.disc(batch, Color.BLACK, alpha * 0.12f, cx + 6f, cy - 4f, 54f);
-          KitaArt.disc(batch, SNOW_SHADE, alpha, cx, cy, 52f);
-          KitaArt.disc(batch, SNOW, alpha, cx - 6f, cy + 5f, 45f);
-          // The lower half of the dome lies in the snow.
-          KitaArt.fill(batch, GROUND, alpha, cx - 62f, cy - 36f, 124f, 34f);
-          KitaArt.fill(batch, SNOW_SHADE, alpha, cx - 52f, cy - 4f, 104f, 4f);
-        }
-      }
-      // Catches as stars in the corner.
-      for (int star = 0; star < needed; star++) {
-        float sx = x + WIDTH - 40f - star * 30f;
-        float starAlpha = star < caught ? alpha : alpha * 0.25f;
-        KitaArt.sprite(batch, KitaArt.STAR, starAlpha, sx, y + HEIGHT - 24f, 3f);
-      }
-    }
-
-    private void drawWichtel(Batch batch, float alpha, float cx, float cy) {
-      float width = KitaArt.spriteWidth(KitaArt.WICHTEL, PIXEL);
-      // He looks out from behind the dome: only head and hat come up over it.
-      float bottom = cy - 20f + 46f * KitaArt.ease(rise);
-      float wichtelAlpha = hit ? alpha * 0.5f : alpha;
-      KitaArt.sprite(batch, KitaArt.WICHTEL, wichtelAlpha, cx - width / 2f, bottom, PIXEL);
-      if (hit) KitaArt.sprite(batch, KitaArt.STAR, alpha, cx + 14f, bottom + 50f, 3f);
-    }
-
-    @Override
-    protected void writeProps(NodeState.Props props) {
-      props.put("needed", needed);
-    }
-
-    @Override
-    protected void readProps(NodeState state) {
-      needed = state.intProp("needed", 3);
     }
   }
 }

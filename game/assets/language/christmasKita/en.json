@@ -1,0 +1,1042 @@
+{
+  "christmasKita": {
+    "advent": {
+      "door-1": "A chocolate coin. Yummy! Fridolin has already taken a bite.",
+      "door-2": "Playing is the children's favourite work, says Fridolin.",
+      "door-3": "A note: \"I hid the scissors in the craft cupboard. Hee hee. – F.\"",
+      "door-4": "Did you know? Children of Kita age often play for several hours a day.",
+      "door-5": "A tiny elf hat. Sadly it doesn't fit you.",
+      "door-6": "St Nicholas was here! There's a nut behind the door.",
+      "door-7": "\"Play needs time, space and someone who watches instead of interrupting.\" – F.",
+      "door-8": "A glitter star. It sticks to your sleeve straight away.",
+      "door-9": "A note: \"Who wants to play tag? I'm it! No, you are!\"",
+      "door-10": "A mini snowman made of cotton wool.",
+      "door-11": "Did you know? In role play, children practise seeing the world through other people's eyes.",
+      "door-12": "A pine cone. It's bound to become something big.",
+      "door-13": "Fridolin only left a yawn here.",
+      "door-14": "\"A stick can be a horse. Or a magic wand. Or a stick.\" – F.",
+      "door-15": "A marble? No, just a very round raisin.",
+      "door-16": "Did you know? When building, children learn about balance without even noticing.",
+      "door-18": "A gingerbread heart with the words: \"Little player\".",
+      "door-19": "A note: \"Please don't tidy up. This is art! – The building corner\"",
+      "door-20": "A little bell. It rings when you laugh.",
+      "door-21": "Did you know? Rule-based games teach waiting, losing and winning.",
+      "door-22": "A cup of children's punch (empty). Fridolin was thirsty.",
+      "door-23": "\"Tomorrow is Christmas Eve. Are you ready for the sofa?\" – F.",
+      "door-24": "Merry Christmas!",
+      "door": "Door $1: $2",
+      "help": "Fridolin has made 24 little doors. Click one!",
+      "message": "Behind some doors there is more than chocolate ..."
+    },
+    "canvas": {
+      "occupied": "There's already something there.",
+      "wrong-place": "That doesn't fit here.",
+      "all-placed": "Done!",
+      "placed": "It fits!",
+      "marble-rolling": "The marble starts rolling ...",
+      "marble-hit": "Clack! The marble hits the star.",
+      "marble-stuck": "The marble gets stuck. Swap or turn the tile where it's stuck.",
+      "look-first": "Look at all the cards first.",
+      "choose-again": "Choose again",
+      "continue": "Continue",
+      "giggle": "Fridolin giggles: $1",
+      "tower-tips": "A big piece on a smaller one? The tower will topple straight away!",
+      "tower-done": "The tower is standing again, after $1 moves. Steady!",
+      "tower-move": "Move $1.",
+      "poster-done": "The poster is whole again: $1!",
+      "title-advent": "Fridolin's Advent calendar",
+      "title-bookshelf": "Bookshelf",
+      "title-scene": "Observe",
+      "title-repair": "Fridolin's task",
+      "title-marble": "Workshop: marble run",
+      "look-closer": "Click the cards to take a closer look.",
+      "memory-pair": "A pair!",
+      "memory-done": "All pairs found!",
+      "memory-miss": "Not a pair. Remember the pictures!",
+      "gift-empty": "The parcel is empty.",
+      "bridge-gap": "The sledge can't get across: there is still a gap.",
+      "bridge-broken": "Crack! A box buckles under the sledge. Try something else.",
+      "bridge-holds": "The sledge rolls safely across!",
+      "page-full": "This page is already full.",
+      "no-rhyme": "That doesn't rhyme. Try another line.",
+      "rhymes-done": "All four rhymes are whole again!",
+      "rhyme-whole": "A rhyme is whole again!",
+      "rhyme-next": "Which line rhymes with it?",
+      "title-memory": "Toy memory",
+      "title-gift": "Elf's parcel",
+      "title-bridge": "Workshop: cardboard bridge",
+      "title-rhymes": "Fridolin's rhyme book"
+    },
+    "repair": {
+      "lay-message": "Drag the pieces into place.",
+      "slide-message": "Click a piece next to the gap to slide it in.",
+      "invitation": {
+        "help": "Mira doesn't dare to ask. Write her an invitation from the three: the question at the top, the costume in the middle, the names at the bottom.",
+        "question-slot": "Question",
+        "wand-slot": "left: prop",
+        "cape-slot": "right: costume",
+        "names-slot": "Signatures",
+        "question": "Do you want to be our star sorceress?",
+        "wand": "Star wand",
+        "cape": "Cloak",
+        "names": "Elin, Noah, Pia",
+        "wait": "Wait until we're finished.",
+        "wait-wrong": "That won't make Mira feel invited."
+      },
+      "tower": {
+        "help": "Fridolin knocked over the cone tower! Rebuild it on the quiet table on the right: only one piece at a time, never a big one on a smaller one.",
+        "message": "Click a table to pick up its top piece."
+      },
+      "poster": {
+        "help": "Fridolin cut up the school of magic's poster and mixed it up! Slide the pieces until it says WIZARDRY again.",
+        "word": "WIZARDRY",
+        "start": "IRWR AYDZ"
+      },
+      "brick-label": {
+        "help": "Fridolin cut up the label on the brick box! Slide the pieces until it says BUILDING again.",
+        "word": "BUILDING",
+        "start": "UNBD LGII"
+      },
+      "sign": {
+        "help": "Fridolin muddled up the sign at the snow path! Slide the pieces until it says SNOWPATH again.",
+        "word": "SNOWPATH",
+        "start": "NTSP WHAO"
+      },
+      "board": {
+        "help": "Fridolin tipped over the game board! Put the pieces back in their homes so Yusuf, Ben and Lotta can carry on playing.",
+        "house-red": "Red home",
+        "house-blue": "Blue home",
+        "house-yellow": "Yellow home",
+        "house-green": "Green home",
+        "figure-red": "Red piece",
+        "figure-blue": "Blue piece",
+        "figure-yellow": "Yellow piece",
+        "figure-green": "Green piece",
+        "wrong": "The piece belongs in the home of its colour."
+      },
+      "track": {
+        "help": "Fridolin smudged the running track in the snow! Lay a circuit round the sandpit: corners in the corners, and a rest bench for Karla at the bottom in the middle.",
+        "corner": "Corner",
+        "straight": "Straight",
+        "pause": "Rest",
+        "bench": "Rest bench",
+        "corner-wrong": "A corner goes here.",
+        "straight-wrong": "The path runs straight on here.",
+        "bench-wrong": "The bench belongs at the bottom in the middle."
+      },
+      "den": {
+        "help": "\"You grown-ups have forgotten how free play works!\" Fridolin giggles. Build whatever you like out of the material. Without any template.",
+        "branch": "Branch",
+        "cloth": "Cloth",
+        "pillow": "Cushion",
+        "message": "Put the material wherever you like.",
+        "done": "Done building"
+      },
+      "sketch": {
+        "help": "Fridolin tore up Ole and Finn's vehicle sketch! Put it back together: cab on the left, loading platform on the right, wheels at the bottom.",
+        "cab": "Cab",
+        "bed": "Loading platform",
+        "cargo-slot": "Load",
+        "wheel": "Wheel",
+        "cargo": "Load: the blue brick",
+        "manual": "Building instructions",
+        "cab-wrong": "The blue cab goes on the left.",
+        "bed-wrong": "The orange loading platform goes on the right.",
+        "cargo-wrong": "The load goes on the loading platform.",
+        "wheel-wrong": "Wheels go at the bottom.",
+        "manual-wrong": "The two of them built without any instructions."
+      }
+    },
+    "bookshelf": {
+      "help": "Click a book to leaf through it.",
+      "message": "Which book would you like to read?"
+    },
+    "hint-phone": {
+      "yes": "Yes, a hint please",
+      "no": "No, I'll work it out myself",
+      "more": "Another tip, please",
+      "solution": "The solution, please",
+      "enough": "Thanks, that's enough"
+    },
+    "riddle": {
+      "hint": "Hint: $1",
+      "placeholder": "Your answer",
+      "answer": "Answer",
+      "later": "Later",
+      "choose": "Hmm, not yet. I'll make it easier for you - pick one!",
+      "wrong": "That's not it. Here's a hint: $1",
+      "opposite": "No, the opposite! Read the rhyme again."
+    },
+    "workshop": {
+      "progress": "Run $1 of $2: $3",
+      "help": "$1. Click two tiles one after the other to swap them. Click a selected tile again to turn it.",
+      "run-1": "Practice run",
+      "run-2": "The fuse is burning",
+      "message": "Try it, let it roll, change it again.",
+      "release": "Release the marble",
+      "fuse-message": "When the fuse has burnt down, the marble rolls by itself.",
+      "shuffled": "Stuck! Fridolin mixes up the tiles, and the fuse burns again.",
+      "bridge-help": "Build a bridge across the river that the gift sledge can cross. Use whichever boxes you like.",
+      "bridge-message": "Build, test, rebuild: as often as you like.",
+      "test": "Test the sledge"
+    },
+    "whack": {
+      "title": "Whack Fridolin",
+      "help": "Whack Fridolin when he peeks out of a snow hill: click him or press the number of his hill.",
+      "message": "Hit him $1 times. He gets faster with every hit!",
+      "miss": "Missed! He isn't peeking out there.",
+      "hit": "Bong! Hit $1 of $2.",
+      "done": "Ouch! Fridolin gives up."
+    },
+    "quest-tab": {
+      "party": "Save the party"
+    },
+    "level": {
+      "intro": {
+        "page-1": "Kita Sternschnuppe.\n23 December, 3:00 pm.",
+        "page-2": "It is your last week as a trainee. At four the Kita is celebrating Christmas: with the children, the parents and, for the first time, the provider. The party is meant to show what the Kita needs the funding for.",
+        "page-3": "Helen, the head of the Kita and your mentor, has planned demonstration stations: \"Number Land\" and \"Pre-Writing Drills\", plus photos for the application. You are supposed to help her. Everything should be running by four o'clock.",
+        "page-4": "But when you open the door, the Kita is quiet. Far too quiet.",
+        "page-5": "60 minutes until the Christmas party."
+      },
+      "tannberg": {
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Helen\"]Did you see that? The elf! Every door locked, the keys gone, the tree dark - and glitter everywhere!",
+        "dialog-2": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Helen\"]The parents and the provider are coming at four. No rooms, no party, and the children have been looking forward to it for weeks.",
+        "dialog-3": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Helen\"](more quietly) He's not entirely wrong. Ever since the application, all we talk about is evidence.",
+        "dialog-4": "[speaker img=rooms/christmasKita/portraits/tannberg_portrait.png name=\"Helen\"]I have to go to the children in the gym. The preschoolers may stay here, the tag group is outside with my colleague. Get the rooms back, one after the other. You'll find my list in the quest log. And if you get stuck: you can reach me in the gym with the house phone here at the entrance."
+      },
+      "bueroschluessel": {
+        "name": "Office key",
+        "description": "A key with a tag: \"Helen's office\". It smells of gingerbread."
+      },
+      "buero-schloss": {
+        "locked-dialog": "Helen's office. Locked. There is glitter on the door knob.",
+        "key-title": "Office",
+        "key-question": "Do you want to unlock the office with the office key?"
+      },
+      "fotowand-text": {
+        "text": "The display wall in the corner by Group Room I. Photos of everyday Kita life used to hang here, now there is only empty sticky tape on the wall. Over at the door of Group Room I hangs an empty picture frame under a brass sign.[p]A thin trail glitters on the floor. It runs along the wall to the Advent calendar."
+      },
+      "wunschbaum-text": {
+        "text": "The children's wish lists hang on the Christmas tree, in scrawly writing:[p]\"That Mira can join in the magic.\" - \"More time for building. Ole\" - \"That I can play tag too. Karla\"[p]Right at the bottom, with lots of exclamation marks: \"That the party will be lovely!!!\""
+      },
+      "foto-natur": {
+        "name": "Photo: natural materials",
+        "description": "Caption: \"Children build with natural materials without a set goal\". It was behind door 9."
+      },
+      "foto-origami": {
+        "name": "Photo: origami boat",
+        "description": "Caption: \"Children fold an origami boat from a craft template\". It was behind door 5."
+      },
+      "foto-brettspiel": {
+        "name": "Photo: board game",
+        "description": "Caption: \"Children take turns rolling the dice in a board game\". It was behind door 14."
+      },
+      "murmeln": {
+        "name": "Marbles",
+        "description": "A little bag of colourful marbles. I wonder where they want to roll?"
+      },
+      "huete": {
+        "name": "Hats",
+        "description": "A crown, a top hat and a wizard's hat."
+      },
+      "wuerfel": {
+        "name": "Dice",
+        "description": "Two wooden dice. Without rules they are just little blocks."
+      },
+      "kartons": {
+        "name": "Empty boxes",
+        "description": "Boxes of all sizes."
+      },
+      "adventskalender": {
+        "reward-text-1": "A photo! You pocket it.",
+        "reward-text-2": "A photo! You pocket it.",
+        "reward-text-3": "A photo! You pocket it.",
+        "reward-text-4": "A torn piece of a picture! On the back it says: 17.",
+        "last-locked-text": "Door 24 is stuck. Someone has scribbled \"Nope.\" on it in glitter pen.",
+        "last-text": "A tiny note: \"All right then. You made it this far. My throne is waiting. - F.\""
+      },
+      "stauraum-zettel-text": {
+        "text": "Next to the combination lock of the storeroom door, a glittery note is stuck to the wall:[p]\"My code? All the doors you took something out of. Smallest number first. - F.\""
+      },
+      "stauraum-falsch": {
+        "text": "Beep! The lock stays shut. Someone giggles behind the door."
+      },
+      "stauraum-schild-text": {
+        "text": "A sign on the door: \"Storeroom. Toys for the group rooms.\" The toys have labels on them, but they are all mixed up: \"For Group Room I and the theatre\" is stuck on the boxes, of all things.[p]Below it, in tiny scrawl: \"The children know where everything belongs. Read their wish lists! - F.\""
+      },
+      "sofa-noch-nicht": {
+        "text": "The sofa is buried under mountains of wrapping paper. A cardboard sign sticks out of the top: \"Throne of the Elf King. No entry until the Kita plays again.\"[p]Something rustles under the paper. When you look, everything is still."
+      },
+      "sofa-fertig": {
+        "text": "A cosy sofa. Merry Christmas!"
+      },
+      "bilderrahmen": {
+        "title": "Group Room I - Here the children decide for themselves what they play and how.",
+        "done-text": "[img-block path=rooms/christmasKita/images/photo_nature.png width=300]The photo hangs in the frame."
+      },
+      "bilderrahmen-richtig": {
+        "text": "The photo fits the frame: children build with natural materials - no goal, no template. That is exactly free, purpose-free play: freedom and self-development.[p]Click! The door to Group Room I springs open."
+      },
+      "bilderrahmen-falsch": {
+        "text": "That doesn't fit the frame. Origami from a craft template or rolling dice by the rules: there the template or the rules set the goal.[p]What you are looking for is play where children decide completely freely, and without a purpose, what they do."
+      },
+      "hoehle": {
+        "intro-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Wrong! You grown-ups don't even know what free play looks like any more. Why don't you build something yourself - without any template!",
+        "done-text-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Well? Did your building need a goal? A template? That's exactly how children play when you let them."
+      },
+      "buecherregal": {
+        "title-1": "The Very Hungry Caterpillar",
+        "text-1": "On Monday he ate through one apple. But he was still hungry ...",
+        "title-2": "Where's Fridolin?",
+        "text-2": "A seek-and-find book. An elf hides on every page. The last page says: \"I'm not in the book. I'm behind you!\"",
+        "title-3": "Craft Ideas for Advent",
+        "text-3": "Page 12: stars from greaseproof paper. Page 13: origami boat from a template. Someone has scribbled \"Boring!\" in the margin.",
+        "title-4": "Little Bear Builds a Tower",
+        "text-4": "The tower falls over. Little Bear builds it up again, this time with the big blocks at the bottom. On the last page he stands right at the top and waves.",
+        "title-5": "Support Plan December",
+        "text-5": "Tables, boxes, learning goals. Fridolin has drawn a sad face next to them.",
+        "title-6": "Songs for Advent",
+        "text-6": "We wish you a merry Christmas, we wish you a merry Christmas ..."
+      },
+      "tagebuch-1-text": {
+        "text": "On top of the craft trolley lies a tiny, closely written sheet:[p]\"Elf diary, 1 December. For thirty years now I have lived behind the little door. I have seen knights and princesses, rockets made of boxes and castles made of sand. I love this Kita.\"[p]Below, in neat handwriting: \"A rhyme for my book: I bring a laugh and a tickle inside, I'm never a chore, just joy far and wide.\""
+      },
+      "kuschelecke-text": {
+        "text": "The cosy corner. Between the cushions lie chestnuts, ribbons and a pine-cone hedgehog. Nobody set a task here, and yet something has been made."
+      },
+      "wunschzettel-gr1-text": {
+        "text": "Next to the doll's house hangs a wish list from the board game table:[p]\"We love playing Ludo so much! But someone has pinched our dice. - Ben and Lotta\""
+      },
+      "brettspieltisch": {
+        "title": "Board game table",
+        "done-text": "The dice are ready by the board game. Ben and Lotta can start right away."
+      },
+      "brettspieltisch-richtig": {
+        "text": "The dice are now by the board game. Rule-based games: children stick to shared rules, wait for their turn, win and lose.[p]Meanwhile Ben and Lotta are playing cards in the piazza. The game only runs once they are no longer disturbing anyone there."
+      },
+      "brettspieltisch-falsch": {
+        "text": "That doesn't belong on the board game table. Here people play by rules - what do you need for that?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee. Nobody's rolling that."
+      },
+      "buehne-text": {
+        "text": "The stage. A curtain of red cloths, a cardboard star. A different play is performed here every day."
+      },
+      "kleiderstange": {
+        "title": "Clothes rail",
+        "done-text": "The crown, top hat and wizard's hat hang on the clothes rail. On with the show!"
+      },
+      "kleiderstange-richtig": {
+        "text": "The hats hang on the clothes rail. Pretend play and role play: with costumes, children slip into other roles and act as if."
+      },
+      "kleiderstange-falsch": {
+        "text": "That doesn't go on the clothes rail. Here children dress up and put on plays - what is still missing?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Pff. As if anyone dresses up in that."
+      },
+      "wunschzettel-theater-text": {
+        "text": "On the hat box lies a wish list from the theatre group:[p]\"We want to be kings, sorceresses and pirates! All we need is something for our heads.\""
+      },
+      "zeugnis-tafel-frage": {
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks_en.png width=300]A child's drawing on the board. Below lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "option-1": "COPYING",
+        "option-2": "LEARNING"
+      },
+      "zeugnis-tafel-richtig": {
+        "text": "You take the wooden word LEARNING. The children tried something out, changed it and learned from the first attempt."
+      },
+      "zeugnis-tafel-falsch": {
+        "text": "The children didn't copy anything. They changed something themselves when the wall fell over.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee, you fell for my fake!"
+      },
+      "zeugnis-tafel-leer": {
+        "text": "[img-block path=rooms/christmasKita/images/drawing_blocks_en.png width=300]The board with the child's drawing. You already have the wooden word LEARNING, so you leave Fridolin's fake where it is."
+      },
+      "zeugnis-brief-frage": {
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]A letter from Karla and Finn: \"Karla holds the roof, Finn builds the posts. Finn builds the roof ___ Karla.\" Next to it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "option-1": "WITH",
+        "option-2": "FOR"
+      },
+      "zeugnis-brief-richtig": {
+        "text": "You take the wooden word WITH. Karla and Finn build together, neither of them works for the other."
+      },
+      "zeugnis-brief-falsch": {
+        "text": "FOR would turn working together into an order. The two of them build together.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]My fake again. I'm just too good."
+      },
+      "zeugnis-brief-leer": {
+        "text": "[img-block path=rooms/christmasKita/images/letter_hut.png width=224]Karla and Finn's letter. You already have the wooden word WITH, so you leave Fridolin's fake where it is."
+      },
+      "zeugnis-kritzelei-frage": {
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance_en.png width=300]A scribble on the hallway wall. Below it lie two wooden words, one of them is Fridolin's fake. Which one fits the picture?",
+        "option-1": "DUTY",
+        "option-2": "JOY"
+      },
+      "zeugnis-kritzelei-richtig": {
+        "text": "You take the wooden word JOY. Nobody had to dance along, everybody wanted to."
+      },
+      "zeugnis-kritzelei-falsch": {
+        "text": "Duty? Nobody had to dance along. Look at the faces in the scribble.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Duty! That's the word I like least of all."
+      },
+      "zeugnis-kritzelei-leer": {
+        "text": "[img-block path=rooms/christmasKita/images/drawing_dance_en.png width=300]Nuri's dance scribble. You already have the wooden word JOY, so you leave Fridolin's fake where it is."
+      },
+      "podeste": {
+        "title": "Platforms of different heights",
+        "done-text": "The marbles lie on the platforms, waiting to roll."
+      },
+      "podeste-richtig": {
+        "text": "The marbles roll over the platforms, up and down, again and again. Functional play: children try out their bodies and things - for the joy of moving and making something happen."
+      },
+      "podeste-falsch": {
+        "text": "That doesn't belong on the platforms. Here children climb, roll and try things out - what likes to roll here?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]That doesn't roll, that doesn't roll! Hee hee."
+      },
+      "murmelbahn": {
+        "locked-text": "A workbench with wooden chutes. A sign: \"Marble run - only once the marbles are on the platforms.\"",
+        "done-text": "The marble clatters along the run, again and again. Try, fail, change: that is functional play."
+      },
+      "wunschzettel-gr2-text": {
+        "text": "A wish list lies on the group table:[p]\"On our platforms you can climb and roll things down. We'd love something that clatters really nicely!\""
+      },
+      "kueche-text": {
+        "text": "The little kitchen. It smells of cinnamon. On a plate lies a gingerbread biscuit with a bite out of it - with tiny tooth marks."
+      },
+      "boxen": {
+        "title": "Boxes with sticks and pine cones",
+        "done-text": "The cardboard boxes are next to the sticks and cones. Building can start here."
+      },
+      "boxen-richtig": {
+        "text": "The cardboard boxes go with the sticks and pine cones. Construction play: children build, shape and create something new."
+      },
+      "boxen-falsch": {
+        "text": "That doesn't fit in the building corner. Here children build and construct - what works especially well for that?[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Nobody builds a castle out of that."
+      },
+      "wunschzettel-bauraum-text": {
+        "text": "Next to the whiteboard hangs a wish list from the building corner:[p]\"We have enough sticks and pine cones. We still need something big to build with - empty would be best!\""
+      },
+      "lego-tisch-text": {
+        "text": "The Lego table. Two half-finished vehicles, a box of sorted bricks."
+      },
+      "tagebuch-3-text": {
+        "text": "On top of the craft trolley in the building corner lies a tiny sheet:[p]\"Elf diary, 15 December. Today they took Ole away from the building corner. He had to finish his worksheet first. His tower is still standing there half built.\"[p]Below, in neat handwriting: \"A rhyme for my book: A stick becomes a sword, a cloth a gown, I just pretend - and turn the world upside down.\""
+      },
+      "lichterkette": {
+        "title": "Fairy lights",
+        "help": "Put each plug into the matching socket!",
+        "cable-1": "Starlight",
+        "cable-2": "Bauble chain",
+        "cable-3": "Rope light"
+      },
+      "lichterkette-fertig": {
+        "text": "The fairy lights work again! The Christmas tree on the piazza is lit up now."
+      },
+      "wc2-zettel-text": {
+        "text": "Next to the towel hangs a second, tiny towel. Hardly bigger than a stamp. It is still damp."
+      },
+      "wc1-zettel-text": {
+        "text": "A washbasin at child height. There is glitter in the basin. Lots of glitter."
+      },
+      "buero-zettel-text": {
+        "text": "Helen's desk. On top lies a folder: \"Funding application Christmas party\". A glittery note in scrawly writing is stuck to it: \"AND WHEN DO WE GET TO PLAY?\"[p]Next to it, a list in Helen's handwriting: \"For the party: hang the photo of the hut building on the garden door (it's in the cupboard).\"[p]A trail of tiny footprints in flour runs across the list. It ends at the cupboard."
+      },
+      "archiv-regal-text": {
+        "text": "Folders full of learning goal tables: \"Support plan building corner\", \"Learning goal role play\". Right at the back stands the old concept of the Kita Sternschnuppe. There are tiny, glittering fingerprints on the spine, and one page is open:[p]\"Here children build towers, lay patterns, try out what holds and what falls. Nobody has to get anything right - every attempt counts, every mistake is part of it. They play with passion and commitment, without anyone giving them a task.\"[p]\"What looks like play is at the same time their most important field of learning. Because positive feelings and experiences of success pave the way for learning. That is why our guiding principle hangs next to the door of Group Room II: Learning with joy.\""
+      },
+      "tagebuch-2-text": {
+        "text": "A tiny sheet lies on the archive table, as if it had slipped out from between two folders:[p]\"Elf diary, 8 December. New folders. 'Support plan building corner'. 'Learning goal role play'. Since when does playing need a goal?\"[p]Below, in neat handwriting: \"A rhyme for my book: No must, no force, no order from outside, I only come when you yourself decide.\""
+      },
+      "bildpuzzle": {
+        "pieceItemName": "Photo piece",
+        "pieceItemDescription": "A piece of a photo. Use it to put it together with other pieces.",
+        "hintItemName": "Photo: hut building",
+        "hintItemDescription": "Children build a hut out of branches together. Everyone helps.",
+        "containerTitle": "Costume chest"
+      },
+      "pinnwand": {
+        "title": "Pinboard at the garden door",
+        "done-text": "[img-block path=rooms/christmasKita/images/picture_hut.png width=256]The photo hangs on the pinboard. The garden door is open."
+      },
+      "pinnwand-richtig": {
+        "text": "The photo hangs on the pinboard: children building a hut together. Interaction and inclusion: in play, children come together, negotiate, help each other and belong.[p]The garden door opens!"
+      },
+      "pinnwand-falsch": {
+        "text": "That doesn't belong on the pinboard. What's missing here is a photo of children playing together outside.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Wrong photo! Who is playing together out there?"
+      },
+      "sandkasten-text": {
+        "text": "The sandpit, under a blanket of snow today. Someone has built a castle out of snow."
+      },
+      "tagebuch-4-text": {
+        "text": "A wet, tiny sheet is stuck in the snow under the big tree:[p]\"Elf diary, 22 December. Tomorrow is the party. Everyone is talking about programme items and performances. Nobody asks the children what they want to play.[p]If the grown-ups have forgotten why children play, then I'll just remind them. My way.\"[p]Below, in neat handwriting: \"A rhyme for my book: I never ask: Are you finished, say? It's the path itself that carries me away.\""
+      },
+      "szene-lego": {
+        "scene": "Ole and Finn are sitting at the Lego table in the building corner, each absorbed in his own vehicle. Between them is a box of sorted bricks - but the last blue 2x4 brick lies right in the middle.[p]When both reach for it at the same time, Finn is a second faster and clutches it tight. Ole's face crumples, he pulls at the other end of the brick.[p]\"That's mine!\" he shouts, his voice turning tearful. The other children at the table look up, and their own building stalls for a moment.",
+        "question": "How do you react?",
+        "solved-text": "\"We built the blue brick into the middle - as a bridge between our cars!\"",
+        "observation-task": "At the Lego table, two hands reach into the box at the same time. What is happening here?",
+        "repeat-comments": "You already had that one. It won't make the brick any bluer.|The same again? Ole is about to cry again. Hee hee.",
+        "option-1": "I suggest that both of them think together about how to use the brick.",
+        "feedback-1": "Right! Conflicts in play give children the chance to go through negotiation themselves and find compromises.",
+        "outcome-1": "Ole suggests testing Finn's loading platform first. Then the brick moves to Ole's car. Finn builds a second loading platform out of two shorter bricks.",
+        "option-2": "I decide who gets the brick.",
+        "feedback-2": "Then the argument is over - but Ole and Finn don't learn to negotiate a solution themselves.",
+        "outcome-2": "Ole puts the brick on his car roof. Finn pushes his vehicle away. He couldn't try out his idea.",
+        "option-3": "I take the brick away so nobody has it.",
+        "feedback-3": "Taking it away ends the argument, but both of them lose. And the chance of a compromise is gone too.",
+        "outcome-3": "The box is closed. Both vehicles stay unfinished on the carpet.",
+        "option-4": "I steer both of them towards another game.",
+        "feedback-4": "Distracting them only puts the conflict off. Yet there is a real chance to learn in the argument.",
+        "outcome-4": "The brick is back in the box. Finn asks when he can carry on building.",
+        "observation-title-1": "Ole",
+        "observation-text-1": "Ole's face crumples. He pulls at the other end of the brick. \"That's mine!\" he shouts, his voice turning tearful.",
+        "observation-title-2": "The brick box",
+        "observation-text-2": "It is the last blue 2x4 brick. Both of them need it for their vehicle. The other children stop building.",
+        "observation-title-3": "Finn",
+        "observation-text-3": "Finn was a second faster and clutches the brick tight. He needs it for his loading platform too."
+      },
+      "szene-zauberschule": {
+        "scene": "In the role play area a \"school of magic\" is in full swing: Elin, Noah and Pia swing imaginary wands, call out spells to each other and laugh.[p]At the edge, right in front of the clothes rail, stands Mira. She reaches for one of the cloaks, hesitates, hangs it back. She reaches for it again.[p]Her gaze keeps wandering to the others, but she says nothing and doesn't come closer. The three are so absorbed in their game that they don't even notice Mira.",
+        "question": "How do you react?",
+        "solved-text": "Mira is wearing a cloak now. \"I'm the new magic pupil! Abracadabra!\"",
+        "observation-task": "A school of magic is running in the theatre. A child is standing at the edge. What is happening here?",
+        "repeat-comments": "You already had that one. Mira is still standing at the edge.|Same answer, same nonsense. Abracadabra, wrong stays wrong!",
+        "option-1": "I tell Mira to wait until the others are finished.",
+        "feedback-1": "Waiting leaves Mira standing alone at the edge - and a game like that can go on for a long time.",
+        "outcome-1": "Mira waits at the edge. The three keep playing and never hear what she wished for.",
+        "option-2": "I give Mira a fixed role myself.",
+        "feedback-2": "A role handed out from outside feels forced. The children would rather steer their game themselves.",
+        "outcome-2": "The three look up: there is no such role in their game. Mira stands on the stage in a cloak and doesn't know what to do.",
+        "option-3": "I suggest to Elin that she offers Mira a role in the game.",
+        "feedback-3": "Right! In role play, children often give each other stage directions - you can use that to bring new players in.",
+        "outcome-3": "Elin asks: \"Do you want to be our star sorceress?\" Noah and Pia make room, and Mira takes the cloak up onto the stage.",
+        "option-4": "I stop the game and give everyone new roles.",
+        "feedback-4": "Stopping it pulls everyone out of their game. The game belongs to the children.",
+        "outcome-4": "Noah breaks off his spell. Pia asks what happens to her story now. Everyone has to find their way back into the game first.",
+        "observation-title-1": "Elin, Noah and Pia",
+        "observation-text-1": "Elin calls out the next spell, Noah and Pia are absorbed in the game. They don't notice Mira.",
+        "observation-title-2": "The clothes rail",
+        "observation-text-2": "Mira takes a cloak, hesitates, hangs it back. Shortly afterwards she reaches for it again.",
+        "observation-title-3": "Mira",
+        "observation-text-3": "Her gaze keeps wandering to the others. She says nothing and doesn't come closer."
+      },
+      "szene-remmidemmi": {
+        "scene": "While the dice are missing, Ben and Lotta are playing Snap at the round table on the piazza. Every round gets louder: cheers for whoever slaps the pile first, loud groans for whoever is too late.[p]Right next to them sits Theo, bent over a delicate structure of cones and sticks.[p]The neighbouring table wobbles too when Ben jumps up in excitement - a tower of cones topples over. \"Now it's all broken!\" Theo shouts. He stares at the fallen cones, his lower lip trembling a little.",
+        "question": "How do you react?",
+        "solved-text": "There is a tower of cones on the next table again. From the other end of the piazza you hear: \"Snap!\"",
+        "observation-task": "At the round table they are playing cards, and right next to it someone is building. What is happening here?",
+        "repeat-comments": "You already had that one. Crash, wrong!|The same answer again? Then the tower will just topple again. Hee hee.",
+        "option-1": "I forbid the loud group to play.",
+        "feedback-1": "A ban takes the group's game away. Loud rule-based games aren't wrong - just in the wrong place.",
+        "outcome-1": "Ben and Lotta break off their round. Both tables go quiet.",
+        "option-2": "I ask the group with the rule-based game to carry on playing somewhere else.",
+        "feedback-2": "Right! Different kinds of play often need different rooms or areas to work well side by side.",
+        "outcome-2": "Ben and Lotta move to the free corner and carry on playing. Theo stacks his cones again, and his table stays calm.",
+        "option-3": "I do nothing, they're both only playing.",
+        "feedback-3": "They are both playing, yes. But like this they disturb each other, and Theo loses his structure.",
+        "outcome-3": "The next \"Snap!\" gets a loud cheer again. The new tower slides over once more.",
+        "option-4": "I send Theo away.",
+        "feedback-4": "Theo hasn't done anything wrong. His quiet building play needs protecting, not sending off.",
+        "outcome-4": "Theo gathers up all his material and has to start again on the floor.",
+        "observation-title-1": "Ben and Lotta",
+        "observation-text-1": "Lotta is the first to slap the pile. Ben jumps up with joy and bumps the table.",
+        "observation-title-2": "The two tables",
+        "observation-text-2": "The edges of the tables touch. When Ben jumps up, the neighbouring table wobbles too.",
+        "observation-title-3": "Theo",
+        "observation-text-3": "His tower of cones topples. \"Now it's all broken!\" he shouts. His lower lip trembles."
+      },
+      "szene-fangen": {
+        "scene": "On the lawn next to the sandpit, Jonas, Ida and Femi are chasing each other in a tag game they made up, interrupted again and again by new rules they agree on the spot.[p]Karla stands at the edge, her hands buried in her jacket pockets, watching. \"Can I play?\" she finally asks quietly.[p]Jonas stops for a moment and looks her up and down. \"You're still too slow, we'd catch you straight away,\" he says and is already running on. Karla stays where she is and watches the others go.",
+        "question": "How do you react?",
+        "solved-text": "\"Karla has three lives!\" Jonas shouts. Karla laughs and runs off.",
+        "observation-task": "Tag is being played in the snow. A child is standing at the edge. What is happening here?",
+        "repeat-comments": "You already had that one. Karla is freezing solid by now.|Again? You're even slower than Karla. Hee hee.",
+        "option-1": "I tell Karla to just try again.",
+        "feedback-1": "Asking again changes nothing - the group has just turned her away.",
+        "outcome-1": "Karla asks again. Jonas answers first again, and everything stays as it was.",
+        "option-2": "I tell the older children to play an easier game.",
+        "feedback-2": "Telling them to play a different game takes away the game the older ones made up themselves.",
+        "outcome-2": "The three break off their game. Ida would have liked to keep playing tag, and Karla is still standing on the side.",
+        "option-3": "I play with Karla myself, away from the group.",
+        "feedback-3": "That's kindly meant, but Karla stays outside the group.",
+        "outcome-3": "Two separate games start at the sandpit. Karla would rather be with the others.",
+        "option-4": "I suggest a special rule that includes Karla.",
+        "feedback-4": "Right! Special rules and rules about the rules make it possible to include younger or less practised children fairly in a game.",
+        "outcome-4": "Ida suggests a safe zone at the edge of the sandpit. Everyone agrees, and Karla gets to choose the starting point.",
+        "observation-title-1": "Jonas, Ida and Femi",
+        "observation-text-1": "They run round the sandpit and keep making up new rules.",
+        "observation-title-2": "The sandpit",
+        "observation-text-2": "Around it there is room for a running track and a short rest at the edge.",
+        "observation-title-3": "Karla",
+        "observation-text-3": "\"Can I play?\" she asks quietly. Jonas: \"You're still too slow, we'd catch you straight away.\" Karla buries her hands in her jacket pockets."
+      },
+      "finale-ansage": {
+        "text": "A little bell rings on the piazza, and Fridolin's little door springs open. In front of the sofa, next to the wrapping paper, someone is suddenly standing there, giggling.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]All right then. Come here. We two aren't finished yet."
+      },
+      "reim-1": {
+        "title": "Fridolin's rhyme 1 of 4",
+        "rhyme": "I bring a laugh and a tickle inside,\nI'm never a chore, just joy far and wide.\nWhat do you feel when you're deep in me?",
+        "answers": "joy|happiness|happy|fun|positive emotions|emotion|delight|pleasure|laughter",
+        "hint": "Think of the feeling a child has when it laughs and beams while playing.",
+        "choice-right": "Joy",
+        "choice-wrong": "Boredom",
+        "solved-text": "Joy! Play goes hand in hand with positive feelings - children play because it's fun."
+      },
+      "reim-2": {
+        "title": "Fridolin's rhyme 2 of 4",
+        "rhyme": "No must, no force, no order from outside,\nI only come when you yourself decide.\nWhat's it called when no one pushes you?",
+        "answers": "free choice|freely chosen|voluntary|voluntariness|free will|own choice|no pressure|not forced|freedom|choice|voluntarily",
+        "hint": "Think of the difference between 'I want to' and 'I have to'.",
+        "choice-right": "Free choice",
+        "choice-wrong": "Obligation",
+        "solved-text": "Free choice! Real play can't be ordered."
+      },
+      "reim-3": {
+        "title": "Fridolin's rhyme 3 of 4",
+        "rhyme": "A stick becomes a sword, a cloth a gown,\nI just pretend - and turn the world upside down.\nWhat's it called when things become something else?",
+        "answers": "imagination|fantasy|pretend|make-believe|make believe|symbolic|as if|as-if|symbol|symbolism|pretend play",
+        "hint": "Think of the child who turns a stick into a sword or a cloth into a cloak.",
+        "choice-right": "Imagination",
+        "choice-wrong": "Imitation",
+        "solved-text": "Imagination! In pretend play, things become symbols for something else."
+      },
+      "reim-4": {
+        "title": "Fridolin's rhyme 4 of 4",
+        "rhyme": "I never ask: Are you finished, say?\nIt's the path itself that carries me away.\nWhat's it called when the doing counts, not the goal?",
+        "answers": "process|the doing|journey|path not goal|way not goal|doing not result",
+        "hint": "Think about how building a tower isn't only about the finished tower, but about the building itself.",
+        "choice-right": "Process",
+        "choice-wrong": "Result",
+        "solved-text": "Process! In play, it's the doing that counts, not the finished result."
+      },
+      "begegnung": {
+        "text": "In front of the sofa stands Fridolin with his red pointed hat, the bunch of keys on his belt. He folds his arms.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Children are playing in every room again. I've seen it. But do you also understand what play IS? Now my question from the beginning. Four rhymes, my own. Tell me what they are about, and you'll get your party back."
+      },
+      "abschluss": {
+        "page-1": "$2 pm. Fridolin claps his hands. The doors spring open, the tree lights up, and the children storm out of the gym to their play areas.",
+        "page-2": "Helen puts the demonstration programme away and hangs up Fridolin's party plan instead: \"In every room: play\". When the provider arrives, they see children playing everywhere. Helen smiles: \"Then we'll just show how children learn through play.\"",
+        "page-3": "Later she says to you: \"Play is voluntary, full of imagination and joy, and it's about the doing, not the result. That's exactly why it's our children's most important field of learning.\"",
+        "page-4": "\"In the new year we'll make more time for free play, get more material for role play, building and movement games, and set up separate areas for loud and quiet games. And you passed your practical assignment with flying colours.\"",
+        "page-5": "Behind the little door on the piazza, something giggles.\nMerry Christmas!"
+      },
+      "abschluss-spaet": {
+        "page-1": "Fridolin claps his hands. The wrapping paper flies off the sofa, the doors spring open, and the tree lights up.",
+        "page-2": "But it is long past four. In the gym the children have been sitting on their jackets for ages. Lots of children have cried, and the smallest have fallen asleep on their parents' laps.",
+        "page-3": "The party starts far too late. The children show their play areas, but there is hardly any time left to play.",
+        "page-4": "As the last parents leave, Fridolin stands in front of the sofa and looks at you. You promise him: next year we'll do better. With more time to play. For everyone.",
+        "page-5": "Fridolin nods. \"I'll be watching you.\"\nMerry Christmas."
+      },
+      "nachricht-15": {
+        "text": "Your phone buzzes. A message from Helen:[p]\"The children are asking why they can't go into their group rooms. I'm reading them another story in the gym. How many rooms have you got back so far?\""
+      },
+      "nachricht-30": {
+        "text": "Your phone buzzes. A message from Helen:[p]\"Halfway! The first parents are calling. The first tears are flowing in the gym.\""
+      },
+      "nachricht-45": {
+        "text": "Your phone buzzes. A message from Helen:[p]\"The first cars are parking outside! 15 minutes to go!\""
+      },
+      "nachricht-55": {
+        "text": "Your phone buzzes. A message from Helen:[p]\"Five minutes! I can already hear the children singing in the gym ...\""
+      },
+      "zu-spaet": {
+        "text": "4:00 pm. Outside the first cars are honking.[p]Your phone buzzes. Helen:[p]\"The parents are here and the children are getting restless. We'll start later. Please hurry!\""
+      },
+      "hinweis-telefon": {
+        "question": "The house phone. You could call Helen in the gym and ask for a tip.[p]Do you really want a hint? Or would you rather keep puzzling it out yourself?",
+        "all-done": "Helen: \"You've done it all! I'm so relieved.\"",
+        "hint-1": "Helen: \"Group Room I won't open. Have you had a close look at the door? There is an empty picture frame next to it.\"",
+        "detail-1": "Helen: \"Read the brass sign above the frame. The photos from our display wall have disappeared, and the glitter trail there leads to the Advent calendar.\"",
+        "solution-1": "Helen: \"There are photos behind doors 5, 9 and 14. The frame needs the photo behind door 9: children building with branches and pine cones, without any goal or template.\"",
+        "hint-2": "Helen: \"My office is locked, and my key is gone. Fridolin must have been in Group Room I.\"",
+        "detail-2": "Helen: \"Look in Group Room I, in the place where the children make themselves comfortable.\"",
+        "solution-2": "Helen: \"The office key is in the cosy corner of Group Room I, between the cushions. Use it to unlock the office door.\"",
+        "hint-3": "Helen: \"The storeroom next to the piazza suddenly has a combination lock. Have a look at the note next to it.\"",
+        "detail-3": "Helen: \"Fridolin means the doors of the Advent calendar you took something from. The order follows from the numbers.\"",
+        "solution-3": "Helen: \"There was something to take behind doors 5, 9, 14 and 17. The code is 591417.\"",
+        "hint-4": "Helen: \"The theatre is locked. You get the key as soon as there is proper play on the piazza again. Read the children's wish lists.\"",
+        "detail-4": "Helen: \"Ben and Lotta are missing something for their board game. Fridolin has hidden the toys as parcels in the storeroom, and the tags tell you what is inside. And see why there is trouble on the piazza.\"",
+        "solution-4": "Helen: \"Put the dice on the board game table in Group Room I. On the piazza, ask Ben and Lotta to carry on playing somewhere else so that Theo's tower stays up. Then the theatre key is under the game board.\"",
+        "hint-5": "Helen: \"The archive is locked. In the theatre the children are playing school of magic. Have a look at what is missing there.\"",
+        "detail-5": "Helen: \"There is a wish list on the hat box in the theatre, and the matching parcel is in the storeroom. And keep an eye on the child at the edge.\"",
+        "solution-5": "Helen: \"Hang the hats on the clothes rail in the theatre. Mira is standing at the edge: suggest to Elin that she offers Mira a role in the game. Then the archive key is in the magic hat.\"",
+        "hint-6": "Helen: \"The photo of our hut building is missing from the garden door. The list about it is on my desk.\"",
+        "detail-6": "Helen: \"The photo is torn into four pieces. One is where I kept it, one is in the Advent calendar and two are in rooms you have only just unlocked.\"",
+        "solution-6": "Helen: \"The pieces are in my office cupboard, in the costume box in the theatre, behind door 17 and in the waste paper basket in the archive. Use a piece on the pinboard at the garden door and put the picture together.\"",
+        "hint-7": "Helen: \"Next to the door to Group Room II hung our guiding principle made of three wooden words. Read the note on the sign.\"",
+        "detail-7": "Helen: \"Fridolin has put a fake next to each wooden word. You can tell the real one by the children's pictures: on the board on the piazza, on the letter in my office and on the scribble in the hallway. The order is in our old concept in the archive.\"",
+        "solution-7": "Helen: \"Take LEARNING from the board, WITH from the letter and JOY from the scribble, and hang the words on the hooks in order: Learning with joy.\"",
+        "hint-8": "Helen: \"The building corner is locked. In Group Room II the children wish for something that clatters really nicely.\"",
+        "detail-8": "Helen: \"Fridolin has hidden the marbles in a game. Whoever solves it gets them. He likes games where you have to remember things.\"",
+        "solution-8": "Helen: \"Solve the memory game in the archive; the marbles are underneath. Put them on the platforms in Group Room II and swap and turn the tiles of the marble run until an unbroken path leads to the star. Where the marble gets stuck, that's the wrong tile. Then the key to the building corner is under the run.\"",
+        "hint-9": "Helen: \"In the garden the children are playing tag. See whether everyone really gets to join in.\"",
+        "detail-9": "Helen: \"Karla is standing at the edge, the others think she is too slow. Think about how everyone could play together.\"",
+        "solution-9": "Helen: \"Suggest a special rule that includes Karla. Then Karla kicks the key to the light cupboard out of the snow while she runs.\"",
+        "hint-10": "Helen: \"The Christmas tree on the piazza is still dark. The fairy lights are in the light cupboard.\"",
+        "detail-10": "Helen: \"The light cupboard is in the storeroom. You get its key once there is play outside again.\"",
+        "solution-10": "Helen: \"Karla found the key while playing tag in the garden. Use it to unlock the light cupboard in the storeroom and put each plug into the socket with the same name.\"",
+        "hint-11": "Helen: \"Fridolin's door on the piazza has a tiny keyhole. Its key is somewhere in the building corner.\"",
+        "detail-11": "Helen: \"The building corner wishes for something big and empty to build with. And at the Lego table Ole and Finn are arguing.\"",
+        "solution-11": "Helen: \"The boxes from the storeroom go to the sticks and pine cones in the building corner. Build the bridge over the cloth river: where it cracks during the test, the box was too weak, thick boxes always hold, thin ones only over a short stretch. At the Lego table, suggest that Ole and Finn think together about how to use the brick. Then the two of them find the golden key.\"",
+        "hint-12": "Helen: \"Fridolin has cut a page of his rhyme book to pieces. The book is on the desk on the piazza.\"",
+        "detail-12": "Helen: \"There are eight notes. Five are lying around in the open, and you get three when you have finished a game. Two lines that rhyme go on the same page.\"",
+        "solution-12": "Helen: \"The open notes are in Group Room I, on the piazza, in the garden, in the theatre and in the building corner, and you get the others for the memory game in the archive, the cardboard bridge and the marble run. Glue the lines in pairs by their rhyme, for example ‘I play along when you invite,’ and ‘and let you lead me, as is right.’\"",
+        "hint-13": "Helen: \"Fridolin is waiting behind his door on the piazza. Have you read his letter in front of it?\"",
+        "detail-13": "Helen: \"Fridolin only takes the golden key once there is play everywhere again. If he hands it back, he tells you what is still missing.\"",
+        "solution-13": "Helen: \"The garden has to be open, the tree lit and the rhyme book finished. Then put the golden key into the keyhole of the elf door.\"",
+        "hint-14": "Helen: \"Fridolin is waiting at the sofa. Listen carefully to what his rhymes describe.\"",
+        "detail-14": "Helen: \"Fridolin also wrote his rhymes in his diary. The four pages are well hidden, but all of them are here in the Kita.\"",
+        "solution-14": "Helen: \"His rhymes tell of four features of play: joy, free choice, imagination and the process. The diary pages are in Group Room I, the archive, the building corner and the garden.\""
+      },
+      "leitsatz-schild-text": {
+        "text": "A wooden sign next to the door to Group Room II. The Kita's guiding principle used to hang here, three words made of wood. Now there are only three empty hooks below it.[p]A glitter note is stuck to the sign: \"I took the words down and put a fake next to each one. The children's pictures will show you which one is real. Hang the sentence back up, and the door will open. - F.\""
+      },
+      "leitsatz-schild": {
+        "title": "Principle sign",
+        "done-text": "The Kita's guiding principle hangs on the sign: LEARNING WITH JOY."
+      },
+      "leitsatz-falsch": {
+        "text": "That doesn't fit on this hook, so you take it back. The guiding principle is made of three words that form a sentence together. The Kita wrote it down in its concept in the archive.[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hee hee. But that doesn't make any sense like that."
+      },
+      "holzwort-lernen": {
+        "name": "Wooden word LEARNING",
+        "description": "A word made of wood with an eyelet: LEARNING. It belongs on the sign next to the door to Group Room II."
+      },
+      "holzwort-mit": {
+        "name": "Wooden word WITH",
+        "description": "A word made of wood with an eyelet: WITH. It belongs on the sign next to the door to Group Room II."
+      },
+      "holzwort-freude": {
+        "name": "Wooden word JOY",
+        "description": "A word made of wood with an eyelet: JOY. It belongs on the sign next to the door to Group Room II."
+      },
+      "leitsatz-fertig": {
+        "text": "The three words are hanging: LEARNING WITH JOY. In play, children learn without anyone setting them a task. Play is their most important field of learning.[p]With a click, the door to Group Room II springs open."
+      },
+      "station-regelspiel-text": {
+        "text": "The dice are ready at the board game table, and Ben and Lotta are playing in a way that no longer disturbs Theo's cone tower on the piazza. The rule-based game is running![p]Something jingles under the game board: a key with a glitter bow, \"Theatre\".[p][speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Hmph. All right then."
+      },
+      "station-rollenspiel-text": {
+        "text": "The hats hang on the clothes rail, and Mira is doing magic in the school of magic now too. The role play is running![p]In the magic hat there is a key with a glitter bow: \"Archive\"."
+      },
+      "station-konstruktion-text": {
+        "text": "The cardboard bridge is standing, and Ole and Finn are building together again. Built, tested, improved: that is construction play.[p]In the cardboard castle the two of them find a tiny golden key and press it into your hand."
+      },
+      "station-funktionsspiel-text": {
+        "text": "The marbles roll, and the run holds. The functional play is running![p]Under the run lies a key with a glitter bow: \"Building corner\"."
+      },
+      "station-draussen-text": {
+        "text": "In the garden Karla is running round the sandpit with the others. Together you're less alone! The outdoor game is running![p]As she runs, Karla kicks something out of the snow: a key with a glitter bow, \"Light cupboard\"."
+      },
+      "paket-leer": {
+        "text": "Only crumpled wrapping paper is left."
+      },
+      "archiv-memory": {
+        "solved-text": "Four kinds of play, one memory game. And memory itself? A rule-based game.",
+        "info-1": "Spinning top: spin it, marvel at it, spin it again. That is functional play.",
+        "info-2": "Drum: how loud can it sound, how quiet? Trying things out is functional play.",
+        "info-3": "Teddy: fed and put to bed. That is role play.",
+        "info-4": "Rocking horse: today it is a real horse. That is role play.",
+        "info-5": "Building blocks: tower, bridge, castle. That is construction play.",
+        "info-6": "Dice: roll, move, keep to the rules. That is a rule-based game."
+      },
+      "kartonbruecke": {
+        "locked-text": "A river of blue cloths, with a sledge next to it. Yesterday the children built a bridge here. It collapsed three times, and the fourth time it held.[p]The boxes to build it again are still missing.",
+        "done-text": "The sledge rolls over the bridge, and the children cheer. Build, test, improve until it holds: that is construction play."
+      },
+      "fridolins-reimbuch": {
+        "empty-text": "A book with a green cover. On the front, in scrawly writing: \"Fridolin's rhymes. HANDS OFF!\" The page \"How grown-ups join in\" has been cut to pieces.[p]On the inside it says: \"I stick my rhymes about play into my diary. I scattered the lines for the grown-ups around the Kita. Whoever sticks them back together may join me on the sofa. - F.\""
+      },
+      "reimbuch-fertig": {
+        "text": "The page \"How grown-ups join in\" is whole again: watch, give time and materials, play along when the children invite you, and include everyone.[p]At the bottom of the page it says: \"A deal is a deal. Once everything else is done too, unlock my door. - F.\""
+      },
+      "paket-wuerfel": {
+        "tag": "Roll first, then move, and everyone sticks to it. With me come rules that everyone knows.",
+        "found-text": "Dice for rule-based games"
+      },
+      "paket-huete": {
+        "tag": "Whoever wears me is a king, a sorceress or a pirate, just as they like.",
+        "found-text": "Hats for role play"
+      },
+      "paket-kartons": {
+        "tag": "Big, empty and square, and yet there's a whole castle inside me.",
+        "found-text": "Boxes for construction play"
+      },
+      "reimzeile-1-1": {
+        "text": "First I watch and first I hear,",
+        "find-text": "A note in Fridolin's scrawl, cut out like a snowflake:"
+      },
+      "reimzeile-1-2": {
+        "text": "then what you're playing becomes clear.",
+        "find-text": "A note is stuck under the last card:"
+      },
+      "reimzeile-2-1": {
+        "text": "I give you room and toys and days,",
+        "find-text": "A note in Fridolin's scrawl lies under the wish tree:"
+      },
+      "reimzeile-2-2": {
+        "text": "you choose the game and all its ways.",
+        "find-text": "A note in Fridolin's scrawl lies among the building blocks:"
+      },
+      "reimzeile-3-1": {
+        "text": "I play along when you invite,",
+        "find-text": "In the theatre lies a note, covered all over in glitter:"
+      },
+      "reimzeile-3-2": {
+        "text": "and let you lead me, as is right.",
+        "find-text": "A note is tucked under the bridge:"
+      },
+      "reimzeile-4-1": {
+        "text": "If someone stands outside alone,",
+        "find-text": "A damp note lies in the snow. The writing can still be read:"
+      },
+      "reimzeile-4-2": {
+        "text": "I help them make the game their own.",
+        "find-text": "The marble has pushed a note out from under the last tile:"
+      },
+      "streich-lego": {
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]You just decide who gets the brick? Then I get to decide something too: we're playing my game, Whack Fridolin! How does it feel when someone else decides about your game?",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, all right! Ole and Finn don't need anyone to hand out the brick or take it away. A teacher watches first and lets the two of them work out for themselves how to use it."
+      },
+      "streich-zauberschule": {
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Mira has to wait, or gets a role handed to her from outside? Then you wait now too: for me to peek out of a snow hill. Whack Fridolin!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, you got me! A teacher doesn't sort out the game from outside. She gets the children talking, so that Elin offers Mira a role herself."
+      },
+      "streich-remmidemmi": {
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Forbid it, send someone away or do nothing at all? Then I'll join in too and make a racket in the snow hills. Whack Fridolin, if you can catch me!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, all right! Loud and quiet both work, just not in the same spot. A teacher gives each kind of play its own area."
+      },
+      "streich-fangen": {
+        "intro": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Karla stays outside the game? Let's see what it's like to run after the others and never get a turn: I'm hiding in the snow hills. Whack Fridolin!",
+        "done-text": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Ouch, got me! Someone standing at the edge doesn't need a substitute game away from the group. A teacher helps the group find a rule that lets Karla join in."
+      },
+      "fridolin-intro": {
+        "dialog-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]Oh. Caught. Hee hee. I'm Fridolin, the elf of this Kita. For thirty years I've lived behind the little door on the piazza. And these are all the keys. Every door is locked.",
+        "dialog-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]There used to be building, dressing up and romping around here. Today all that counts is what brings in money: funding applications, support plans, evidence. Even your party is a show for the provider. Number Land! Pre-Writing Drills! Nobody plays there.",
+        "dialog-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]So the party's off. Unless you show me what these rooms are for. Every room where children play again brings you the next key. And take my question with you. I want to hear the answer at the end:[p]I bring a laugh and a tickle inside,\nI'm never a chore, just joy far and wide.\nWhat do you feel when you're deep in me?"
+      },
+      "wichteltuer": {
+        "title": "Keyhole of the elf door",
+        "text": "A tiny wooden door in the wall, hardly bigger than your hand. In front of it lie glitter, biscuit crumbs and a letter in tiny, scrawly writing:[p]\"Dear grown-ups! For thirty years I have lived in this Kita. Now all that counts is money and funding, and nobody plays any more. That's why I locked your rooms.[p]My rule: whoever shows what a room is for gets it back. Every room where children play again brings the next key. The last one fits here. - F.\"[p]Below the door knob there is a tiny keyhole.",
+        "done-text": "The elf door is open. Behind it: a tiny bed, a tin of biscuits and a painted picture of children playing.",
+        "missing-1": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]No way. It's still quiet in the garden.",
+        "missing-2": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]No way. The tree is dark.",
+        "missing-3": "[speaker img=rooms/christmasKita/portraits/fridolin_portrait.png name=\"Fridolin\"]No way. My rhyme book is still broken."
+      },
+      "theaterschluessel": {
+        "name": "Theatre key",
+        "description": "A key with a glitter bow. The tag says in scrawly writing: \"Theatre\"."
+      },
+      "archivschluessel": {
+        "name": "Archive key",
+        "description": "A key with a glitter bow. The tag says in scrawly writing: \"Archive\"."
+      },
+      "baueckeschluessel": {
+        "name": "Building corner key",
+        "description": "A key with a glitter bow. The tag says in scrawly writing: \"Building corner\"."
+      },
+      "lichterschrankschluessel": {
+        "name": "Key to the light cupboard",
+        "description": "A small key, still wet from the snow. The tag says: \"Light cupboard\"."
+      },
+      "goldschluessel": {
+        "name": "Golden key",
+        "description": "A tiny golden key, hardly bigger than your fingernail. It surely doesn't fit any normal lock."
+      },
+      "theater-schloss": {
+        "locked-dialog": "The door to the theatre. Locked. There is glitter on the lock.",
+        "key-title": "Theatre",
+        "key-question": "Do you want to unlock the theatre with the theatre key?"
+      },
+      "archiv-schloss": {
+        "locked-dialog": "The door to the archive. Locked. There is glitter on the lock.",
+        "key-title": "Archive",
+        "key-question": "Do you want to unlock the archive with the archive key?"
+      },
+      "bauecke-schloss": {
+        "locked-dialog": "The door to the building corner. Locked. There is glitter on the lock.",
+        "key-title": "Building corner",
+        "key-question": "Do you want to unlock the building corner with the building corner key?"
+      },
+      "lichterschrank": {
+        "title": "Light cupboard",
+        "done-text": "The light cupboard is open."
+      },
+      "lichterschrank-auf": {
+        "text": "The key fits. The fairy lights are inside the cupboard, the plugs all in a tangle."
+      },
+      "lichterschrank-falsch": {
+        "text": "That doesn't fit the lock. The lights cupboard needs its own little key."
+      },
+      "messingschild-text": {
+        "text": "A brass sign above the picture frame. Engraved on it:[p]\"Group Room I - Here the children decide for themselves what they play and how.\"[p]Below it a glittery note is stuck: \"Hang up a photo of that, and the door will open. - F.\""
+      },
+      "aufgabe-gr1": {
+        "text": "Open Group Room I"
+      },
+      "aufgabe-buero": {
+        "text": "Unlock the office"
+      },
+      "aufgabe-stauraum": {
+        "text": "Open the storeroom"
+      },
+      "aufgabe-theater": {
+        "text": "Unlock the theatre"
+      },
+      "aufgabe-archiv": {
+        "text": "Unlock the archive"
+      },
+      "aufgabe-garten": {
+        "text": "Open the garden door"
+      },
+      "aufgabe-gr2": {
+        "text": "Open Group Room II"
+      },
+      "aufgabe-bauecke": {
+        "text": "Unlock the building corner"
+      },
+      "aufgabe-spiel-regelspiel": {
+        "text": "Get Ben and Lotta's rule-based game going"
+      },
+      "aufgabe-spiel-rollenspiel": {
+        "text": "Get the role play in the theatre going"
+      },
+      "aufgabe-spiel-funktionsspiel": {
+        "text": "Get the functional play in Group Room II going"
+      },
+      "aufgabe-spiel-draussen": {
+        "text": "Get the outdoor game in the garden going"
+      },
+      "aufgabe-spiel-konstruktion": {
+        "text": "Get the construction play in the building corner going"
+      },
+      "aufgabe-baum": {
+        "text": "Get the Christmas tree lit up"
+      },
+      "aufgabe-reimbuch": {
+        "text": "Glue Fridolin's rhyme book back together"
+      },
+      "aufgabe-wichteltuer": {
+        "text": "Open Fridolin's door"
+      },
+      "aufgabe-fridolin": {
+        "text": "Answer Fridolin"
+      }
+    },
+    "gift": {
+      "help": "Push the wrapping paper off the parcel until none is left on it!",
+      "opened": "Unwrapped! Look what's inside.",
+      "message": "What could be inside? Read the tag.",
+      "tag": "Tag: \"$1\"",
+      "content": "In the parcel: $1!"
+    },
+    "memory": {
+      "help": "Find all the pairs! Each pair names its kind of play.",
+      "message": "Turn over two cards, remember the pairs."
+    },
+    "rhyme-line": {
+      "found": "$1[p]\"$2\"[p]You put the note in your pocket.",
+      "again": "You already have this note:[p]\"$1\""
+    },
+    "rhyme-book": {
+      "help": "Put two lines that rhyme on one page. Found: $1 of $2.",
+      "done": "All four rhymes are whole again.",
+      "message": "Which lines belong together?"
+    },
+    "arcade": {
+      "title": "Elf Hopper",
+      "help": "Space, up arrow or click: jump. Hold to jump higher. Collect stars and dodge snowballs and gifts.",
+      "ready": "Press space to start!",
+      "running": "Run, elf, run!",
+      "score": "Points: $1",
+      "stars": "Stars: $1",
+      "you": "YOU",
+      "over": "Ouch! $1 points. Press space for a new round.",
+      "over-record": "$1 points! Helen's record is broken!",
+      "locked": "An old arcade cabinet. The screen is dark.",
+      "note": "A yellow sticky note on the desk:[p]\"Just ONE more round. – H.\"",
+      "message": "Your phone buzzes. A message from Helen:[p]\"I hear my record on the arcade cabinet has fallen. That stays between us, all right? And now back to work!\"",
+      "new-item": "New in your backpack: $1"
+    },
+    "ablagespiele": {
+      "title-dice": "Lucky Dice",
+      "title-dress": "Dress-Up",
+      "title-photo": "Fix the Photo",
+      "dice-intro": "Ben hands you the die: \"Want a practice round? You roll, then you move exactly that many squares.\"",
+      "dice-help": "Click the die, then move exactly that many squares. Three rolls to reach the goal.",
+      "dice-message": "Roll first, then count.",
+      "dice-rolled": "You rolled a $1! Move $1 squares.",
+      "dice-move": "You rolled a $1. Click the square where you land.",
+      "dice-first": "Roll first!",
+      "dice-wrong": "Count again: exactly $1 squares.",
+      "dice-moved": "Counted right. Roll again!",
+      "dice-goal": "Goal!",
+      "dice-start": "Start",
+      "dice-goal-field": "Goal",
+      "dice-done": "Done! Games with rules teach children on the side: rolling, counting, waiting for their turn and keeping to the rules.",
+      "dress-intro": "Pia, Noah and Elin want to put on a play, but who gets which hat?",
+      "dress-help": "Give each child the hat that fits their role.",
+      "dress-message": "Who plays whom?",
+      "dress-pia": "Pia",
+      "dress-noah": "Noah",
+      "dress-elin": "Elin",
+      "dress-role-crown": "plays the queen",
+      "dress-role-top": "plays the ringmaster",
+      "dress-role-wizard": "plays the wizard",
+      "dress-slot": "Hat goes here",
+      "dress-hat-crown": "Crown",
+      "dress-hat-top": "Top hat",
+      "dress-hat-wizard": "Wizard hat",
+      "dress-wrong": "That hat does not fit this role and falls off again.",
+      "dress-done": "On with the show! In role play children try out how others feel and act, and so practise language and empathy.",
+      "photo-intro": "The photo has been cut up and slipped into the frame the wrong way round. Put it back together.",
+      "photo-help": "Click a piece to turn it. Drag it onto another piece to swap the two.",
+      "photo-message": "Turn and swap until the picture is right.",
+      "photo-picked": "Piece picked. Press again to turn it, or pick another piece to swap.",
+      "photo-right": "The picture is right!",
+      "photo-done": "The photo hangs straight again. It shows children building with sticks and pine cones, with no template: in free play they decide for themselves what comes out of it."
+    }
+  },
+  "achievements": {
+    "christmaskita_first_room": {
+      "name": "One room back",
+      "description": "Group room I is open again."
+    },
+    "christmaskita_advent_calendar": {
+      "name": "Every door open",
+      "description": "The last door of the advent calendar is open."
+    },
+    "christmaskita_all_rooms": {
+      "name": "All doors open",
+      "description": "Every room of the Kita is open again."
+    },
+    "christmaskita_all_rhymes": {
+      "name": "Rhyme time",
+      "description": "Solved every rhyme at the sofa without a wrong answer."
+    },
+    "christmaskita_rhyme_book": {
+      "name": "Bookbinder",
+      "description": "Fridolin's rhyme book is whole again."
+    },
+    "christmaskita_in_time": {
+      "name": "On the dot",
+      "description": "Saved the party before 4 pm."
+    },
+    "christmaskita_quick": {
+      "name": "Time for cocoa",
+      "description": "Saved the party with more than 20 minutes to spare."
+    },
+    "christmaskita_no_phone": {
+      "name": "No calls",
+      "description": "Saved the party without the house phone."
+    },
+    "christmaskita_phone_level_one": {
+      "name": "Just a small tip",
+      "description": "Saved the party with nothing but first hints from the house phone."
+    },
+    "christmaskita_fridolin_whacked": {
+      "name": "Whack-a-Fridolin",
+      "description": "Caught Fridolin in Whack-a-Fridolin."
+    },
+    "christmaskita_highscore": {
+      "name": "New record",
+      "description": "Beat the high score at the arcade machine."
+    },
+    "christmaskita_tannberg_secret": {
+      "name": "Helen's secret",
+      "description": "Discovered Helen's secret at the arcade machine."
+    }
+  }
+}

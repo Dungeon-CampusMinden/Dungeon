@@ -2,11 +2,9 @@ package rooms.christmaskita.prefabs;
 
 import engine.Entity;
 import engine.Game;
-import engine.components.DrawComponent;
-import engine.components.PositionComponent;
 import engine.components.VelocityComponent;
 import engine.level.elements.ILevel;
-import engine.systems.VelocitySystem;
+import engine.level.elements.tile.DoorTile;
 import engine.utils.Direction;
 import engine.utils.Point;
 import engine.utils.Vector2;
@@ -35,11 +33,11 @@ import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
  * Server-side character that speaks to the players once and then leaves, e.g. the head of the Kita
- * greeting the player after the intro.
+ * greeting the player after the intro or Fridolin running off to his elf door.
  *
  * <p>{@link #SPEAK} (or talking to the character) shows its dialogs one after another. Once the
- * first player read the last one, the character walks along its waypoints and is removed as soon as
- * no player can see it any more, or at the last waypoint. It does not come back after loading.
+ * first player read the last one, the character walks along its waypoints and is removed at the
+ * last waypoint as soon as no player can see it there. It does not come back after loading.
  */
 public final class LeavingNpcPrefab extends Prefab {
 
@@ -47,18 +45,24 @@ public final class LeavingNpcPrefab extends Prefab {
   public static final int MAX_DIALOGS = 4;
 
   /** Highest number of waypoints. */
-  public static final int MAX_WAYPOINTS = 4;
+  public static final int MAX_WAYPOINTS = 7;
 
   static final String TYPE = "leaving-npc";
   private static final String DISPLAY_NAME = "Abgehende Figur";
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final float WAYPOINT_REACHED = 0.2f;
   private static final long TICK_MS = 30;
+  private static final long DOOR_RETRY_MS = TICK_MS * 10;
   // Half the visible area around a hero in tiles, plus a margin for the sprite.
   private static final float VIEW_HALF_WIDTH = 14.5f;
   private static final float VIEW_HALF_HEIGHT = 8.5f;
   private static final String STATE_GONE = "gone";
+  private static final String KITA_LEADER = "Kita-Leiterin";
+  private static final String FRIDOLIN = "Fridolin";
   private static final InstanceState<Walk> WALKS = new InstanceState<>();
+
+  /** Raised once the first player read the last dialog, before the character walks off. */
+  public static final PrefabEvent<Void> SPOKEN = PrefabEvent.signal("spoken", "Ausgeredet");
 
   /** Raised once the character left. */
   public static final PrefabEvent<Void> LEFT = PrefabEvent.signal("left", "Gegangen");
@@ -74,7 +78,10 @@ public final class LeavingNpcPrefab extends Prefab {
   /** Look of the character. */
   public static final PrefabProperty<String> CHARACTER =
       PrefabProperty.selection(
-          "character", "Figur", "Wizard", List.of("Wizard", "Knight", "Villager", "Rogue"));
+          "character",
+          "Figur",
+          "Wizard",
+          List.of("Wizard", "Knight", "Villager", "Rogue", KITA_LEADER, FRIDOLIN));
 
   /** Walking speed in tiles per second. */
   public static final PrefabProperty<Integer> SPEED =
@@ -115,7 +122,8 @@ public final class LeavingNpcPrefab extends Prefab {
   @Override
   public String description() {
     return "Eine Figur, die die Spielenden einmal anspricht (z. B. nach dem Intro) und danach"
-        + " über ihre Wegpunkte davonläuft. Sie verschwindet, sobald niemand sie mehr sieht.";
+        + " über ihre Wegpunkte davonläuft. Am letzten Wegpunkt verschwindet sie, sobald niemand"
+        + " sie mehr sieht.";
   }
 
   @Override
@@ -125,7 +133,7 @@ public final class LeavingNpcPrefab extends Prefab {
 
   @Override
   protected List<PrefabPort> declaredPorts() {
-    return List.of(SPEAK, LEFT);
+    return List.of(SPEAK, SPOKEN, LEFT);
   }
 
   @Override
@@ -141,11 +149,14 @@ public final class LeavingNpcPrefab extends Prefab {
     walk.gone = gone;
     if (gone) return List.of();
     Entity npc = context.createEntity(instance.name());
-    NPCFactory.createNPC(npc, value(instance, POSITION), sprite(value(instance, CHARACTER)));
+    String character = value(instance, CHARACTER);
+    NPCFactory.createNPC(npc, value(instance, POSITION), sprite(character));
+    // The Kita characters stand in the middle of a 1.6 tiles wide sprite, the others fill one.
+    float left = character.equals(KITA_LEADER) || character.equals(FRIDOLIN) ? 0.4f : 0.1f;
     npc.remove(CollideComponent.class);
-    npc.add(new CollideComponent(Vector2.of(0.1f, 0.1f), Vector2.of(0.8f, 0.8f)).isSolid(true));
+    npc.add(new CollideComponent(Vector2.of(left, 0.1f), Vector2.of(0.8f, 0.8f)).isSolid(true));
     npc.add(new VelocityComponent(value(instance, SPEED)));
-    face(npc, Direction.DOWN);
+    KitaPrefabs.face(npc, Direction.DOWN);
     npc.add(
         new InteractionComponent(
             new Interaction(
@@ -200,7 +211,7 @@ public final class LeavingNpcPrefab extends Prefab {
     if (walk.spoken) return;
     walk.spoken = true;
     for (Entity player : players) {
-      face(npc, directionTo(npc, player));
+      KitaPrefabs.face(npc, KitaPrefabs.directionTo(npc, player));
       say(context, instance, walk, player, 0);
     }
   }
@@ -212,7 +223,8 @@ public final class LeavingNpcPrefab extends Prefab {
         () -> {
           if (index + 1 < instance.get(DIALOG_COUNT)) {
             say(context, instance, walk, who, index + 1);
-          } else {
+          } else if (!walk.walking) {
+            fire(context, instance, SPOKEN, null);
             leave(context, instance, walk);
           }
         },
@@ -224,8 +236,9 @@ public final class LeavingNpcPrefab extends Prefab {
     walk.walking = true;
     Entity npc = walk.npc;
     npc.remove(InteractionComponent.class);
-    // Players must not block the way out.
-    npc.remove(CollideComponent.class);
+    // Players must not block the way out. The collider stays for the walls: without it, they are
+    // checked at the lower left corner of the sprite, which keeps a wide sprite out of doors.
+    npc.fetch(CollideComponent.class).ifPresent(cc -> cc.isSolid(false));
     npc.fetch(VelocityComponent.class).ifPresent(vc -> vc.kinematic(true));
     tick(context, instance, walk, npc);
   }
@@ -243,21 +256,51 @@ public final class LeavingNpcPrefab extends Prefab {
       PrefabCreationContext context, PrefabInstance instance, Walk walk, Entity npc) {
     if (walk.gone) return;
     Point position = EntityUtils.getPosition(npc);
-    if (walk.next >= instance.get(WAYPOINT_COUNT) || !seen(position)) {
+    if (walk.next >= instance.get(WAYPOINT_COUNT)) {
+      if (seen(position)) return;
       walk.gone = true;
       walk.npc = null;
       Game.remove(npc);
       fire(context, instance, LEFT, null);
+      if (walk.door != null) closeBehind(walk.door);
       return;
     }
-    Vector2 offset = position.vectorTo(instance.get(WAYPOINTS.get(walk.next)));
+    Point target = instance.get(WAYPOINTS.get(walk.next));
+    // A closed door on the way opens for the character and closes again behind it.
+    if (walk.door == null) {
+      context
+          .level()
+          .tileAt(target)
+          .filter(DoorTile.class::isInstance)
+          .map(DoorTile.class::cast)
+          .filter(door -> !door.isOpen())
+          .ifPresent(door -> {
+            door.open();
+            walk.door = door;
+          });
+    }
+    Vector2 offset = position.vectorTo(target);
     if (offset.length() < WAYPOINT_REACHED) {
       walk.next++;
+      if (walk.door != null && !walk.door.coordinate().equals(target.toCoordinate())) {
+        closeBehind(walk.door);
+        walk.door = null;
+      }
       npc.fetch(VelocityComponent.class).ifPresent(vc -> vc.currentVelocity(Vector2.ZERO));
       return;
     }
     npc.fetch(VelocityComponent.class)
         .ifPresent(vc -> vc.currentVelocity(offset.normalize().scale(vc.maxSpeed())));
+  }
+
+  // Waits until no player stands in the doorway, so nobody is shut in the door.
+  private static void closeBehind(DoorTile door) {
+    boolean blocked =
+        Game.allPlayers()
+            .map(EntityUtils::getPosition)
+            .anyMatch(hero -> door.coordinate().equals(hero.toCoordinate()));
+    if (blocked) EventScheduler.scheduleAction(() -> closeBehind(door), DOOR_RETRY_MS);
+    else door.close();
   }
 
   private static boolean seen(Point position) {
@@ -273,22 +316,10 @@ public final class LeavingNpcPrefab extends Prefab {
       case "Knight" -> "character/knight";
       case "Villager" -> "character/char03";
       case "Rogue" -> "character/rogue";
+      case KITA_LEADER -> "character/kita_tannberg";
+      case FRIDOLIN -> "character/kita_fridolin";
       default -> "character/wizard";
     };
-  }
-
-  private static void face(Entity npc, Direction direction) {
-    npc.fetch(PositionComponent.class).ifPresent(position -> position.viewDirection(direction));
-    npc.fetch(DrawComponent.class)
-        .ifPresent(draw -> draw.sendSignal(VelocitySystem.IDLE_SIGNAL, direction));
-  }
-
-  private static Direction directionTo(Entity npc, Entity who) {
-    Vector2 offset = EntityUtils.getPosition(npc).vectorTo(EntityUtils.getPosition(who));
-    if (Math.abs(offset.x()) >= Math.abs(offset.y())) {
-      return offset.x() > 0 ? Direction.RIGHT : Direction.LEFT;
-    }
-    return offset.y() > 0 ? Direction.UP : Direction.DOWN;
   }
 
   private static List<PrefabProperty<Point>> waypoints() {
@@ -319,5 +350,6 @@ public final class LeavingNpcPrefab extends Prefab {
     private boolean gone;
     private int next;
     private EventScheduler.ScheduledAction timer;
+    private DoorTile door;
   }
 }

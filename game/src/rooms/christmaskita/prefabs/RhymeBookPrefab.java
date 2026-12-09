@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.LineNode;
@@ -43,7 +44,7 @@ public final class RhymeBookPrefab extends Prefab {
   private static final String DISPLAY_NAME = "Reimbuch";
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final float PAGE_W = 260f;
-  private static final float PAGE_H = 130f;
+  private static final float PAGE_H = 150f;
   private static final float LINE_W = 240f;
   private static final float LINE_H = 48f;
 
@@ -118,7 +119,13 @@ public final class RhymeBookPrefab extends Prefab {
     feedback.point(value(instance, POSITION), instance.name());
   }
 
-  /** A line of a rhyme as authored in the level. */
+  /**
+   * A line of a rhyme as authored in the level.
+   *
+   * @param rhyme number of the rhyme
+   * @param line number of the line within the rhyme
+   * @param text text of the line
+   */
   private record Line(int rhyme, int line, String text) {}
 
   private static List<Line> lines(PrefabCreationContext context) {
@@ -150,15 +157,11 @@ public final class RhymeBookPrefab extends Prefab {
     List<CanvasNode> nodes = new ArrayList<>();
     String help =
         complete
-            ? "Alle vier Reime sind wieder ganz."
-            : "Leg zwei Zeilen, die sich reimen, auf eine Seite. Gefunden: "
-                + found.size()
-                + " von "
-                + all.size()
-                + " Zeilen.";
+            ? KitaText.key("rhyme-book.done")
+            : KitaText.key("rhyme-book.help", found.size(), all.size());
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
-            KitaCanvasNodes.Style.ROOM, help, "Welche Zeilen gehören zusammen?"));
+            KitaCanvasNodes.Style.ROOM, help, KitaText.key("rhyme-book.message")));
     for (int page = 0; page < KitaCanvases.LINES / 2; page++) {
       nodes.add(
           PageNode.of(page, complete)

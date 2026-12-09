@@ -1,7 +1,11 @@
 package rooms.christmaskita.prefabs;
 
 import engine.Entity;
+import engine.components.DrawComponent;
 import engine.components.PositionComponent;
+import engine.systems.VelocitySystem;
+import engine.utils.Direction;
+import engine.utils.Vector2;
 import feature.components.InventoryComponent;
 import feature.components.UIComponent;
 import feature.hud.UIUtils;
@@ -17,6 +21,7 @@ import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabRegistry;
 import feature.prefabs.PrefabWiring;
 import feature.puzzle.PuzzlePieceItem;
+import feature.utils.EntityUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntFunction;
@@ -43,13 +48,21 @@ public final class KitaPrefabs {
     PrefabRegistry.register(new BookshelfPrefab(), BookshelfPrefab::new);
     PrefabRegistry.register(new PlayScenePrefab(), PlayScenePrefab::new);
     PrefabRegistry.register(new RhymeRiddlePrefab(), RhymeRiddlePrefab::new);
-    PrefabRegistry.register(new WichtelPrankPrefab(), WichtelPrankPrefab::new);
     PrefabRegistry.register(new RepairPrefab(), RepairPrefab::new);
     PrefabRegistry.register(new WorkshopPrefab(), WorkshopPrefab::new);
+    PrefabRegistry.register(new KitaTaskPrefab(), KitaTaskPrefab::new);
     PrefabRegistry.register(new RhymeLinePrefab(), RhymeLinePrefab::new);
     PrefabRegistry.register(new RhymeBookPrefab(), RhymeBookPrefab::new);
     PrefabRegistry.register(new HintPhonePrefab(), HintPhonePrefab::new);
     PrefabRegistry.register(new LeavingNpcPrefab(), LeavingNpcPrefab::new);
+    PrefabRegistry.register(new KitaChildPrefab(), KitaChildPrefab::new);
+    PrefabRegistry.register(new WallKeypadPrefab(), WallKeypadPrefab::new);
+    PrefabRegistry.register(new MottoSignPrefab(), MottoSignPrefab::new);
+    PrefabRegistry.register(new ElfDoorPrefab(), ElfDoorPrefab::new);
+    PrefabRegistry.register(new WhackFridolinPrefab(), WhackFridolinPrefab::new);
+    PrefabRegistry.register(new ArcadePrefab(), ArcadePrefab::new);
+    PrefabRegistry.register(new KitaMinigamePrefab(), KitaMinigamePrefab::new);
+    ItemNotice.register();
   }
 
   /**
@@ -128,16 +141,34 @@ public final class KitaPrefabs {
   }
 
   /**
-   * Gives an item to a player, or drops it at the player's feet if the inventory is full.
+   * Gives a new item to a player and shows the player the {@link ItemNotice}, or drops the item at
+   * the player's feet if the inventory is full.
    *
    * @param who receiving player
    * @param item item to give
    */
   static void give(Entity who, Item item) {
+    if (addOrDrop(who, item)) ItemNotice.show(who, item);
+  }
+
+  /**
+   * Gives an item to a player without a notice, e.g. back after a wrong try, or drops it at the
+   * player's feet if the inventory is full.
+   *
+   * @param who receiving player
+   * @param item item to give
+   */
+  static void giveWithoutNotice(Entity who, Item item) {
+    addOrDrop(who, item);
+  }
+
+  private static boolean addOrDrop(Entity who, Item item) {
     boolean added =
         who.fetch(InventoryComponent.class).map(inventory -> inventory.add(item)).orElse(false);
-    if (added) return;
-    who.fetch(PositionComponent.class).ifPresent(position -> item.drop(position.position()));
+    if (!added) {
+      who.fetch(PositionComponent.class).ifPresent(position -> item.drop(position.position()));
+    }
+    return added;
   }
 
   /**
@@ -155,9 +186,40 @@ public final class KitaPrefabs {
     return "items/rpg/item_sack.png";
   }
 
-  /** Closes dialogs a despawned instance still shows. */
+  /**
+   * Closes dialogs a despawned instance still shows.
+   *
+   * @param open the dialogs to close; emptied afterwards
+   */
   static void closeAll(List<UIComponent> open) {
     for (UIComponent ui : List.copyOf(open)) UIUtils.closeDialog(ui, true);
     open.clear();
+  }
+
+  /**
+   * Turns a character without moving it.
+   *
+   * @param npc character with a position and draw component
+   * @param direction new view direction
+   */
+  static void face(Entity npc, Direction direction) {
+    npc.fetch(PositionComponent.class).ifPresent(position -> position.viewDirection(direction));
+    npc.fetch(DrawComponent.class)
+        .ifPresent(draw -> draw.sendSignal(VelocitySystem.IDLE_SIGNAL, direction));
+  }
+
+  /**
+   * Returns the main direction from a character to someone else.
+   *
+   * @param npc looking character
+   * @param who entity to look at
+   * @return direction along the larger offset
+   */
+  static Direction directionTo(Entity npc, Entity who) {
+    Vector2 offset = EntityUtils.getPosition(npc).vectorTo(EntityUtils.getPosition(who));
+    if (Math.abs(offset.x()) >= Math.abs(offset.y())) {
+      return offset.x() > 0 ? Direction.RIGHT : Direction.LEFT;
+    }
+    return offset.y() > 0 ? Direction.UP : Direction.DOWN;
   }
 }

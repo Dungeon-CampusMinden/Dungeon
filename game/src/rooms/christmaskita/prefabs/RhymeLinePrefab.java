@@ -23,6 +23,7 @@ import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import java.util.List;
 import java.util.Optional;
+import rooms.christmaskita.KitaText;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
@@ -51,7 +52,7 @@ public final class RhymeLinePrefab extends Prefab {
 
   /** Look of the line. */
   public static final PrefabProperty<String> DECO =
-      PrefabProperty.decoration("deco", "Decoration", Deco.SheetWritten2)
+      PrefabProperty.decoration("deco", "Decoration", Deco.KitaRhymeNote)
           .visibleWhen(values -> VISIBLE.get(values));
 
   /** Rhyme the line belongs to. */
@@ -175,15 +176,14 @@ public final class RhymeLinePrefab extends Prefab {
 
   private static void reveal(PrefabCreationContext context, PrefabInstance instance, Entity who) {
     String flag = flag(instance.get(RHYME), instance.get(LINE));
-    String line = "„" + instance.get(TEXT) + "“";
     if (GameFlags.isSet(flag)) {
       DialogFactory.showDialogDialog(
-          "Diesen Zettel hast du schon eingesteckt:[p]" + line, () -> {}, who.id());
+          KitaText.key("rhyme-line.again", instance.get(TEXT)), () -> {}, who.id());
       return;
     }
     GameFlags.set(flag, Optional.of(who));
     DialogFactory.showDialogDialog(
-        instance.get(FIND_TEXT) + "[p]" + line + "[p]Du steckst den Zettel ein.",
+        KitaText.key("rhyme-line.found", instance.get(FIND_TEXT), instance.get(TEXT)),
         () -> fire(context, instance, FOUND, who),
         who.id());
   }

@@ -1,6 +1,7 @@
 package feature.interaction.keypad;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -65,5 +66,25 @@ class KeypadFactoryTest {
     KeypadFactory.submit(keypad, task, new Entity());
 
     assertTrue(component.enteredText().isEmpty());
+  }
+
+  @Test
+  void lastDigitSubmitsOnlyWhenSubmitWhenFull() {
+    Entity caller = new Entity();
+    KeypadUI.Layout layout = KeypadUI.Layout.NUMERIC;
+    KeypadFactory.press(keypad, layout, caller, "1");
+    KeypadFactory.press(keypad, layout, caller, "2");
+    assertFalse(KeypadFactory.press(keypad, layout, caller, "3"));
+
+    component.clear();
+    component.submitWhenFull(true);
+    KeypadFactory.press(keypad, layout, caller, "1");
+    assertFalse(KeypadFactory.press(keypad, layout, caller, "2"));
+    KeypadFactory.press(keypad, layout, caller, KeypadUI.ACTION_BACK);
+    KeypadFactory.press(keypad, layout, caller, "2");
+    assertTrue(KeypadFactory.press(keypad, layout, caller, "3"));
+    assertEquals("123", component.enteredText());
+    // A digit beyond the full entry is not taken and submits nothing again.
+    assertFalse(KeypadFactory.press(keypad, layout, caller, "4"));
   }
 }

@@ -10,10 +10,13 @@ import feature.components.InventoryComponent;
 import feature.entities.deco.Deco;
 import java.util.List;
 import java.util.Map;
+import rooms.christmaskita.meta.KitaProgress;
+import rooms.christmaskita.prefabs.ItemNotice;
 
 /**
- * Server-side level of the Christmas Kita room. All puzzles are prefabs in the level file, so the
- * level itself needs no code.
+ * Server-side level of the Christmas Kita room. All puzzles are prefabs in the level file; the
+ * level only enlarges the inventories, announces items picked up from the floor and follows the
+ * progress for tracking, achievements and the closing text.
  */
 public class ChristmasKitaLevel extends DungeonLevel {
 
@@ -50,7 +53,13 @@ public class ChristmasKitaLevel extends DungeonLevel {
   }
 
   @Override
+  protected void onFirstTick() {
+    KitaProgress.follow(this);
+  }
+
+  @Override
   protected void onTick() {
+    Game.allPlayers().forEach(ItemNotice::watchPickups);
     Game.allPlayers()
         .flatMap(player -> player.fetch(InventoryComponent.class).stream())
         .filter(inventory -> inventory.items().length < INVENTORY_SIZE)

@@ -7,21 +7,21 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.utils.TimeUtils;
 import engine.Game;
 import engine.utils.Scene2dElementFactory;
 import engine.utils.components.draw.TextureMap;
 import engine.utils.components.path.SimpleIPath;
 import feature.canvas.CanvasGraphics;
 import feature.interaction.InteractionDialogColors;
-import java.util.Map;
 import java.util.Random;
 
 /**
  * Drawing helpers of the Christmas Kita minigames, in the look of the light interaction dialogs
- * (paper panels, drop shadows, dark ink) with a Christmas palette and small pixel sprites.
+ * (paper panels, drop shadows, dark ink) with a Christmas palette and small pixel-art sprites.
  *
- * <p>Everything is drawn from code, so the minigames need no extra assets. Only call the drawing
- * methods while rendering on a client.
+ * <p>Panels and decorations are drawn from code, the small sprites are pictures of the room. Only
+ * call the drawing methods while rendering on a client.
  */
 final class KitaArt {
 
@@ -45,95 +45,128 @@ final class KitaArt {
   static final Color WOOD_DARK = Color.valueOf("5f3d22ff");
   static final Color FELT = Color.valueOf("2d6a4fff");
   static final Color FELT_DARK = Color.valueOf("1f4d39ff");
-  static final Color SKIN = Color.valueOf("f1c9a5ff");
+  static final Color WATER = Color.valueOf("4f8fc0ff");
+  static final Color MEADOW = Color.valueOf("8fbf6fff");
+  static final Color CARTON = Color.valueOf("dcb27aff");
+  static final Color CARTON_STURDY = Color.valueOf("a8682fff");
+  static final Color PAPER = Color.valueOf("fffaf0ff");
+  static final Color PAGE = Color.valueOf("f6eedcff");
 
   private static final Color SHADOW = new Color(0f, 0f, 0f, 0.28f);
+  private static final long FRAME_MILLIS = 120;
   private static TextureRegion circle;
 
-  // Pixel sprites: every character is one pixel, '.' is transparent.
-  private static final Map<Character, Color> PALETTE =
-      Map.of(
-          'r', RED,
-          'R', RED_DARK,
-          'g', GREEN,
-          'y', GOLD,
-          'Y', GOLD_DARK,
-          's', SKIN,
-          'w', SNOW,
-          'k', INK,
-          'b', WOOD_DARK);
+  /**
+   * A small picture with its size in sprite pixels, in the aspect ratio of one frame.
+   *
+   * @param path asset path
+   * @param width width in sprite pixels
+   * @param height height in sprite pixels
+   * @param frames number of equally wide frames side by side in the picture, played in a loop
+   */
+  record Sprite(String path, float width, float height, int frames) {
 
-  /** Fridolin, a gnome with a pointed hat and a beard. */
-  static final String[] WICHTEL = {
-    "......rr....",
-    ".....rrr....",
-    "....rrrrr...",
-    "....rrrrr...",
-    "...rrrrrrr..",
-    "..yyyyyyyyy.",
-    "...sssssss..",
-    "...sksssks..",
-    "...sssrsss..",
-    "..wwsssssww.",
-    "..wwwwwwwww.",
-    "...wwwwwww..",
-    "..ggwwwwwgg.",
-    "..gggwwwggg.",
-    "..ggggggggg.",
-    "...bb...bb..",
-  };
+    /**
+     * A still picture.
+     *
+     * @param path asset path
+     * @param width width in sprite pixels
+     * @param height height in sprite pixels
+     */
+    Sprite(String path, float width, float height) {
+      this(path, width, height, 1);
+    }
+  }
 
-  /** A bow for gifts. */
-  static final String[] BOW = {
-    ".yy.....yy.",
-    "yYYy...yYYy",
-    "yYyYy.yYyYy",
-    ".yyYYyYYyy.",
-    "...yYYYy...",
-    ".yyYYyYYyy.",
-    "yYyYy.yYyYy",
-    "yYYy...yYYy",
-    ".yy.....yy.",
-  };
+  /** Fridolin, a giggling gnome with a pointed hat and a beard; six frames of 26x32 pixels. */
+  static final Sprite WICHTEL =
+      new Sprite("rooms/christmasKita/items/wichtel.png", 16f * 26 / 32, 16, 6);
 
-  /** A five-pointed star. */
-  static final String[] STAR = {
-    "....y....",
-    "....y....",
-    "...yyy...",
-    "yyyyyyyyy",
-    ".yyyyyyy.",
-    "..yyyyy..",
-    "..yy.yy..",
-    ".yy...yy.",
-  };
+  /** A bow for gifts; the picture is 26x22 pixels. */
+  static final Sprite BOW = new Sprite("rooms/christmasKita/items/bow.png", 11, 11f * 22 / 26);
+
+  /** A sled seen from the side, the load of the cardboard bridge; the picture is 42x20 pixels. */
+  static final Sprite SLED = new Sprite("rooms/christmasKita/items/sled.png", 21, 10);
+
+  /** A five-pointed star; the picture is square. */
+  static final Sprite STAR = new Sprite("rooms/christmasKita/items/star.png", 8, 8);
 
   private KitaArt() {}
 
-  /** Fills a rectangle. */
+  /**
+   * Fills a rectangle.
+   *
+   * @param batch batch to draw with
+   * @param color fill color
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   */
   static void fill(Batch batch, Color color, float alpha, float x, float y, float w, float h) {
     CanvasGraphics.fill(batch, color, alpha, x, y, w, h);
   }
 
-  /** Draws a rectangle outline. */
+  /**
+   * Draws a rectangle outline.
+   *
+   * @param batch batch to draw with
+   * @param color outline color
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   * @param t line thickness in pixels
+   */
   static void outline(
       Batch batch, Color color, float alpha, float x, float y, float w, float h, float t) {
     CanvasGraphics.outline(batch, color, alpha, x, y, w, h, t);
   }
 
-  /** Draws the drop shadow the interaction dialogs give lifted parts. */
+  /**
+   * Draws the drop shadow the interaction dialogs give lifted parts.
+   *
+   * @param batch batch to draw with
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   * @param lift offset of the shadow in pixels
+   */
   static void shadow(Batch batch, float alpha, float x, float y, float w, float h, float lift) {
     fill(batch, SHADOW, alpha, x + lift, y - lift, w, h);
   }
 
-  /** Draws a lifted panel: shadow, fill and a thin ink border. */
+  /**
+   * Draws a lifted panel: shadow, fill and a thin ink border.
+   *
+   * @param batch batch to draw with
+   * @param color fill color
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   */
   static void panel(Batch batch, Color color, float alpha, float x, float y, float w, float h) {
     shadow(batch, alpha, x, y, w, h, 5f);
     fill(batch, color, alpha, x, y, w, h);
     outline(batch, INK, alpha, x, y, w, h, 2f);
   }
 
-  /** Draws a filled circle. */
+  /**
+   * Draws a filled circle.
+   *
+   * @param batch batch to draw with
+   * @param color fill color
+   * @param alpha opacity factor, 0 to 1
+   * @param cx center x in pixels
+   * @param cy center y in pixels
+   * @param radius radius in pixels
+   */
   static void disc(Batch batch, Color color, float alpha, float cx, float cy, float radius) {
     TextureRegion region = circle();
     if (region == null) return;
@@ -143,7 +176,18 @@ final class KitaArt {
     batch.setColor(previous);
   }
 
-  /** Scatters snowflakes over an area; the same seed always gives the same flakes. */
+  /**
+   * Scatters snowflakes over an area; the same seed always gives the same flakes.
+   *
+   * @param batch batch to draw with
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param w width in pixels
+   * @param h height in pixels
+   * @param seed random seed
+   * @param n number of flakes
+   */
   static void snow(Batch batch, float alpha, float x, float y, float w, float h, long seed, int n) {
     Random random = new Random(seed);
     for (int i = 0; i < n; i++) {
@@ -158,7 +202,14 @@ final class KitaArt {
     }
   }
 
-  /** Draws a holly sprig: two leaves and three berries. */
+  /**
+   * Draws a holly sprig: two leaves and three berries.
+   *
+   * @param batch batch to draw with
+   * @param alpha opacity factor, 0 to 1
+   * @param cx center x in pixels
+   * @param cy center y in pixels
+   */
   static void holly(Batch batch, float alpha, float cx, float cy) {
     disc(batch, GREEN_DARK, alpha, cx - 13, cy + 2, 11);
     disc(batch, GREEN, alpha, cx - 11, cy + 4, 9);
@@ -169,24 +220,59 @@ final class KitaArt {
     disc(batch, RED, alpha, cx, cy + 3, 6);
   }
 
-  /** Draws a pixel sprite with its bottom-left corner at x, y. */
-  static void sprite(Batch batch, String[] rows, float alpha, float x, float y, float pixel) {
-    for (int row = 0; row < rows.length; row++) {
-      String line = rows[row];
-      float rowY = y + (rows.length - 1 - row) * pixel;
-      for (int column = 0; column < line.length(); column++) {
-        Color color = PALETTE.get(line.charAt(column));
-        if (color != null) fill(batch, color, alpha, x + column * pixel, rowY, pixel, pixel);
-      }
+  /**
+   * Draws a sprite with its bottom-left corner at x, y, sized in sprite pixels; an animated sprite
+   * shows the frame of the current time.
+   *
+   * @param batch batch to draw with
+   * @param sprite sprite to draw
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param pixel size of one sprite pixel on screen
+   */
+  static void sprite(Batch batch, Sprite sprite, float alpha, float x, float y, float pixel) {
+    if (sprite.frames() == 1) {
+      image(batch, sprite.path(), alpha, x, y, sprite.width() * pixel, sprite.height() * pixel);
+      return;
     }
+    Texture texture = texture(sprite.path());
+    if (texture == null) return;
+    int frameWidth = texture.getWidth() / sprite.frames();
+    int frame = (int) (TimeUtils.millis() / FRAME_MILLIS % sprite.frames());
+    Color previous = batch.getColor().cpy();
+    batch.setColor(1f, 1f, 1f, alpha);
+    batch.draw(
+        new TextureRegion(texture, frame * frameWidth, 0, frameWidth, texture.getHeight()),
+        x,
+        y,
+        sprite.width() * pixel,
+        sprite.height() * pixel);
+    batch.setColor(previous);
   }
 
-  /** Returns the width of a pixel sprite. */
-  static float spriteWidth(String[] rows, float pixel) {
-    return rows[0].length() * pixel;
+  /**
+   * Returns the width of a sprite.
+   *
+   * @param sprite sprite to measure
+   * @param pixel size of one sprite pixel on screen
+   * @return width in pixels
+   */
+  static float spriteWidth(Sprite sprite, float pixel) {
+    return sprite.width() * pixel;
   }
 
-  /** Draws a texture fitted into a box, keeping its aspect ratio; missing textures draw nothing. */
+  /**
+   * Draws a texture fitted into a box, keeping its aspect ratio; missing textures draw nothing.
+   *
+   * @param batch batch to draw with
+   * @param path texture path
+   * @param alpha opacity factor, 0 to 1
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param width box width in pixels
+   * @param height box height in pixels
+   */
   static void image(
       Batch batch, String path, float alpha, float x, float y, float width, float height) {
     Texture texture = texture(path);
@@ -200,17 +286,67 @@ final class KitaArt {
     batch.setColor(previous);
   }
 
-  /** Creates a label in the ink of the interaction dialogs that lets clicks pass through. */
+  /**
+   * Draws a square part of a texture into a square, turned around its center; missing textures draw
+   * nothing.
+   *
+   * @param batch batch to draw with
+   * @param path texture path
+   * @param alpha opacity factor, 0 to 1
+   * @param srcX left edge of the part in texture pixels
+   * @param srcY top edge of the part in texture pixels
+   * @param srcSize side of the part in texture pixels
+   * @param x left edge in pixels
+   * @param y bottom edge in pixels
+   * @param size side in pixels
+   * @param degrees counterclockwise turn in degrees
+   */
+  static void region(
+      Batch batch,
+      String path,
+      float alpha,
+      int srcX,
+      int srcY,
+      int srcSize,
+      float x,
+      float y,
+      float size,
+      float degrees) {
+    Texture texture = texture(path);
+    if (texture == null) return;
+    Color previous = batch.getColor().cpy();
+    batch.setColor(1f, 1f, 1f, alpha);
+    TextureRegion part = new TextureRegion(texture, srcX, srcY, srcSize, srcSize);
+    float half = size / 2f;
+    batch.draw(part, x, y, half, half, size, size, 1f, 1f, degrees);
+    batch.setColor(previous);
+  }
+
+  /**
+   * Creates a label in the ink of the interaction dialogs that lets clicks pass through.
+   *
+   * @param text label text, may contain translation keys
+   * @param size font size
+   * @param color font color
+   * @param bold whether to use the bold font
+   * @return the label
+   */
   static Label label(String text, int size, Color color, boolean bold) {
+    String shown = KitaCanvasNodes.local(text);
     Label label =
         bold
-            ? Scene2dElementFactory.createBoldLabel(text, size, color)
-            : Scene2dElementFactory.createLabel(text, size, color);
+            ? Scene2dElementFactory.createBoldLabel(shown, size, color)
+            : Scene2dElementFactory.createLabel(shown, size, color);
     label.setTouchable(Touchable.disabled);
     return label;
   }
 
-  /** Eases a value in 0..1 so motion starts fast and settles softly. */
+  /**
+   * Eases a value in 0..1 so motion starts fast and settles softly.
+   *
+   * @param t progress; clamped to 0..1
+   * @return eased progress, 0 to 1
+   */
   static float ease(float t) {
     float clamped = Math.max(0f, Math.min(1f, t));
     return 1f - (1f - clamped) * (1f - clamped);

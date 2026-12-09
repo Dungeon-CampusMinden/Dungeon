@@ -1,6 +1,5 @@
 package rooms.christmaskita.prefabs;
 
-import com.badlogic.gdx.graphics.Color;
 import engine.Entity;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
@@ -24,21 +23,28 @@ import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.ButtonNode;
-import rooms.christmaskita.canvas.KitaPuzzleNodes.MarbleNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.PieceNode;
+import rooms.christmaskita.canvas.KitaPuzzleNodes.SledNode;
 import rooms.christmaskita.canvas.KitaPuzzleNodes.SlotNode;
+import rooms.christmaskita.canvas.MarbleNode;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
 /**
- * Server-side workshop where players play a form of play themselves in three rounds: a marble run
- * (functional play) or a cardboard bridge (constructive play).
+ * Server-side workshop where players play a form of play themselves: a marble run (functional play)
+ * in up to two rounds, a single round skipping the easy one, or a cardboard bridge (constructive
+ * play) built freely in one go. The second marble run is larger and has a fuse.
  *
  * <p>The workshop opens once a game flag is set, e.g. after the toys are back in place. Finishing
- * the third round raises {@link #FINISHED}, e.g. to hand out a line of a rhyme.
+ * the last round raises {@link #FINISHED}, e.g. to stamp a station.
+ *
+ * <p>As in the other Kita minigames, the client checks the run and the bridge test on its board and
+ * only reports the outcome through {@link KitaCanvasNodes#EVENT_DONE}; the server trusts it.
  */
 public final class WorkshopPrefab extends Prefab {
 
@@ -47,7 +53,9 @@ public final class WorkshopPrefab extends Prefab {
   static final String MARBLE = "Murmelbahn";
   static final String BRIDGE = "Kartonbrücke";
   private static final String STATE_DONE = "done";
-  private static final int ROUNDS = 3;
+  private static final int MAX_ROUNDS = 2;
+  private static final int BRIDGE_LOAD = 3;
+  private static final float FUSE_SECONDS = 75f;
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final InstanceState<boolean[]> DONE_STATE = new InstanceState<>();
 
@@ -66,6 +74,10 @@ public final class WorkshopPrefab extends Prefab {
   /** Game flag that opens the workshop; empty opens it right away. */
   public static final PrefabProperty<String> REQUIRED_FLAG = KitaPrefabs.requiredFlag();
 
+  /** Number of marble runs; fewer rounds start with a harder one. The bridge has one build. */
+  public static final PrefabProperty<Integer> ROUNDS =
+      PrefabProperty.integer("rounds", "Runden", MAX_ROUNDS, 1, MAX_ROUNDS);
+
   /** Text while the workshop is closed. */
   public static final PrefabProperty<String> LOCKED_TEXT =
       KitaPrefabs.lockedText("Hier fehlt noch etwas.");
@@ -75,11 +87,11 @@ public final class WorkshopPrefab extends Prefab {
       PrefabProperty.string(
           "done-text", "Text nach der letzten Runde", "Geschafft!", v -> !v.isBlank());
 
-  /** Raised when a player finished the third round. */
+  /** Raised when a player finished the last round. */
   public static final PrefabEvent<Entity> FINISHED = PrefabEvent.withPlayer("finished", "Fertig");
 
   private static final List<PrefabProperty<?>> PROPERTIES =
-      List.of(POSITION, DECO, MODE, REQUIRED_FLAG, LOCKED_TEXT, DONE_TEXT);
+      List.of(POSITION, DECO, MODE, ROUNDS, REQUIRED_FLAG, LOCKED_TEXT, DONE_TEXT);
 
   /** Creates the workshop definition. */
   public WorkshopPrefab() {
@@ -98,8 +110,9 @@ public final class WorkshopPrefab extends Prefab {
 
   @Override
   public String description() {
-    return "Eine Werkstatt mit drei Runden: Murmelbahn (Rinnen drehen) oder Kartonbrücke (Bretter"
-        + " nach Länge und Tragkraft legen). Sie öffnet, sobald ein Flag gesetzt ist.";
+    return "Eine Werkstatt: Murmelbahn mit bis zu zwei Runden (Kacheln tauschen und drehen, die"
+        + " zweite mit Zündschnur) oder Kartonbrücke"
+        + " (frei aus Kartons bauen und testen). Sie öffnet, sobald ein Flag gesetzt ist.";
   }
 
   @Override
@@ -135,7 +148,7 @@ public final class WorkshopPrefab extends Prefab {
                   if (done[0]) {
                     DialogFactory.showDialogDialog(value(instance, DONE_TEXT), () -> {}, who.id());
                   } else {
-                    round(context, instance, done, who, 1);
+                    round(context, instance, done, who, firstRound(value(instance, ROUNDS)));
                   }
                 },
                 INTERACTION_RADIUS)));
@@ -169,13 +182,15 @@ public final class WorkshopPrefab extends Prefab {
       Entity who,
       int round) {
     boolean marble = value(instance, MODE).equals(MARBLE);
+    int rounds = value(instance, ROUNDS);
     CanvasDefinition canvas = marble ? KitaCanvases.MARBLE : KitaCanvases.BRIDGE;
-    UIComponent ui = KitaCanvases.open(canvas, marble ? marble(round) : bridge(round), who);
+    List<CanvasNode> nodes = marble ? marble(round, rounds) : bridge();
+    UIComponent ui = KitaCanvases.open(canvas, nodes, who);
     ui.registerCallback(
         KitaCanvasNodes.EVENT_DONE,
         payload -> {
           UIUtils.closeDialog(ui, true);
-          if (round < ROUNDS) {
+          if (marble && round < MAX_ROUNDS) {
             round(context, instance, done, who, round + 1);
             return;
           }
@@ -190,96 +205,106 @@ public final class WorkshopPrefab extends Prefab {
         });
   }
 
-  private static List<CanvasNode> marble(int round) {
-    // Paths of the three runs; the marble enters on the left of the start row.
-    String[] paths = {"RRDDR", "RRDDRRDDR", "RRDDRRRUURR"};
-    int[][] grids = {{5, 3, 0}, {7, 5, 0}, {8, 5, 2}};
-    String[] names = {"Erste Kurve", "Um den Schneehaufen", "Bergauf zum Stern"};
-    int[] grid = grids[round - 1];
-    float width = grid[0] * 76f;
+  /**
+   * Returns the first round played; fewer rounds skip the easy ones.
+   *
+   * @param rounds number of rounds played
+   * @return first round, counted from 1
+   */
+  static int firstRound(int rounds) {
+    return MAX_ROUNDS - rounds + 1;
+  }
+
+  /**
+   * Returns the title of a round, e.g. "Bahn 2 von 3: Zum Üben".
+   *
+   * @param round round, counted from 1
+   * @param rounds number of rounds played
+   * @return transport key of the title, without the progress for a single round
+   */
+  static String title(int round, int rounds) {
+    String run = KitaText.key("workshop.run-" + round);
+    if (rounds == 1) return run;
+    return KitaText.key("workshop.progress", round - firstRound(rounds) + 1, rounds, run);
+  }
+
+  private static List<CanvasNode> marble(int round, int rounds) {
+    // The first run is small and has no fuse, to learn swapping and turning; every opening gets
+    // a new random board.
+    boolean last = round == MAX_ROUNDS;
+    int columns = last ? 7 : 5;
+    int rows = last ? 5 : 4;
+    float width = columns * 76f;
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.ROOM,
-            "Bahn "
-                + round
-                + " von 3: "
-                + names[round - 1]
-                + ". Klick eine Rinne, um sie zu drehen.",
-            "Ausprobieren, rollen lassen, wieder ändern."));
+            KitaText.key("workshop.help", title(round, rounds)),
+            KitaText.key(last ? "workshop.fuse-message" : "workshop.message")));
     nodes.add(
-        MarbleNode.of(paths[round - 1], grid[0], grid[1], grid[2], 2412L * round)
+        MarbleNode.of(columns, rows, new Random().nextLong(), last ? FUSE_SECONDS : 0f)
             .position((KitaCanvasNodes.BOARD_WIDTH - width) / 2f + 45f, 100f));
     // Left of the grid, where the marble waits at the entry.
-    nodes.add(
-        ButtonNode.of(ButtonNode.MODE_MARBLE, "Murmel loslassen", 0)
-            .size(118f, 70f)
-            .position(14f, 250f));
+    nodes.add(ButtonNode.of(KitaText.key("workshop.release")).size(118f, 70f).position(14f, 250f));
     return nodes;
   }
 
-  /** A plank of the bridge: length and the load it carries. */
-  private record Plank(int length, int strength) {}
+  /**
+   * A cardboard box of the bridge.
+   *
+   * @param length length in cells of the river
+   * @param thick whether it is a sturdy box; a thin one only carries the load over one cell
+   */
+  private record Box(int length, boolean thick) {}
 
-  private static List<CanvasNode> bridge(int round) {
-    int[][] gaps = {{2, 2}, {1, 3, 2}, {2, 2, 3, 2}};
-    String[] loads = {
-      "Kuscheltier (Gewicht 1)", "Bausteinkiste (Gewicht 2)", "Geschenkschlitten (Gewicht 3)"
-    };
-    List<List<Plank>> planks =
-        List.of(
-            List.of(new Plank(2, 1), new Plank(2, 1), new Plank(3, 1), new Plank(1, 1)),
-            List.of(
-                new Plank(1, 2),
-                new Plank(3, 1),
-                new Plank(3, 2),
-                new Plank(2, 2),
-                new Plank(2, 1)),
-            List.of(
-                new Plank(2, 3),
-                new Plank(2, 2),
-                new Plank(3, 3),
-                new Plank(2, 3),
-                new Plank(3, 1),
-                new Plank(2, 3),
-                new Plank(1, 3)));
+  // One free build: no gaps given, any boxes that hold make a bridge, so many builds are right.
+  private static List<CanvasNode> bridge() {
+    int cells = 7;
     float unit = 70f;
-    int[] gap = gaps[round - 1];
-    int total = 0;
-    for (int length : gap) total += length;
+    List<Box> boxes =
+        List.of(
+            new Box(3, false),
+            new Box(2, true),
+            new Box(1, false),
+            new Box(3, true),
+            new Box(2, false),
+            new Box(1, true),
+            new Box(2, false),
+            new Box(1, false));
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.SNOWFIELD,
-            "Fahrt "
-                + round
-                + " von 3: "
-                + loads[round - 1]
-                + ". Leg Kartons über den Fluss, dann testen.",
-            "Jedes Teil braucht die richtige Länge und genug Tragkraft."));
-    float x = (KitaCanvasNodes.BOARD_WIDTH - total * unit) / 2f;
-    for (int i = 0; i < gap.length; i++) {
-      nodes.add(SlotNode.gap(i, gap[i], gap[i] * unit, 66f).position(x, 330f));
-      x += gap[i] * unit;
+            KitaText.key("workshop.bridge-help"),
+            KitaText.key("workshop.bridge-message")));
+    float x = (KitaCanvasNodes.BOARD_WIDTH - cells * unit) / 2f;
+    for (int i = 0; i < cells; i++) {
+      nodes.add(SlotNode.cell(i, unit, 66f, true).position(x + i * unit, 330f));
     }
+    // The load waits on the left bank and crosses a bridge that holds.
+    SledNode sled = SledNode.of();
+    nodes.add(sled.position(x - sled.getWidth() - 10f, 340f));
     float px = 40f;
-    float py = 210f;
-    List<Plank> pool = planks.get(round - 1);
-    for (int i = 0; i < pool.size(); i++) {
-      Plank plank = pool.get(i);
-      float width = plank.length() * unit - 10f;
+    float py = 220f;
+    for (int i = 0; i < boxes.size(); i++) {
+      Box box = boxes.get(i);
+      float width = box.length() * unit - 10f;
       if (px + width > KitaCanvasNodes.BOARD_WIDTH - 40f) {
         px = 40f;
         py -= 80f;
       }
+      // Sturdy boxes are darker and higher; the test shows which ones carry.
+      float height = box.thick() ? 56f : 34f;
+      int strength = box.thick() || box.length() == 1 ? BRIDGE_LOAD : BRIDGE_LOAD - 2;
       nodes.add(
-          PieceNode.of(i, "", "Karton", "", Color.valueOf("ca8a4bff"), width, 56f)
-              .plank(plank.length(), plank.strength())
-              .position(px, py));
+          PieceNode.carton(i, box.thick(), width, height)
+              .box(box.length(), strength)
+              .position(px, py + (56f - height) / 2f));
       px += width + 16f;
     }
     nodes.add(
-        ButtonNode.of(ButtonNode.MODE_BRIDGE, "Schlitten testen", round).position(600f, 420f));
+        ButtonNode.of(ButtonNode.MODE_BRIDGE, KitaText.key("workshop.test"), BRIDGE_LOAD)
+            .position(600f, 420f));
     return nodes;
   }
 }

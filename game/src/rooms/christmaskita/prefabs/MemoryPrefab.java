@@ -27,6 +27,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import tools.jackson.databind.JsonNode;
@@ -49,14 +50,14 @@ public final class MemoryPrefab extends Prefab {
   private static final float INTERACTION_RADIUS = 1.5f;
   private static final List<String> DEFAULT_IMAGES =
       List.of(
-          "items/rpg/food_cookie.png",
-          "items/rpg/item_gem_amber.png",
-          "items/rpg/item_torch.png",
-          "items/rpg/food_cake.png",
-          "items/rpg/item_flower.png",
-          "items/rpg/item_envelope.png",
-          "items/rpg/food_apple.png",
-          "items/rpg/item_feather.png");
+          "rooms/christmasKita/items/toy_top.png",
+          "rooms/christmasKita/items/toy_drum.png",
+          "rooms/christmasKita/items/toy_teddy.png",
+          "rooms/christmasKita/items/toy_rocking_horse.png",
+          "rooms/christmasKita/items/toy_blocks.png",
+          "rooms/christmasKita/items/dice.png",
+          "rooms/christmasKita/items/marbles.png",
+          "rooms/christmasKita/items/star.png");
   private static final InstanceState<boolean[]> SOLVED_STATE = new InstanceState<>();
   private static final InstanceState<List<UIComponent>> OPEN = new InstanceState<>();
 
@@ -75,6 +76,10 @@ public final class MemoryPrefab extends Prefab {
   /** Picture of every pair. */
   public static final List<PrefabProperty<String>> IMAGES =
       KitaPrefabs.texts(PAIRS, MAX_PAIRS, "image", "Bild", DEFAULT_IMAGES::get);
+
+  /** Text shown when a pair is found, e.g. the kind of play its toy stands for. */
+  public static final List<PrefabProperty<String>> INFOS =
+      KitaPrefabs.texts(PAIRS, MAX_PAIRS, "info", "Text zum Paar", index -> "");
 
   /** Text shown once all pairs were found. */
   public static final PrefabProperty<String> SOLVED_TEXT =
@@ -212,13 +217,19 @@ public final class MemoryPrefab extends Prefab {
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
             KitaCanvasNodes.Style.MEMORY,
-            "Finde alle Paare!",
-            solved ? value(instance, SOLVED_TEXT) : "Zwei Karten aufdecken, Paare merken."));
+            KitaText.key("memory.help"),
+            solved ? value(instance, SOLVED_TEXT) : KitaText.key("memory.message")));
     for (int index = 0; index < deck.size(); index++) {
       int pair = deck.get(index);
       nodes.add(
-          KitaCanvasNodes.CardNode.of(index, pair, value(instance, IMAGES.get(pair)), solved)
-              .position(left + (index % columns) * 104f, 350f - (index / columns) * 104f));
+          KitaCanvasNodes.CardNode.of(
+                  index,
+                  pair,
+                  value(instance, IMAGES.get(pair)),
+                  value(instance, INFOS.get(pair)),
+                  solved)
+              // Low on the board: the note of the prize appears above the top row.
+              .position(left + (index % columns) * 104f, 300f - (index / columns) * 104f));
     }
     return nodes;
   }
@@ -226,6 +237,7 @@ public final class MemoryPrefab extends Prefab {
   private static List<PrefabProperty<?>> propertyList() {
     List<PrefabProperty<?>> properties = new ArrayList<>(List.of(POSITION, DECO, PAIRS));
     properties.addAll(IMAGES);
+    properties.addAll(INFOS);
     properties.add(SOLVED_TEXT);
     properties.add(REQUIRED_FLAG);
     properties.add(LOCKED_TEXT);

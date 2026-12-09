@@ -266,11 +266,23 @@
             "wrong": "$1 still wrong",
             "solved": "Everything sorted correctly!"
         },
+        "canvas_dialog": {
+            "close": "Close"
+        },
         "cables_dialog": {
             "title": "Cables",
             "help": "Drag every cable end into the socket it belongs to. Or click a cable end first and then the socket. Controller: the D-pad selects, A takes a cable end and plugs it in.",
             "wrong": "Wrong socket. The cable springs back.",
             "done": "All cables are plugged in."
+        },
+        "puzzle_dialog": {
+            "title": "Puzzle",
+            "load_failed": "Failed to load puzzle image.",
+            "close": "Close",
+            "help": "Snap matching pieces together in the image area.",
+            "no_pieces": "You don't own any pieces of this puzzle yet.",
+            "progress": "$1 / $2 pieces joined",
+            "solved": "SOLVED"
         }
     },
     "achievement": {
@@ -358,7 +370,9 @@
             "mushroom_wizard": "Mushroom Wizard",
             "the_last_hour_rogue": "Rogue",
             "the_last_hour_char03": "Char03",
-            "technician": "Technician"
+            "technician": "Technician",
+            "kita_trainee_woman": "Female Trainee",
+            "kita_trainee_man": "Male Trainee"
         }
     }
 }

@@ -1,12 +1,15 @@
 package rooms.christmaskita.prefabs;
 
 import engine.Entity;
+import engine.components.DrawComponent;
+import engine.components.PositionComponent;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
+import engine.utils.components.draw.state.State;
+import engine.utils.components.draw.state.StateMachine;
 import feature.canvas.CanvasNode;
 import feature.components.UIComponent;
 import feature.entities.deco.Deco;
-import feature.entities.deco.DecoFactory;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
 import feature.interaction.Interaction;
@@ -23,10 +26,12 @@ import feature.prefabs.PrefabInstance;
 import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
+import feature.utils.EntityUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import rooms.christmaskita.KitaText;
 import rooms.christmaskita.canvas.KitaCanvasNodes;
 import rooms.christmaskita.canvas.KitaCanvases;
 import tools.jackson.databind.JsonNode;
@@ -36,13 +41,14 @@ import tools.jackson.databind.node.JsonNodeFactory;
  * Server-side gift players unwrap in a minigame by dragging the wrapping paper off the box.
  *
  * <p>The content is an item held from another prefab, e.g. a {@link KitaItemPrefab}. The first
- * player who unwraps the gift gets it; afterwards only the paper is left.
+ * player who unwraps the gift gets it; afterwards only the open box and the torn paper are left.
  */
 public final class GiftPrefab extends Prefab {
 
   static final String TYPE = "gift";
   private static final String DISPLAY_NAME = "Geschenk";
   private static final String STATE_UNWRAPPED = "unwrapped";
+  private static final String OPEN_SIGNAL = "open";
   private static final float INTERACTION_RADIUS = 1.2f;
   private static final float BOX_X = 470f;
   private static final float BOX_Y = 150f;
@@ -61,6 +67,10 @@ public final class GiftPrefab extends Prefab {
   /** Text on the gift tag, e.g. a riddle about the content. */
   public static final PrefabProperty<String> TAG =
       PrefabProperty.string("tag", "Anhänger", "Für die Kita!", value -> true);
+
+  /** Text shown once the box is open, e.g. what kind of play its content stands for. */
+  public static final PrefabProperty<String> FOUND_TEXT =
+      PrefabProperty.string("found-text", "Text beim Auspacken", "", value -> true);
 
   /** Number of paper scraps covering the box. */
   public static final PrefabProperty<Integer> PAPERS =
@@ -87,7 +97,7 @@ public final class GiftPrefab extends Prefab {
       PrefabEvent.withPlayer("unwrapped", "Ausgepackt");
 
   private static final List<PrefabProperty<?>> PROPERTIES =
-      List.of(POSITION, DECO, TAG, PAPERS, EMPTY_TEXT, REQUIRED_FLAG, LOCKED_TEXT);
+      List.of(POSITION, DECO, TAG, FOUND_TEXT, PAPERS, EMPTY_TEXT, REQUIRED_FLAG, LOCKED_TEXT);
 
   /** Creates the gift definition. */
   public GiftPrefab() {
@@ -138,7 +148,20 @@ public final class GiftPrefab extends Prefab {
     ArtifactInput<ItemArtifact> content = input(context, instance, CONTENT);
 
     Entity gift = context.createEntity(instance.name());
-    DecoFactory.applyProp(gift, value(instance, POSITION), Deco.valueOf(value(instance, DECO)));
+    Deco look = Deco.valueOf(value(instance, DECO));
+    // Position and look only: a small parcel must not block the way.
+    gift.add(new PositionComponent(value(instance, POSITION)));
+    State closed = new State("closed", look.path(), look.config());
+    State opened = new State(OPEN_SIGNAL, Deco.KitaGiftOpen.path(), Deco.KitaGiftOpen.config());
+    StateMachine looks = new StateMachine(List.of(closed, opened));
+    looks.addTransition(closed, OPEN_SIGNAL, opened);
+    DrawComponent draw = new DrawComponent(looks);
+    draw.depth(look.defaultDepth());
+    // A loaded save restores an unwrapped gift without the signal of the minigame.
+    if (unwrapped[0]) draw.sendSignal(OPEN_SIGNAL);
+    gift.add(draw);
+    // Without a collider the parcel would sort by its sprite centre and vanish behind the shelves.
+    draw.sortOffset(value(instance, POSITION).y() - EntityUtils.getPosition(gift).y());
     gift.add(
         new InteractionComponent(
             new Interaction(
@@ -160,6 +183,7 @@ public final class GiftPrefab extends Prefab {
                       payload -> {
                         if (unwrapped[0]) return;
                         unwrapped[0] = true;
+                        draw.sendSignal(OPEN_SIGNAL);
                         content
                             .value()
                             .flatMap(ItemArtifact::create)
@@ -196,16 +220,19 @@ public final class GiftPrefab extends Prefab {
     List<CanvasNode> nodes = new ArrayList<>();
     nodes.add(
         KitaCanvasNodes.BoardNode.of(
-            KitaCanvasNodes.Style.GIFT,
-            "Zieh das Geschenkpapier weit weg, raus aus dem goldenen Rahmen!",
-            "Was da wohl drin ist?"));
+            KitaCanvasNodes.Style.GIFT, KitaText.key("gift.help"), KitaText.key("gift.message")));
     nodes.add(
-        KitaCanvasNodes.NoteNode.of("tag", "Anhänger:\n" + value(instance, TAG))
+        KitaCanvasNodes.NoteNode.of("tag", KitaText.key("gift.tag", value(instance, TAG)))
             .position(50f, 250f));
+    String found = value(instance, FOUND_TEXT);
     nodes.add(
         KitaCanvasNodes.BoxNode.of(
                 content.value().map(KitaPrefabs::icon).orElse(""),
-                content.value().map(ItemArtifact::displayName).orElse(""),
+                content
+                    .value()
+                    .map(item ->
+                        found.isBlank() ? KitaText.key("gift.content", item.displayName()) : found)
+                    .orElse(""),
                 false)
             .position(BOX_X, BOX_Y));
     // A grid covers the whole box, the remaining scraps lie anywhere on it.

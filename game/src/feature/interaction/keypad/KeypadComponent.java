@@ -19,6 +19,7 @@ public class KeypadComponent implements Component {
   private String enteredText = "";
   private boolean unlocked = false;
   private boolean clearOnWrong = true;
+  private boolean submitWhenFull = false;
 
   /**
    * Creates a keypad component.
@@ -134,5 +135,24 @@ public class KeypadComponent implements Component {
    */
   public void clearOnWrong(boolean clearOnWrong) {
     this.clearOnWrong = clearOnWrong;
+  }
+
+  /**
+   * Returns whether entering the last character submits the entered text without the submit button.
+   * Defaults to false.
+   *
+   * @return true if a full entry is submitted at once
+   */
+  public boolean submitWhenFull() {
+    return submitWhenFull;
+  }
+
+  /**
+   * Sets whether entering the last character submits the entered text without the submit button.
+   *
+   * @param submitWhenFull true to submit as soon as {@link #maxLength()} characters are entered
+   */
+  public void submitWhenFull(boolean submitWhenFull) {
+    this.submitWhenFull = submitWhenFull;
   }
 }

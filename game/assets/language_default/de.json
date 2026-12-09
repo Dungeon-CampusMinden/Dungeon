@@ -266,11 +266,23 @@
             "wrong": "$1 noch falsch",
             "solved": "Alles richtig zugeordnet!"
         },
+        "canvas_dialog": {
+            "close": "Schließen"
+        },
         "cables_dialog": {
             "title": "Kabel",
             "help": "Ziehe jedes Kabelende in die passende Buchse. Oder klicke erst ein Kabelende an und dann die Buchse. Controller: Das Steuerkreuz wählt aus, A nimmt ein Kabelende und steckt es ein.",
             "wrong": "Passt nicht. Das Kabel springt zurück.",
             "done": "Alle Kabel stecken."
+        },
+        "puzzle_dialog": {
+            "title": "Puzzle",
+            "load_failed": "Das Puzzlebild konnte nicht geladen werden.",
+            "close": "Schließen",
+            "help": "Setz die passenden Teile im Bildbereich zusammen.",
+            "no_pieces": "Du hast noch keine Teile dieses Puzzles.",
+            "progress": "$1 / $2 Teile zusammengesetzt",
+            "solved": "GELÖST"
         }
     },
     "achievement": {
@@ -358,7 +370,9 @@
             "mushroom_wizard": "Pilz-Zauberer",
             "the_last_hour_rogue": "Schurke",
             "the_last_hour_char03": "Char03",
-            "technician": "Technikerin"
+            "technician": "Technikerin",
+            "kita_trainee_woman": "Praktikantin",
+            "kita_trainee_man": "Praktikant"
         }
     }
 }

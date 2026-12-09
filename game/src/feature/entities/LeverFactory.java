@@ -239,7 +239,31 @@ public class LeverFactory {
       boolean initiallyOn,
       boolean toggleable,
       boolean toggleOnce) {
-    return createLever(torch, pos, onToggle, TORCH_PATH, initiallyOn, toggleable, toggleOnce);
+    return createTorch(torch, pos, onToggle, initiallyOn, toggleable, toggleOnce, TORCH_PATH);
+  }
+
+  /**
+   * Configures a supplied entity as a torch with its own look that runs a command when it is lit or
+   * extinguished.
+   *
+   * @param torch the entity to configure
+   * @param pos the position where the torch will be created
+   * @param onToggle executed when the torch is lit, undone when it is extinguished
+   * @param initiallyOn whether the torch starts lit
+   * @param toggleable whether players can toggle the torch
+   * @param toggleOnce whether players can toggle the torch only once
+   * @param texturePath spritesheet with an "off" and an "on" animation
+   * @return the configured torch entity
+   */
+  public static Entity createTorch(
+      Entity torch,
+      Point pos,
+      ICommand onToggle,
+      boolean initiallyOn,
+      boolean toggleable,
+      boolean toggleOnce,
+      IPath texturePath) {
+    return createLever(torch, pos, onToggle, texturePath, initiallyOn, toggleable, toggleOnce);
   }
 
   /**

@@ -124,7 +124,38 @@ public enum CharacterClass {
       0,
       0,
       // Her feet end three pixels above the bottom of the sprite.
-      new Rectangle(0.8f, 0.9f, 0.6f, 0.2f));
+      new Rectangle(0.8f, 0.9f, 0.6f, 0.2f)),
+  /** A trainee teacher of the Christmas Kita in a red winter sweater and a green scarf. */
+  KITA_TRAINEE_WOMAN(
+      "character/kita_praktikantin",
+      Vector2.of(5, 5),
+      1.2f,
+      20,
+      List.of(),
+      List.of(),
+      10,
+      0,
+      0,
+      0,
+      0,
+      new Rectangle(0.7f, 0.7f, 0.45f, 0.1f)),
+  /**
+   * A trainee teacher of the Christmas Kita in a mustard-yellow winter sweater and a red and white
+   * scarf.
+   */
+  KITA_TRAINEE_MAN(
+      "character/kita_praktikant",
+      Vector2.of(5, 5),
+      1.2f,
+      20,
+      List.of(),
+      List.of(),
+      10,
+      0,
+      0,
+      0,
+      0,
+      new Rectangle(0.7f, 0.7f, 0.45f, 0.1f));
 
   private final IPath textures;
   private final Vector2 speed;
