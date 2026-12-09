@@ -351,12 +351,6 @@
           },
           "options": [
             {
-              "id": "d",
-              "text": {
-                "de": "Die feste Verbindung von Form und Bedeutung."
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "Selbstständige Verwendbarkeit als Wort."
@@ -373,6 +367,12 @@
               "text": {
                 "de": "Die Fähigkeit, eine eigene Silbe zu bilden."
               }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Die feste Verbindung von Form und Bedeutung."
+              }
             }
           ]
         },
@@ -384,6 +384,12 @@
             "de": "Welche Aussage über gebundene Morpheme trifft zu?"
           },
           "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie können lexikalisch oder grammatisch sein."
+              }
+            },
             {
               "id": "b",
               "text": {
@@ -400,12 +406,6 @@
               "id": "d",
               "text": {
                 "de": "Sie sind immer Flexionsaffixe."
-              }
-            },
-            {
-              "id": "a",
-              "text": {
-                "de": "Sie können lexikalisch oder grammatisch sein."
               }
             }
           ]
@@ -453,15 +453,15 @@
           },
           "options": [
             {
-              "id": "a",
-              "text": {
-                "de": "Sie"
-              }
-            },
-            {
               "id": "b",
               "text": {
                 "de": "zur"
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie"
               }
             },
             {
@@ -528,15 +528,15 @@
           },
           "options": [
             {
-              "id": "a",
-              "text": {
-                "de": "Es umschließt die Basis mit zwei zusammengehörigen Teilen."
-              }
-            },
-            {
               "id": "b",
               "text": {
                 "de": "Es steht ausschließlich vor der Basis."
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Es umschließt die Basis mit zwei zusammengehörigen Teilen."
               }
             },
             {
@@ -637,15 +637,15 @@
           },
           "options": [
             {
-              "id": "a",
-              "text": {
-                "de": "Beide liefern ausschließlich Formen desselben Lexems."
-              }
-            },
-            {
               "id": "d",
               "text": {
                 "de": "Flexion liefert Formen eines Lexems, Wortbildung neue Lexeme."
+              }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Beide liefern ausschließlich Formen desselben Lexems."
               }
             },
             {
@@ -739,12 +739,6 @@
           },
           "options": [
             {
-              "id": "b",
-              "text": {
-                "de": "-ung: Wortbildung; -en: Flexion"
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "-ung: Flexion; -en: Wortbildung"
@@ -760,6 +754,12 @@
               "id": "d",
               "text": {
                 "de": "Beide: Wortbildung"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "-ung: Wortbildung; -en: Flexion"
               }
             }
           ]
@@ -792,15 +792,15 @@
               }
             },
             {
-              "id": "c",
-              "text": {
-                "de": "Verb"
-              }
-            },
-            {
               "id": "d",
               "text": {
                 "de": "Konjunktion"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Verb"
               }
             }
           ]
@@ -814,15 +814,15 @@
           },
           "options": [
             {
-              "id": "b",
-              "text": {
-                "de": "Komposition und Wortkürzung."
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "Affigierung und Stammveränderung."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Komposition und Wortkürzung."
               }
             },
             {
@@ -848,15 +848,15 @@
           },
           "options": [
             {
-              "id": "c",
-              "text": {
-                "de": "draußen"
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "der"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "draußen"
               }
             },
             {
@@ -894,15 +894,15 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "Durch Veränderung des Wortstamms (Umlaut)."
-              }
-            },
-            {
               "id": "d",
               "text": {
                 "de": "Durch Veränderung des Wortstamms (Ablaut)."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Durch Veränderung des Wortstamms (Umlaut)."
               }
             }
           ]

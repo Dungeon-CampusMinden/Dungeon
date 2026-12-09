@@ -453,15 +453,15 @@
           },
           "options": [
             {
-              "id": "d",
-              "text": {
-                "de": "zum"
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "Wir"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "zum"
               }
             },
             {
@@ -494,6 +494,12 @@
           },
           "options": [
             {
+              "id": "b",
+              "text": {
+                "de": "Durch ihre Position relativ zur Basis."
+              }
+            },
+            {
               "id": "a",
               "text": {
                 "de": "Durch ihre selbstständige Verwendbarkeit."
@@ -509,12 +515,6 @@
               "id": "d",
               "text": {
                 "de": "Durch ihre Zugehörigkeit zu einer Wortart."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "de": "Durch ihre Position relativ zur Basis."
               }
             }
           ]
@@ -534,15 +534,15 @@
               }
             },
             {
-              "id": "c",
-              "text": {
-                "de": "Zwei zusammengehörige Affixteile umschließen eine Basis."
-              }
-            },
-            {
               "id": "b",
               "text": {
                 "de": "Zwei Affixe stehen gemeinsam nach einer Basis."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Zwei zusammengehörige Affixteile umschließen eine Basis."
               }
             },
             {
@@ -562,12 +562,6 @@
           },
           "options": [
             {
-              "id": "a",
-              "text": {
-                "de": "Präfix und Suffix"
-              }
-            },
-            {
               "id": "b",
               "text": {
                 "de": "Nur Präfix"
@@ -584,6 +578,12 @@
               "text": {
                 "de": "Zirkumfix"
               }
+            },
+            {
+              "id": "a",
+              "text": {
+                "de": "Präfix und Suffix"
+              }
             }
           ]
         },
@@ -596,6 +596,12 @@
           },
           "options": [
             {
+              "id": "d",
+              "text": {
+                "de": "getanzt"
+              }
+            },
+            {
               "id": "a",
               "text": {
                 "de": "Freiheit"
@@ -605,12 +611,6 @@
               "id": "b",
               "text": {
                 "de": "unfair"
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "de": "getanzt"
               }
             },
             {
@@ -637,12 +637,6 @@
           },
           "options": [
             {
-              "id": "b",
-              "text": {
-                "de": "Flexion bildet Wortformen, Wortbildung neue Lexeme."
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "Flexion bildet neue Lexeme, Wortbildung Wortformen."
@@ -658,6 +652,12 @@
               "id": "d",
               "text": {
                 "de": "Flexion nutzt nur Präfixe, Wortbildung nur Suffixe."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Flexion bildet Wortformen, Wortbildung neue Lexeme."
               }
             }
           ]
@@ -677,15 +677,15 @@
               }
             },
             {
-              "id": "b",
-              "text": {
-                "de": "Sie dienen ausschließlich der Derivation."
-              }
-            },
-            {
               "id": "c",
               "text": {
                 "de": "Sie können der Flexion oder der Derivation dienen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Sie dienen ausschließlich der Derivation."
               }
             },
             {
@@ -751,15 +751,15 @@
               }
             },
             {
-              "id": "c",
-              "text": {
-                "de": "Beide: Wortbildung"
-              }
-            },
-            {
               "id": "d",
               "text": {
                 "de": "-ung: Wortbildung; -en: Flexion"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Beide: Wortbildung"
               }
             }
           ]
@@ -780,6 +780,12 @@
           },
           "options": [
             {
+              "id": "b",
+              "text": {
+                "de": "Präposition"
+              }
+            },
+            {
               "id": "a",
               "text": {
                 "de": "Nomen"
@@ -789,12 +795,6 @@
               "id": "c",
               "text": {
                 "de": "Verb"
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "de": "Präposition"
               }
             },
             {
@@ -814,12 +814,6 @@
           },
           "options": [
             {
-              "id": "c",
-              "text": {
-                "de": "Durch Affixe und Veränderungen des Wortstamms."
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "Nur durch Veränderungen der Wortstellung."
@@ -835,6 +829,12 @@
               "id": "d",
               "text": {
                 "de": "Nur durch Anfügen von Wortbildungsaffixen."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Durch Affixe und Veränderungen des Wortstamms."
               }
             }
           ]
@@ -860,15 +860,15 @@
               }
             },
             {
-              "id": "d",
-              "text": {
-                "de": "schläft"
-              }
-            },
-            {
               "id": "a",
               "text": {
                 "de": "dort"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "schläft"
               }
             }
           ]
