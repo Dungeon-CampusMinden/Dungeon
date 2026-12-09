@@ -256,14 +256,16 @@ public final class PrefabOutliner extends Table {
     void moveGroup(String group, String target, Placement placement);
 
     /**
-     * Invoked when a prefab was dropped into a group or at a new position.
+     * Invoked when prefabs were dropped into a group or at a new position: the dragged prefab, or
+     * all selected ones if it is one of them.
      *
-     * @param name instance name
-     * @param group group to move it into, or {@code null} for none
-     * @param anchor prefab it is placed next to in load order, or {@code null} to keep its place
-     * @param after whether it is placed behind the anchor instead of in front of it
+     * @param names instance names
+     * @param group group to move them into, or {@code null} for none
+     * @param anchor prefab they are placed next to in load order, or {@code null} to keep their
+     *     places
+     * @param after whether they are placed behind the anchor instead of in front of it
      */
-    void movePrefab(String name, String group, String anchor, boolean after);
+    void movePrefabs(List<String> names, String group, String anchor, boolean after);
 
     /** Invoked when the order button is clicked, to switch between alphabetical and load order. */
     void toggleOrder();
@@ -309,7 +311,14 @@ public final class PrefabOutliner extends Table {
   private record Line(
       LineKind kind, Item item, String parentId, Group group, int depth, Actor actor) {}
 
-  private record DragData(Line line) {}
+  /**
+   * A dragged row.
+   *
+   * @param line the row
+   * @param names prefabs it moves: the dragged one, or all selected ones if it is one of them;
+   *     empty for a group
+   */
+  private record DragData(Line line, List<String> names) {}
 
   /**
    * Result of dropping a dragged row at the cursor.
@@ -467,6 +476,8 @@ public final class PrefabOutliner extends Table {
     add(filterBar).left().padBottom(4f).row();
 
     list.top();
+    // The space below the rows takes drops too, to move prefabs out of all groups.
+    list.setTouchable(Touchable.enabled);
     list.defaults().growX().minWidth(0f);
     scroll = EditorTheme.scrollPane(list);
     add(scroll).grow().minHeight(0f).row();
@@ -514,9 +525,9 @@ public final class PrefabOutliner extends Table {
               // Shows where the group went.
               if (drop.placement() == Placement.INSIDE) expanded.add(groupId(drop.group()));
               PrefabOutliner.this.listener.moveGroup(group.name(), drop.group(), drop.placement());
-            } else if (data.line().item() instanceof Entry entry) {
-              PrefabOutliner.this.listener.movePrefab(
-                  entry.name(), drop.group(), drop.anchor(), drop.after());
+            } else if (data.line().item() instanceof Entry) {
+              PrefabOutliner.this.listener.movePrefabs(
+                  data.names(), drop.group(), drop.anchor(), drop.after());
             }
           }
         });
@@ -1070,18 +1081,29 @@ public final class PrefabOutliner extends Table {
   private void addSource(Actor handle, String label) {
     Line line = lines.getLast();
     if (line.actor() != handle) return;
-    DragData data = new DragData(line);
     DragAndDrop.Source source =
         new DragAndDrop.Source(handle) {
           @Override
           public DragAndDrop.Payload dragStart(InputEvent event, float x, float y, int pointer) {
+            List<String> names = List.of();
+            if (line.item() instanceof Entry entry) {
+              names =
+                  selection.size() > 1 && selection.contains(entry.name())
+                      ? List.copyOf(selection)
+                      : List.of(entry.name());
+            }
             DragAndDrop.Payload payload = new DragAndDrop.Payload();
-            payload.setObject(data);
+            payload.setObject(new DragData(line, names));
             Table ghost = new Table();
             ghost.setBackground(
                 EditorTheme.padded(
                     EditorTheme.rounded(EditorTheme.BUTTON_OVER, EditorTheme.ACCENT, 4), 8f, 2f));
             ghost.add(EditorTheme.label(label, FONT, EditorTheme.TEXT));
+            if (names.size() > 1) {
+              ghost
+                  .add(EditorTheme.label("+" + (names.size() - 1), FONT, EditorTheme.TEXT_MUTED))
+                  .padLeft(6f);
+            }
             ghost.pack();
             ghost.getColor().a = 0.9f;
             ghost.setTouchable(Touchable.disabled);
@@ -1107,7 +1129,7 @@ public final class PrefabOutliner extends Table {
     int index = lineAt(y);
     return data.line().item() instanceof Group
         ? groupDrop(dragged, index, y)
-        : prefabDrop(dragged, index, y);
+        : prefabDrop(data, dragged, index, y);
   }
 
   /* Index of the line at a height of the list, -1 below the last line. */
@@ -1210,28 +1232,28 @@ public final class PrefabOutliner extends Table {
    * inside a group or outside of all groups are placed in load order only, prefabs nested below
    * another prefab between their siblings always.
    */
-  private Drop prefabDrop(int dragged, int index, float y) {
+  private Drop prefabDrop(DragData data, int dragged, int index, float y) {
     Line source = lines.get(dragged);
-    String name = ((Entry) source.item()).name();
-    String currentGroup = source.group() == null ? null : source.group().name();
-    // A nested prefab without a group of its own stays with the prefab it is nested below.
-    boolean nested = !isDirect(source);
+    Set<String> moved = Set.copyOf(data.names());
+    // A nested prefab without a group of its own stays with the prefab it is nested below. Of
+    // several prefabs, the others may still move.
+    boolean nested = moved.size() == 1 && !isDirect(source);
     if (index < 0) {
-      if (currentGroup == null || nested) return null;
+      if (!changesGroup(moved, null) || nested) return null;
       Actor last = lines.getLast().actor();
       return Drop.line(null, null, false, 0f, bottom(last), last.getWidth());
     }
     if (index >= dragged && index <= lastDescendant(dragged)) return null;
     Line target = lines.get(index);
     String targetGroup = target.group() == null ? null : target.group().name();
-    boolean changesGroup = !Objects.equals(targetGroup, currentGroup);
+    boolean changesGroup = changesGroup(moved, targetGroup);
     boolean siblings = Objects.equals(target.parentId(), source.parentId());
     switch (target.kind()) {
       case GROUP, EMPTY -> {
         return changesGroup ? intoGroup(target.group(), target) : null;
       }
       case SEPARATOR -> {
-        if (currentGroup == null || nested) return null;
+        if (!changesGroup(moved, null) || nested) return null;
         Actor actor = target.actor();
         float middle = bottom(actor) + actor.getHeight() / 2f;
         return Drop.line(null, null, false, 0f, middle, actor.getWidth());
@@ -1240,7 +1262,9 @@ public final class PrefabOutliner extends Table {
         boolean direct = isDirect(target);
         if ((siblings && !direct) || (direct && loadOrder && (changesGroup || !nested))) {
           String anchor = ((Entry) target.item()).name();
-          if (anchor.equals(name) || (targetGroup == null && nested && changesGroup)) return null;
+          if (moved.contains(anchor) || (targetGroup == null && nested && changesGroup)) {
+            return null;
+          }
           boolean after = !upperHalf(index, y);
           Actor edge = lines.get(after ? lastDescendant(index) : index).actor();
           float lineX = 6f + target.depth() * INDENT;
@@ -1259,6 +1283,14 @@ public final class PrefabOutliner extends Table {
   }
 
   /* Whether a row is directly inside its group, or at the top level outside of all groups. */
+  /* Whether moving prefabs into a group, null for none, takes any of them out of its group. */
+  private boolean changesGroup(Set<String> names, String group) {
+    return entries(items).stream()
+        .filter(entry -> names.contains(entry.name()))
+        .anyMatch(entry ->
+            !Objects.equals(entry.groups().isEmpty() ? null : entry.groups().getLast(), group));
+  }
+
   private static boolean isDirect(Line line) {
     return line.parentId() == null
         || (line.group() != null && line.parentId().equals(line.group().id()));

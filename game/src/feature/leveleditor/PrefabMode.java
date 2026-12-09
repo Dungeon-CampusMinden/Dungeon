@@ -1368,7 +1368,7 @@ public final class PrefabMode extends LevelEditorMode {
             String group = groupPrefabs(List.of(name));
             if (outliner != null) outliner.renameLater(group);
           } else {
-            movePrefab(name, choice.group(), null, false);
+            movePrefabs(List.of(name), choice.group(), null, false);
             if (outliner != null) outliner.revealLater();
           }
         });
@@ -2924,13 +2924,7 @@ public final class PrefabMode extends LevelEditorMode {
     for (String name : members) parents.add(hierarchy.groupOf(name).orElse(null));
     String parent = parents.size() == 1 ? parents.iterator().next() : null;
     String group = createGroup(parent);
-    if (group == null || members.isEmpty()) return group;
-    PrefabGroups moved = getLevel().prefabGroups().copy();
-    for (String name : members) {
-      for (String nested : hierarchy.descendants(name)) moved.assign(nested, group);
-      moved.assign(name, group);
-    }
-    applyChange(() -> getLevel().prefabGroups().set(moved));
+    if (group != null) movePrefabs(members, group, null, false);
     return group;
   }
 
@@ -3001,27 +2995,33 @@ public final class PrefabMode extends LevelEditorMode {
   }
 
   /**
-   * Moves a prefab into a group, along with the prefabs nested below it, and optionally to another
-   * place in the load order.
+   * Moves prefabs into a group, along with the prefabs nested below them, and optionally to another
+   * place in the load order, keeping their order among each other.
    *
-   * @param name instance name
-   * @param group group to move it into, or {@code null} for none
-   * @param anchor prefab it is placed next to in load order, or {@code null} to keep its place
-   * @param after whether it is placed behind the anchor instead of in front of it
+   * @param names instance names
+   * @param group group to move them into, or {@code null} for none
+   * @param anchor prefab they are placed next to in load order, or {@code null} to keep their
+   *     places
+   * @param after whether they are placed behind the anchor instead of in front of it
    */
-  private void movePrefab(String name, String group, String anchor, boolean after) {
-    if (indexOf(name) < 0) return;
+  private void movePrefabs(List<String> names, String group, String anchor, boolean after) {
+    List<String> moving = names.stream().filter(this::containsName).toList();
+    if (moving.isEmpty()) return;
     PrefabGroups groups = getLevel().prefabGroups();
     PrefabGroups moved = groups.copy();
-    if (!Objects.equals(hierarchy.groupOf(name).orElse(null), group)) {
-      for (String nested : hierarchy.descendants(name)) moved.assign(nested, group);
+    for (String name : moving) {
+      if (!Objects.equals(hierarchy.groupOf(name).orElse(null), group)) {
+        for (String nested : hierarchy.descendants(name)) moved.assign(nested, group);
+      }
+      moved.assign(name, group);
     }
-    moved.assign(name, group);
     List<PrefabInstance> order = new ArrayList<>(getLevel().prefabs());
-    if (anchor != null && !anchor.equals(name) && indexOf(anchor) >= 0) {
-      PrefabInstance instance = order.remove(indexOf(name));
+    if (anchor != null && !moving.contains(anchor) && indexOf(anchor) >= 0) {
+      List<PrefabInstance> block =
+          order.stream().filter(instance -> moving.contains(instance.name())).toList();
+      order.removeAll(block);
       int target = order.indexOf(instanceNamed(anchor).orElseThrow());
-      order.add(after ? target + 1 : target, instance);
+      order.addAll(after ? target + 1 : target, block);
     }
     boolean reordered = !order.equals(getLevel().prefabs());
     if (moved.equals(groups) && !reordered) return;
@@ -3629,8 +3629,8 @@ public final class PrefabMode extends LevelEditorMode {
     }
 
     @Override
-    public void movePrefab(String name, String group, String anchor, boolean after) {
-      PrefabMode.this.movePrefab(name, group, anchor, after);
+    public void movePrefabs(List<String> names, String group, String anchor, boolean after) {
+      PrefabMode.this.movePrefabs(names, group, anchor, after);
     }
 
     @Override
