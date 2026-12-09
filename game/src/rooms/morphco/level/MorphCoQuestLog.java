@@ -71,9 +71,14 @@ final class MorphCoQuestLog {
       put(MAIN, "f04", task(0, f04, MAIN, "repair-f04"));
       // The goal is visible from the start, as in the script; it becomes concrete once both run.
       boolean restarted = state.done(MorphCoMilestone.PRODUCTION_RESTARTED);
-      String restart = a12 && f04 ? "restart" : "restart-open";
-      if (restarted) restart = "restart-done";
-      put(MAIN, "restart", task(0, restarted, MAIN, restart));
+      boolean ready = a12 && f04 && !restarted;
+      String restart = restarted ? "restart-done" : ready ? "restart" : "restart-open";
+      String text = task(0, restarted, MAIN, restart);
+      // The restart ends the mission, so the last open task reminds the players to look around.
+      if (ready) {
+        text += "\n" + INDENT + MorphCoText.questKey(MAIN + ".entries.restart-hint");
+      }
+      put(MAIN, "restart", text);
     }
 
     if (handbook) {

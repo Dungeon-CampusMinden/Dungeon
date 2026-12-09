@@ -105,8 +105,8 @@ public class IntSliderSetting extends SettingValue<Integer> {
     table.right();
     table.setTouchable(Touchable.enabled);
     table.add(label).right().growX().padRight(10);
-    table.add(slider).center().width(250).padRight(10);
-    table.add(valueLabel).width(50).center();
+    table.add(slider).center().width(230).padRight(10);
+    table.add(valueLabel).width(70).center();
 
     return table;
   }

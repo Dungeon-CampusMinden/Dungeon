@@ -189,7 +189,7 @@ Reparatur, darunter eingerückt ihre Schritte, so wie das Skript sie als Unterpu
 
 | Tab | Einträge |
 | --- | --- |
-| Auftrag | Sicherheitskarte, Alarm, Ursachen feststellen; Sicherungsbox verkabeln, A-12 reparieren, F-04 reparieren und Produktion neu starten erscheinen, sobald der PC gelesen oder die Sicherungsbox verkabelt ist |
+| Auftrag | Sicherheitskarte, Alarm, Ursachen feststellen; Sicherungsbox verkabeln, A-12 reparieren, F-04 reparieren und Produktion neu starten erscheinen, sobald der PC gelesen oder die Sicherungsbox verkabelt ist; solange nur der Neustart offen ist, steht darunter ein Hinweis, dass er die Mission beendet |
 | F-04 Flexionsstraße | F-04 reparieren mit den Unterpunkten Handbuch gelesen, Flexionsmaschine überprüfen (darunter: Wortarten identifiziert), Affix-Sortieranlage inspizieren |
 | A-12 Affix-Sortieranlage | A-12 reparieren mit den Unterpunkten Anlage inspizieren, Affixe sortieren, Zirkumfixe montieren (sobald Teile genommen, Zirkumfixe montiert oder Schächte befüllt sind), mit dem Hebel neu starten, zur Flexionsmaschine gehen |
 | Indizien | fehlerhafte Wortformen, Mängelmeldung, Handbuch (aufklappbar), Morphemtypen Teil 1/2 und Sammelband (Verweis aufs Inventar), Display, Schlossfrage, Zirkumfix-Teile |

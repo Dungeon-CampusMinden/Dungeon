@@ -534,7 +534,7 @@ public class MainMenuScreen extends ScreenAdapter {
     Table settingsTable = new Table();
     ClientSettings.getSettings(false)
         .forEach((key, setting) ->
-            settingsTable.add(setting.toUIActor()).width(500).pad(0, 10, 20, 10).row());
+            settingsTable.add(setting.toUIActor()).width(560).pad(0, 10, 20, 10).row());
     ScrollPane scrollPane = Scene2dElementFactory.createScrollPane(settingsTable, false, true);
     // Dragging a slider moves the slider only; the wheel and the scroll bar still scroll.
     scrollPane.setFlickScroll(false);
@@ -542,7 +542,7 @@ public class MainMenuScreen extends ScreenAdapter {
     Table menu = new Table();
     menu.add(title).padBottom(15).align(Align.center).row();
     menu.add(Scene2dElementFactory.createHorizontalDivider()).growX().padBottom(5).row();
-    menu.add(scrollPane).width(550).height(380).row();
+    menu.add(scrollPane).width(610).height(380).row();
     menu.add(Scene2dElementFactory.createHorizontalDivider()).growX().padTop(5).row();
     starter
         .trackingSettings()

@@ -76,13 +76,14 @@ public final class InputResolver implements InputProcessor {
     }
   }
 
-  private record Edge(boolean press, InputContext owner, boolean pad) {}
+  private record Edge(boolean press, InputContext owner, boolean pad, boolean mouse) {}
 
   private static final class ActionState {
     private final Set<Press> active = new LinkedHashSet<>();
     private final Deque<Edge> edges = new ArrayDeque<>();
     private boolean pressed;
     private boolean justPressed;
+    private boolean byMouse;
     private boolean released;
     private float pendingAxis;
     private InputContext pendingOwner;
@@ -156,6 +157,14 @@ public final class InputResolver implements InputProcessor {
 
   private static boolean isPad(Press press) {
     return press.source.source().startsWith("pad:");
+  }
+
+  private static boolean isMouse(Press press) {
+    return press.source.source().startsWith("mouse:");
+  }
+
+  private static Edge edge(boolean press, Press source) {
+    return new Edge(press, source.owner, isPad(source), isMouse(source));
   }
 
   private static int layer(InputContext context) {
@@ -237,6 +246,17 @@ public final class InputResolver implements InputProcessor {
   public boolean justPressed(ActionId action) {
     ActionState state = actions.get(action);
     return state != null && state.justPressed;
+  }
+
+  /**
+   * Checks whether the last press of an action came from a mouse button.
+   *
+   * @param action the action
+   * @return true if a mouse button pressed it, false for a key, a pad button or no press yet
+   */
+  public boolean pressedByMouse(ActionId action) {
+    ActionState state = actions.get(action);
+    return state != null && state.byMouse;
   }
 
   /**
@@ -403,6 +423,7 @@ public final class InputResolver implements InputProcessor {
       if (edge != null) {
         state.pressed = edge.press();
         state.justPressed = edge.press();
+        if (edge.press()) state.byMouse = edge.mouse();
         state.released = !edge.press();
         state.repeatTimer = REPEAT_DELAY;
         if (edge.press()) fired.put(entry.getKey(), edge);
@@ -412,7 +433,7 @@ public final class InputResolver implements InputProcessor {
           state.repeatTimer = REPEAT_INTERVAL;
           state.justPressed = true;
           Press held = state.active.iterator().next();
-          fired.put(entry.getKey(), new Edge(true, held.owner, isPad(held)));
+          fired.put(entry.getKey(), edge(true, held));
         }
       }
     }
@@ -563,7 +584,8 @@ public final class InputResolver implements InputProcessor {
         state.pressed = false;
         state.justPressed = false;
       }
-      if (state.pendingOwner != null && which.test(new Edge(true, state.pendingOwner, false))) {
+      if (state.pendingOwner != null
+          && which.test(new Edge(true, state.pendingOwner, false, false))) {
         state.pendingAxis = 0;
       }
     }
@@ -646,7 +668,7 @@ public final class InputResolver implements InputProcessor {
     ActionState state = state(press.action);
     press.active = true;
     state.active.add(press);
-    if (state.active.size() == 1) state.edges.add(new Edge(true, press.owner, isPad(press)));
+    if (state.active.size() == 1) state.edges.add(edge(true, press));
   }
 
   private void endAction(Press press) {
@@ -654,7 +676,7 @@ public final class InputResolver implements InputProcessor {
     press.active = false;
     ActionState state = state(press.action);
     state.active.remove(press);
-    if (state.active.isEmpty()) state.edges.add(new Edge(false, press.owner, isPad(press)));
+    if (state.active.isEmpty()) state.edges.add(edge(false, press));
   }
 
   private void firePressAndRelease(Press press) {

@@ -98,10 +98,11 @@ Neue Rätsellogik gehört in den Controller ihres Bereichs; Meilensteine werden 
 Das Zeitlimit von `MorphCo.TIME_LIMIT_SECONDS` (eine Stunde) misst der Server auf der aktiven
 Spielzeit (`Game.playClock()`). Die Schichtuhr im Flur trägt den Countdown als
 `WorldTimerComponent`; `WorldTimerSync` der Engine überträgt ihn mit Start und Länge, und
-`WorldTimerSystem` zeigt ihn auf jedem Client als rote Anzeige der Uhr. Ist die Stunde um, beendet
-`MorphCoLevel` den Lauf mit `FAILURE`, löscht den Spielstand und zeigt „Schicht gescheitert“,
-danach Abspann und Umfrage wie beim normalen Ende. Ein Spielstand, dessen Stunde abgelaufen ist,
-wird nicht als Fortsetzung angeboten.
+`WorldTimerSystem` zeigt ihn auf jedem Client als rote Anzeige der Uhr. In einer offenen Nahansicht
+ist die Flur-Uhr nicht zu sehen, deshalb zeigt `MorphCoConsoleUI` dieselbe Anzeige rechts in ihrer
+Kopfzeile. Ist die Stunde um, beendet `MorphCoLevel` den Lauf mit `FAILURE`, löscht den Spielstand
+und zeigt „Schicht gescheitert“, danach Abspann und Umfrage wie beim normalen Ende. Ein Spielstand,
+dessen Stunde abgelaufen ist, wird nicht als Fortsetzung angeboten.
 
 Info-Texte zu Plakaten, Möbeln, Schildern und Fundstücken zeigt `MorphCoProps.note(...)` ohne Titel
 und damit ohne blaue Kopfzeile; Rätsel und Maschinen behalten mit `popup(...)` ihren Titel.

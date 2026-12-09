@@ -17,6 +17,7 @@ import engine.utils.components.path.SimpleIPath;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * This system is responsible for rendering a timer image to a texture, which will be fed into the
@@ -155,6 +156,17 @@ public class WorldTimerSystem extends System {
             : (int) ((timer.remainingMs() + 999) / 1000);
     // Root locale: the display only has the digits 0 to 9.
     return String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60);
+  }
+
+  /**
+   * Returns the display this system drew last for a timer, to show the same time elsewhere. It is
+   * replaced when the time changes, so fetch it again for every frame.
+   *
+   * @param timer entity with a {@link WorldTimerComponent}
+   * @return the display with sharp pixels, or empty while this system has not drawn one
+   */
+  public static Optional<Texture> displayTexture(Entity timer) {
+    return Optional.ofNullable(TextureMap.instance().get(texture(timer).pathString()));
   }
 
   private static IPath texture(Entity e) {
