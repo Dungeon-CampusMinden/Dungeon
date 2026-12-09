@@ -15,7 +15,7 @@ public enum KitaSounds implements ISound {
   STAR("kenney_ui_glass_006", .5f),
   /** The gnome runs into a snowball or a gift. */
   CRASH("retro_event_wrong", .5f),
-  /** A round beats Tanja's high score. */
+  /** A round beats Helen's high score. */
   RECORD("retro_event_correct", .6f);
 
   private final String soundName;
