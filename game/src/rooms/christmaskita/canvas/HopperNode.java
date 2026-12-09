@@ -34,7 +34,7 @@ import rooms.christmaskita.canvas.KitaCanvasNodes.Mood;
 /**
  * The screen of the arcade cabinet in the office: Wichtel-Hüpfer, see {@link HopperGame}. Space,
  * the up arrow or a click starts a round and jumps; holding jumps higher. The leaderboard next to
- * the score shows Tanja's record, three children and the player's best round.
+ * the score shows Helen's record, three children and the player's best round.
  *
  * <p>The round runs on the client alone; at its end the node sends the points as {@link
  * #EVENT_SCORE}, and the server keeps the best round in the save game if it was {@link #possible}.
@@ -46,12 +46,12 @@ public final class HopperNode extends CanvasNode {
    */
   public static final String EVENT_SCORE = "kita-arcade-score";
 
-  /** Tanja's high score at the top of the leaderboard; a good round of 60 to 90 s beats it. */
+  /** Helen's high score at the top of the leaderboard; a good round of 60 to 90 s beats it. */
   public static final int TANNBERG = 880;
 
   static final String TYPE = "kita.hopper";
   private static final Map<String, Integer> FILLERS =
-      Map.of("TAN", TANNBERG, "MIA", 610, "BEN", 420, "ELI", 260);
+      Map.of("HEL", TANNBERG, "MIA", 610, "BEN", 420, "ELI", 260);
   private static final float WIDTH = HopperGame.FIELD_WIDTH;
   private static final float HEIGHT = 400f;
   private static final float GROUND = 44f;

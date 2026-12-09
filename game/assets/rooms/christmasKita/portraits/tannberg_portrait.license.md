@@ -1,4 +1,4 @@
-- Quelle: Eigenes Asset für „Spiel der Spiele – Weihnachten in der Kita“ (Dialogporträt der Kita-Leiterin Tanja, 96x96 Pixel), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
+- Quelle: Eigenes Asset für „Spiel der Spiele – Weihnachten in der Kita“ (Dialogporträt der Kita-Leiterin Helen, 96x96 Pixel), mit PixelLab (pixellab.ai) generiert und nachbearbeitet
 - Author: amatutat
 - Modified by: amatutat (aus vier Vorschlägen ausgewählt, unverändert übernommen)
 - License: CC0 1.0
