@@ -110,10 +110,8 @@ public final class ServerProcess {
 
   private static List<String> buildCommand(
       final Class<?> mainClass, final int port, final int statusPort, final String... args) {
-    String javaHome = System.getProperty("java.home");
-    boolean windows = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win");
     List<String> command = new ArrayList<>();
-    command.add(javaExecutable(javaHome, windows));
+    command.add(javaExecutable());
     // Forward heap settings only; debugger and other client JVM options stay with the client.
     ManagementFactory.getRuntimeMXBean().getInputArguments().stream()
         .filter(argument -> argument.startsWith("-Xms") || argument.startsWith("-Xmx"))
@@ -135,7 +133,15 @@ public final class ServerProcess {
     return List.copyOf(command);
   }
 
-  private static String javaExecutable(final String javaHome, final boolean windows) {
+  /**
+   * Returns the java executable of the running JVM, {@code javaw.exe} on Windows when this process
+   * runs without a console.
+   *
+   * @return path of the java executable
+   */
+  static String javaExecutable() {
+    String javaHome = System.getProperty("java.home");
+    boolean windows = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win");
     if (!windows) {
       return Path.of(javaHome, "bin", "java").toString();
     }

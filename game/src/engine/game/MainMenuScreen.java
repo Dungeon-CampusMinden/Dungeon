@@ -126,6 +126,8 @@ public class MainMenuScreen extends ScreenAdapter {
   private static final String T_CHARACTER_UNAVAILABLE = "character_unavailable";
   private static final String T_NO_CHARACTERS_AVAILABLE = "no_characters_available";
   private static final String T_CONNECTION_REJECTED = "connection_rejected";
+  private static final String T_DISCONNECTED_TITLE = "disconnected_title";
+  private static final String T_DISCONNECTED_MESSAGE = "disconnected_message";
   private static final Translation trans = new Translation("main_menu");
 
   private final GameStarter starter;
@@ -274,6 +276,9 @@ public class MainMenuScreen extends ScreenAdapter {
     Game.localization().registerLanguageChangeListener(languageChangeListener);
 
     showMainView();
+    if (MainMenu.takeDisconnectedNotice()) {
+      showMessageDialog(trans.text(T_DISCONNECTED_TITLE), trans.text(T_DISCONNECTED_MESSAGE));
+    }
   }
 
   private void showStartupConsent(Runnable afterDecision) {

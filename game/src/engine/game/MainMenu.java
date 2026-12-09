@@ -2,6 +2,7 @@ package engine.game;
 
 import engine.Game;
 import engine.level.loader.DungeonLoader;
+import engine.utils.logging.DungeonLogger;
 import feature.components.Debugger;
 import feature.entities.HeroBuilder;
 import feature.save.GameSaves;
@@ -9,6 +10,11 @@ import feature.systems.DebugDrawSystem;
 import feature.systems.LevelEditorSystem;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.ProcessBuilder.Redirect;
+import java.lang.management.ManagementFactory;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Properties;
 
 /**
@@ -46,6 +52,15 @@ public final class MainMenu {
   private static final String SERVER_PROPERTY = "server";
 
   private static final String LEVEL_EDITOR_ARGUMENT = "--leveleditor";
+
+  // Set on a restarted client that lost the connection to its server, so its menu explains why.
+  private static final String DISCONNECTED_PROPERTY = "dungeon.menu.disconnected";
+
+  private static final DungeonLogger LOGGER = DungeonLogger.getLogger(MainMenu.class);
+
+  private static boolean shown;
+  private static boolean reopenRequested;
+  private static boolean disconnected;
 
   private MainMenu() {}
 
@@ -90,20 +105,64 @@ public final class MainMenu {
       return;
     }
 
-    run(game, client, server);
+    run(game, client, server, args);
   }
 
   /**
    * Configures the client and shows the menu for an application that handles server mode itself.
    *
+   * <p>{@link #reopen()} starts the {@link GameStarter#serverMainClass() main class} again without
+   * arguments.
+   *
    * @param game the menu/hosting integration
    * @param client the multiplayer client configuration
    */
   public static void run(GameStarter game, ClientStarter client) {
-    run(game, client, null);
+    run(game, client, null, new String[0]);
   }
 
-  private static void run(GameStarter game, ClientStarter client, ServerStarter server) {
+  /**
+   * Returns whether this process started behind the main menu, so {@link #reopen()} leads back to
+   * it.
+   *
+   * @return true if the main menu was shown at startup
+   */
+  public static boolean canReopen() {
+    return shown;
+  }
+
+  /**
+   * Returns to the main menu by closing the game and starting it again with the same arguments.
+   * Hosting ends as on quitting: the hosted server saves and stops before the new process starts.
+   */
+  public static void reopen() {
+    reopenRequested = true;
+    Game.exit("Back to the main menu");
+  }
+
+  /**
+   * Returns to the main menu after the connection to the server was lost. The restarted menu tells
+   * the player why the game closed.
+   *
+   * @param reason the logged reason of the disconnect
+   */
+  static void reopenDisconnected(String reason) {
+    disconnected = true;
+    reopenRequested = true;
+    Game.exit(reason);
+  }
+
+  /**
+   * Says once whether this process was restarted because the connection to the server was lost.
+   *
+   * @return true on the first call in such a process
+   */
+  static boolean takeDisconnectedNotice() {
+    return Boolean.parseBoolean(System.clearProperty(DISCONNECTED_PROPERTY));
+  }
+
+  private static void run(
+      GameStarter game, ClientStarter client, ServerStarter server, String[] args) {
     Game.localization().currentLanguage(game.language());
     Game.windowTitle(game.title());
     // A title can depend on the language chosen in the menu or the in-game settings.
@@ -122,7 +181,34 @@ public final class MainMenu {
                 })
                 .orElse(null);
     GameLoop.initialScreen(() -> new MainMenuScreen(game, levelEditorLauncher));
+    shown = true;
     Game.run();
+    if (reopenRequested) relaunch(game.serverMainClass(), args);
+  }
+
+  // Starts this program again in a new JVM. Debugger and other agents stay with the old process.
+  // The output goes nowhere: a launcher like Gradle closes the inherited pipe once this process
+  // ended, and a JVM that writes into it while starting dies of SIGPIPE.
+  private static void relaunch(Class<?> mainClass, String[] args) {
+    List<String> command = new ArrayList<>();
+    command.add(ServerProcess.javaExecutable());
+    ManagementFactory.getRuntimeMXBean().getInputArguments().stream()
+        .filter(argument -> !argument.startsWith("-agent") && !argument.startsWith("-javaagent"))
+        .filter(argument -> !argument.startsWith("-D" + DISCONNECTED_PROPERTY + "="))
+        .forEach(command::add);
+    if (disconnected) command.add("-D" + DISCONNECTED_PROPERTY + "=true");
+    command.add("-cp");
+    command.add(System.getProperty("java.class.path"));
+    command.add(mainClass.getName());
+    if (args != null) Collections.addAll(command, args);
+    try {
+      new ProcessBuilder(command)
+          .redirectOutput(Redirect.DISCARD)
+          .redirectError(Redirect.DISCARD)
+          .start();
+    } catch (IOException e) {
+      LOGGER.error("Can not restart the game for the main menu", e);
+    }
   }
 
   /**

@@ -537,7 +537,9 @@ public final class GameLoop extends ScreenAdapter {
                   resetInitialWorldHandshake();
                   InputMessage.resetSequence();
                   if (Game.isMultiplayerClient() && wasInGameplay) {
-                    Game.exit(multiplayerDisconnectReason(reason));
+                    String exitReason = multiplayerDisconnectReason(reason);
+                    if (MainMenu.canReopen()) MainMenu.reopenDisconnected(exitReason);
+                    else Game.exit(exitReason);
                   }
                 }
               });
