@@ -564,6 +564,15 @@ public final class PrefabOutliner extends Table {
     if (expandTo(groupId(group)) || searching) rebuild(false);
   }
 
+  /**
+   * Returns the instances selected in the list.
+   *
+   * @return names of the selected instances, with the selected instance
+   */
+  public Set<String> selection() {
+    return Set.copyOf(selection);
+  }
+
   /** Shows the selection with the next update of the list, e.g. after it moved to another group. */
   public void revealLater() {
     revealSelection = true;

@@ -206,7 +206,7 @@ public final class ResourceBrowser {
     }
     panel.add(toolbar).width(WIDTH).padBottom(8f).row();
 
-    subfolders.setText("Include subfolders");
+    subfolders.setText("Flatten subfolders");
     subfolders.getLabelCell().padLeft(6f);
     EditorTheme.tooltip(subfolders, "Show the files of all folders inside this one too");
     EditorTheme.onChange(subfolders, () -> rebuild(null));
