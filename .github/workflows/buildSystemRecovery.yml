@@ -31,8 +31,9 @@ jobs:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
                   TAG="system-recovery-v1.0.${{ github.run_number }}"
+                  doc/release/render-notes.sh SystemRecovery "$TAG" > "$RUNNER_TEMP/release-notes.md"
                   gh release create "$TAG" *.jar *.zip *.tar.gz \
                     --title "System Recovery (Programming Escape Room)" \
-                    --notes-file ".github/workflows/releaseInstructionsSystemRecovery.md" \
+                    --notes-file "$RUNNER_TEMP/release-notes.md" \
                     --draft=true \
                     --prerelease=false
