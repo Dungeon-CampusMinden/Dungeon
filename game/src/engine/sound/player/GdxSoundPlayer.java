@@ -6,6 +6,7 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.backends.lwjgl3.audio.Wav;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.GdxRuntimeException;
 import engine.sound.SoundAsset;
 import engine.sound.parser.IAudioParser;
 import engine.sound.parser.WavAudioParser;
@@ -171,9 +172,16 @@ public class GdxSoundPlayer implements ISoundPlayer {
     // Lazy load the sound if not already loaded
     if (!sounds.containsKey(soundName)) {
       LOGGER.debug("Lazy loading sound: {}", soundName);
-      assetManager.load(asset.path(), Sound.class);
-      assetManager.finishLoading();
-      sounds.put(soundName, assetManager.get(asset.path(), Sound.class));
+      try {
+        assetManager.load(asset.path(), Sound.class);
+        assetManager.finishLoading();
+        sounds.put(soundName, assetManager.get(asset.path(), Sound.class));
+      } catch (GdxRuntimeException e) {
+        // A file in a format the backend can not play, e.g. a 24-bit WAV added to a level, stays
+        // silent instead of ending the game. It is not loaded again.
+        LOGGER.error("Can not load sound {}: {}", soundName, e.getMessage());
+        sounds.put(soundName, null);
+      }
     }
 
     Sound sound = sounds.get(soundName);

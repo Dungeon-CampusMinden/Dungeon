@@ -23,7 +23,7 @@ The **Game Info** prefab sets the name of the game, its language and its main me
 
 ## Images and sounds
 
-Drop `.png`, `.jpg` or `.wav` files onto the window to add them to the project. The path of the file is copied to the clipboard; paste it into an image property, e.g. of **Show Image**. Sounds appear in the sound lists under their file name.
+Drop `.png`, `.jpg` or `.wav` files onto the window, or add them with **Add Files** in the **Resources** window of the project bar. The window lists your files and the game's own by folder, searchable by name; it renames and deletes your files too, and a renamed file stays in use wherever the level uses it. Image properties, e.g. of **Show Image**, show their image: click it to choose another one. Sounds appear in the sound lists under their file name.
 
 ## Testing
 

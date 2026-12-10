@@ -15,6 +15,7 @@ import feature.entities.deco.Deco;
 import feature.systems.LevelEditorSystem;
 import feature.systems.LevelEditorSystem.Mode;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -38,8 +39,9 @@ public class ModePanel extends Table {
     pad(5f);
     defaults().height(TAB_HEIGHT).padLeft(1f).padRight(1f);
 
-    for (Mode mode : Mode.values()) {
-      if (!mode.available()) continue;
+    List<Mode> modes = Mode.offered();
+    for (int index = 0; index < modes.size(); index++) {
+      Mode mode = modes.get(index);
       Button button = new Button(EditorTheme.tabStyle(false));
       button.setUserObject(Cursors.INTERACT);
       button.pad(0f, 10f, 0f, 10f);
@@ -49,8 +51,7 @@ public class ModePanel extends Table {
       Label name = EditorTheme.boldLabel(name(mode), 14, EditorTheme.TEXT);
       names.put(mode, name);
       button.add(name);
-      Label key =
-          EditorTheme.label(String.valueOf(mode.ordinal() + 1), 12, EditorTheme.TEXT_DISABLED);
+      Label key = EditorTheme.label(String.valueOf(index + 1), 12, EditorTheme.TEXT_DISABLED);
       button.add(key).padLeft(7f).padTop(2f);
       EditorTheme.onChange(button, () -> LevelEditorSystem.currentMode(mode));
       EditorTheme.tooltip(button, tooltip(mode));

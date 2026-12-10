@@ -1,6 +1,9 @@
 package feature.leveleditor.standalone;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.GdxRuntimeException;
+import feature.leveleditor.ResourceKind;
 import feature.prefabs.types.GameInfoPrefab;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -31,8 +34,6 @@ public final class EditorProjects {
 
   private static final String PROJECTS = "projects";
   private static final String LAST_PROJECT = "last-project.txt";
-  private static final List<String> IMAGE_EXTENSIONS = List.of("png", "jpg", "jpeg");
-  private static final String SOUND_EXTENSION = "wav";
 
   private static final ObjectMapper MAPPER = JsonMapper.builder().build();
 
@@ -284,37 +285,101 @@ public final class EditorProjects {
   }
 
   /**
-   * Copies an image or sound into the assets of a project.
+   * Copies an image or sound into the assets of a project, keeping its name. A number is appended
+   * if the name is taken.
    *
    * @param name project name
    * @param file image ({@code .png}, {@code .jpg}) or sound ({@code .wav}) to copy
-   * @return the internal path of the asset in the game, e.g. {@code images/custom/door.png}, or the
-   *     sound name for sounds, e.g. {@code door}
+   * @return the internal path of the copy, e.g. {@code images/custom/door.png}
    * @throws IOException if the file can not be copied
-   * @throws IllegalArgumentException if the file is neither an image nor a sound
+   * @throws IllegalArgumentException if the file is neither an image nor a sound the game can play
    */
   public String importAsset(String name, Path file) throws IOException {
     String fileName = file.getFileName().toString();
-    int dot = fileName.lastIndexOf('.');
-    String extension = dot < 0 ? "" : fileName.substring(dot + 1).toLowerCase(Locale.ROOT);
-    String base = fileName(dot < 0 ? fileName : fileName.substring(0, dot)).replace(' ', '_');
-    boolean sound = SOUND_EXTENSION.equals(extension);
-    if (!sound && !IMAGE_EXTENSIONS.contains(extension)) {
-      throw new IllegalArgumentException(
-          "Only images (.png, .jpg) and sounds (.wav) can be imported: " + fileName);
-    }
-    Path directory = sound ? assets(name).resolve("sounds") : assets(name).resolve("images/custom");
-    Files.createDirectories(directory);
+    ResourceKind kind =
+        ResourceKind.of(fileName)
+            .orElseThrow(() ->
+                new IllegalArgumentException(
+                    "Only images (.png, .jpg) and sounds (.wav) can be added: " + fileName));
+    if (kind == ResourceKind.SOUND) checkPlayable(file);
+    String extension = ResourceKind.extension(fileName);
+    String base = fileName(fileName.substring(0, fileName.length() - extension.length() - 1));
     String unique = base;
-    // Sounds share one name space with the sounds of the game.
-    for (int number = 2;
-        Files.exists(directory.resolve(unique + "." + extension))
-            || (sound && Gdx.files.internal("sounds/" + unique + ".wav").exists());
-        number++) {
-      unique = base + "_" + number;
+    for (int number = 2; taken(name, kind, unique, extension); number++) {
+      unique = base + " " + number;
     }
-    Files.copy(
-        file, directory.resolve(unique + "." + extension), StandardCopyOption.COPY_ATTRIBUTES);
-    return sound ? unique : "images/custom/" + unique + "." + extension;
+    String path = kind.folder() + "/" + unique + "." + extension;
+    Path target = asset(name, path);
+    Files.createDirectories(target.getParent());
+    Files.copy(file, target, StandardCopyOption.COPY_ATTRIBUTES);
+    return path;
+  }
+
+  /**
+   * Renames an image or sound of a project, keeping its folder and extension.
+   *
+   * @param name project name
+   * @param path internal path of the file, e.g. {@code images/custom/door.png}
+   * @param wanted new name, without extension
+   * @return the new internal path
+   * @throws IOException if the file can not be renamed
+   * @throws IllegalArgumentException if the name is taken
+   */
+  public String renameAsset(String name, String path, String wanted) throws IOException {
+    ResourceKind kind =
+        ResourceKind.of(path)
+            .orElseThrow(() -> new IllegalArgumentException("Unknown file " + path));
+    String extension = ResourceKind.extension(path);
+    // A typed extension is not doubled.
+    String base = fileName(wanted.replaceFirst("(?i)\\." + extension + "$", ""));
+    String renamed = path.substring(0, path.lastIndexOf('/') + 1) + base + "." + extension;
+    if (renamed.equals(path)) return path;
+    // A file system that ignores case finds the file itself under a name that only changes case.
+    if (!renamed.equalsIgnoreCase(path) && taken(name, kind, base, extension)) {
+      throw new IllegalArgumentException("There already is a file named " + base + "." + extension);
+    }
+    Files.move(asset(name, path), asset(name, renamed));
+    return renamed;
+  }
+
+  /**
+   * Deletes an image or sound of a project.
+   *
+   * @param name project name
+   * @param path internal path of the file, e.g. {@code images/custom/door.png}
+   * @throws IOException if the file can not be deleted
+   */
+  public void deleteAsset(String name, String path) throws IOException {
+    Files.deleteIfExists(asset(name, path));
+  }
+
+  // The game plays only the sounds the audio backend reads, e.g. no WAV files with 24 bits.
+  private static void checkPlayable(Path file) {
+    if (Gdx.audio == null) return;
+    try {
+      Gdx.audio.newMusic(new FileHandle(file.toFile())).dispose();
+    } catch (GdxRuntimeException e) {
+      Throwable cause = e;
+      while (cause.getCause() != null) cause = cause.getCause();
+      throw new IllegalArgumentException(
+          "Can not add "
+              + file.getFileName()
+              + ", the game can not play it: "
+              + cause.getMessage());
+    }
+  }
+
+  // Sounds share one name space with the sounds of the game.
+  private boolean taken(String name, ResourceKind kind, String base, String extension) {
+    String path = kind.folder() + "/" + base + "." + extension;
+    return Files.exists(asset(name, path))
+        || (kind == ResourceKind.SOUND && Gdx.files.internal(path).exists());
+  }
+
+  private Path asset(String name, String path) {
+    Path assets = assets(name).toAbsolutePath().normalize();
+    Path file = assets.resolve(path).normalize();
+    if (!file.startsWith(assets)) throw new IllegalArgumentException("Not a file of the project");
+    return file;
   }
 }

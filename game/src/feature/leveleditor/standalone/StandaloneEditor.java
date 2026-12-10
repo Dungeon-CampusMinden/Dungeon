@@ -7,10 +7,19 @@ import engine.game.GameStarter;
 import engine.game.MainMenu;
 import engine.game.ServerStarter;
 import engine.game.WindowEventManager;
+import engine.level.DungeonLevel;
 import engine.level.loader.DungeonLoader;
-import engine.utils.ClipboardUtil;
 import engine.utils.CustomAssets;
+import engine.utils.components.draw.TextureMap;
+import feature.leveleditor.LevelProblems;
+import feature.leveleditor.Resource;
+import feature.leveleditor.ResourceKind;
+import feature.leveleditor.ui.LevelEditorUI;
+import feature.leveleditor.ui.ResourceBrowser;
+import feature.leveleditor.ui.ResourceThumbnail;
 import feature.prefabs.GameFlags;
+import feature.prefabs.PrefabSide;
+import feature.prefabs.PrefabSpawner;
 import feature.systems.LevelEditorSystem;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -109,6 +118,7 @@ public final class StandaloneEditor {
    * @param name project name
    */
   public static void open(String name) {
+    LevelEditorSystem.ui().ifPresent(LevelEditorUI::closeModal);
     use(name);
     restart();
     LevelEditorSystem.activateOnStart();
@@ -138,14 +148,15 @@ public final class StandaloneEditor {
   }
 
   /**
-   * Copies images and sounds into the edited project, e.g. files dropped onto the window. Their
-   * paths are shown and the last one is copied to the clipboard, to be pasted into a property.
+   * Copies images and sounds into the edited project, e.g. files dropped onto the window, and
+   * imports level files as projects.
    *
    * @param paths paths of the files
    */
   public static void importFiles(String[] paths) {
     if (!LevelEditorSystem.active()) return;
-    List<String> imported = new ArrayList<>();
+    List<Resource> added = new ArrayList<>();
+    List<String> problems = new ArrayList<>();
     for (String path : paths) {
       Path file = Path.of(path);
       try {
@@ -154,16 +165,74 @@ public final class StandaloneEditor {
           LevelEditorSystem.showFeedback("Imported level as project " + project, Color.WHITE);
           return;
         }
-        if (Files.isRegularFile(file)) imported.add(projects.importAsset(project, file));
+        if (Files.isRegularFile(file)) {
+          String asset = projects.importAsset(project, file);
+          ResourceKind.of(asset).ifPresent(kind -> added.add(new Resource(kind, asset, true)));
+        }
       } catch (IOException | IllegalArgumentException e) {
-        LevelEditorSystem.showFeedback(e.getMessage(), Color.YELLOW);
-        return;
+        problems.add(e.getMessage());
       }
     }
-    if (imported.isEmpty()) return;
-    ClipboardUtil.copyToClipboard(imported.getLast());
-    LevelEditorSystem.showFeedback(
-        "Imported " + String.join(", ", imported) + " (copied to the clipboard)", Color.WHITE);
+    // Prefabs that missed one of the files have it now.
+    added.forEach(StandaloneEditor::forget);
+    if (!added.isEmpty()) LevelProblems.levelChanged();
+    List<String> report = new ArrayList<>(problems);
+    if (!added.isEmpty()) {
+      report.addFirst(
+          "Added " + String.join(", ", added.stream().map(Resource::fileName).toList()));
+    }
+    if (report.isEmpty()) return;
+    String message = String.join(". ", report);
+    LevelEditorSystem.showFeedback(message, problems.isEmpty() ? Color.WHITE : Color.YELLOW);
+    ResourceBrowser.added(added, message, problems.isEmpty());
+  }
+
+  /**
+   * Renames an image or sound of the edited project, also in the properties of the level that use
+   * it.
+   *
+   * @param resource the file
+   * @param wanted new name, without extension
+   * @return the renamed file
+   * @throws IOException if the file can not be renamed
+   * @throws IllegalArgumentException if the name is taken
+   */
+  public static Resource renameResource(Resource resource, String wanted) throws IOException {
+    String path = projects.renameAsset(project, resource.path(), wanted);
+    if (path.equals(resource.path())) return resource;
+    Resource renamed = new Resource(resource.kind(), path, true);
+    forget(resource);
+    Optional<DungeonLevel> level =
+        Game.currentLevel().filter(DungeonLevel.class::isInstance).map(DungeonLevel.class::cast);
+    if (level.isPresent()) {
+      List<String> changed = resource.renameIn(level.get(), renamed.value());
+      if (!changed.isEmpty()) {
+        level.get().prefabRuntimeState().discard(changed);
+        PrefabSpawner.batch(() -> {
+          for (PrefabSide side : PrefabSide.localSides()) PrefabSpawner.sync(level.get(), side);
+        });
+      }
+    }
+    LevelEditorSystem.levelChanged();
+    return renamed;
+  }
+
+  /**
+   * Deletes an image or sound of the edited project. Prefabs using it miss it afterwards.
+   *
+   * @param resource the file
+   * @throws IOException if the file can not be deleted
+   */
+  public static void deleteResource(Resource resource) throws IOException {
+    projects.deleteAsset(project, resource.path());
+    forget(resource);
+    LevelProblems.levelChanged();
+  }
+
+  // Drops what was loaded from a file, or found missing, so it is read again.
+  private static void forget(Resource resource) {
+    TextureMap.instance().remove(resource.path());
+    ResourceThumbnail.forget(resource.path());
   }
 
   /**

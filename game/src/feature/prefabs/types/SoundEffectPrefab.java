@@ -1,12 +1,11 @@
 package feature.prefabs.types;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import engine.Entity;
 import engine.Game;
 import engine.level.elements.ILevel;
 import engine.sound.SoundSpec;
 import engine.utils.CustomAssets;
+import engine.utils.GameAssets;
 import feature.prefabs.ActionContext;
 import feature.prefabs.Prefab;
 import feature.prefabs.PrefabAction;
@@ -16,7 +15,6 @@ import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProblem;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -39,7 +37,7 @@ public final class SoundEffectPrefab extends Prefab {
 
   /** Name of the sound asset, i.e. its file name in the sounds directory without extension. */
   public static final PrefabProperty<String> SOUND =
-      PrefabProperty.openSelection(
+      PrefabProperty.sound(
           "sound", "Sound", "kenney_ui_confirmation_001", SoundEffectPrefab::soundNames);
 
   /** Playback volume, in the range {@link SoundSpec} accepts. */
@@ -131,11 +129,10 @@ public final class SoundEffectPrefab extends Prefab {
    * @return sound names, sorted; empty if the asset list is not available
    */
   static List<String> soundNames() {
-    if (Gdx.files == null) return List.of();
     if (soundNames == null) {
-      FileHandle assets = Gdx.files.internal("internal_assets.txt");
-      if (!assets.exists()) return List.of();
-      soundNames = soundNames(Arrays.stream(assets.readString().split("\n")));
+      List<String> assets = GameAssets.paths();
+      if (assets.isEmpty()) return List.of();
+      soundNames = soundNames(assets.stream());
     }
     List<String> custom = soundNames(CustomAssets.paths().stream());
     if (custom.isEmpty()) return soundNames;
@@ -147,7 +144,6 @@ public final class SoundEffectPrefab extends Prefab {
 
   private static List<String> soundNames(Stream<String> paths) {
     return paths
-        .map(String::strip)
         .filter(path -> path.startsWith(SOUNDS_DIRECTORY) && path.endsWith(SOUND_EXTENSION))
         .map(path ->
             path.substring(path.lastIndexOf('/') + 1, path.length() - SOUND_EXTENSION.length()))

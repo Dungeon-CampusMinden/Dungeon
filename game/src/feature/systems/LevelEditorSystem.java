@@ -41,6 +41,8 @@ import feature.prefabs.PrefabSpawner;
 import feature.utils.EntityUtils;
 import java.io.File;
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -453,8 +455,10 @@ public class LevelEditorSystem extends System {
     updateFreeCamera(editorCamera, !cursorCaptured);
 
     Mode previousMode = currentMode;
-    for (int mode = 0; mode < EditorActions.MODES.length; mode++) {
-      if (GameInput.justPressed(EditorActions.MODES[mode])) currentMode(Mode.getMode(mode));
+    // The number keys choose the offered modes in the order of their tabs.
+    List<Mode> modes = Mode.offered();
+    for (int mode = 0; mode < Math.min(EditorActions.MODES.length, modes.size()); mode++) {
+      if (GameInput.justPressed(EditorActions.MODES[mode])) currentMode(modes.get(mode));
     }
 
     if (!internalStopped || previousMode != currentMode) {
@@ -655,26 +659,23 @@ public class LevelEditorSystem extends System {
     Settings;
 
     /**
-     * Gets the mode with the given index.
+     * Lists the modes that are offered, in the order of their tabs and number keys.
      *
-     * @param number the index of the mode.
-     * @return the mode with the given index.
+     * @return the available modes
      */
-    public static Mode getMode(int number) {
-      if (number < 0 || number >= values().length) {
-        throw new IllegalArgumentException("Invalid mode number: " + number);
-      }
-      return values()[number];
+    public static List<Mode> offered() {
+      return Arrays.stream(values()).filter(Mode::available).toList();
     }
 
     /**
-     * Checks whether the mode is offered. A project of the standalone editor saves itself and is
-     * resized by dragging its boundary, so it has no settings.
+     * Checks whether the mode is offered. The standalone editor, which saves its project to one
+     * level file, has neither settings nor named points: its levels are resized by dragging their
+     * boundary, and no level handler reads named points.
      *
      * @return true if the mode can be selected
      */
     public boolean available() {
-      return this != Settings || levelFile == null;
+      return levelFile == null || (this != Points && this != Settings);
     }
 
     /**

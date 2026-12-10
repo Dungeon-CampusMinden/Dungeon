@@ -26,8 +26,8 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * Bar of the standalone level editor with the edited project: it opens the list of projects, plays
- * the level from its start and exports it as a game.
+ * Bar of the standalone level editor with the edited project: it opens the list of projects and the
+ * resources of the project, plays the level from its start and exports it as a game.
  */
 public final class ProjectBar extends Table {
 
@@ -44,6 +44,9 @@ public final class ProjectBar extends Table {
     defaults().height(EditorTheme.CONTROL_HEIGHT).padRight(4f);
     EditorTheme.tooltip(projectButton, "Projects");
     EditorTheme.onChange(projectButton, ProjectBar::showProjects);
+    TextButton resources = EditorTheme.button("Resources", EditorTheme.Variant.DEFAULT, 14);
+    EditorTheme.tooltip(resources, "Images and sounds of this project");
+    EditorTheme.onChange(resources, ResourceBrowser::manage);
     TextButton play = EditorTheme.button("Play", EditorTheme.Variant.DEFAULT, 14);
     EditorTheme.tooltip(play, "Play the level from its start (F4 opens the editor again)");
     EditorTheme.onChange(
@@ -55,6 +58,7 @@ public final class ProjectBar extends Table {
     TextButton export = EditorTheme.button("Export", EditorTheme.Variant.PRIMARY, 14);
     EditorTheme.onChange(export, ProjectBar::showExport);
     add(projectButton).minWidth(140f);
+    add(resources);
     add(play);
     add(export).padRight(0f);
   }
@@ -113,8 +117,7 @@ public final class ProjectBar extends Table {
     panel
         .add(
             EditorTheme.label(
-                "Drop .level files onto the window to import them as projects, .png, .jpg and"
-                    + " .wav files to add them to this project.",
+                "Drop .level files onto the window to import them as projects.",
                 12,
                 EditorTheme.TEXT_MUTED))
         .width(WIDTH)

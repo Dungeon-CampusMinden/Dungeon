@@ -47,6 +47,7 @@ import feature.leveleditor.ui.PrefabIcons;
 import feature.leveleditor.ui.PrefabLibrary;
 import feature.leveleditor.ui.PrefabOutliner;
 import feature.leveleditor.ui.RegionSetting;
+import feature.leveleditor.ui.ResourceSetting;
 import feature.leveleditor.ui.SelectSetting;
 import feature.leveleditor.ui.StringSetting;
 import feature.leveleditor.ui.Vector2Setting;
@@ -1684,7 +1685,18 @@ public final class PrefabMode extends LevelEditorMode {
                 p.displayName(), () -> access.get(p), value -> access.set(p, value, true)),
             p);
       }
-      case ENUM -> {
+      case IMAGE -> {
+        PrefabProperty<String> p = cast(property);
+        addSetting(
+            new ResourceSetting(
+                p.displayName(),
+                ResourceKind.IMAGE,
+                p.defaultValue().isEmpty(),
+                () -> access.get(p),
+                value -> access.set(p, value, true)),
+            p);
+      }
+      case ENUM, SOUND -> {
         PrefabProperty<String> p = cast(property);
         List<String> choices = new ArrayList<>(p.choices());
         // Open selections accept values that are currently not offered, which stay selectable.

@@ -54,11 +54,11 @@ public final class GameInfoPrefab extends Prefab {
 
   /** Image covering the main menu, an image path; empty for none. */
   public static final PrefabProperty<String> MENU_BACKGROUND =
-      PrefabProperty.string("menuBackground", "Menu Background", "", value -> true);
+      PrefabProperty.optionalImage("menuBackground", "Menu Background");
 
   /** Music looping in the main menu, a sound name or {@link #NO_MUSIC}. */
   public static final PrefabProperty<String> MENU_MUSIC =
-      PrefabProperty.openSelection(
+      PrefabProperty.sound(
           "menuMusic",
           "Menu Music",
           NO_MUSIC,
