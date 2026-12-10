@@ -23,7 +23,7 @@ You also find the files at the very bottom of this page under "Assets":
 5. Double-click `{{GAME}}.exe`.
 6. On the first start, Windows may show "Windows protected your PC". This happens because the game is not registered with Microsoft. Click "More info", then "Run anyway".
 
-You do not need Java on Windows, it is already included in the folder.
+You do not need Java on Windows. It is already included in the folder.
 
 #### macOS
 
@@ -53,4 +53,4 @@ If the game does not start with a double-click at all, use the Terminal (a windo
 2. Extract the file, e.g. with right-click → "Extract Here" or in a terminal with `tar -xzf {{GAME}}-linux-x86_64.tar.gz`.
 3. Start `{{GAME}}/bin/{{GAME}}`, e.g. in a terminal with `./{{GAME}}/bin/{{GAME}}`.
 
-You do not need Java on Linux, it is already included in the folder.
+You do not need Java on Linux. It is already included in the folder.

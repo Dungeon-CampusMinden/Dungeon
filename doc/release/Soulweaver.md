@@ -18,7 +18,7 @@ Das Erbe der Seelenweber ist ein Fantasy-Escape-Room-Spiel über die ersten Schr
 ### Alleine spielen
 
 1. Starte das Spiel (siehe oben).
-2. Klicke im Hauptmenü auf **Spiel hosten**.
+2. Klicke im Hauptmenü auf **Spiel hosten**. Auch wenn du allein spielst, heißt der Knopf so.
 3. Es erscheint eine Frage zum Datenschutz. Das Spiel funktioniert auch mit **Ohne Tracking spielen**.
 4. Gib bei **Spielername** einen Namen ein und klicke auf **Bestätigen**. Das Spiel beginnt.
 
@@ -36,7 +36,7 @@ Person 1 (Host):
 
 1. Klicke auf **Spiel hosten** und starte das Spiel wie beim Alleinspielen.
 2. Fragt Windows, ob das Spiel ins Netzwerk darf, klicke auf „Zugriff zulassen“. Auf dem Mac klicke bei der Frage nach eingehenden Verbindungen auf „Erlauben“.
-3. Drücke im Spiel Esc und klicke auf **Client Infos**. Dort steht unter „Spieler können sich verbinden über (Port: 7777)“ die Adresse deines Rechners, z. B. `192.168.0.65`. Stehen dort mehrere Adressen, ist es meist die, die mit `192.168.` oder `10.` beginnt.
+3. Drücke im Spiel Esc und klicke auf **Client Infos**. Dort steht unter „Spieler können sich verbinden über (Port: 7777)“ die Adresse deines Rechners, z. B. `192.168.0.65`. Stehen dort mehrere Adressen, ist es meist die, die mit `192.168.`, `10.` oder `172.16.` bis `172.31.` beginnt.
 4. Sage diese Adresse der anderen Person.
 
 ![Adresse des Hosts im Pausemenü unter Client Infos](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
@@ -86,7 +86,7 @@ The Soulweavers' Legacy (Das Erbe der Seelenweber) is a fantasy escape room game
 The game starts in German. The button names in brackets are the ones of the English interface (**Einstellungen** → **Sprache**, in English **Settings** → **Language**).
 
 1. Start the game (see above).
-2. In the main menu, click **Spiel hosten** (**Host Game**).
+2. In the main menu, click **Spiel hosten** (**Host Game**). Even when you play alone, the button has this name.
 3. A question about privacy appears. The game also works with **Ohne Tracking spielen** (**Play without tracking**).
 4. Enter a name under **Spielername** (**Player name**) and click **Bestätigen** (**Confirm**). The game begins.
 
@@ -98,14 +98,14 @@ Controls: Walk with W, A, S, D. Press E or click to talk to characters and use o
 
 ### Play together
 
-You need two computers in the same network, e.g. the same Wi-Fi. Playing over the internet or both at one screen is not possible. One person starts the game (host), the other joins.
+You need two computers in the same network, e.g. the same Wi-Fi. Playing over the internet or on one shared screen is not possible. One person starts the game (host), the other joins.
 
 Person 1 (host):
 
 1. Click **Spiel hosten** (**Host Game**) and start the game as when playing alone.
 2. If Windows asks whether the game may use the network, click "Allow access". On a Mac, click "Allow" when asked about incoming connections.
-3. In the game, press Esc and click **Client Infos** (**Client Info**). Under "Spieler können sich verbinden über (Port: 7777)" ("Players can connect via (port: 7777)") you see the address of your computer, e.g. `192.168.0.65`. If there are several addresses, it is usually the one starting with `192.168.` or `10.`.
-4. Tell this address to the other person.
+3. In the game, press Esc and click **Client Infos** (**Client Info**). Under "Spieler können sich verbinden über (Port: 7777)" ("Players can connect via (port: 7777)") you see the address of your computer, e.g. `192.168.0.65`. If there are several addresses, it is usually the one starting with `192.168.`, `10.` or `172.16.` to `172.31.`.
+4. Tell the other person this address.
 
 ![Address of the host in the pause menu under Client Infos](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
 

@@ -9,7 +9,7 @@ The Last Hour ist ein Escape-Room-Spiel zur IT-Sicherheit. Dr. Elias Mertens, Si
 - Für: Schulklassen, Studierende und alle, die IT-Sicherheit spielerisch kennenlernen wollen
 - Spieler: 1 oder 2, jeder an seinem eigenen Rechner
 - Sprache: Englisch. Deutsch kann eingestellt werden: **Settings** → **Language**.
-- Dauer: 60 Minuten, die Uhr läuft im Spiel mit
+- Dauer: 60 Minuten (die Uhr läuft im Spiel mit)
 
 ![Hauptmenü von The Last Hour](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
 
@@ -20,7 +20,7 @@ The Last Hour ist ein Escape-Room-Spiel zur IT-Sicherheit. Dr. Elias Mertens, Si
 Das Spiel startet auf Englisch. In Klammern stehen die Knopfnamen der deutschen Oberfläche.
 
 1. Starte das Spiel (siehe oben).
-2. Klicke im Hauptmenü auf **Host Game** (**Spiel hosten**).
+2. Klicke im Hauptmenü auf **Host Game** (**Spiel hosten**). Auch wenn du allein spielst, heißt der Knopf so.
 3. Es erscheint eine Frage zum Datenschutz. Das Spiel funktioniert auch mit **Play without tracking** (**Ohne Tracking spielen**).
 4. Gib bei **Player name** (**Spielername**) einen Namen ein und klicke auf **Confirm** (**Bestätigen**).
 5. Wähle deinen Charakter. Das Spiel beginnt.
@@ -41,7 +41,7 @@ Person 1 (Host):
 
 1. Klicke auf **Host Game** (**Spiel hosten**) und starte das Spiel wie beim Alleinspielen.
 2. Fragt Windows, ob das Spiel ins Netzwerk darf, klicke auf „Zugriff zulassen“. Auf dem Mac klicke bei der Frage nach eingehenden Verbindungen auf „Erlauben“.
-3. Drücke im Spiel Esc und klicke auf **Client Info** (**Client Infos**). Dort steht unter „Players can connect via (port: 7777)“ die Adresse deines Rechners, z. B. `192.168.0.65`. Stehen dort mehrere Adressen, ist es meist die, die mit `192.168.` oder `10.` beginnt.
+3. Drücke im Spiel Esc und klicke auf **Client Info** (**Client Infos**). Dort steht unter „Players can connect via (port: 7777)“ die Adresse deines Rechners, z. B. `192.168.0.65`. Stehen dort mehrere Adressen, ist es meist die, die mit `192.168.`, `10.` oder `172.16.` bis `172.31.` beginnt.
 4. Sage diese Adresse der anderen Person.
 
 ![Adresse des Hosts im Pausemenü unter Client Info](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
@@ -75,12 +75,12 @@ Etwas anderes funktioniert nicht? Melde es unter [Issues](https://github.com/Dun
 
 ### What is it about?
 
-The Last Hour is an escape room game about cybersecurity. Dr. Elias Mertens, lead security researcher at Ciphera Labs, has been missing for 72 hours. You search his office, get his computer running and follow his messages. Along the way you deal with manipulation by phone and e-mail, passwords and access, encoded clues and dangerous USB sticks. A clock on the wall counts down 60 minutes.
+The Last Hour is an escape room game about cybersecurity. Dr. Elias Mertens, security researcher at Ciphera Labs, has been missing for 72 hours. You search his office, get his computer running and follow his messages. Along the way you deal with manipulation by phone and e-mail, passwords and access, encoded clues and dangerous USB sticks. A clock on the wall counts down 60 minutes.
 
 - For: school classes, students and anyone who wants to learn about cybersecurity through play
 - Players: 1 or 2, each on their own computer
 - Language: English. German can be selected: **Settings** → **Language**.
-- Duration: 60 minutes, the clock runs in the game
+- Duration: 60 minutes (the clock runs in the game)
 
 ![Main menu of The Last Hour](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
 
@@ -89,7 +89,7 @@ The Last Hour is an escape room game about cybersecurity. Dr. Elias Mertens, lea
 ### Play alone
 
 1. Start the game (see above).
-2. In the main menu, click **Host Game**.
+2. In the main menu, click **Host Game**. Even when you play alone, the button has this name.
 3. A question about privacy appears. The game also works with **Play without tracking**.
 4. Enter a name under **Player name** and click **Confirm**.
 5. Choose your character. The game begins.
@@ -104,14 +104,14 @@ Controls: Walk with W, A, S, D. Press E or click to talk to characters and use o
 
 ### Play together
 
-You need two computers in the same network, e.g. the same Wi-Fi. Playing over the internet or both at one screen is not possible. One person starts the game (host), the other joins.
+You need two computers in the same network, e.g. the same Wi-Fi. Playing over the internet or on one shared screen is not possible. One person starts the game (host), the other joins.
 
 Person 1 (host):
 
 1. Click **Host Game** and start the game as when playing alone.
 2. If Windows asks whether the game may use the network, click "Allow access". On a Mac, click "Allow" when asked about incoming connections.
-3. In the game, press Esc and click **Client Info**. Under "Players can connect via (port: 7777)" you see the address of your computer, e.g. `192.168.0.65`. If there are several addresses, it is usually the one starting with `192.168.` or `10.`.
-4. Tell this address to the other person.
+3. In the game, press Esc and click **Client Info**. Under "Players can connect via (port: 7777)" you see the address of your computer, e.g. `192.168.0.65`. If there are several addresses, it is usually the one starting with `192.168.`, `10.` or `172.16.` to `172.31.`.
+4. Tell the other person this address.
 
 ![Address of the host in the pause menu under Client Info](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
 

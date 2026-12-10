@@ -23,7 +23,7 @@ Die Dateien stehen auch ganz unten auf dieser Seite unter „Assets“:
 5. Doppelklicke auf `{{GAME}}.exe`.
 6. Beim ersten Start zeigt Windows vielleicht „Der Computer wurde durch Windows geschützt“. Das liegt daran, dass das Spiel nicht bei Microsoft registriert ist. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.
 
-Java brauchst du unter Windows nicht, es ist schon im Ordner enthalten.
+Java brauchst du unter Windows nicht. Es ist schon im Ordner enthalten.
 
 #### macOS
 
@@ -53,4 +53,4 @@ Startet das Spiel per Doppelklick gar nicht, geht es über das Terminal (ein Fen
 2. Entpacke die Datei, z. B. mit Rechtsklick → „Hier entpacken“ oder im Terminal mit `tar -xzf {{GAME}}-linux-x86_64.tar.gz`.
 3. Starte `{{GAME}}/bin/{{GAME}}`, z. B. im Terminal mit `./{{GAME}}/bin/{{GAME}}`.
 
-Java brauchst du unter Linux nicht, es ist schon im Ordner enthalten.
+Java brauchst du unter Linux nicht. Es ist schon im Ordner enthalten.

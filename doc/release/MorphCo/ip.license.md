@@ -1,5 +1,6 @@
 - Quelle: Screenshot aus dem Spiel (Morph & Co. KG)
 - Author: amatutat
+- Modified by: amatutat (eine Netzwerkadresse außerhalb des Heimnetzes verpixelt)
 - License: CC0 1.0
 - Hinweis: Zeigt Spielgrafiken aus `game/assets/`; deren Herkunft und Lizenzen stehen, soweit vorhanden, in den `.license.md`-Dateien dort.
 

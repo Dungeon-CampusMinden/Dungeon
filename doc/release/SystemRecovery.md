@@ -9,7 +9,7 @@ System Recovery ist ein Escape-Room-Spiel über Arrays in Java. Du wachst als KI
 - Für: Studierende in Programmieren 1 und alle, die die Grundlagen von Java kennen
 - Spieler: 1 (siehe „Zu zweit spielen“)
 - Sprache: Deutsch. Englisch kann eingestellt werden.
-- Dauer: 60 Minuten, die Zeit läuft im Spiel mit
+- Dauer: 60 Minuten (die Uhr läuft im Spiel mit)
 
 ![Hauptmenü von System Recovery](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
 
@@ -57,7 +57,7 @@ System Recovery is an escape room game about arrays in Java. You wake up as an A
 - For: students in Programming 1 and anyone who knows the basics of Java
 - Players: 1 (see "Play together")
 - Language: German. English can be selected.
-- Duration: 60 minutes, the time runs in the game
+- Duration: 60 minutes (the clock runs in the game)
 
 ![Main menu of System Recovery](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
 
@@ -81,7 +81,7 @@ Controls: Walk with W, A, S, D. Press E or click to use terminals and objects. B
 
 ### Play together
 
-In this version, one person plays on one computer. Joining over the network is switched off, so the main menu has no **Spiel beitreten** (**Join Game**) button. If you want to play as two, sit together at one computer and solve the tasks together; one person controls the game.
+In this version, one person plays on one computer. Joining over the network is switched off, so the main menu has no **Spiel beitreten** (**Join Game**) button. If you want to play as a pair, sit together at one computer and solve the tasks together; one person controls the game.
 
 ### Continue later
 
