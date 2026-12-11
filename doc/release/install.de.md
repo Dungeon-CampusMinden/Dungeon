@@ -10,7 +10,7 @@ Lade nur die Datei für dein System herunter. Jede Datei ist etwa 120 bis 210 MB
 
 Die Dateien stehen auch ganz unten auf dieser Seite unter „Assets“:
 
-![Download-Liste mit markierten Dateien für Windows, Linux und macOS](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/assets.png)
+![Download-Liste mit markierten Dateien für Windows, Linux und macOS](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/assets.png)
 
 ### Installieren und starten
 
