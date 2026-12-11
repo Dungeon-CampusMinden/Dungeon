@@ -3,6 +3,7 @@ package feature.leveleditor.ui;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -19,6 +20,7 @@ import java.awt.Desktop;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +34,7 @@ import java.util.Optional;
 public final class ProjectBar extends Table {
 
   private static final float WIDTH = 380f;
+  private static final float DELETE_CONFIRM_SECONDS = 3f;
 
   private final TextButton projectButton = EditorTheme.button("", EditorTheme.Variant.DEFAULT, 14);
   private String shownProject;
@@ -143,11 +146,18 @@ public final class ProjectBar extends Table {
     EditorTheme.onChange(
         delete,
         () -> {
-          // The first click asks, the second deletes.
+          // The first click asks, a second one within a few seconds deletes.
           if (!armed[0]) {
             armed[0] = true;
             delete.getImage().setColor(EditorTheme.ERROR);
             LevelEditorSystem.showFeedback("Click again to delete " + project, EditorTheme.ERROR);
+            delete.addAction(
+                Actions.delay(
+                    DELETE_CONFIRM_SECONDS,
+                    Actions.run(() -> {
+                      armed[0] = false;
+                      delete.getImage().setColor(Color.WHITE);
+                    })));
             return;
           }
           try {
@@ -213,7 +223,8 @@ public final class ProjectBar extends Table {
     export.setDisabled(kit.isEmpty());
     TextButton showFolder = EditorTheme.button("Show Folder", EditorTheme.Variant.DEFAULT, 14);
     showFolder.setVisible(false);
-    EditorTheme.onChange(showFolder, () -> openFolder(Path.of(destination.getText().strip())));
+    EditorTheme.onChange(
+        showFolder, () -> folder(destination.getText()).ifPresent(ProjectBar::openFolder));
     EditorTheme.onChange(
         export,
         () -> {
@@ -224,9 +235,15 @@ public final class ProjectBar extends Table {
                   .map(box -> (GameExporter.Target) box.getUserObject())
                   .toList();
           if (targets.isEmpty()) return;
-          export.setDisabled(true);
           showFolder.setVisible(false);
-          Path folder = Path.of(destination.getText().strip());
+          Optional<Path> chosen = folder(destination.getText());
+          if (chosen.isEmpty()) {
+            status.setText("Not a valid folder: " + destination.getText());
+            status.setColor(EditorTheme.ERROR);
+            return;
+          }
+          Path folder = chosen.get();
+          export.setDisabled(true);
           String project = StandaloneEditor.project();
           // Copying the runtimes takes a while, the editor keeps running meanwhile.
           Thread thread =
@@ -281,6 +298,17 @@ public final class ProjectBar extends Table {
       return GameInfoPrefab.info(Files.readString(level, StandardCharsets.UTF_8)).name();
     } catch (IOException e) {
       return StandaloneEditor.project();
+    }
+  }
+
+  // Windows copies paths with quotes ("Copy as path").
+  private static Optional<Path> folder(String text) {
+    String path = text.strip().replaceAll("^\"(.*)\"$", "$1").strip();
+    if (path.isEmpty()) return Optional.empty();
+    try {
+      return Optional.of(Path.of(path));
+    } catch (InvalidPathException e) {
+      return Optional.empty();
     }
   }
 

@@ -7,6 +7,9 @@ name: Build and Release Dungeon Level Editor
 on:
     workflow_dispatch:
 
+permissions:
+    contents: read
+
 jobs:
     image:
         runs-on: ${{ matrix.os }}

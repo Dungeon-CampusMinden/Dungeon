@@ -47,13 +47,18 @@ public final class StandaloneEditor {
   private StandaloneEditor() {}
 
   /**
-   * Starts the editor on the project used last.
+   * Starts the editor on the project used last, or on a new one if its level can not be read.
    *
    * @param args command-line arguments
    */
   static void start(String[] args) {
     projects = new EditorProjects(EditorProjects.userDataDirectory(TITLE));
-    use(projects.last().orElseGet(() -> projects.create("My First Level")));
+    use(
+        projects
+            .last()
+            .filter(projects::readable)
+            .orElseGet(() -> projects.create("My First Level")));
+    projects.last(project);
     Starters starters = DungeonLevelEditor.starters();
     GameStarter game =
         GameStarter.builder(windowTitle(), DungeonLevelEditor.class)
@@ -100,7 +105,6 @@ public final class StandaloneEditor {
   // Points the level, the editor and the custom assets at a project.
   private static void use(String name) {
     project = name;
-    projects.last(name);
     Path levelFile = projects.levelFile(name);
     DungeonLoader.levelFile(DungeonLevelEditor.LEVEL, levelFile.toString());
     LevelEditorSystem.levelFile(levelFile);
@@ -113,14 +117,20 @@ public final class StandaloneEditor {
   }
 
   /**
-   * Opens a project in the running editor.
+   * Opens a project in the running editor, unless its level can not be read.
    *
    * @param name project name
    */
   public static void open(String name) {
     LevelEditorSystem.ui().ifPresent(LevelEditorUI::closeModal);
+    if (!projects.readable(name)) {
+      LevelEditorSystem.showFeedback("Can not read the level of " + name, Color.YELLOW);
+      return;
+    }
     use(name);
     restart();
+    // Remembered once loaded, a level that breaks the loading is not opened on every start.
+    projects.last(name);
     LevelEditorSystem.activateOnStart();
   }
 
@@ -149,26 +159,35 @@ public final class StandaloneEditor {
 
   /**
    * Copies images and sounds into the edited project, e.g. files dropped onto the window, and
-   * imports level files as projects.
+   * imports level files as projects. The last imported level is opened first, so images and sounds
+   * dropped with it are copied into its project.
    *
    * @param paths paths of the files
    */
   public static void importFiles(String[] paths) {
     if (!LevelEditorSystem.active()) return;
+    List<Path> files = new ArrayList<>();
+    List<String> imported = new ArrayList<>();
     List<Resource> added = new ArrayList<>();
     List<String> problems = new ArrayList<>();
     for (String path : paths) {
-      Path file = Path.of(path);
       try {
+        Path file = Path.of(path);
         if (path.toLowerCase().endsWith(".level")) {
-          open(projects.importLevel(file));
-          LevelEditorSystem.showFeedback("Imported level as project " + project, Color.WHITE);
-          return;
+          imported.add(projects.importLevel(file));
+        } else {
+          files.add(file);
         }
-        if (Files.isRegularFile(file)) {
-          String asset = projects.importAsset(project, file);
-          ResourceKind.of(asset).ifPresent(kind -> added.add(new Resource(kind, asset, true)));
-        }
+      } catch (IOException | IllegalArgumentException e) {
+        problems.add(e.getMessage());
+      }
+    }
+    if (!imported.isEmpty()) open(imported.getLast());
+    for (Path file : files) {
+      if (!Files.isRegularFile(file)) continue;
+      try {
+        String asset = projects.importAsset(project, file);
+        ResourceKind.of(asset).ifPresent(kind -> added.add(new Resource(kind, asset, true)));
       } catch (IOException | IllegalArgumentException e) {
         problems.add(e.getMessage());
       }
@@ -180,6 +199,11 @@ public final class StandaloneEditor {
     if (!added.isEmpty()) {
       report.addFirst(
           "Added " + String.join(", ", added.stream().map(Resource::fileName).toList()));
+    }
+    if (!imported.isEmpty()) {
+      report.addFirst(
+          (imported.size() == 1 ? "Imported level as project " : "Imported levels as projects ")
+              + String.join(", ", imported));
     }
     if (report.isEmpty()) return;
     String message = String.join(". ", report);

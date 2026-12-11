@@ -421,7 +421,10 @@ public class DungeonLoader {
         reader = new BufferedReader(new FileReader(file));
       }
 
-      return LevelParser.parseLevel(reader, currentLevel());
+      // Closed right away, an open file can not be replaced or moved on Windows.
+      try (reader) {
+        return LevelParser.parseLevel(reader, currentLevel());
+      }
     } catch (IOException e) {
       throw new RuntimeException("Error reading level file", e);
     }

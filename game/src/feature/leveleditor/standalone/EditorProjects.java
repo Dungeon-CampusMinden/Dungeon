@@ -3,6 +3,7 @@ package feature.leveleditor.standalone;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.GdxRuntimeException;
+import engine.level.loader.LevelParser;
 import feature.leveleditor.ResourceKind;
 import feature.prefabs.types.GameInfoPrefab;
 import java.io.IOException;
@@ -78,14 +79,16 @@ public final class EditorProjects {
    * Makes a name usable as a file name on every system.
    *
    * @param name any name
-   * @return the name without characters that are not allowed in file names, never blank
+   * @return the name without characters that are not allowed in file names, never blank, with an
+   *     {@code _} after names Windows reserves for devices, such as {@code CON}
    */
   public static String fileName(String name) {
     String safe =
         name.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "")
             .replaceAll("\\s+", " ")
             .strip()
-            .replaceAll("^\\.+|\\.+$", "");
+            .replaceAll("^\\.+|\\.+$", "")
+            .replaceFirst("(?i)^(CON|PRN|AUX|NUL|COM\\d|LPT\\d)(?=\\.|$)", "$1_");
     return safe.isEmpty() ? "Untitled" : safe;
   }
 
@@ -207,13 +210,38 @@ public final class EditorProjects {
    * @param levelFile level file to copy
    * @return the name of the project, taken from the file name
    * @throws IOException if the file can not be read
+   * @throws IllegalArgumentException if the game can not read the level
    */
   public String importLevel(Path levelFile) throws IOException {
     String fileName = levelFile.getFileName().toString();
-    String base = fileName.replaceAll("(_\\d+)?\\.[^.]*$", "");
-    String name = freeName(base);
-    write(name, Files.readString(levelFile, StandardCharsets.UTF_8));
+    String level = Files.readString(levelFile, StandardCharsets.UTF_8);
+    check(level, fileName);
+    String name = freeName(fileName.replaceAll("(_\\d+)?\\.[^.]*$", ""));
+    write(name, level);
     return name;
+  }
+
+  /**
+   * Returns whether the game can read the level of a project.
+   *
+   * @param name project name
+   * @return true if its level file can be read and parsed
+   */
+  public boolean readable(String name) {
+    try {
+      check(Files.readString(levelFile(name), StandardCharsets.UTF_8), name);
+      return true;
+    } catch (IOException | IllegalArgumentException e) {
+      return false;
+    }
+  }
+
+  private static void check(String level, String source) {
+    try {
+      LevelParser.parseLevel(level, DungeonLevelEditor.LEVEL);
+    } catch (RuntimeException e) {
+      throw new IllegalArgumentException(source + " is not a readable level: " + e.getMessage(), e);
+    }
   }
 
   // A walled room with the start in its middle, and the game info named like the project.
@@ -263,9 +291,11 @@ public final class EditorProjects {
    * @throws IOException if the directory can not be renamed
    */
   public String rename(String name, String wanted) throws IOException {
-    if (fileName(wanted).equals(name)) return name;
-    String renamed = freeName(wanted);
-    Files.move(directory(name), directory(renamed));
+    String safe = fileName(wanted);
+    if (safe.equals(name)) return name;
+    // A file system that ignores case finds the project itself under a name that only changes case.
+    String renamed = safe.equalsIgnoreCase(name) ? safe : freeName(wanted);
+    move(directory(name), directory(renamed));
     if (last().isEmpty()) last(renamed);
     return renamed;
   }
@@ -338,8 +368,19 @@ public final class EditorProjects {
     if (!renamed.equalsIgnoreCase(path) && taken(name, kind, base, extension)) {
       throw new IllegalArgumentException("There already is a file named " + base + "." + extension);
     }
-    Files.move(asset(name, path), asset(name, renamed));
+    move(asset(name, path), asset(name, renamed));
     return renamed;
+  }
+
+  // A file system that ignores case might take a move that only changes case for a move onto the
+  // file itself and skip it, a detour over another name always renames.
+  private static void move(Path from, Path to) throws IOException {
+    if (from.getFileName().toString().equalsIgnoreCase(to.getFileName().toString())) {
+      Path detour = from.resolveSibling(from.getFileName() + ".renaming");
+      Files.move(from, detour);
+      from = detour;
+    }
+    Files.move(from, to);
   }
 
   /**
