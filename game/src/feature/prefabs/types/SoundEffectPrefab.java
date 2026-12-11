@@ -1,11 +1,11 @@
 package feature.prefabs.types;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import engine.Entity;
 import engine.Game;
 import engine.level.elements.ILevel;
 import engine.sound.SoundSpec;
+import engine.utils.CustomAssets;
+import engine.utils.GameAssets;
 import feature.prefabs.ActionContext;
 import feature.prefabs.Prefab;
 import feature.prefabs.PrefabAction;
@@ -15,9 +15,9 @@ import feature.prefabs.PrefabPort;
 import feature.prefabs.PrefabProblem;
 import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * Server-side sound effect that plays whenever {@link #PLAY} runs, e.g. a chime when a puzzle was
@@ -37,7 +37,7 @@ public final class SoundEffectPrefab extends Prefab {
 
   /** Name of the sound asset, i.e. its file name in the sounds directory without extension. */
   public static final PrefabProperty<String> SOUND =
-      PrefabProperty.openSelection(
+      PrefabProperty.sound(
           "sound", "Sound", "kenney_ui_confirmation_001", SoundEffectPrefab::soundNames);
 
   /** Playback volume, in the range {@link SoundSpec} accepts. */
@@ -124,24 +124,31 @@ public final class SoundEffectPrefab extends Prefab {
   }
 
   /**
-   * Lists the playable sound assets.
+   * Lists the playable sound assets, the game's and the {@link CustomAssets custom} ones.
    *
    * @return sound names, sorted; empty if the asset list is not available
    */
   static List<String> soundNames() {
-    if (soundNames != null) return soundNames;
-    if (Gdx.files == null) return List.of();
-    FileHandle assets = Gdx.files.internal("internal_assets.txt");
-    if (!assets.exists()) return List.of();
-    soundNames =
-        Arrays.stream(assets.readString().split("\n"))
-            .map(String::strip)
-            .filter(path -> path.startsWith(SOUNDS_DIRECTORY) && path.endsWith(SOUND_EXTENSION))
-            .map(path ->
-                path.substring(path.lastIndexOf('/') + 1, path.length() - SOUND_EXTENSION.length()))
-            .distinct()
-            .sorted(String.CASE_INSENSITIVE_ORDER)
-            .toList();
-    return soundNames;
+    if (soundNames == null) {
+      List<String> assets = GameAssets.paths();
+      if (assets.isEmpty()) return List.of();
+      soundNames = soundNames(assets.stream());
+    }
+    List<String> custom = soundNames(CustomAssets.paths().stream());
+    if (custom.isEmpty()) return soundNames;
+    return Stream.concat(soundNames.stream(), custom.stream())
+        .distinct()
+        .sorted(String.CASE_INSENSITIVE_ORDER)
+        .toList();
+  }
+
+  private static List<String> soundNames(Stream<String> paths) {
+    return paths
+        .filter(path -> path.startsWith(SOUNDS_DIRECTORY) && path.endsWith(SOUND_EXTENSION))
+        .map(path ->
+            path.substring(path.lastIndexOf('/') + 1, path.length() - SOUND_EXTENSION.length()))
+        .distinct()
+        .sorted(String.CASE_INSENSITIVE_ORDER)
+        .toList();
   }
 }

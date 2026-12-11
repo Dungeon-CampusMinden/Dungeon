@@ -26,6 +26,8 @@ import engine.level.DungeonLevel;
 import engine.level.utils.Coordinate;
 import engine.level.utils.LevelElement;
 import engine.systems.CameraSystem;
+import engine.utils.CursorUtil;
+import engine.utils.Cursors;
 import engine.utils.Point;
 import engine.utils.Vector2;
 import feature.entities.deco.Deco;
@@ -45,6 +47,7 @@ import feature.leveleditor.ui.PrefabIcons;
 import feature.leveleditor.ui.PrefabLibrary;
 import feature.leveleditor.ui.PrefabOutliner;
 import feature.leveleditor.ui.RegionSetting;
+import feature.leveleditor.ui.ResourceSetting;
 import feature.leveleditor.ui.SelectSetting;
 import feature.leveleditor.ui.StringSetting;
 import feature.leveleditor.ui.Vector2Setting;
@@ -123,6 +126,7 @@ public final class PrefabMode extends LevelEditorMode {
   private PendingPointAssignment pendingPointAssignment;
   private PendingPointAssignment lastPointAssignment;
   private PendingAnchorDrag pendingAnchorDrag;
+  private boolean moveCursorShown;
   private SnapMode snapMode = SnapMode.OnGrid;
   private SnapMode snapModeBeforeAnchorDrag;
   private Table detailsContent;
@@ -207,6 +211,7 @@ public final class PrefabMode extends LevelEditorMode {
 
   @Override
   public void onExit() {
+    showMoveCursor(false);
     cancelAnchorDrag();
     clearPendingPointAssignment();
     cancelLinkPick();
@@ -249,7 +254,7 @@ public final class PrefabMode extends LevelEditorMode {
             .accept(propertyPositionForCursor(cursor, assignment.feedbackOffset()));
         return;
       }
-      Optional<WorldAnchor> anchor = anchorNear(cursor);
+      Optional<WorldAnchor> anchor = dragTarget(cursor);
       if (anchor.isPresent()) {
         clearPendingPointAssignment();
         pendingAnchorDrag = new PendingAnchorDrag(anchor.get(), cursor);
@@ -274,13 +279,20 @@ public final class PrefabMode extends LevelEditorMode {
       pendingAnchorDrag = null;
       if (drag.active()) {
         try {
-          commitAnchorDrag(drag, propertyPositionForCursor(cursor, drag.anchor().feedbackOffset()));
+          if (drag.anchor().corner() == AnchorCorner.AREA) {
+            moveAreas(movedAreas(drag, cursor), drag.anchor().instanceName());
+          } else {
+            commitAnchorDrag(drag, dragDestination(drag, cursor));
+          }
         } finally {
           restoreSnapModeAfterAnchorDrag();
         }
       } else {
         restoreSnapModeAfterAnchorDrag();
-        selectAnchorInstance(drag.anchor().instanceName());
+        // A click selects what is under the cursor, also where a drag moves a selected prefab.
+        Optional<WorldAnchor> clicked = clickTarget(drag.startPosition());
+        if (clicked.isPresent()) selectAnchorInstance(clicked.get().instanceName());
+        else selectNear(drag.startPosition());
       }
     }
     if (pendingAnchorDrag != null && !GameInput.pressed(EditorActions.PLACE)) {
@@ -289,6 +301,21 @@ public final class PrefabMode extends LevelEditorMode {
     if (GameInput.justPressed(EditorActions.TERTIARY)) {
       pendingPointAssignment = lastPointAssignment;
     }
+    showMoveCursor(
+        pendingAnchorDrag != null
+            ? pendingAnchorDrag.anchor().corner() == AnchorCorner.AREA
+            : !GameInput.pressed(EditorActions.PLACE)
+                && pendingPointAssignment == null
+                && dragTarget(cursor)
+                    .filter(anchor -> anchor.corner() == AnchorCorner.AREA)
+                    .isPresent());
+  }
+
+  // Not cleared when the cursor leaves the world: the UI and the level boundary show their own.
+  private void showMoveCursor(boolean shown) {
+    if (shown) CursorUtil.setWorldCursor(Cursors.MOVE);
+    else if (moveCursorShown) CursorUtil.clearWorldCursor();
+    moveCursorShown = shown;
   }
 
   @Override
@@ -382,6 +409,7 @@ public final class PrefabMode extends LevelEditorMode {
           pendingAnchorDrag != null
                   && pendingAnchorDrag.active()
                   && pendingAnchorDrag.anchor().instanceName().equals(source.name())
+                  && pendingAnchorDrag.anchor().corner() != AnchorCorner.AREA
               ? pendingAnchorDrag.anchor().displayPosition()
               : null;
       boolean selected = Objects.equals(selectedName, source.name());
@@ -399,7 +427,19 @@ public final class PrefabMode extends LevelEditorMode {
         if (pickTargets.contains(instance.name())) highlightTarget(instance);
       }
     }
-    if (pendingAnchorDrag != null && pendingAnchorDrag.active()) {
+    if (pendingAnchorDrag != null
+        && pendingAnchorDrag.active()
+        && pendingAnchorDrag.anchor().corner() == AnchorCorner.AREA) {
+      for (AreaMove move : movedAreas(pendingAnchorDrag, getCursorPosition())) {
+        Region moved = move.region();
+        DebugDrawSystem.drawRectangleOutline(
+            moved.bottomLeft().x(),
+            moved.bottomLeft().y(),
+            moved.topRight().x() - moved.bottomLeft().x(),
+            moved.topRight().y() - moved.bottomLeft().y(),
+            DRAG_PREVIEW_COLOR);
+      }
+    } else if (pendingAnchorDrag != null && pendingAnchorDrag.active()) {
       Point destination =
           feedbackPositionForCursor(
               getCursorPosition(), pendingAnchorDrag.anchor().feedbackOffset());
@@ -1336,10 +1376,10 @@ public final class PrefabMode extends LevelEditorMode {
         () -> {
           GroupChoice choice = box.getSelected();
           if (choice.create()) {
-            String group = createGroupWithSelection();
+            String group = groupPrefabs(List.of(name));
             if (outliner != null) outliner.renameLater(group);
           } else {
-            movePrefab(name, choice.group(), null, false);
+            movePrefabs(List.of(name), choice.group(), null, false);
             if (outliner != null) outliner.revealLater();
           }
         });
@@ -1655,7 +1695,18 @@ public final class PrefabMode extends LevelEditorMode {
                 p.displayName(), () -> access.get(p), value -> access.set(p, value, true)),
             p);
       }
-      case ENUM -> {
+      case IMAGE -> {
+        PrefabProperty<String> p = cast(property);
+        addSetting(
+            new ResourceSetting(
+                p.displayName(),
+                ResourceKind.IMAGE,
+                p.defaultValue().isEmpty(),
+                () -> access.get(p),
+                value -> access.set(p, value, true)),
+            p);
+      }
+      case ENUM, SOUND -> {
         PrefabProperty<String> p = cast(property);
         List<String> choices = new ArrayList<>(p.choices());
         // Open selections accept values that are currently not offered, which stay selectable.
@@ -2808,9 +2859,19 @@ public final class PrefabMode extends LevelEditorMode {
     return new PrefabOutliner.Group(PrefabOutliner.groupId(group), group, children);
   }
 
-  /* Instances without a world position that are not attached to a prefab in the world. */
+  /*
+   * Instances without a world position that are not attached to a prefab in the world. Prefabs with
+   * only the lifecycle actions, e.g. the game info, apply to the whole level and need no place.
+   */
   private boolean isUnplaced(PrefabInstance instance) {
-    return !chips.containsKey(instance.name()) && !hasWorldPosition(instance);
+    return !chips.containsKey(instance.name())
+        && !hasWorldPosition(instance)
+        && PrefabRegistry.find(instance.type())
+            .map(prefab ->
+                prefab.ports().stream()
+                    .anyMatch(
+                        port -> !(port instanceof PrefabAction action && action.isLifecycle())))
+            .orElse(true);
   }
 
   private List<PrefabOutliner.Item> listItems(
@@ -2873,15 +2934,19 @@ public final class PrefabMode extends LevelEditorMode {
   }
 
   /**
-   * Adds a group with the selected prefab, along with the prefabs nested below it. The group is
-   * added inside the group the prefab is listed in, e.g. for a puzzle in a room.
+   * Adds a group with prefabs, along with the prefabs nested below them. If they are all in the
+   * same group, the new group is added inside of it, e.g. for a puzzle in a room.
    *
+   * @param names instance names, may be empty for an empty group
    * @return name of the new group, or {@code null} if it could not be added
    */
-  private String createGroupWithSelection() {
-    String name = selectedName;
-    String group = createGroup(groupForNew());
-    if (group != null && name != null) movePrefab(name, group, null, false);
+  private String groupPrefabs(List<String> names) {
+    List<String> members = names.stream().filter(this::containsName).toList();
+    Set<String> parents = new HashSet<>();
+    for (String name : members) parents.add(hierarchy.groupOf(name).orElse(null));
+    String parent = parents.size() == 1 ? parents.iterator().next() : null;
+    String group = createGroup(parent);
+    if (group != null) movePrefabs(members, group, null, false);
     return group;
   }
 
@@ -2952,27 +3017,33 @@ public final class PrefabMode extends LevelEditorMode {
   }
 
   /**
-   * Moves a prefab into a group, along with the prefabs nested below it, and optionally to another
-   * place in the load order.
+   * Moves prefabs into a group, along with the prefabs nested below them, and optionally to another
+   * place in the load order, keeping their order among each other.
    *
-   * @param name instance name
-   * @param group group to move it into, or {@code null} for none
-   * @param anchor prefab it is placed next to in load order, or {@code null} to keep its place
-   * @param after whether it is placed behind the anchor instead of in front of it
+   * @param names instance names
+   * @param group group to move them into, or {@code null} for none
+   * @param anchor prefab they are placed next to in load order, or {@code null} to keep their
+   *     places
+   * @param after whether they are placed behind the anchor instead of in front of it
    */
-  private void movePrefab(String name, String group, String anchor, boolean after) {
-    if (indexOf(name) < 0) return;
+  private void movePrefabs(List<String> names, String group, String anchor, boolean after) {
+    List<String> moving = names.stream().filter(this::containsName).toList();
+    if (moving.isEmpty()) return;
     PrefabGroups groups = getLevel().prefabGroups();
     PrefabGroups moved = groups.copy();
-    if (!Objects.equals(hierarchy.groupOf(name).orElse(null), group)) {
-      for (String nested : hierarchy.descendants(name)) moved.assign(nested, group);
+    for (String name : moving) {
+      if (!Objects.equals(hierarchy.groupOf(name).orElse(null), group)) {
+        for (String nested : hierarchy.descendants(name)) moved.assign(nested, group);
+      }
+      moved.assign(name, group);
     }
-    moved.assign(name, group);
     List<PrefabInstance> order = new ArrayList<>(getLevel().prefabs());
-    if (anchor != null && !anchor.equals(name) && indexOf(anchor) >= 0) {
-      PrefabInstance instance = order.remove(indexOf(name));
+    if (anchor != null && !moving.contains(anchor) && indexOf(anchor) >= 0) {
+      List<PrefabInstance> block =
+          order.stream().filter(instance -> moving.contains(instance.name())).toList();
+      order.removeAll(block);
       int target = order.indexOf(instanceNamed(anchor).orElseThrow());
-      order.add(after ? target + 1 : target, instance);
+      order.addAll(after ? target + 1 : target, block);
     }
     boolean reordered = !order.equals(getLevel().prefabs());
     if (moved.equals(groups) && !reordered) return;
@@ -3057,16 +3128,155 @@ public final class PrefabMode extends LevelEditorMode {
     return best;
   }
 
-  private Optional<WorldAnchor> anchorNear(Point cursor) {
-    Optional<WorldAnchor> selectedAnchor =
-        selected().flatMap(instance -> nearestAnchorNear(instance, cursor));
-    if (selectedAnchor.isPresent()) return selectedAnchor;
+  /*
+   * What a press at the cursor drags: a point or an area of the selected prefabs before anything of
+   * the others, so the selected prefabs stay draggable where other prefabs cover them.
+   */
+  private Optional<WorldAnchor> dragTarget(Point cursor) {
+    Set<String> selection = selectedNames();
+    Predicate<PrefabInstance> selected = instance -> selection.contains(instance.name());
+    return anchorNear(cursor, selected)
+        .or(() -> areaUnder(cursor, selected))
+        .or(() -> clickTarget(cursor));
+  }
 
+  /*
+   * What a click at the cursor selects: a point before an area, the selected prefab's first, and an
+   * area only unless another prefab is closer to the cursor.
+   */
+  private Optional<WorldAnchor> clickTarget(Point cursor) {
+    return anchorNear(cursor).or(() -> areaUnder(cursor));
+  }
+
+  private Optional<WorldAnchor> anchorNear(Point cursor) {
+    return anchorNear(cursor, instance -> instance.name().equals(selectedName))
+        .or(() -> anchorNear(cursor, instance -> true));
+  }
+
+  // The point of some prefabs nearest to the cursor, if it is close enough to grab.
+  private Optional<WorldAnchor> anchorNear(Point cursor, Predicate<PrefabInstance> among) {
+    return getLevel().prefabs().stream()
+        .filter(among)
+        .flatMap(instance -> nearestAnchorNear(instance, cursor).stream())
+        .min(Comparator.comparingDouble(anchor -> anchor.displayPosition().distance(cursor)));
+  }
+
+  /*
+   * The smallest area under the cursor, the selected prefab's first, unless another prefab is
+   * closer to the cursor. Dragging it moves the whole area.
+   */
+  private Optional<WorldAnchor> areaUnder(Point cursor) {
+    Optional<String> near = prefabNear(cursor).map(PrefabInstance::name);
+    Predicate<PrefabInstance> uncovered =
+        instance -> near.isEmpty() || near.get().equals(instance.name());
+    return areaUnder(cursor, uncovered.and(instance -> instance.name().equals(selectedName)))
+        .or(() -> areaUnder(cursor, uncovered));
+  }
+
+  // The smallest area of some prefabs under the cursor.
+  private Optional<WorldAnchor> areaUnder(Point cursor, Predicate<PrefabInstance> among) {
+    WorldAnchor best = null;
+    float bestSize = Float.MAX_VALUE;
     for (PrefabInstance instance : getLevel().prefabs()) {
-      Optional<WorldAnchor> anchor = nearestAnchorNear(instance, cursor);
-      if (anchor.isPresent()) return anchor;
+      if (chips.containsKey(instance.name()) || !among.test(instance)) continue;
+      Prefab prefab = PrefabRegistry.require(instance.type());
+      for (PrefabProperty<?> property : prefab.visibleProperties(instance)) {
+        if (property.type() != PrefabPropertyType.REGION) continue;
+        PrefabProperty<Region> regionProperty = cast(property);
+        Region region = regionProperty.get(instance);
+        Point bottomLeft = region.bottomLeft();
+        Point topRight = region.topRight();
+        float size = (topRight.x() - bottomLeft.x()) * (topRight.y() - bottomLeft.y());
+        boolean inside =
+            cursor.x() >= bottomLeft.x()
+                && cursor.x() <= topRight.x()
+                && cursor.y() >= bottomLeft.y()
+                && cursor.y() <= topRight.y();
+        if (!inside || size <= 0f || size >= bestSize) continue;
+        bestSize = size;
+        best =
+            new WorldAnchor(
+                instance.name(),
+                regionProperty,
+                bottomLeft,
+                bottomLeft,
+                new Point(0f, 0f),
+                AnchorCorner.AREA,
+                -1);
+      }
     }
-    return Optional.empty();
+    return Optional.ofNullable(best);
+  }
+
+  // The prefabs selected in the list, with the selected one.
+  private Set<String> selectedNames() {
+    Set<String> names = new HashSet<>(outliner == null ? Set.of() : outliner.selection());
+    if (selectedName != null) names.add(selectedName);
+    return names;
+  }
+
+  // Where a drag puts the dragged point; an area keeps the corner's distance to the cursor.
+  private Point dragDestination(PendingAnchorDrag drag, Point cursor) {
+    WorldAnchor anchor = drag.anchor();
+    if (anchor.corner() != AnchorCorner.AREA) {
+      return propertyPositionForCursor(cursor, anchor.feedbackOffset());
+    }
+    Point start = drag.startPosition();
+    return propertyPositionForCursor(
+        anchor.authoredPosition().translate(cursor.x() - start.x(), cursor.y() - start.y()),
+        anchor.feedbackOffset());
+  }
+
+  /*
+   * Where a drag of an area moves areas to. With several prefabs selected in the list, the dragged
+   * one among them, every area of them moves by the same distance; otherwise only the dragged area.
+   */
+  private List<AreaMove> movedAreas(PendingAnchorDrag drag, Point cursor) {
+    WorldAnchor anchor = drag.anchor();
+    Point destination = dragDestination(drag, cursor);
+    if (!Float.isFinite(destination.x()) || !Float.isFinite(destination.y())) return List.of();
+    float dx = destination.x() - anchor.authoredPosition().x();
+    float dy = destination.y() - anchor.authoredPosition().y();
+    Set<String> selection = selectedNames();
+    Set<String> moving =
+        selection.contains(anchor.instanceName()) ? selection : Set.of(anchor.instanceName());
+    List<AreaMove> moves = new ArrayList<>();
+    for (PrefabInstance instance : getLevel().prefabs()) {
+      if (!moving.contains(instance.name())) continue;
+      Prefab prefab = PrefabRegistry.require(instance.type());
+      for (PrefabProperty<?> property : prefab.visibleProperties(instance)) {
+        if (property.type() != PrefabPropertyType.REGION) continue;
+        boolean dragged =
+            property == anchor.property() && instance.name().equals(anchor.instanceName());
+        if (!dragged && moving.size() == 1) continue;
+        PrefabProperty<Region> regionProperty = cast(property);
+        Region region = regionProperty.get(instance);
+        Point bottomLeft = dragged ? destination : region.bottomLeft().translate(dx, dy);
+        moves.add(new AreaMove(instance.name(), regionProperty, moved(region, bottomLeft)));
+      }
+    }
+    return moves;
+  }
+
+  // Moves areas; a prefab moved alone becomes the selected one.
+  private void moveAreas(List<AreaMove> moves, String draggedName) {
+    if (moves.isEmpty()) return;
+    applyChange(() -> {
+      for (AreaMove move : moves) {
+        int index = indexOf(move.instanceName());
+        PrefabInstance instance = getLevel().prefabs().get(index);
+        PrefabInstance moved = move.property().set(instance, move.region());
+        getLevel().replacePrefab(index, PrefabRegistry.require(instance.type()).normalize(moved));
+      }
+      if (moves.stream().allMatch(move -> move.instanceName().equals(draggedName))) {
+        selectedName = draggedName;
+      }
+    });
+  }
+
+  private static Region moved(Region region, Point bottomLeft) {
+    Point size = region.topRight().translate(-region.bottomLeft().x(), -region.bottomLeft().y());
+    return new Region(bottomLeft, bottomLeft.translate(size.x(), size.y()));
   }
 
   private Optional<WorldAnchor> nearestAnchorNear(PrefabInstance instance, Point cursor) {
@@ -3488,6 +3698,11 @@ public final class PrefabMode extends LevelEditorMode {
     }
 
     @Override
+    public String groupPrefabs(List<String> names) {
+      return PrefabMode.this.groupPrefabs(names);
+    }
+
+    @Override
     public boolean renameGroup(String group, String newName) {
       return PrefabMode.this.renameGroup(group, newName);
     }
@@ -3503,8 +3718,8 @@ public final class PrefabMode extends LevelEditorMode {
     }
 
     @Override
-    public void movePrefab(String name, String group, String anchor, boolean after) {
-      PrefabMode.this.movePrefab(name, group, anchor, after);
+    public void movePrefabs(List<String> names, String group, String anchor, boolean after) {
+      PrefabMode.this.movePrefabs(names, group, anchor, after);
     }
 
     @Override
@@ -3635,7 +3850,9 @@ public final class PrefabMode extends LevelEditorMode {
   private enum AnchorCorner {
     POINT,
     BOTTOM_LEFT,
-    TOP_RIGHT
+    TOP_RIGHT,
+    // The whole area of a region, dragged by its inside.
+    AREA
   }
 
   private record WorldAnchor(
@@ -3646,6 +3863,9 @@ public final class PrefabMode extends LevelEditorMode {
       Point feedbackOffset,
       AnchorCorner corner,
       int pieceIndex) {}
+
+  // An area of a prefab at the place a drag moves it to.
+  private record AreaMove(String instanceName, PrefabProperty<Region> property, Region region) {}
 
   private record PendingAnchorDrag(WorldAnchor anchor, Point startPosition, boolean active) {
 

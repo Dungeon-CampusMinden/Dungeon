@@ -73,7 +73,11 @@ public final class PrefabCatalog {
           new CategoryDefinition("Game Flow", "intro-text", "outro-text", "quit-game"),
           new CategoryDefinition("Visuals", "water", "shader", "level-hider"),
           new CategoryDefinition(
-              "Level Setup", "invisible-wall", "available-character", "design-label-region"));
+              "Level Setup",
+              "game-info",
+              "invisible-wall",
+              "available-character",
+              "design-label-region"));
 
   private static final Map<String, Supplier<Icon>> ICONS =
       Map.ofEntries(
@@ -104,6 +108,7 @@ public final class PrefabCatalog {
           Map.entry("water", () -> texture("items/rpg/item_bucket_wide_water.png", null)),
           Map.entry(
               "available-character", () -> spritesheet("character/knight", "idle_down", null)),
+          Map.entry("game-info", () -> text("Game Info")),
           Map.entry("random-code", () -> text("RNG Number")),
           Map.entry("random-bool", () -> text("RNG Bool")),
           Map.entry("random-text", () -> text("RNG Text")),

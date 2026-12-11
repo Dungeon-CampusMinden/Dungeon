@@ -225,8 +225,42 @@ public abstract class PrefabProperty<T> {
    */
   public static PrefabProperty<String> string(
       String key, String displayName, String defaultValue, Predicate<String> validator) {
+    return text(key, displayName, PrefabPropertyType.STRING, defaultValue, validator);
+  }
+
+  /**
+   * Creates a property naming an image by its asset path, e.g. {@code images/map.png}. The editor
+   * shows the image and picks it from the game's and the level's own images.
+   *
+   * @param key serialized key
+   * @param displayName editor label
+   * @param defaultValue default image path
+   * @return image property descriptor
+   */
+  public static PrefabProperty<String> image(String key, String displayName, String defaultValue) {
+    return text(
+        key, displayName, PrefabPropertyType.IMAGE, defaultValue, value -> !value.isBlank());
+  }
+
+  /**
+   * Creates a property naming an image by its asset path, or none: an empty value, the default.
+   *
+   * @param key serialized key
+   * @param displayName editor label
+   * @return image property descriptor
+   */
+  public static PrefabProperty<String> optionalImage(String key, String displayName) {
+    return text(key, displayName, PrefabPropertyType.IMAGE, "", value -> true);
+  }
+
+  private static PrefabProperty<String> text(
+      String key,
+      String displayName,
+      PrefabPropertyType type,
+      String defaultValue,
+      Predicate<String> validator) {
     Objects.requireNonNull(validator, "validator");
-    return new PrefabProperty<>(key, displayName, PrefabPropertyType.STRING, defaultValue) {
+    return new PrefabProperty<>(key, displayName, type, defaultValue) {
       @Override
       public String decode(JsonNode node) {
         if (!node.isTextual()) throw invalid(key, "must be a string");
@@ -681,8 +715,32 @@ public abstract class PrefabProperty<T> {
    */
   public static PrefabProperty<String> openSelection(
       String key, String displayName, String defaultValue, Supplier<List<String>> values) {
+    return openSelection(key, displayName, PrefabPropertyType.ENUM, defaultValue, values);
+  }
+
+  /**
+   * Creates a property naming a sound by its name, the file name below {@code sounds/} without
+   * extension. Like an {@link #openSelection}, it accepts sounds that are not offered.
+   *
+   * @param key serialized key
+   * @param displayName editor label
+   * @param defaultValue default sound name
+   * @param values supplies the currently selectable values, e.g. the sound names
+   * @return sound property descriptor
+   */
+  public static PrefabProperty<String> sound(
+      String key, String displayName, String defaultValue, Supplier<List<String>> values) {
+    return openSelection(key, displayName, PrefabPropertyType.SOUND, defaultValue, values);
+  }
+
+  private static PrefabProperty<String> openSelection(
+      String key,
+      String displayName,
+      PrefabPropertyType type,
+      String defaultValue,
+      Supplier<List<String>> values) {
     Objects.requireNonNull(values, "values");
-    return new PrefabProperty<>(key, displayName, PrefabPropertyType.ENUM, defaultValue) {
+    return new PrefabProperty<>(key, displayName, type, defaultValue) {
       @Override
       public String decode(JsonNode node) {
         if (!node.isTextual() || node.asText().isBlank()) {

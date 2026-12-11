@@ -44,6 +44,9 @@ public enum Cursors {
 
   /** Changes width and height along the top-right diagonal. */
   RESIZE_DIAGONAL_REVERSE("cursors/resize_a_diagonal.png", 16, 16),
+
+  /** Moves an element as a whole. */
+  MOVE("cursors/resize_a_cross.png", 16, 16),
   ;
 
   private final String path;

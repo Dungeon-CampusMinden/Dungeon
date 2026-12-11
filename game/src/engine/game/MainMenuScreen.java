@@ -2,6 +2,7 @@ package engine.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
@@ -125,6 +126,8 @@ public class MainMenuScreen extends ScreenAdapter {
   private static final String T_CHARACTER_UNAVAILABLE = "character_unavailable";
   private static final String T_NO_CHARACTERS_AVAILABLE = "no_characters_available";
   private static final String T_CONNECTION_REJECTED = "connection_rejected";
+  private static final String T_DISCONNECTED_TITLE = "disconnected_title";
+  private static final String T_DISCONNECTED_MESSAGE = "disconnected_message";
   private static final Translation trans = new Translation("main_menu");
 
   private final GameStarter starter;
@@ -145,6 +148,8 @@ public class MainMenuScreen extends ScreenAdapter {
   private Stage stage;
   private Skin skin;
   private Texture backgroundTexture;
+  private Music menuMusic;
+  private Runnable stopMenuMusicListener;
   private Table content;
   private Table mainView;
   private Table settingsView;
@@ -259,6 +264,7 @@ public class MainMenuScreen extends ScreenAdapter {
     Stack root = new Stack();
     root.setFillParent(true);
     addBackgroundIfPresent(root);
+    playMenuMusic();
 
     Table foreground = new Table();
     foreground.add(buildTitleBanner()).padBottom(30).row();
@@ -270,6 +276,9 @@ public class MainMenuScreen extends ScreenAdapter {
     Game.localization().registerLanguageChangeListener(languageChangeListener);
 
     showMainView();
+    if (MainMenu.takeDisconnectedNotice()) {
+      showMessageDialog(trans.text(T_DISCONNECTED_TITLE), trans.text(T_DISCONNECTED_MESSAGE));
+    }
   }
 
   private void showStartupConsent(Runnable afterDecision) {
@@ -367,6 +376,25 @@ public class MainMenuScreen extends ScreenAdapter {
     } catch (RuntimeException e) {
       LOGGER.warn("Could not load main menu background '{}': {}", path, e.getMessage());
     }
+  }
+
+  private void playMenuMusic() {
+    Optional<String> track = starter.menuMusic();
+    if (track.isEmpty() || Gdx.audio == null || PreRunConfiguration.disableAudio()) return;
+    try {
+      menuMusic = Gdx.audio.newMusic(Gdx.files.internal("sounds/" + track.get() + ".wav"));
+      menuMusic.setLooping(true);
+      menuMusic.setVolume(menuMusicVolume());
+      menuMusic.play();
+      stopMenuMusicListener =
+          ClientSettings.addVolumeListener((key, value) -> menuMusic.setVolume(menuMusicVolume()));
+    } catch (RuntimeException e) {
+      LOGGER.warn("Could not play main menu music '{}': {}", track.get(), e.getMessage());
+    }
+  }
+
+  private static float menuMusicVolume() {
+    return ClientSettings.musicVolume() / 100f * ClientSettings.masterVolume() / 100f;
   }
 
   /**
@@ -1582,6 +1610,15 @@ public class MainMenuScreen extends ScreenAdapter {
     if (backgroundTexture != null) {
       backgroundTexture.dispose();
       backgroundTexture = null;
+    }
+    if (stopMenuMusicListener != null) {
+      stopMenuMusicListener.run();
+      stopMenuMusicListener = null;
+    }
+    if (menuMusic != null) {
+      menuMusic.stop();
+      menuMusic.dispose();
+      menuMusic = null;
     }
   }
 }

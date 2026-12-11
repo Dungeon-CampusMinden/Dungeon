@@ -34,6 +34,7 @@ public final class GameStarter {
   private final String title;
   private final Class<?> serverMainClass;
   private final String backgroundImage;
+  private final String menuMusic;
   private final Color accentColor;
   private final String[] serverArguments;
   private final int localServerPort;
@@ -56,6 +57,7 @@ public final class GameStarter {
     this.title = builder.title;
     this.serverMainClass = builder.serverMainClass;
     this.backgroundImage = builder.backgroundImage;
+    this.menuMusic = builder.menuMusic;
     this.accentColor = builder.accentColor.cpy();
     this.serverArguments = builder.serverArguments.clone();
     this.localServerPort = builder.localServerPort;
@@ -106,6 +108,13 @@ public final class GameStarter {
    */
   public Optional<String> backgroundImage() {
     return Optional.ofNullable(backgroundImage);
+  }
+
+  /**
+   * @return optional sound name of the music looping in the main menu
+   */
+  public Optional<String> menuMusic() {
+    return Optional.ofNullable(menuMusic);
   }
 
   /**
@@ -357,6 +366,7 @@ public final class GameStarter {
     private final Class<?> serverMainClass;
 
     private String backgroundImage;
+    private String menuMusic;
     private Color accentColor = Color.WHITE;
     private String[] serverArguments = new String[] {ServerProcess.SERVER_ARGUMENT};
     private int localServerPort = PreRunConfiguration.networkPort();
@@ -388,6 +398,17 @@ public final class GameStarter {
      */
     public Builder backgroundImage(String backgroundImage) {
       this.backgroundImage = normalizeBackgroundImage(backgroundImage);
+      return this;
+    }
+
+    /**
+     * Sets an optional music track looping in the main menu.
+     *
+     * @param soundName sound name ({@code sounds/<name>.wav}), or {@code null}/blank for silence
+     * @return this builder instance
+     */
+    public Builder menuMusic(String soundName) {
+      this.menuMusic = soundName == null || soundName.isBlank() ? null : soundName.strip();
       return this;
     }
 

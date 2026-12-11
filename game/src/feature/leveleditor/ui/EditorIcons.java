@@ -97,6 +97,14 @@ final class EditorIcons {
         pen.line(34, 48, 50, 32, 6);
       }
       case "play" -> pixmap.fillTriangle(18, 10, 18, 54, 54, 32);
+      case "stop" -> pixmap.fillRectangle(14, 14, 36, 36);
+      case "sound" -> {
+        pixmap.fillRectangle(4, 24, 12, 16);
+        pixmap.fillTriangle(14, 24, 30, 10, 30, 54);
+        pixmap.fillTriangle(14, 24, 14, 40, 30, 54);
+        pen.wave(28, 32, 13, 5);
+        pen.wave(28, 32, 25, 5);
+      }
       case "link" -> {
         pen.ring(22, 42, 13, 5);
         pen.ring(42, 22, 13, 5);
@@ -266,6 +274,18 @@ final class EditorIcons {
         double angle = step * Math.PI * 2 / steps;
         double fromTop = Math.abs(Math.atan2(Math.cos(angle), -Math.sin(angle)));
         if (fromTop < 0.6) continue;
+        pixmap.fillCircle(
+            (int) Math.round(x + Math.cos(angle) * radius),
+            (int) Math.round(y + Math.sin(angle) * radius),
+            dotRadius);
+      }
+    }
+
+    // An arc opening to the left, e.g. a sound wave.
+    void wave(int x, int y, int radius, int width) {
+      int dotRadius = Math.max(1, width / 2);
+      for (int step = -30; step <= 30; step++) {
+        double angle = step * Math.PI / 108;
         pixmap.fillCircle(
             (int) Math.round(x + Math.cos(angle) * radius),
             (int) Math.round(y + Math.sin(angle) * radius),

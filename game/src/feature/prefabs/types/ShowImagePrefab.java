@@ -40,8 +40,7 @@ public final class ShowImagePrefab extends Prefab {
   // Images still shown by a spawned instance, closed without an event when it despawns.
   private static final SpawnState<List<UIComponent>> OPEN = new SpawnState<>();
   public static final PrefabProperty<String> IMAGE =
-      PrefabProperty.string(
-          "image", "Image Path", "images/binary_hex.jpg", value -> !value.isBlank());
+      PrefabProperty.image("image", "Image", "images/binary_hex.jpg");
 
   /** Who sees the image. */
   public static final PrefabProperty<String> AUDIENCE =
