@@ -2,6 +2,18 @@ name: Build and Release Last Hour
 
 on:
     workflow_dispatch:
+        inputs:
+            mode:
+                description: "Neues Release anlegen oder Dateien und Text des aktuellen Releases ersetzen. Bei update bleiben Tag, Quellcode-Archiv und Versionsnummer beim alten Stand, und die Dateien gehen direkt in das Release, auch wenn es schon veröffentlicht ist."
+                type: choice
+                options:
+                    - new
+                    - update
+                default: new
+            tag:
+                description: "Nur für update: Tag des Releases, das aktualisiert wird. Leer = neuestes Release des Spiels."
+                type: string
+                required: false
 jobs:
     build:
         uses: ./.github/workflows/buildRelease.yml
@@ -27,14 +39,10 @@ jobs:
               with:
                   merge-multiple: true
 
-            - name: Create GitHub Release
-              run: |
-                  TAG="v1.0.${{ github.run_number }}"
-                  doc/release/render-notes.sh TheLastHour "$TAG" > "$RUNNER_TEMP/release-notes.md"
-                  gh release create "$TAG" *.jar *.zip *.tar.gz \
-                    --title "The Last Hour (Cyber Security Escape Room)" \
-                    --notes-file "$RUNNER_TEMP/release-notes.md" \
-                    --draft=true \
-                    --prerelease=false
+            - name: Create or update GitHub release
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  MODE: ${{ inputs.mode }}
+                  RELEASE_TAG: ${{ inputs.tag }}
+              run: |
+                  doc/release/publish-release.sh TheLastHour v1.0. "The Last Hour (Cyber Security Escape Room)"
