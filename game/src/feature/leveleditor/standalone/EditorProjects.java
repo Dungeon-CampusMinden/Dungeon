@@ -172,6 +172,15 @@ public final class EditorProjects {
     }
   }
 
+  /** Forgets the project opened last. */
+  public void forgetLast() {
+    try {
+      Files.deleteIfExists(root.resolve(LAST_PROJECT));
+    } catch (IOException e) {
+      throw new IllegalStateException("Can not forget the last project", e);
+    }
+  }
+
   /**
    * Returns a project name that is not used yet.
    *
@@ -296,7 +305,8 @@ public final class EditorProjects {
     // A file system that ignores case finds the project itself under a name that only changes case.
     String renamed = safe.equalsIgnoreCase(name) ? safe : freeName(wanted);
     move(directory(name), directory(renamed));
-    if (last().isEmpty()) last(renamed);
+    // A file system that ignores case still finds the last project under its old name.
+    if (last().map(name::equals).orElse(true)) last(renamed);
     return renamed;
   }
 
@@ -373,9 +383,9 @@ public final class EditorProjects {
   }
 
   // A file system that ignores case might take a move that only changes case for a move onto the
-  // file itself and skip it, a detour over another name always renames.
+  // file itself and skip it, a detour over another name renames it.
   private static void move(Path from, Path to) throws IOException {
-    if (from.getFileName().toString().equalsIgnoreCase(to.getFileName().toString())) {
+    if (Files.exists(to) && Files.isSameFile(from, to)) {
       Path detour = from.resolveSibling(from.getFileName() + ".renaming");
       Files.move(from, detour);
       from = detour;

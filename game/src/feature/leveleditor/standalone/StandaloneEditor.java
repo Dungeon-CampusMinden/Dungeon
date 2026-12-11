@@ -58,7 +58,9 @@ public final class StandaloneEditor {
             .last()
             .filter(projects::readable)
             .orElseGet(() -> projects.create("My First Level")));
-    projects.last(project);
+    // Remembered once loaded, a level that breaks the loading is not opened on every start.
+    projects.forgetLast();
+    Game.userOnLevelLoad(firstLoad -> projects.last(project));
     Starters starters = DungeonLevelEditor.starters();
     GameStarter game =
         GameStarter.builder(windowTitle(), DungeonLevelEditor.class)
@@ -129,8 +131,6 @@ public final class StandaloneEditor {
     }
     use(name);
     restart();
-    // Remembered once loaded, a level that breaks the loading is not opened on every start.
-    projects.last(name);
     LevelEditorSystem.activateOnStart();
   }
 
