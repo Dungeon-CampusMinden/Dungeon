@@ -11,7 +11,7 @@ The Last Hour ist ein Escape-Room-Spiel zur IT-Sicherheit. Dr. Elias Mertens, Si
 - Sprache: Englisch. Deutsch kann eingestellt werden: **Settings** → **Language**.
 - Dauer: 60 Minuten (die Uhr läuft im Spiel mit)
 
-![Hauptmenü von The Last Hour](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
+![Hauptmenü von The Last Hour](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/menu.png)
 
 {{INSTALL_DE}}
 
@@ -25,13 +25,13 @@ Das Spiel startet auf Englisch. In Klammern stehen die Knopfnamen der deutschen 
 4. Gib bei **Player name** (**Spielername**) einen Namen ein und klicke auf **Confirm** (**Bestätigen**).
 5. Wähle deinen Charakter. Das Spiel beginnt.
 
-![Name eingeben](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/name.png)
+![Name eingeben](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/name.png)
 
-![Charakter wählen](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/character.png)
+![Charakter wählen](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/character.png)
 
 Steuerung: Mit W, A, S, D läufst du. Mit E oder einem Mausklick sprichst du mit Figuren und benutzt Gegenstände. B öffnet das Questlog mit deinen Aufgaben, Esc das Pausemenü.
 
-![Szene aus dem Spiel](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/scene.png)
+![Szene aus dem Spiel](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/scene.png)
 
 ### Zu zweit spielen
 
@@ -44,7 +44,7 @@ Person 1 (Host):
 3. Drücke im Spiel Esc und klicke auf **Client Info** (**Client Infos**). Dort steht unter „Players can connect via (port: 7777)“ die Adresse deines Rechners, z. B. `192.168.0.65`. Stehen dort mehrere Adressen, ist es meist die, die mit `192.168.`, `10.` oder `172.16.` bis `172.31.` beginnt.
 4. Sage diese Adresse der anderen Person.
 
-![Adresse des Hosts im Pausemenü unter Client Info](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
+![Adresse des Hosts im Pausemenü unter Client Info](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/ip.png)
 
 Person 2:
 
@@ -53,7 +53,7 @@ Person 2:
 3. Ersetze bei **Server address** (**Serveradresse**) die vorgegebene `127.0.0.1` durch die Adresse des Hosts. Bei **Port** bleibt `7777` stehen.
 4. Klicke auf **Confirm** (**Bestätigen**) und wähle deinen Charakter.
 
-![Fenster zum Beitreten](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/join.png)
+![Fenster zum Beitreten](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/join.png)
 
 ### Weiterspielen
 
@@ -82,7 +82,7 @@ The Last Hour is an escape room game about cybersecurity. Dr. Elias Mertens, sec
 - Language: English. German can be selected: **Settings** → **Language**.
 - Duration: 60 minutes (the clock runs in the game)
 
-![Main menu of The Last Hour](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
+![Main menu of The Last Hour](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/menu.png)
 
 {{INSTALL_EN}}
 
@@ -94,13 +94,13 @@ The Last Hour is an escape room game about cybersecurity. Dr. Elias Mertens, sec
 4. Enter a name under **Player name** and click **Confirm**.
 5. Choose your character. The game begins.
 
-![Entering a name](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/name.png)
+![Entering a name](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/name.png)
 
-![Choosing a character](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/character.png)
+![Choosing a character](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/character.png)
 
 Controls: Walk with W, A, S, D. Press E or click to talk to characters and use objects. B opens the quest log with your tasks, Esc the pause menu.
 
-![Scene from the game](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/scene.png)
+![Scene from the game](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/scene.png)
 
 ### Play together
 
@@ -113,7 +113,7 @@ Person 1 (host):
 3. In the game, press Esc and click **Client Info**. Under "Players can connect via (port: 7777)" you see the address of your computer, e.g. `192.168.0.65`. If there are several addresses, it is usually the one starting with `192.168.`, `10.` or `172.16.` to `172.31.`.
 4. Tell the other person this address.
 
-![Address of the host in the pause menu under Client Info](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
+![Address of the host in the pause menu under Client Info](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/ip.png)
 
 Person 2:
 
@@ -122,7 +122,7 @@ Person 2:
 3. Under **Server address**, replace the preset `127.0.0.1` with the address of the host. Leave **Port** at `7777`.
 4. Click **Confirm** and choose your character.
 
-![Window for joining](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/join.png)
+![Window for joining](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/join.png)
 
 ### Continue later
 

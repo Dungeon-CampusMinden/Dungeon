@@ -11,7 +11,7 @@ System Recovery ist ein Escape-Room-Spiel über Arrays in Java. Du wachst als KI
 - Sprache: Deutsch. Englisch kann eingestellt werden.
 - Dauer: 60 Minuten (die Uhr läuft im Spiel mit)
 
-![Hauptmenü von System Recovery](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
+![Hauptmenü von System Recovery](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/menu.png)
 
 {{INSTALL_DE}}
 
@@ -23,11 +23,11 @@ System Recovery ist ein Escape-Room-Spiel über Arrays in Java. Du wachst als KI
 4. Gib bei **Spielername** einen Namen ein und klicke auf **Bestätigen**.
 5. Wähle deinen Charakter. Das Spiel beginnt.
 
-![Name eingeben](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/name.png)
+![Name eingeben](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/name.png)
 
 Steuerung: Mit W, A, S, D läufst du. Mit E oder einem Mausklick benutzt du Terminals und Gegenstände. B öffnet das Questlog mit deinen Aufgaben, Esc das Pausemenü. Die Sprache stellst du unter **Einstellungen** → **Sprache** um.
 
-![Szene aus dem Spiel](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/scene.png)
+![Szene aus dem Spiel](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/scene.png)
 
 ### Zu zweit spielen
 
@@ -59,7 +59,7 @@ System Recovery is an escape room game about arrays in Java. You wake up as an A
 - Language: German. English can be selected.
 - Duration: 60 minutes (the clock runs in the game)
 
-![Main menu of System Recovery](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
+![Main menu of System Recovery](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/menu.png)
 
 {{INSTALL_EN}}
 
@@ -73,11 +73,11 @@ The game starts in German. The button names in brackets are the ones of the Engl
 4. Enter a name under **Spielername** (**Player name**) and click **Bestätigen** (**Confirm**).
 5. Choose your character. The game begins.
 
-![Entering a name](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/name.png)
+![Entering a name](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/name.png)
 
 Controls: Walk with W, A, S, D. Press E or click to use terminals and objects. B opens the quest log with your tasks, Esc the pause menu.
 
-![Scene from the game](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/scene.png)
+![Scene from the game](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/scene.png)
 
 ### Play together
 
