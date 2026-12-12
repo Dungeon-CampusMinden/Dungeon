@@ -31,9 +31,10 @@ jobs:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
                   TAG="soulweaver-v1.0.${{ github.run_number }}"
+                  doc/release/render-notes.sh Soulweaver "$TAG" > "$RUNNER_TEMP/release-notes.md"
                   gh release create "$TAG" *.jar *.zip *.tar.gz \
                     --target "${{ github.sha }}" \
                     --title "Das Erbe der Seelenweber (Programming Escape Room)" \
-                    --notes-file ".github/workflows/releaseInstructionsSoulweaver.md" \
+                    --notes-file "$RUNNER_TEMP/release-notes.md" \
                     --draft=true \
                     --prerelease=false

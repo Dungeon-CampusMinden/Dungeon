@@ -30,9 +30,10 @@ jobs:
             - name: Create GitHub Release
               run: |
                   TAG="v1.0.${{ github.run_number }}"
+                  doc/release/render-notes.sh TheLastHour "$TAG" > "$RUNNER_TEMP/release-notes.md"
                   gh release create "$TAG" *.jar *.zip *.tar.gz \
                     --title "The Last Hour (Cyber Security Escape Room)" \
-                    --notes-file ".github/workflows/releaseInstructionsLastHour.md" \
+                    --notes-file "$RUNNER_TEMP/release-notes.md" \
                     --draft=true \
                     --prerelease=false
               env:
