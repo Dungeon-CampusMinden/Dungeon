@@ -11,7 +11,7 @@ Morph & Co. KG ist ein Escape-Room-Spiel zur Morphologie, also zum Aufbau von W�
 - Sprache: Deutsch. Die Oberfläche kann auf Englisch umgestellt werden, die Sprachbeispiele bleiben deutsch.
 - Dauer: etwa 60 Minuten
 
-![Hauptmenü von Morph & Co. KG](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
+![Hauptmenü von Morph & Co. KG](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/menu.png)
 
 {{INSTALL_DE}}
 
@@ -23,11 +23,11 @@ Morph & Co. KG ist ein Escape-Room-Spiel zur Morphologie, also zum Aufbau von W�
 4. Gib bei **Spielername** einen Namen ein und klicke auf **Bestätigen**.
 5. Wähle deinen Charakter. Das Spiel beginnt.
 
-![Name eingeben](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/name.png)
+![Name eingeben](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/name.png)
 
 Steuerung: Mit W, A, S, D läufst du. Mit E oder einem Mausklick sprichst du mit Figuren und benutzt Gegenstände. B öffnet das Questlog mit deinen Aufgaben, Esc das Pausemenü. Die Sprache stellst du unter **Einstellungen** → **Sprache** um.
 
-![Szene aus dem Spiel](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/scene.png)
+![Szene aus dem Spiel](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/scene.png)
 
 ### Zu zweit spielen
 
@@ -40,7 +40,7 @@ Person 1 (Host):
 3. Drücke im Spiel Esc und klicke auf **Client Infos**. Dort steht unter „Spieler können sich verbinden über (Port: 7777)“ die Adresse deines Rechners, z. B. `192.168.0.65`. Stehen dort mehrere Adressen, ist es meist die, die mit `192.168.`, `10.` oder `172.16.` bis `172.31.` beginnt.
 4. Sage diese Adresse der anderen Person.
 
-![Adresse des Hosts im Pausemenü unter Client Infos](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
+![Adresse des Hosts im Pausemenü unter Client Infos](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/ip.png)
 
 Person 2:
 
@@ -49,7 +49,7 @@ Person 2:
 3. Ersetze bei **Serveradresse** die vorgegebene `127.0.0.1` durch die Adresse des Hosts. Bei **Port** bleibt `7777` stehen.
 4. Klicke auf **Bestätigen** und wähle deinen Charakter.
 
-![Fenster zum Beitreten](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/join.png)
+![Fenster zum Beitreten](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/join.png)
 
 ### Weiterspielen
 
@@ -78,7 +78,7 @@ Morph & Co. KG is an escape room game on morphology, the structure of words. The
 - Language: German. The interface can be switched to English, the language examples stay German.
 - Duration: about 60 minutes
 
-![Main menu of Morph & Co. KG](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/menu.png)
+![Main menu of Morph & Co. KG](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/menu.png)
 
 {{INSTALL_EN}}
 
@@ -92,11 +92,11 @@ The game starts in German. The button names in brackets are the ones of the Engl
 4. Enter a name under **Spielername** (**Player name**) and click **Bestätigen** (**Confirm**).
 5. Choose your character. The game begins.
 
-![Entering a name](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/name.png)
+![Entering a name](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/name.png)
 
 Controls: Walk with W, A, S, D. Press E or click to talk to characters and use objects. B opens the quest log with your tasks, Esc the pause menu.
 
-![Scene from the game](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/scene.png)
+![Scene from the game](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/scene.png)
 
 ### Play together
 
@@ -109,7 +109,7 @@ Person 1 (host):
 3. In the game, press Esc and click **Client Infos** (**Client Info**). Under "Spieler können sich verbinden über (Port: 7777)" ("Players can connect via (port: 7777)") you see the address of your computer, e.g. `192.168.0.65`. If there are several addresses, it is usually the one starting with `192.168.`, `10.` or `172.16.` to `172.31.`.
 4. Tell the other person this address.
 
-![Address of the host in the pause menu under Client Infos](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/ip.png)
+![Address of the host in the pause menu under Client Infos](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/ip.png)
 
 Person 2:
 
@@ -118,7 +118,7 @@ Person 2:
 3. Under **Serveradresse** (**Server address**), replace the preset `127.0.0.1` with the address of the host. Leave **Port** at `7777`.
 4. Click **Bestätigen** (**Confirm**) and choose your character.
 
-![Window for joining](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{TAG}}/doc/release/{{GAME}}/join.png)
+![Window for joining](https://raw.githubusercontent.com/Dungeon-CampusMinden/Dungeon/{{REF}}/doc/release/{{GAME}}/join.png)
 
 ### Continue later
 
