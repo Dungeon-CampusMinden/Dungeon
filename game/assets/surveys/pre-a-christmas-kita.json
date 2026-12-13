@@ -449,29 +449,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Ein Kind wiederholt eine Handlung und probiert aus, was dabei passiert.",
+                "de": "Ein Kind wiederholt eine Handlung und probiert aus, was passiert.",
                 "en": "A child repeats an action and tries out what happens."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Kinder übernehmen Rollen und tun so, als ob.",
-                "en": "Children take on roles and pretend."
+                "de": "Kinder übernehmen Rollen und tun so, als wären sie jemand anderes.",
+                "en": "Children take on roles and pretend to be someone else."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Kinder spielen nach festen Regeln, und am Ende gewinnt jemand.",
-                "en": "Children play by fixed rules, and in the end someone wins."
+                "de": "Kinder spielen nach gemeinsamen Regeln, und am Ende gewinnt jemand.",
+                "en": "Children play by shared rules, and in the end someone wins."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Kinder bauen ein Werk und verbessern es, bis es fertig ist.",
-                "en": "Children build something and improve it until it is finished."
+                "de": "Kinder bauen etwas und verbessern es, bis es hält oder fertig ist.",
+                "en": "Children build something and improve it until it holds or is done."
               }
             }
           ]
@@ -527,29 +527,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Nur Regelspiel, weil beim Einkaufen Regeln gelten.",
-                "en": "Only a rule-based game, because shopping has rules."
+                "de": "Ein Regelspiel, weil beim Einkaufen im Laden feste Abläufe und Regeln gelten.",
+                "en": "A rule-based game, because shopping follows fixed steps and rules."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Funktionsspiel, weil die Kinder Handlungen wiederholen.",
-                "en": "Functional play, because the children repeat actions."
+                "de": "Ein Funktionsspiel, weil die Kinder beim Verkaufen dieselben Handlungen wiederholen.",
+                "en": "Functional play, because the children repeat the same actions when selling."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Kein Spiel, weil die Kinder kein gemeinsames Ziel haben.",
-                "en": "Not play, because the children have no shared goal."
+                "de": "Kein Spiel, weil die Kinder dabei kein gemeinsames Ziel verfolgen.",
+                "en": "Not play, because the children are not pursuing a shared goal."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Erst Konstruktionsspiel, dann Rollenspiel: Spielformen können ineinander übergehen.",
-                "en": "First construction play, then role play: forms of play can merge into each other."
+                "de": "Erst Konstruktionsspiel, dann Rollenspiel: Spielformen gehen ineinander über.",
+                "en": "First construction play, then role play: forms of play merge."
               }
             }
           ]
@@ -613,29 +613,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Weil Kinder sonst zu laut werden.",
-                "en": "Because otherwise children get too loud."
+                "de": "Weil Kinder dann mehr Zeit zum Spielen bekommen und weniger warten müssen.",
+                "en": "Because children then get more time to play and have to wait less."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Weil ein Kind nur dann wirklich spielt, wenn es selbst entscheidet, ob und was es spielt.",
-                "en": "Because a child only really plays when it decides itself whether and what to play."
+                "de": "Weil Kinder im Spiel selbst entscheiden, ob und was sie spielen.",
+                "en": "Because in play children decide for themselves whether and what to play."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Weil nur ein freiwilliges Spiel einen Gewinner hat.",
-                "en": "Because only a game played by choice has a winner."
+                "de": "Weil ein Spiel, das Kinder selbst wählen, schneller zu einem Ergebnis führt.",
+                "en": "Because a game that children choose themselves leads to a result more quickly."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Weil die Fachkraft so weniger planen muss.",
-                "en": "Because the teacher then has less to plan."
+                "de": "Weil die Fachkraft dann weniger Angebote planen und vorbereiten muss.",
+                "en": "Because the teacher then has fewer activities to plan and prepare."
               }
             }
           ]
@@ -652,29 +652,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Freude: Das Kind lacht beim Spielen",
-                "en": "Joy: the child laughs while playing"
+                "de": "Freude",
+                "en": "Joy"
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Freiwilligkeit: Das Kind hat das Spiel selbst gewählt",
-                "en": "Free choice: the child chose the game"
+                "de": "Freiwilligkeit",
+                "en": "Free choice"
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Prozess: Das Tun zählt mehr als das Ergebnis",
-                "en": "Process: the doing counts more than the result"
+                "de": "Prozess",
+                "en": "Process"
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Fantasie: Ein Ding steht für etwas anderes",
-                "en": "Imagination: one thing stands for another"
+                "de": "Fantasie",
+                "en": "Imagination"
               }
             }
           ]
@@ -685,35 +685,35 @@
           "required": true,
           "text": {
             "de": "Ein Kind baut einen Turm, reißt ihn lachend ein und baut ihn gleich wieder auf. Eine Kollegin sagt: „Das bringt doch nichts, er wird ja nie fertig.“ Welche Einschätzung trifft zu?",
-            "en": "A child builds a tower, knocks it down laughing and builds it up again straight away. A colleague says: \"That's pointless, it never gets finished.\" Which assessment is correct?"
+            "en": "A child builds a tower, knocks it down laughing and builds it up again straight away. A colleague says: “That's pointless, it never gets finished.” Which assessment is correct?"
           },
           "options": [
             {
               "id": "a",
               "text": {
-                "de": "Das Kind spielt: Das Tun und die Freude zählen, nicht ein fertiges Ergebnis.",
-                "en": "The child is playing: the doing and the joy count, not a finished result."
+                "de": "Das Kind spielt: Das Tun und die Freude zählen, nicht ein fertiger Turm.",
+                "en": "The child is playing: the doing and the joy count, not a finished tower."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Die Kollegin hat recht: Spiel braucht ein fertiges Werk.",
-                "en": "The colleague is right: play needs a finished piece of work."
+                "de": "Die Kollegin hat recht: Ein Spiel braucht ein Ergebnis, das am Ende bleibt.",
+                "en": "The colleague is right: play needs a result that is still there at the end."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Das Kind sollte ein Ziel vorgegeben bekommen, damit es etwas lernt.",
-                "en": "The child should be given a goal so that it learns something."
+                "de": "Das Kind braucht ein klares Ziel, damit es beim Bauen etwas dazulernt.",
+                "en": "The child needs a clear goal so that they learn something while building."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Das ist kein Spiel, weil keine Regeln gelten.",
-                "en": "This is not play, because there are no rules."
+                "de": "Das ist kein Spiel, weil es ohne Regeln und ohne Mitspieler abläuft.",
+                "en": "This is not play, because it happens without rules and without playmates."
               }
             }
           ]
@@ -745,15 +745,15 @@
             {
               "id": "b",
               "text": {
-                "de": "Lernen im Spiel gelingt nur mit ausgewiesenen Lernspielen.",
-                "en": "Learning in play only works with dedicated educational games."
+                "de": "Lernen im Spiel gelingt vor allem mit ausgewiesenen Lernspielen.",
+                "en": "Learning in play works best with dedicated educational games."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Kinder lernen erst, wenn eine Fachkraft ihnen eine Aufgabe stellt.",
-                "en": "Children only learn once a teacher sets them a task."
+                "de": "Kinder lernen vor allem dann, wenn eine Fachkraft ihnen eine Aufgabe stellt.",
+                "en": "Children learn mainly when a teacher sets them a task."
               }
             },
             {
@@ -777,8 +777,8 @@
             {
               "id": "a",
               "text": {
-                "de": "Sie lernen vor allem, schneller als die anderen zu sein.",
-                "en": "Above all, they learn to be faster than the others."
+                "de": "Sie lernen vor allem, schneller und geschickter zu sein als die anderen.",
+                "en": "Above all, they learn to be faster and more skilful than the others."
               }
             },
             {
@@ -791,15 +791,15 @@
             {
               "id": "c",
               "text": {
-                "de": "Sie lernen nur Zahlen, weil sie würfeln.",
-                "en": "They only learn numbers, because they roll dice."
+                "de": "Sie lernen vor allem Zahlen und Mengen, weil sie würfeln und zählen.",
+                "en": "Above all, they learn numbers and amounts, because they roll dice and count."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Regelspiele dienen allein der Unterhaltung.",
-                "en": "Rule-based games are for entertainment only."
+                "de": "Sie erholen sich vom Lernen, weil Regelspiele vor allem unterhalten.",
+                "en": "They take a break from learning, because rule-based games mainly entertain."
               }
             }
           ]
@@ -824,7 +824,7 @@
               "id": "b",
               "text": {
                 "de": "Beschäftigung, damit die Gruppe ruhig ist",
-                "en": "Keeping the group quiet"
+                "en": "Keeping the group busy and quiet"
               }
             },
             {
@@ -849,35 +849,35 @@
           "required": true,
           "text": {
             "de": "Im Rollenspiel „Arztpraxis“ sprechen Kinder wie Ärztin und Patient und trösten den kranken Teddy. Welche Einschätzung trifft zu?",
-            "en": "In a \"doctor's surgery\" role play, children talk like a doctor and a patient and comfort the sick teddy. Which assessment is correct?"
+            "en": "In a “doctor's surgery” role play, children talk like a doctor and a patient and comfort the sick teddy. Which assessment is correct?"
           },
           "options": [
             {
               "id": "a",
               "text": {
-                "de": "Die Kinder üben Sprache und Einfühlung, weil sie sich in andere hineinversetzen.",
-                "en": "The children practise language and empathy, because they put themselves in others' shoes."
+                "de": "Sie üben Sprache und Einfühlung, weil sie sich in andere hineinversetzen.",
+                "en": "They practise language and empathy, because they put themselves in others' shoes."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Die Kinder lernen vor allem medizinisches Fachwissen.",
-                "en": "Above all, the children learn medical knowledge."
+                "de": "Sie lernen vor allem Fachwissen darüber, wie Ärzte Krankheiten behandeln.",
+                "en": "Above all, they learn facts about how doctors treat illnesses."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Das Spiel ist nur Zeitvertreib, gelernt wird dabei nichts.",
-                "en": "The game is just a pastime; nothing is learned."
+                "de": "Sie verarbeiten vor allem ihre Angst vor dem Arzt; gelernt wird dabei wenig.",
+                "en": "Above all, they work through their fear of the doctor; they learn little from it."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Die Kinder sollten lieber ein Sachbuch über Ärzte anschauen.",
-                "en": "The children should look at a factual book about doctors instead."
+                "de": "Sie üben vor allem Feinmotorik, weil sie mit Spritze und Pflaster hantieren.",
+                "en": "Above all, they practise fine motor skills by handling a syringe and plasters."
               }
             }
           ]
@@ -902,29 +902,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Das Spiel anleiten und das Ergebnis bewerten.",
-                "en": "Directing the game and assessing the result."
+                "de": "Das Spiel anleiten, Regeln vorgeben und am Ende das Ergebnis besprechen.",
+                "en": "Directing the game, setting rules and discussing the result at the end."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Zuschauen, Zeit und Material geben und mitspielen, wenn die Kinder einladen.",
-                "en": "Watching, giving time and material, and joining in when the children invite you."
+                "de": "Zuschauen, Zeit und Material geben und mitspielen, wenn Kinder einladen.",
+                "en": "Watching, giving time and material, and joining in when invited."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Sich ganz heraushalten, auch wenn ein Kind ausgeschlossen wird.",
-                "en": "Staying out completely, even when a child is left out."
+                "de": "Sich heraushalten, solange sich kein Kind dabei verletzt.",
+                "en": "Staying out of it as long as no child gets hurt."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Für alle Kinder dieselben Spiele und Spielzeiten festlegen.",
-                "en": "Setting the same games and playing times for all children."
+                "de": "Für jedes Kind ein passendes Spiel aussuchen und die Spielzeit festlegen.",
+                "en": "Choosing a suitable game for each child and setting the playing time."
               }
             }
           ]
@@ -941,29 +941,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Weil laute Spiele in der Kita nicht erlaubt sind.",
-                "en": "Because loud games are not allowed at the Kita."
+                "de": "Weil laute Spiele drinnen nicht vorgesehen sind und nach draußen gehören.",
+                "en": "Because loud games are not meant for indoors and belong outside."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Weil Kinder immer nur eine Spielform kennen sollen.",
-                "en": "Because children should only ever know one form of play."
+                "de": "Damit die Kinder lernen, sich für eine einzige Spielform zu entscheiden.",
+                "en": "So that the children learn to decide on a single form of play."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Damit die Fachkraft nur einen Bereich beaufsichtigen muss.",
-                "en": "So that the teacher only has to supervise one area."
+                "de": "Damit die Fachkraft jeden Bereich mit weniger Aufwand beaufsichtigen kann.",
+                "en": "So that the teacher can supervise each area with less effort."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Damit Bewegungsspiele und ruhiges Spiel nebeneinander gut funktionieren und sich nicht stören.",
-                "en": "So that active games and quiet play work well side by side and do not disturb each other."
+                "de": "Damit Bewegungsspiele und ruhiges Spiel sich nicht gegenseitig stören.",
+                "en": "So that active games and quiet play do not disturb each other."
               }
             }
           ]
@@ -980,29 +980,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Kurz abwarten und beobachten, ob die Kinder selbst eine Lösung aushandeln.",
-                "en": "Wait a moment and watch whether the children negotiate a solution themselves."
+                "de": "Kurz abwarten, ob die Kinder selbst eine Lösung finden.",
+                "en": "Wait briefly to see whether the children find a solution."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Den Baustein sofort einem der Kinder geben.",
-                "en": "Give the block to one of the children straight away."
+                "de": "Den Baustein dem Kind geben, das ihn zuerst in der Hand hatte.",
+                "en": "Give the block to the child who had it in their hand first."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Den Baustein wegnehmen, damit Ruhe ist.",
-                "en": "Take the block away so that there is peace."
+                "de": "Den Baustein wegnehmen, bis sich beide Kinder wieder beruhigt haben.",
+                "en": "Take the block away until both children have calmed down again."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Die beiden Kinder in verschiedene Räume schicken.",
-                "en": "Send the two children to different rooms."
+                "de": "Die Kinder trennen und jedem einen eigenen Platz zum Bauen geben.",
+                "en": "Separate the children and give each of them their own place to build."
               }
             }
           ]
@@ -1019,29 +1019,29 @@
             {
               "id": "a",
               "text": {
-                "de": "Mit Karla allein ein anderes Spiel abseits der Gruppe spielen.",
-                "en": "Play a different game with Karla alone, away from the group."
+                "de": "Mit Karla ein eigenes Spiel abseits der Gruppe anfangen, damit sie nicht allein ist.",
+                "en": "Start a separate game with Karla away from the group so that she is not alone."
               }
             },
             {
               "id": "b",
               "text": {
-                "de": "Das Fangenspiel beenden, damit niemand ausgeschlossen ist.",
-                "en": "Stop the game of tag so that nobody is left out."
+                "de": "Das Fangenspiel beenden und ein ruhigeres Spiel vorschlagen, bei dem alle mitmachen.",
+                "en": "End the game of tag and suggest a calmer game that everyone can join."
               }
             },
             {
               "id": "c",
               "text": {
-                "de": "Eine Sonderregel vorschlagen, die Karla fair einbezieht, etwa mehrere Leben.",
-                "en": "Suggest a special rule that includes Karla fairly, such as several lives."
+                "de": "Eine Sonderregel vorschlagen, etwa drei Leben, damit Karla fair mitspielt.",
+                "en": "Suggest a special rule, such as three lives, so that Karla can play fairly."
               }
             },
             {
               "id": "d",
               "text": {
-                "de": "Karla sagen, sie soll es einfach noch einmal versuchen.",
-                "en": "Tell Karla to simply try again."
+                "de": "Karla ermutigen, noch einmal selbst zu fragen, und dann abwarten.",
+                "en": "Encourage Karla to ask again herself, and then wait."
               }
             }
           ]
