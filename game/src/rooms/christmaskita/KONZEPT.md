@@ -578,13 +578,16 @@ Reime ohne Fehler. Die Ende-Achievements gibt es nur beim rechtzeitigen Schluss.
 Highscore und Helens Geheimnis (die letzten beiden versteckt) schalten Minispiele und Arcade über
 `KitaAchievements.X.unlock(player)` frei.
 
-**Umfragen** (`surveys/{pre,post}-{a,b}-christmas-kita.json`): Datenerfassung, Ausbildung, Kita-Praxis,
-Spielerfahrung und ein Wissenstest mit acht Fragen (vier Spielformen, Freiwilligkeit, Fantasie, Spiel als
-Lernfeld, Interaktion und Integration). Vorher und nachher stehen dieselben Fragen mit anders gemischten
-Antworten; Variante b stellt sie in anderer Reihenfolge. Die richtige Antwort hat jeweils die Options-ID
-der Frage: `regelspiel`, `funktionsspiel`, `konstruktionsspiel`, `rollenspiel`, `freiwilligkeit`,
-`fantasie`, `lernfeld`, `interaktion`. Nachher kommen Selbsteinschätzung jetzt und rückblickend,
-Lernhilfe, Schwierigkeit, Spaß, eine Bewertung der einzelnen Rätsel und offenes Feedback dazu.
+**Umfragen** (`surveys/{pre,post}-{a,b}-christmas-kita.json`): Aufbau, Fragetypen, Skalen und IDs wie
+bei The Last Hour; nur `q07`, `q08`, `q14`, `q17`, die Kompetenzmatrix und der Wissenstest beziehen sich
+auf die Kita. Vorher: Datenerfassung, Erfahrungen und Vorkenntnisse (`q04`–`q13`), Wissenstest. Nachher:
+Selbsteinschätzung jetzt und rückblickend (gleiche acht Aussagen), Wissenstest, Spielerfahrung
+(`q14`–`q34`) und offenes Feedback (`q35`–`q38`). Der Wissenstest hat zwei gleichwertige Sätze A
+(`a01`–`a16`) und B (`b01`–`b16`), je vier Fragen zu Spielformen, Merkmalen des Spiels, Spiel als
+Lernfeld und Spiel begleiten (Definition, Begründung, Situation, Bewertung). Variante a fragt vorher A
+und nachher B, Variante b umgekehrt. Optionen heißen `a`–`d`; die richtigen Antworten:
+A: 01 c, 02 a, 03 b, 04 d, 05 c, 06 b, 07 d, 08 a, 09 d, 10 b, 11 c, 12 a, 13 b, 14 d, 15 a, 16 c;
+B: 01 b, 02 d, 03 a, 04 c, 05 a, 06 c, 07 b, 08 d, 09 c, 10 a, 11 d, 12 b, 13 d, 14 a, 15 c, 16 b.
 Die Vorher-Umfrage kommt vor dem Intro, nur bei einem neuen Lauf (`intro`, `pre-survey`).
 
 **Ende**: `ende` (`quit-game`) zeigt nach dem Schlusstext die Credits (`credits/christmas-kita.json`),
