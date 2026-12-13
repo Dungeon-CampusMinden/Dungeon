@@ -52,7 +52,7 @@ public final class ChristmasKita {
   };
 
   /** Enables debug systems and the level editor while developing the room. */
-  public static final boolean DEBUG_MODE = true;
+  public static final boolean DEBUG_MODE = false;
 
   private static UUID runId = UUID.randomUUID();
   private static final TrackingConsentFeature TRACKING_CONSENT =
