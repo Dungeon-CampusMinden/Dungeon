@@ -449,6 +449,26 @@ tasks.register('buildMorphCoJar', Jar) {
     exclude('META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
 }
 
+tasks.register('buildChristmasKitaJar', Jar) {
+    group = 'jar'
+    dependsOn configurations.runtimeClasspath
+    archiveBaseName.set('ChristmasKita')
+    archiveFileName.set('ChristmasKita.jar')
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from sourceSets.main.output
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    manifest {
+        attributes 'Main-Class': 'rooms.christmaskita.ChristmasKita'
+    }
+
+    exclude('META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA')
+}
+
 tasks.register('buildTheLastHourServerJar', Jar) {
     group = 'jar'
     dependsOn configurations.runtimeClasspath
@@ -505,6 +525,15 @@ tasks.register('installMorphCoDist', Sync) {
 
     into layout.buildDirectory.dir('installMorphCo/morphCo/lib')
     from tasks.named('buildMorphCoJar')
+    from configurations.runtimeClasspath
+}
+
+tasks.register('installChristmasKitaDist', Sync) {
+    group = 'build'
+    dependsOn tasks.named('buildChristmasKitaJar')
+
+    into layout.buildDirectory.dir('installChristmasKita/christmasKita/lib')
+    from tasks.named('buildChristmasKitaJar')
     from configurations.runtimeClasspath
 }
 
@@ -617,6 +646,17 @@ tasks.register('jpackageImageMorphCo', Exec) {
         'MorphCo',
         'MorphCo.jar',
         'rooms.morphco.MorphCo'
+    )
+}
+
+tasks.register('jpackageImageChristmasKita', Exec) {
+    configureRoomJpackageImage(
+        it,
+        tasks.named('installChristmasKitaDist'),
+        'installChristmasKita/christmasKita/lib',
+        'ChristmasKita',
+        'ChristmasKita.jar',
+        'rooms.christmaskita.ChristmasKita'
     )
 }
 
