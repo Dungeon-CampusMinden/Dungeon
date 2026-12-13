@@ -5,6 +5,7 @@ import feature.canvas.CanvasContext;
 import feature.canvas.CanvasDefinition;
 import feature.canvas.CanvasMaker;
 import feature.canvas.CanvasNode;
+import feature.canvas.CanvasSharing;
 import feature.canvas.CanvasStore;
 import feature.components.UIComponent;
 import java.util.ArrayList;
@@ -157,6 +158,10 @@ public final class KitaCanvases {
                 .pauseGame(false)
                 .options(options ->
                     options
+                        // Each opening shows its own content for one player, and the server keeps
+                        // the minigame state; a state shared under the canvas id would bring back
+                        // the nodes of an earlier opening.
+                        .sharing(CanvasSharing.NONE)
                         .zoom(1f, 1f)
                         .grid(32f, false)
                         .snapToGrid(false)
