@@ -4,7 +4,7 @@
 
 ### Worum geht es?
 
-„Spiel der Spiele: Weihnachten in der Kita“ ist ein Escape-Room-Spiel zur Bedeutung des Spiels in der Kita. Es ist der 23. Dezember in der Kita Sternschnuppe, um vier beginnt die Weihnachtsfeier. Fridolin, der Wichtel der Kita, hat alle Räume abgeschlossen: Seit dem Förderantrag werde hier nur noch vorgeführt und nicht mehr gespielt. Als Praktikantin oder Praktikant holt ihr die Räume zurück, indem ihr zeigt, wozu Spielen gut ist. Dabei geht es um die Funktionen des Spiels, Spielformen, Merkmale des Spiels und vier Spielszenen mit den Kindern.
+„Spiel der Spiele: Weihnachten in der Kita“ ist ein Escape-Room-Spiel zur Bedeutung des Spiels in der Kita. Es ist der 23. Dezember in der Kita Sternschnuppe, um vier beginnt die Weihnachtsfeier. Fridolin, der Wichtel der Kita, hat alle Räume abgeschlossen: Seit dem Förderantrag werde hier nur noch vorgeführt und nicht mehr gespielt. Als Praktikantinnen und Praktikanten holt ihr die Räume zurück, indem ihr zeigt, wozu Spielen gut ist. Dabei geht es um die Funktionen des Spiels, Spielformen, Merkmale des Spiels und vier Spielszenen mit den Kindern.
 
 - Für: angehende Erzieherinnen und Erzieher und Studierende der Kindheitspädagogik
 - Spieler: 1 oder 2, jeder an seinem eigenen Rechner

@@ -51,7 +51,10 @@ public final class ChristmasKita {
     CharacterClass.KITA_TRAINEE_WOMAN, CharacterClass.KITA_TRAINEE_MAN
   };
 
-  /** Enables debug systems and the level editor while developing the room. */
+  /**
+   * Adds the debug systems to every run while developing the room. The level editor with its save
+   * path comes with {@code --leveleditor} instead.
+   */
   public static final boolean DEBUG_MODE = false;
 
   private static UUID runId = UUID.randomUUID();
