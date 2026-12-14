@@ -54,11 +54,21 @@ public final class SystemRecoveryHintCatalog {
           "A hint ID requires a learning step and its accepted hint.");
     }
 
+    return step.hintKey() + ":" + STAGES[stage(step, acceptedHint) - 1];
+  }
+
+  /**
+   * Returns the position of a hint in its step's sequence, as ECHO names it to the players.
+   *
+   * @param step learning step owning the hint
+   * @param hint hint of that step
+   * @return 1 for the first hint up to the number of hints for the solution
+   * @throws IllegalArgumentException if the hint does not belong to the step
+   */
+  public static int stage(SystemRecoveryLearningStep step, Hint hint) {
     Hint[] stepHints = hints(step);
     for (int index = 0; index < stepHints.length; index++) {
-      if (stepHints[index].equals(acceptedHint)) {
-        return step.hintKey() + ":" + STAGES[index];
-      }
+      if (stepHints[index].equals(hint)) return index + 1;
     }
     throw new IllegalArgumentException("The accepted hint does not belong to " + step.hintKey());
   }

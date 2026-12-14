@@ -119,18 +119,22 @@ class SystemRecoveryTimedHintsTest {
   }
 
   @Test
-  void openComputerDoesNotBlockHelpOrDiscardItsComponent() {
+  void openComputerOfAnyPlayerDelaysTheHintUntilItIsClosed() {
+    Entity grace = addPlayer("Grace");
     Entity computer = new Entity("computer");
-    UIComponent ui =
+    computer.add(
         new UIComponent(
-            DialogContext.builder().type(SystemRecoveryDialogTypes.COMPUTER).build(), true);
-    computer.add(ui);
+            DialogContext.builder().type(SystemRecoveryDialogTypes.COMPUTER).build(),
+            true,
+            grace.id()));
     Game.add(computer);
 
-    assertTrue(SystemRecoveryHintPhone.deliverAutomaticHint());
+    assertFalse(SystemRecoveryHintPhone.deliverAutomaticHint());
+    assertEquals(0, acceptedHintCount());
+    assertTrue(hintDialogs().isEmpty());
+    Game.remove(computer);
 
-    assertTrue(computer.isPresent(UIComponent.class));
-    assertEquals(1, hintDialogs().size());
+    assertTrue(SystemRecoveryHintPhone.deliverAutomaticHint());
     assertEquals(1, acceptedHintCount());
   }
 
@@ -172,10 +176,11 @@ class SystemRecoveryTimedHintsTest {
             .acceptedCount());
   }
 
-  private void addPlayer(String name) {
+  private Entity addPlayer(String name) {
     Entity player = new Entity(name);
     player.add(new PlayerComponent(true, name));
     Game.add(player);
+    return player;
   }
 
   private int acceptedHintCount() {

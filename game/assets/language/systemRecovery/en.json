@@ -89,9 +89,9 @@
       "central-meta": "All three check areas have produced a result. AXIOM will try to use these values as its final authorization. Transfer them into the final form, but verify every value carefully.",
       "completed": "What is causing this delay? All checks are confirmed, yet the central authorization has still not been executed. Your task is not finished. Continue the process and open the designated exit.",
       "hint-offer": "I can provide hint $1 of $2 for the active task. It will be recorded in the shared quest log.",
-      "hint-solution-warning": "This is the final hint for the active task. It will reveal the complete solution.",
+      "hint-solution-warning": "This is hint $1 of $2, the last one for the active task. It will reveal the complete solution.",
       "hint-delivery": "Here is hint $1 of $2:\n\n$3",
-      "hint-solution-announcement": "Here is hint $1 of $2:\n\n$3[p]If this does not get you any further, I will give you the complete solution in $4 minutes.",
+      "hint-solution-announcement": "Here is hint $1 of $2:\n\n$3[p]If this does not help, I will give you the complete solution in $4 minutes.",
       "hint-solution-delivery": "Hint $1 of $2 is the complete solution:\n\n$3",
       "hint-none": "There are no further hints for the current task. Continue working with the information already recovered.",
       "hint-reminder": "I have not registered any progress for a while.[p]The system deletion countdown is still running. If you are stuck, ask me for a hint over the phone. I can help you with the next step."

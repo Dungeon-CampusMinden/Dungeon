@@ -89,7 +89,7 @@
       "central-meta": "Alle drei Prüfbereiche haben ein Ergebnis geliefert. AXIOM wird versuchen, diese Werte als letzte Freigabe zu verwenden. Übertrage sie in die Abschlussmaske, aber prüfe jeden Wert sorgfältig.",
       "completed": "Was soll diese Verzögerung? Alle Prüfungen sind bestätigt, und trotzdem wurde die zentrale Freigabe noch nicht ausgeführt. Deine Aufgabe ist noch nicht beendet. Setze den Vorgang fort und öffne den vorgesehenen Ausgang.",
       "hint-offer": "Ich kann dir Hinweis $1 von $2 für die aktive Aufgabe geben. Er wird im gemeinsamen Questlog gespeichert.",
-      "hint-solution-warning": "Das ist der letzte Hinweis für die aktive Aufgabe. Er wird die vollständige Lösung verraten.",
+      "hint-solution-warning": "Das ist Hinweis $1 von $2, der letzte für die aktive Aufgabe. Er wird die vollständige Lösung verraten.",
       "hint-delivery": "Hier ist Hinweis $1 von $2:\n\n$3",
       "hint-solution-announcement": "Hier ist Hinweis $1 von $2:\n\n$3[p]Kommst du damit nicht weiter, verrate ich dir in $4 Minuten die vollständige Lösung.",
       "hint-solution-delivery": "Hinweis $1 von $2 ist die vollständige Lösung:\n\n$3",
