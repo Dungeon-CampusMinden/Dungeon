@@ -801,11 +801,6 @@ public enum Deco {
       "rooms/christmasKita/deco/christmas_tree.png",
       new AnimationConfig().scaleX(2.3f),
       new Rectangle(1.00f, 0.80f, 0.65f, 0.10f)),
-  /** Decorated Christmas tree in a pot with its fairy lights on in the Christmas Kita. */
-  KitaChristmasTreeLit(
-      "rooms/christmasKita/deco/christmas_tree_lit.png",
-      new AnimationConfig().scaleX(2.3f),
-      new Rectangle(1.00f, 0.80f, 0.65f, 0.10f)),
   /** Orange sofa with cushions and a blanket in the Christmas Kita. */
   KitaSofa(
       "rooms/christmasKita/deco/sofa.png",
@@ -1357,11 +1352,6 @@ public enum Deco {
   KitaStorageShelf(
       "rooms/christmasKita/deco/storage_shelf.png",
       new AnimationConfig().scaleX(1.3f),
-      new Rectangle(1.10f, 0.60f, 0.10f, 0.00f)),
-  /** Stacked boxes of Christmas decorations in the Christmas Kita. */
-  KitaDecorationBoxes(
-      "rooms/christmasKita/deco/decoration_boxes.png",
-      new AnimationConfig().scaleX(1.30f),
       new Rectangle(1.10f, 0.60f, 0.10f, 0.00f)),
   /** Stack of cardboard boxes in the Christmas Kita. */
   KitaBoxStack(
