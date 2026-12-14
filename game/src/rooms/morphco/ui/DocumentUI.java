@@ -34,17 +34,24 @@ final class DocumentUI extends BookUI {
   private static final String COLLECTED = MorphCoDialogs.COLLECTED;
   private static final Pattern PARAGRAPH = Pattern.compile(Pattern.quote("[n][n]"));
 
+  private final String document;
+
   private DocumentUI(DialogContext context, String document) {
     super(context);
+    this.document = document;
+  }
+
+  @Override
+  void typeset() {
     List<Table> blocks = new ArrayList<>();
-    blocks.add(block(MorphCoUI.bold(title(document), 24, MorphCoUI.INK), 12));
+    blocks.add(block(MorphCoUI.bold(title(document), size(24), MorphCoUI.INK), 12));
     switch (document) {
       case MORPH_1 -> blocks.addAll(handout(freeMorphemes(), "portmanteau"));
       case MORPH_2 -> blocks.addAll(handout(boundMorphemes(), "definitions"));
       case HANDOUT -> blocks.addAll(completeHandout());
       case COLLECTED -> {
         blocks.addAll(paragraphs(t("handbook")));
-        blocks.add(block(MorphCoUI.bold(t("handout-title"), 24, MorphCoUI.INK), 12));
+        blocks.add(block(MorphCoUI.bold(t("handout-title"), size(24), MorphCoUI.INK), 12));
         blocks.addAll(completeHandout());
       }
       default -> blocks.addAll(paragraphs(t("handbook")));
@@ -79,34 +86,34 @@ final class DocumentUI extends BookUI {
   }
 
   // A page break may fall between two paragraphs of the handbook.
-  private static List<Table> paragraphs(String text) {
+  private List<Table> paragraphs(String text) {
     return PARAGRAPH
         .splitAsStream(text)
-        .map(paragraph -> block(MorphCoUI.rich(paragraph, 20, MorphCoUI.INK), 16))
+        .map(paragraph -> block(MorphCoUI.rich(paragraph, size(20), MorphCoUI.INK), 16))
         .toList();
   }
 
-  private static List<Table> completeHandout() {
+  private List<Table> completeHandout() {
     List<Table> rows = new ArrayList<>(freeMorphemes());
     rows.addAll(boundMorphemes());
     return handout(rows, "portmanteau", "definitions");
   }
 
   // The classification header, the table rows, the notes below the table and the source.
-  private static List<Table> handout(List<Table> rows, String... notes) {
+  private List<Table> handout(List<Table> rows, String... notes) {
     List<Table> blocks = new ArrayList<>();
-    blocks.add(block(MorphCoUI.rich(t("morph-header"), 17, MorphCoUI.INK), 14));
+    blocks.add(block(MorphCoUI.rich(t("morph-header"), size(17), MorphCoUI.INK), 14));
     blocks.addAll(rows);
     for (String note : notes) {
-      Table paragraph = block(MorphCoUI.rich(t(note), 19, MorphCoUI.INK), 14);
-      paragraph.padTop(12);
+      Table paragraph = block(MorphCoUI.rich(t(note), size(19), MorphCoUI.INK), 14);
+      paragraph.padTop(space(12));
       blocks.add(paragraph);
     }
-    blocks.add(block(MorphCoUI.rich(t("source"), 15, MorphCoUI.INK), 0));
+    blocks.add(block(MorphCoUI.rich(t("source"), size(15), MorphCoUI.INK), 0));
     return blocks;
   }
 
-  private static List<Table> freeMorphemes() {
+  private List<Table> freeMorphemes() {
     String[][] pairs = {
       {"free-verbal", "free-pronoun"},
       {"free-noun", "free-preposition"},
@@ -129,7 +136,7 @@ final class DocumentUI extends BookUI {
     return blocks;
   }
 
-  private static List<Table> boundMorphemes() {
+  private List<Table> boundMorphemes() {
     Table head = table();
     head.add(cell(t("morph-bound"), true)).colspan(3);
     head.row();
@@ -154,27 +161,27 @@ final class DocumentUI extends BookUI {
     return blocks;
   }
 
-  private static Table row(Actor... cells) {
+  private Table row(Actor... cells) {
     Table row = table();
     for (Actor cell : cells) row.add(cell);
     return row;
   }
 
   // Every block of a table has the same column setup, so the columns line up across blocks.
-  private static Table table() {
+  private Table table() {
     Table table = new Table();
-    table.defaults().uniformX().grow().pad(2);
+    table.defaults().uniformX().grow().pad(space(2));
     return table;
   }
 
-  private static Container<RichLabel> cell(String content, boolean heading) {
+  private Container<RichLabel> cell(String content, boolean heading) {
     BaseDrawable background =
         MorphCoUI.fill(heading ? MorphCoUI.PAPER_HEADING : MorphCoUI.PAPER_CELL);
-    background.setLeftWidth(5);
-    background.setRightWidth(5);
-    background.setTopHeight(6);
-    background.setBottomHeight(6);
-    return new Container<>(MorphCoUI.rich(content, heading ? 17 : 14, MorphCoUI.INK))
+    background.setLeftWidth(space(5));
+    background.setRightWidth(space(5));
+    background.setTopHeight(space(6));
+    background.setBottomHeight(space(6));
+    return new Container<>(MorphCoUI.rich(content, size(17), MorphCoUI.INK))
         .background(background)
         .fillX()
         .top();

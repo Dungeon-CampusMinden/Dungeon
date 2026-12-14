@@ -20,6 +20,8 @@ import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import rooms.morphco.util.MorphCoSounds;
 import rooms.morphco.util.MorphCoText;
 
@@ -27,10 +29,12 @@ import rooms.morphco.util.MorphCoText;
  * A book of the factory, lying open over the dimmed game: {@code images/open-book.png} as large as
  * the window allows.
  *
- * <p>Subclasses fill {@link #sections} with blocks in their constructor. Every section starts on a
- * new page, and its blocks follow as long as they fit, measured at the size the book has in the
- * window. The arrows beside the book, the arrow keys and the pad turn two pages at a time; the
- * close button and Escape ask the server to close the dialog.
+ * <p>Subclasses fill {@link #sections} with blocks in {@link #typeset()}. Their sizes are those of
+ * the standard window of 1280x720; {@link #size(int)} and {@link #space(float)} grow and shrink
+ * them with the book, so the pages look the same in every window and the type is rendered sharp at
+ * its size. Every section starts on a new page, and its blocks follow as long as they fit; pages
+ * break where they break in the standard window. The arrows beside the book, the arrow keys and the
+ * pad turn two pages at a time; the close button and Escape ask the server to close the dialog.
  */
 abstract class BookUI extends Group {
 
@@ -52,6 +56,7 @@ abstract class BookUI extends Group {
   private static final float SIDE = 96;
   private static final float ARROW_WIDTH = 56;
   private static final float ARROW_HEIGHT = 88;
+  private static final float STANDARD_SCALE = scale(1280, 720);
 
   /** Everything printed in the book, section by section. */
   final List<List<Table>> sections = new ArrayList<>();
@@ -61,15 +66,19 @@ abstract class BookUI extends Group {
       new Image(TextureMap.instance().textureAt(new SimpleIPath("images/open-book.png")));
   private final Table left = new Table();
   private final Table right = new Table();
-  private final Label leftNumber = MorphCoUI.label("", 16, MorphCoUI.INK);
-  private final Label rightNumber = MorphCoUI.label("", 16, MorphCoUI.INK);
+  private final Table leftNumber = new Table();
+  private final Table rightNumber = new Table();
   private final TextButton previous;
   private final TextButton next;
   private final TextButton close;
   private List<List<Table>> pages = List.of();
-  // Size of the book in the window, and the size its pages were filled for.
+  // Places in the book of the blocks that start a page in the standard window.
+  private Set<Integer> breaks = Set.of();
+  // Size of the book in the window, and the size its pages were set for.
   private float scale;
   private float pageScale;
+  // Size of the book compared to the standard window.
+  private float type;
   // First block of the left page that is open.
   private Table open;
   private long pageFlip;
@@ -94,8 +103,6 @@ abstract class BookUI extends Group {
                     .accept(null));
     left.top();
     right.top();
-    leftNumber.setAlignment(Align.center);
-    rightNumber.setAlignment(Align.center);
     addActor(dim);
     addActor(book);
     addActor(left);
@@ -109,10 +116,46 @@ abstract class BookUI extends Group {
     setSize(Game.windowWidth(), Game.windowHeight());
   }
 
+  private static float scale(float width, float height) {
+    return Math.min((width - 2 * SIDE) / BOOK_WIDTH, (height - 2 * MARGIN) / BOOK_HEIGHT);
+  }
+
+  /** Fills {@link #sections} with everything printed in the book, set at the current size. */
+  abstract void typeset();
+
+  /**
+   * A type size at the current size of the book, rounded down so the text fits on the pages of the
+   * standard window.
+   *
+   * @param size type size in the standard window
+   * @return type size, at least 1
+   */
+  int size(int size) {
+    return Math.max(1, (int) (size * type));
+  }
+
+  /**
+   * A distance on a page at the current size of the book.
+   *
+   * @param space distance in the standard window
+   * @return distance
+   */
+  float space(float space) {
+    return space * type;
+  }
+
+  // Sets the blocks anew for the book at the given scale.
+  private void typeset(float scale) {
+    pageScale = scale;
+    type = scale / STANDARD_SCALE;
+    sections.clear();
+    typeset();
+  }
+
   /**
    * Distributes the blocks over pages for the current scale: every section starts on a new page,
-   * and a page takes the next block of its section as long as it fits. A block higher than a page
-   * gets a page of its own.
+   * and a page takes the next block of its section as long as it fits and does not start a page in
+   * the standard window. A block higher than a page gets a page of its own.
    *
    * @return the blocks of each page in reading order
    */
@@ -120,18 +163,20 @@ abstract class BookUI extends Group {
     float width = PAGE_WIDTH * pageScale;
     float pageHeight = PAGE_HEIGHT * pageScale;
     List<List<Table>> pages = new ArrayList<>();
+    int at = 0;
     for (List<Table> section : sections) {
       List<Table> page = new ArrayList<>();
       float used = 0;
       for (Table block : section) {
         float needed = MorphCoUI.prefHeight(block, width);
-        if (!page.isEmpty() && used + needed > pageHeight) {
+        if (!page.isEmpty() && (used + needed > pageHeight || breaks.contains(at))) {
           pages.add(page);
           page = new ArrayList<>();
           used = 0;
         }
         page.add(block);
         used += needed;
+        at++;
       }
       pages.add(page);
     }
@@ -142,13 +187,13 @@ abstract class BookUI extends Group {
    * A part of a page that never breaks across pages.
    *
    * @param content content
-   * @param space space below the block
+   * @param space space below the block in the standard window
    * @return the block
    */
-  static Table block(Actor content, float space) {
+  Table block(Actor content, float space) {
     Table block = new Table();
     block.add(content).growX();
-    block.padBottom(space);
+    block.padBottom(space(space));
     return block;
   }
 
@@ -182,8 +227,8 @@ abstract class BookUI extends Group {
     List<Table> facing = page + 1 < pages.size() ? pages.get(page + 1) : List.of();
     fill(left, pages.get(page));
     fill(right, facing);
-    leftNumber.setText(String.valueOf(page + 1));
-    rightNumber.setText(facing.isEmpty() ? "" : String.valueOf(page + 2));
+    number(leftNumber, String.valueOf(page + 1));
+    number(rightNumber, facing.isEmpty() ? "" : String.valueOf(page + 2));
     previous.setVisible(page > 0);
     next.setVisible(page + 2 < pages.size());
   }
@@ -193,25 +238,45 @@ abstract class BookUI extends Group {
     for (Table block : blocks) page.add(block).growX().row();
   }
 
+  private void number(Table number, String text) {
+    Label label = MorphCoUI.label(text, size(16), MorphCoUI.INK);
+    label.setAlignment(Align.center);
+    number.clearChildren();
+    number.add(label).growX();
+  }
+
+  private List<Table> blocks() {
+    return sections.stream().flatMap(List::stream).toList();
+  }
+
   @Override
   public void act(float delta) {
     setSize(Game.windowWidth(), Game.windowHeight());
     if (scale != pageScale) {
-      pageScale = scale;
+      // The blocks are set anew; the open one is found again by its place in the book.
+      int at = open == null ? 0 : blocks().indexOf(open);
+      if (pageScale == 0) {
+        typeset(STANDARD_SCALE);
+        breaks =
+            pages().stream()
+                .map(page -> blocks().indexOf(page.getFirst()))
+                .collect(Collectors.toSet());
+      }
+      typeset(scale);
       pages = pages();
-      show(open == null ? sections.getFirst().getFirst() : open);
+      show(blocks().get(at));
     }
     super.act(delta);
     if (GameInput.justPressed(UiActions.NAV_LEFT)) turnBy(-2);
     if (GameInput.justPressed(UiActions.NAV_RIGHT)) turnBy(2);
   }
 
-  // Lays the book out for the window; act() fills its pages anew when the book changed its size.
+  // Lays the book out for the window; act() sets its pages anew when the book changed its size.
   @Override
   protected void sizeChanged() {
     float width = getWidth();
     float height = getHeight();
-    scale = Math.min((width - 2 * SIDE) / BOOK_WIDTH, (height - 2 * MARGIN) / BOOK_HEIGHT);
+    scale = scale(width, height);
     float x = (width - BOOK_WIDTH * scale) / 2;
     float y = (height - BOOK_HEIGHT * scale) / 2;
     dim.setBounds(0, 0, width, height);
@@ -220,8 +285,11 @@ abstract class BookUI extends Group {
         x + LEFT_PAGE * scale, y + PAGE_BOTTOM * scale, PAGE_WIDTH * scale, PAGE_HEIGHT * scale);
     right.setBounds(
         x + RIGHT_PAGE * scale, y + PAGE_BOTTOM * scale, PAGE_WIDTH * scale, PAGE_HEIGHT * scale);
-    leftNumber.setBounds(x + LEFT_PAGE * scale, y + PAGE_NUMBER * scale, PAGE_WIDTH * scale, 20);
-    rightNumber.setBounds(x + RIGHT_PAGE * scale, y + PAGE_NUMBER * scale, PAGE_WIDTH * scale, 20);
+    float numberHeight = 20 * scale / STANDARD_SCALE;
+    leftNumber.setBounds(
+        x + LEFT_PAGE * scale, y + PAGE_NUMBER * scale, PAGE_WIDTH * scale, numberHeight);
+    rightNumber.setBounds(
+        x + RIGHT_PAGE * scale, y + PAGE_NUMBER * scale, PAGE_WIDTH * scale, numberHeight);
     previous.setBounds(
         x - MARGIN - ARROW_WIDTH, (height - ARROW_HEIGHT) / 2, ARROW_WIDTH, ARROW_HEIGHT);
     next.setBounds(
