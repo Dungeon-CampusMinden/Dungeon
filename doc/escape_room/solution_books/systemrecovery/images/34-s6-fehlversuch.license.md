@@ -1,0 +1,3 @@
+- Quelle: Screenshot aus dem Spiel „System Recovery“ (`./gradlew :game:runSystemRecovery`), Dungeon-Repository
+- Author: amatutat
+- License: MIT (wie das Repository); die abgebildeten Spielgrafiken behalten ihre eigenen Lizenzen, siehe die `*.license.md`-Dateien unter `game/assets/` bzw. `dungeon/assets/`.

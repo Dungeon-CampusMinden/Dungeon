@@ -1,0 +1,3 @@
+- Quelle: Screenshot aus dem Spiel „System Recovery“ mit eingeschalteter Debug-Anzeige (`./gradlew :game:runSystemRecovery --args=--debug`, Taste F3), Dungeon-Repository
+- Author: amatutat
+- License: MIT (wie das Repository); die abgebildeten Spielgrafiken behalten ihre eigenen Lizenzen, siehe die `*.license.md`-Dateien unter `game/assets/` bzw. `dungeon/assets/`.
