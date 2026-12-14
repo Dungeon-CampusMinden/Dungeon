@@ -16,6 +16,7 @@ import feature.prefabs.types.FlagAndTriggerPrefab;
 import feature.prefabs.types.FlagSetPrefab;
 import feature.prefabs.types.FlagSwitchPrefab;
 import feature.prefabs.types.FlagTriggerPrefab;
+import feature.prefabs.types.GameInfoPrefab;
 import feature.prefabs.types.ImagePuzzlePrefab;
 import feature.prefabs.types.IntroTextPrefab;
 import feature.prefabs.types.InvisibleWallPrefab;
@@ -65,6 +66,7 @@ public final class PrefabRegistry {
     register(new PhonePrefab(), PhonePrefab::new);
     register(new ImagePuzzlePrefab(), ImagePuzzlePrefab::new);
     register(new AvailableCharacterPrefab(), AvailableCharacterPrefab::new);
+    register(new GameInfoPrefab(), GameInfoPrefab::new);
     register(
         new LevelHiderPrefab(),
         (level, name) -> ((Prefab) new LevelHiderPrefab()).bind(level, name));

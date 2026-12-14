@@ -50,8 +50,7 @@ public final class ImagePuzzlePrefab extends Prefab {
 
   /** Source image asset path (resolved on each client when fragment textures are generated). */
   public static final PrefabProperty<String> IMAGE =
-      PrefabProperty.string(
-          "image", "Image Path", "images/binary_hex.jpg", value -> !value.isBlank());
+      PrefabProperty.image("image", "Image", "images/binary_hex.jpg");
 
   /** Piece count, slicing seed, and per-piece world placement and representation. */
   public static final PrefabProperty<ImagePuzzleSettings> SETTINGS =

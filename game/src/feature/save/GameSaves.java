@@ -37,6 +37,7 @@ import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
@@ -85,6 +86,7 @@ public final class GameSaves {
   private static final Set<Entity> LEFT_PLAYERS =
       Collections.newSetFromMap(new IdentityHashMap<>());
 
+  private static Path directory = Path.of("");
   // Save file of this server, null while the save system is disabled.
   private static Path path;
   // Save to continue from, until its level is restored.
@@ -110,7 +112,17 @@ public final class GameSaves {
    * @return path of the save file
    */
   public static Path path(String id) {
-    return Path.of(id + "-save.json");
+    return directory.resolve(id + "-save.json");
+  }
+
+  /**
+   * Sets the directory the save files are kept in (default: the working directory). Every process
+   * of a game, the dedicated server included, has to set the same directory.
+   *
+   * @param directory directory of the save files
+   */
+  public static void directory(Path directory) {
+    GameSaves.directory = Objects.requireNonNull(directory, "directory");
   }
 
   /**

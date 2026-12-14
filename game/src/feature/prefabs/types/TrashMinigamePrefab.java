@@ -85,7 +85,7 @@ public final class TrashMinigamePrefab extends Prefab {
 
   /** Image of the hint item hidden as reward. */
   public static final PrefabProperty<String> IMAGE =
-      PrefabProperty.string("image", "Image", "items/rpg/item_paper.png", value -> !value.isBlank())
+      PrefabProperty.image("image", "Image", "items/rpg/item_paper.png")
           .visibleWhen(values -> REWARD.get(values).equals(REWARD_HINT));
 
   /** Name of the hint item. */

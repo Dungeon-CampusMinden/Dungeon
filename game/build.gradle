@@ -208,6 +208,12 @@ tasks.register('runGameOfGamesLevelEditor', JavaExec) {
     args '--leveleditor'
 }
 
+tasks.register('runLevelEditor', JavaExec) {
+    group 'starter'
+    mainClass = 'feature.leveleditor.standalone.DungeonLevelEditor'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
 tasks.register('runSystemRecovery', JavaExec) {
     group 'starter'
     mainClass = 'rooms.systemRecovery.SystemRecovery'
@@ -495,6 +501,22 @@ tasks.register('installMorphCoDist', Sync) {
     from configurations.runtimeClasspath
 }
 
+// The standalone level editor exports games by replacing this empty jar, see GameExporter.
+tasks.register('levelEditorContentJar', Jar) {
+    archiveFileName.set('content.jar')
+    destinationDirectory.set(layout.buildDirectory.dir('levelEditorContent'))
+}
+
+tasks.register('installLevelEditorDist', Sync) {
+    group = 'build'
+    dependsOn tasks.named('jar'), tasks.named('levelEditorContentJar')
+
+    into layout.buildDirectory.dir('installLevelEditor/levelEditor/lib')
+    from tasks.named('jar')
+    from tasks.named('levelEditorContentJar')
+    from configurations.runtimeClasspath
+}
+
 tasks.register('installTheLastHourServerDist', Sync) {
     group = 'build'
     dependsOn tasks.named('buildTheLastHourServerJar')
@@ -604,6 +626,17 @@ tasks.register('jpackageImageMorphCo', Exec) {
         'MorphCo',
         'MorphCo.jar',
         'rooms.morphco.MorphCo'
+    )
+}
+
+tasks.register('jpackageImageLevelEditor', Exec) {
+    configureRoomJpackageImage(
+        it,
+        tasks.named('installLevelEditorDist'),
+        'installLevelEditor/levelEditor/lib',
+        'DungeonLevelEditor',
+        'game.jar',
+        'feature.leveleditor.standalone.DungeonLevelEditor'
     )
 }
 

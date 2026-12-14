@@ -2,6 +2,7 @@ package feature.hud.elements;
 
 import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import engine.utils.Scene2dElementFactory;
 import java.util.function.Function;
 
 /**
@@ -40,6 +41,14 @@ public class CustomSelectBox<T> extends SelectBox<T> {
    */
   public CustomSelectBox(Skin skin) {
     super(skin);
+  }
+
+  @Override
+  protected SelectBoxScrollPane<T> newScrollPane() {
+    SelectBoxScrollPane<T> pane = super.newScrollPane();
+    // Panels below take the scroll focus while the cursor moves over the box to the opened list.
+    Scene2dElementFactory.scrollWhileHovered(pane);
+    return pane;
   }
 
   @Override

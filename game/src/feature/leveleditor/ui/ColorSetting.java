@@ -2,11 +2,15 @@ package feature.leveleditor.ui;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.FocusListener;
+import engine.utils.Cursors;
+import feature.systems.LevelEditorSystem;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -63,6 +67,23 @@ public final class ColorSetting extends EditorSetting {
         });
 
     swatch = new Image(EditorTheme.rounded(Color.WHITE, EditorTheme.LINE, 4));
+    swatch.setUserObject(Cursors.INTERACT);
+    swatch.addListener(
+        new ClickListener() {
+          @Override
+          public void clicked(InputEvent event, float x, float y) {
+            LevelEditorSystem.ui()
+                .ifPresent(ui ->
+                    ColorPicker.show(
+                        ui,
+                        swatch,
+                        checked(getter.get()),
+                        color -> {
+                          apply(color);
+                          textField.setText(format(color));
+                        }));
+          }
+        });
     alphaLabel = EditorTheme.label("", 12, EditorTheme.TEXT_MUTED);
     Table swatchContainer = new Table();
     swatchContainer.add(swatch).size(30f, EditorTheme.CONTROL_HEIGHT);
@@ -109,7 +130,7 @@ public final class ColorSetting extends EditorSetting {
     return color.cpy();
   }
 
-  private static String format(Color color) {
+  static String format(Color color) {
     return String.format(
         Locale.ROOT,
         "%02X%02X%02X%02X",
@@ -119,7 +140,7 @@ public final class ColorSetting extends EditorSetting {
         Math.round(color.a * 255f));
   }
 
-  private static java.util.Optional<Color> parse(String text) {
+  static java.util.Optional<Color> parse(String text) {
     if (text == null) return java.util.Optional.empty();
     String value = text.startsWith("#") ? text.substring(1) : text;
     if (value.length() != 8) return java.util.Optional.empty();
