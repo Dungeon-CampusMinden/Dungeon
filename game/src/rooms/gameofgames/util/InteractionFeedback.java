@@ -8,7 +8,6 @@ import engine.components.PositionComponent;
 import engine.input.CursorUtils;
 import engine.utils.CursorUtil;
 import engine.utils.Cursors;
-import engine.utils.Point;
 import engine.utils.components.draw.shader.OutlineShader;
 import feature.interaction.InteractionComponent;
 import feature.utils.EntityUtils;
@@ -60,14 +59,13 @@ public final class InteractionFeedback {
   }
 
   private static Optional<Entity> findInteractTarget(Entity hero) {
-    Point heroPos = EntityUtils.getPosition(hero);
-
     return findCursorNearEntity()
-        .filter(entity -> {
-          float range =
-              entity.fetch(InteractionComponent.class).orElseThrow().interaction().range();
-          return heroPos.distanceSquared(EntityUtils.getPosition(entity)) <= range * range;
-        });
+        .filter(entity ->
+            entity
+                .fetch(InteractionComponent.class)
+                .orElseThrow()
+                .interaction()
+                .inReach(entity, hero));
   }
 
   private static void updateWorldCursor(boolean hasTarget) {

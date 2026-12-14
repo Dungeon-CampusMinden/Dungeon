@@ -211,8 +211,8 @@ public final class ServerGameBinding {
   /**
    * Makes a station ignore interactions while its riddle is locked.
    *
-   * <p>Interactions only check the distance, so a station of a still closed room could otherwise be
-   * used through its wall. Inputs already require an active riddle.
+   * <p>Interactions only check where the player stands, so a station of a still closed room could
+   * otherwise be used through its wall. Inputs already require an active riddle.
    *
    * @param station source, chest, or answer item
    * @param riddleId owning riddle identifier
@@ -232,7 +232,10 @@ public final class ServerGameBinding {
                     interaction.interact(entity, player);
                   }
                 },
-                interaction.range())));
+                interaction.range(),
+                Interaction.DEFAULT_REPEATABLE,
+                interaction.direction(),
+                interaction.angle())));
   }
 
   private void inspectSource(

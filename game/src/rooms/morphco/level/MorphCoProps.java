@@ -1,9 +1,11 @@
 package rooms.morphco.level;
 
+import engine.Component;
 import engine.Entity;
 import engine.Game;
 import engine.components.DrawComponent;
 import engine.components.PositionComponent;
+import engine.utils.Direction;
 import engine.utils.Point;
 import engine.utils.Rectangle;
 import engine.utils.Vector2;
@@ -50,6 +52,12 @@ final class MorphCoProps {
 
   // Pictures in a machine's loop.
   private static final int MACHINE_PICTURES = 8;
+
+  /**
+   * Marks an object that hangs on a wall; its interaction faces down, into the room in front of the
+   * wall, see {@link #interact(Entity, BiConsumer, float)}.
+   */
+  record OnWall() implements Component {}
 
   private MorphCoProps() {}
 
@@ -295,13 +303,17 @@ final class MorphCoProps {
   /**
    * Makes an object interactable with its own reach, replacing a previous interaction.
    *
+   * <p>An object {@link OnWall} can only be used from the room in front of its wall, not through
+   * the wall from the room behind it.
+   *
    * @param entity the object
    * @param onInteract called with the object and the acting player
    * @param reach reach in tiles, measured from the object's center
    */
   static void interact(Entity entity, BiConsumer<Entity, Entity> onInteract, float reach) {
+    Direction facing = entity.isPresent(OnWall.class) ? Direction.DOWN : Direction.NONE;
     entity.remove(InteractionComponent.class);
-    entity.add(new InteractionComponent(new Interaction(onInteract, reach, true)));
+    entity.add(new InteractionComponent(new Interaction(onInteract, reach, true, facing)));
   }
 
   /**

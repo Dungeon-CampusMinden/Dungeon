@@ -290,7 +290,9 @@ final class MorphCoObjects {
    * <p>Signs, pictures, the mirror, the card reader and the warning light hang on the wall: their
    * bottom edge rests on the warning stripe of the wall tile at their position or right below it,
    * so they all hang at the same height however exactly they were placed. Only their x position is
-   * free. Objects too tall for that hang lower, so that they do not reach above the wall tile.
+   * free. Objects too tall for that hang lower, so that they do not reach above the wall tile. A
+   * hung object is marked {@link MorphCoProps.OnWall}, so it can only be used from the room in
+   * front of its wall.
    *
    * @param level level the object is placed in
    * @param kind object kind
@@ -372,12 +374,14 @@ final class MorphCoObjects {
     return Optional.empty();
   }
 
-  // Moves a hung object down until its top edge is no higher than the top of its wall tile.
+  // Moves a hung object down until its top edge is no higher than the top of its wall tile, and
+  // marks it as on the wall.
   private static void keepOnWall(Entity entity) {
     PositionComponent position = entity.fetch(PositionComponent.class).orElseThrow();
     float height = entity.fetch(DrawComponent.class).orElseThrow().getHeight();
     float overhang = position.position().y() + height - ((int) position.position().y() + 1);
     if (overhang > 0) position.position(position.position().translate(0, -overhang));
+    entity.add(new MorphCoProps.OnWall());
   }
 
   private static void plain(String kind, String path, float size, Rectangle collider) {

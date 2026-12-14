@@ -3,6 +3,7 @@ package feature.prefabs.types;
 import engine.Entity;
 import engine.components.PositionComponent;
 import engine.level.elements.ILevel;
+import engine.utils.Direction;
 import engine.utils.Point;
 import engine.utils.Vector2;
 import feature.entities.deco.Deco;
@@ -50,7 +51,16 @@ public final class DecorationInteractionPrefab extends Prefab {
   public static final PrefabProperty<Vector2> SCALE =
       PrefabProperty.vector2("scale", "Scale", Vector2.ONE);
 
-  private static final List<PrefabProperty<?>> PROPERTIES = List.of(POSITION, DECO, SCALE);
+  /** Side the decoration faces; players can only interact with it from there. */
+  public static final PrefabProperty<String> DIRECTION =
+      PrefabProperty.selection(
+              "direction", "Direction", "None", List.of("None", "Down", "Up", "Left", "Right"))
+          .describedAs(
+              "Side the decoration faces, e.g. Down for a picture on a wall. Players can then only"
+                  + " interact with it from that side. None allows every side.");
+
+  private static final List<PrefabProperty<?>> PROPERTIES =
+      List.of(POSITION, DECO, SCALE, DIRECTION);
 
   /** Creates the decoration-interaction definition. */
   public DecorationInteractionPrefab() {
@@ -131,7 +141,10 @@ public final class DecorationInteractionPrefab extends Prefab {
     deco.add(
         new InteractionComponent(
             new Interaction(
-                (entity, who) -> fire(context, instance, INTERACTED, who), INTERACTION_RADIUS)));
+                (entity, who) -> fire(context, instance, INTERACTED, who),
+                INTERACTION_RADIUS,
+                Interaction.DEFAULT_REPEATABLE,
+                Direction.fromString(value(instance, DIRECTION)))));
     return List.of(deco);
   }
 
