@@ -1,0 +1,3 @@
+- Quelle: Screenshot aus dem Spiel „Morph & Co. KG: Die Wörterfabrik“ (`./gradlew :game:runMorphCo --args=--debug`, Debug-Anzeige mit F3), Dungeon-Repository
+- Author: amatutat
+- License: MIT (wie das Repository); die abgebildeten Spielgrafiken behalten ihre eigenen Lizenzen, siehe die `*.license.md`-Dateien unter `game/assets/` bzw. `dungeon/assets/`.
