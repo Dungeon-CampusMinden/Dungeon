@@ -47,7 +47,6 @@ public class TerminalTab extends SystemRecoveryComputerTab {
   private TextButton nextStepButton;
   private int displayedFirstLine = -1;
   private int displayedLineCount = -1;
-  private boolean coreSortTemplateChecked;
 
   /** Creates the terminal tab without prior accepted code. */
   public TerminalTab() {
@@ -98,7 +97,8 @@ public class TerminalTab extends SystemRecoveryComputerTab {
     lineNumbers = createLabel("", FontSpec.of(Scene2dElementFactory.FONT_PATH, 24, LABEL_COLOR));
     lineNumbers.setAlignment(com.badlogic.gdx.utils.Align.topRight);
 
-    String draft = TerminalDraftStore.code();
+    String draft =
+        TerminalDraftStore.code().isBlank() ? emptyEditorText() : TerminalDraftStore.code();
     TextField styledField = Scene2dElementFactory.createTextField(draft);
     codeEditor = new TextArea(draft, new TextField.TextFieldStyle(styledField.getStyle()));
     Label.LabelStyle lineNumberStyle = lineNumbers.getStyle();
@@ -225,28 +225,27 @@ public class TerminalTab extends SystemRecoveryComputerTab {
   @Override
   public void act(float delta) {
     super.act(delta);
-    showCoreSortTemplate();
     updateLineNumbers();
   }
 
   /**
-   * Gives the core sort its Bubble Sort loops, so the player only adds comparison and swap. The
-   * state can arrive after the tab was built; an existing draft is kept.
+   * Gives the core sort its Bubble Sort loops, so the player only adds comparison and swap.
+   *
+   * @return the text of an empty editor
    */
-  private void showCoreSortTemplate() {
-    if (coreSortTemplateChecked
-        || TerminalInterpreter.instance().currentState()
-            != TerminalInterpreterSetup.CENTRAL_SORT_STATE) return;
-    coreSortTemplateChecked = true;
-    if (!codeEditor.getText().isBlank()) return;
-    codeEditor.setText(SystemRecoveryText.text("computer.core-sort-template"));
-    codeEditor.setCursorPosition(0);
+  private static String emptyEditorText() {
+    return TerminalInterpreter.instance().currentState()
+            == TerminalInterpreterSetup.CENTRAL_SORT_STATE
+        ? SystemRecoveryText.text("computer.core-sort-template")
+        : "";
   }
 
   private void clearCodeLines() {
     if (pendingRequest.pending()) return;
-    codeEditor.setText("");
-    TerminalDraftStore.clear();
+    String emptyText = emptyEditorText();
+    codeEditor.setText(emptyText);
+    codeEditor.setCursorPosition(0);
+    TerminalDraftStore.code(emptyText);
     showFeedback("");
     updateLineNumbers();
     if (codeEditor.getStage() != null) {

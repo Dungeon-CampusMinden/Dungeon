@@ -77,10 +77,12 @@ class SystemRecoveryTimedHintsTest {
 
     assertEquals(1, acceptedHintCount());
     var dialog = hintDialogs().getFirst();
-    // The dialog carries the keyed script, which every client translates itself.
     assertEquals(
-        SystemRecoveryText.echoCall(
-            "hint-delivery", 1, 4, first.text(), SystemRecovery.HINT_DELAY_MINUTES),
+        Game.localization()
+            .getCurrentTranslator()
+            .translate(
+                SystemRecoveryText.echoCall(
+                    "hint-delivery", 1, 4, first.text(), SystemRecovery.HINT_DELAY_MINUTES)),
         dialog.dialogContext().require(DialogContextKeys.DIALOG, String.class));
     var log = QuestLogUtil.getQuestLogComponent().orElseThrow().getEntries();
     assertEquals(

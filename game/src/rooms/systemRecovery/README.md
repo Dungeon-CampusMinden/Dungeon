@@ -32,11 +32,11 @@ different, darker ending.
 | 3 Inventory scanner | count occupied entries with a for-each loop |
 | 4 Transport storage | process an array index by index in a loop |
 | 5 Manual sorting | order neighboring values by hand |
-| 6 Bubble sort | complete the condition of a bubble sort |
+| 6 Bubble Sort | complete the condition of a bubble sort |
 | 7 Data archive | reconstruct three array declarations |
 | 8 2D storage | work with a 3x4 matrix |
 | 9 Search robot | nested search through a two-dimensional array |
-| 10 System core | three final checks: complete the comparison and swap in given bubble sort loops, count, search |
+| 10 System core | three final checks: complete the comparison and swap in given Bubble Sort loops, count, search |
 
 **Help and feedback:** the telephone offers four hints per step, from orientation to the full
 solution. After four minutes without progress, the next hint appears automatically. The shared
@@ -104,7 +104,7 @@ Rätsel 10 setzt einen zweiten, controllerlosen Roboter am `map00`-Eingang ein.
 Die Keypads der Scanner- und der Transporttür zeigen neben den Tasten das Codeformat: vier Ziffern
 aus zwei zweistelligen Werten, mit dem Beispiel 0703 (`KeypadComponent#hint`). Im ersten
 Kernschritt füllt `TerminalTab` ein leeres Eingabefeld mit den beiden Bubble-Sort-Schleifen aus
-`computer.core-sort-template`; der Spieler ergänzt Vergleich und Tausch. Der Server prüft weiterhin
+`computer.core-sort-template`, auch nach „Löschen“; der Spieler ergänzt Vergleich und Tausch. Der Server prüft weiterhin
 das vollständige Programm.
 
 ### Fortschritt und Hinweise

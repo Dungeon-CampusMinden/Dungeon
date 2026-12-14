@@ -11,11 +11,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import engine.Game;
 import engine.System;
+import engine.utils.FontHelper;
 import engine.utils.FontSpec;
 import engine.utils.Scene2dElementFactory;
 import feature.components.UIComponent;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogType;
+import feature.interaction.InteractionDialogColors;
 import feature.timer.WorldTimerComponent;
 import feature.timer.WorldTimerSystem;
 import java.util.Optional;
@@ -36,9 +38,12 @@ import rooms.systemRecovery.util.SystemRecoveryText;
 public final class SystemRecoveryTimeHud extends System {
 
   private static final Color WARNING_COLOR = new Color(1f, 0.4f, 0.3f, 1f);
-  private static final Color OUTLINE_COLOR = Color.BLACK;
-  private static final FontSpec FONT_TIME = FontSpec.of(28, Color.WHITE, 2f, OUTLINE_COLOR);
-  private static final FontSpec FONT_WARNING = FontSpec.of(26, WARNING_COLOR, 2f, OUTLINE_COLOR);
+  private static final FontSpec FONT_TIME = FontSpec.of(28, Color.WHITE, 2f, Color.BLACK);
+  private static final FontSpec FONT_WARNING = FontSpec.of(26, WARNING_COLOR, 2f, Color.BLACK);
+  // The computer dialog is light grey, so beside it the clock is dark without an outline.
+  private static final FontSpec FONT_TIME_ON_LIGHT = FontSpec.of(28, InteractionDialogColors.INK);
+  private static final FontSpec FONT_WARNING_ON_LIGHT =
+      FontSpec.of(26, InteractionDialogColors.STOP);
   private static final float SCREEN_MARGIN = 8f;
   private static final float WARNING_SECONDS = 8f;
 
@@ -130,6 +135,12 @@ public final class SystemRecoveryTimeHud extends System {
 
   private void arrange(boolean besideComputer) {
     this.besideComputer = besideComputer;
+    time.setStyle(
+        new Label.LabelStyle(
+            FontHelper.getFont(besideComputer ? FONT_TIME_ON_LIGHT : FONT_TIME), null));
+    warning.setStyle(
+        new Label.LabelStyle(
+            FontHelper.getFont(besideComputer ? FONT_WARNING_ON_LIGHT : FONT_WARNING), null));
     hud.clearChildren();
     if (besideComputer) {
       // One row, so the warning stays out of the tab content below.

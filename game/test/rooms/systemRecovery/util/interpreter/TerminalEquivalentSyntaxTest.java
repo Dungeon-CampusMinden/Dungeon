@@ -9,6 +9,7 @@ import engine.language.Language;
 import engine.language.Localization;
 import java.util.List;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -20,11 +21,17 @@ import rooms.systemRecovery.util.SystemRecoveryText;
 class TerminalEquivalentSyntaxTest {
 
   private final TerminalInterpreter interpreter = TerminalInterpreter.instance();
+  private final Language originalLanguage = Game.localization().currentLanguage();
 
   @BeforeEach
   void setUp() {
     interpreter.reset();
     TerminalInterpreterSetup.setupPreviewStates();
+  }
+
+  @AfterEach
+  void tearDown() {
+    Game.localization().currentLanguage(originalLanguage);
   }
 
   private static Stream<Arguments> acceptedForms() {

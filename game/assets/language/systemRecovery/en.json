@@ -73,7 +73,7 @@
       "packages-loop": "The package profile was accepted.[p]The machine must now pass every package to the storage scanner individually and exactly once.[p]Use a classic indexed for loop and base its number of iterations on the length of your array. Call roboter.collect() without a parameter during each iteration.",
       "data-storage-problem": "I have detected an anomaly in the system data.[p]Since your last action, the data-storage security mechanisms have stopped responding correctly.[p]Go there and investigate what happened.",
       "manual-sorting": "The security values in the data storage are not in the expected order.[p]The facility checks two neighboring values at a time. Decide for each displayed pair whether its order needs to be corrected.",
-      "bubble-sort-code": "The security values are ordered again.[p]What you just did by hand at the sorting station is called Bubble Sort. It always compares two neighboring values and swaps them when the left one is greater. These passes over the array are repeated. After each pass, the largest value not yet in place is at the end, so the next pass needs one comparison less.[p]A prepared sorting routine is waiting in the computer. Complete its missing comparison condition and transfer it to the sort chip.",
+      "bubble-sort-code": "The security values are ordered again.[p]What you just did by hand at the sorting station is called Bubble Sort. It always compares two neighboring values and swaps them when the left one is greater. These passes over the array are repeated. After each pass, the largest value not yet in place is at the end, so the next pass needs one fewer comparison.[p]A prepared sorting routine is waiting in the computer. Complete its missing comparison condition and transfer it to the sort chip.",
       "sort-complete": "The sorting station is complete. The values are back in ascending order. The next check is waiting in the computer. There is nothing left for you to decide here.",
       "archive-intro": "The sorting routine was accepted.[p]Your interventions are creating deviations I did not predict. That is ... irritating.[p]Make yourself useful and go to the archive. Data stores required for the next system check are missing there.",
       "archive-arrays": "You are in the archive. Determine which data stores are missing here.",
@@ -251,7 +251,7 @@
           "orientation": "The first core check asks you to sort the int array array in ascending order. Both Bubble Sort loops are already in the terminal; only the comparison and the swap are missing.",
           "approach": "In each pass, Bubble Sort compares neighboring values and swaps them when the left one is greater; after each pass, the largest value not yet in place is at the end. In the inner loop, add an if condition and swap through a temporary variable.",
           "near": "Compare array[j] with array[j + 1]. If the left value is greater, store it in int temp, write array[j + 1] to array[j], and then write temp to array[j + 1].",
-          "solution": "Replace the comment line in the inner loop with: if (array[j] > array[j + 1]) { int temp = array[j]; array[j] = array[j + 1]; array[j + 1] = temp; } If the loops are missing from the input field, press Delete and reopen the terminal."
+          "solution": "Replace the comment line in the inner loop with: if (array[j] > array[j + 1]) { int temp = array[j]; array[j] = array[j + 1]; array[j + 1] = temp; } If the loops are missing from the input field, press Delete."
         },
         "core-count": {
           "orientation": "The next core check measures how many module slots contain a value.",
@@ -427,7 +427,7 @@
       "meta-batteries": "Scanned grid modules",
       "sort-template": "for (int i = 0; i < array.length - 1; i++) {\n    for (int j = 0; j < array.length - 1 - i; j++) {\n        if (____________________) {\n            int temp = array[j];\n            array[j] = array[j + 1];\n            array[j + 1] = temp;\n        }\n    }\n}",
       "search-template": "for (int i = 0; i < map.length; i++) {\n    int j = 0;\n    if (map[i][j] == 1) {\n        roboter.collect();\n    }\n}",
-      "core-sort-template": "for (int i = 0; i < array.length - 1; i++) {\n    for (int j = 0; j < array.length - 1 - i; j++) {\n        // Add the comparison and swap here\n    }\n}",
+      "core-sort-template": "for (int i = 0; i < array.length - 1; i++) {\n    for (int j = 0; j < array.length - 1 - i; j++) {\n        // compare + swap\n    }\n}",
       "access-script": "access.grant();\naccess.open(\"systemcore\");",
       "save-sort": "Upload",
       "save-search": "Upload",

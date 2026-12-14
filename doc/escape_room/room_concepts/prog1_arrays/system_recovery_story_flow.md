@@ -52,8 +52,7 @@ anschließend fliehen.
     ECHO warnt nun vor AXIOMs tatsächlichem Ziel. Drei Prüfbereiche liefern Ergebnisse, die in der
     Abschlussmaske kombiniert werden. In der ersten Prüfung stehen die beiden Bubble-Sort-Schleifen
     schon im Terminal; der Spieler ergänzt nur Vergleich und Tausch über eine Hilfsvariable.
-    Nach „Löschen“ ist das Feld leer, beim nächsten Öffnen des Terminals steht die Vorlage wieder
-    da. Für die dritte Prüfung steuert ein eigener Suchroboter die 3x5-Matrix ab; erst nach
+    „Löschen“ setzt das Feld auf die Vorlage zurück. Für die dritte Prüfung steuert ein eigener Suchroboter die 3x5-Matrix ab; erst nach
     seinem vollständigen Lauf wird die Abschlussmaske freigegeben.
     Nach der bestätigten Eingabemaske beschwert sich AXIOM über die blockierte Freigabe und
     der Alarm endet. Danach klingelt ECHO ein letztes Mal. Erst das beantwortete Gespräch
