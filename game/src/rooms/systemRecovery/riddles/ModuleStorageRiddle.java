@@ -216,6 +216,7 @@ public final class ModuleStorageRiddle {
     Entity keypad =
         KeypadFactory.createKeypad(level.getPoint("room3_keypad"), SCANNER_DOOR_CODE, true);
     KeypadComponent component = keypad.fetch(KeypadComponent.class).orElseThrow();
+    component.hint(SystemRecoveryText.key("world.module.keypad-format"));
     TaskComponent<?> task = keypad.fetch(TaskComponent.class).orElseThrow();
     task.onCorrect(player -> {
       if (openDoorForStep(scannerDoor, SystemRecoveryLearningStep.ROOM2_DOOR_CODE)) {

@@ -28,15 +28,21 @@ anschließend fliehen.
    Werte, materialisiert die Batterie und setzt sie ein. AXIOM erklärt beim ersten Gespräch die
    drohende Systemlöschung nach einer Stunde und betont, dass die Zeit bereits läuft.
 4. **Module:** Der Spieler legt die Modulplätze an, weist die Module zu, entfernt die defekte GPU,
-   liest die Arraylänge und öffnet den Scannerzugang mit den ermittelten Kennwerten.
-5. **Inventarscanner:** Eine for-each-Schleife zählt die belegten Module. Scannergebnis und
-   Arraylänge ergeben den nächsten Türcode.
+   liest die Arraylänge und öffnet den Scannerzugang mit den ermittelten Kennwerten. Der Code hat
+   vier Ziffern: zuerst die Kapazität, dann die Position der defekten Einheit, jeweils zweistellig.
+   AXIOM und das Keypad nennen dieses Format mit dem Beispiel 0703.
+5. **Inventarscanner:** Eine for-each-Schleife zählt die belegten Module. Kapazität und Zahl der
+   belegten Module ergeben, jeweils zweistellig, den nächsten Türcode. Auch hier nennen AXIOM und
+   das Keypad das Format mit dem Beispiel 0703.
 6. **Transportlager:** Unter AXIOMs Anleitung erstellt der Spieler die Paketliste und verarbeitet
    jedes Paket mit einer indexbasierten Schleife. Nach dem Transportlauf ruft ECHO wegen einer
    auffälligen Störung an. Erst nach diesem Telefonat öffnet sich der Datenspeicher.
-7. **Sortierung:** Der Spieler ordnet die Werte zunächst manuell und ergänzt danach die
-   Bubble-Sort-Bedingung auf einem Stick. Die Maschine sortiert die Pakete und gibt den
-   Archivschlüssel frei.
+7. **Sortierung:** Der Spieler ordnet die Werte zunächst manuell. Danach erklärt ECHO, dass dieses
+   Vorgehen Bubble Sort heißt: benachbarte Werte vergleichen, tauschen, wenn der linke größer ist,
+   und die Durchgänge wiederholen; nach jedem Durchgang steht der größte noch ungeordnete Wert am
+   Ende. Die Erklärung bleibt im Questlog unter Rätsel 6 und steht auch in den Hinweisen zu
+   Rätsel 6 und 10. Der Spieler ergänzt die Bubble-Sort-Bedingung auf einem Stick. Die Maschine
+   sortiert die Pakete und gibt den Archivschlüssel frei.
 8. **Archiv:** AXIOM reagiert gereizt und schickt den Spieler ins Archiv. Hinweise in der Welt
    beschreiben drei fehlende Arrays. Ihre Wiederherstellung öffnet den zweidimensionalen Speicher.
 9. **2D-Speicher und Suchroboter:** Der Spieler rekonstruiert eine Matrix, birgt den leeren
@@ -44,8 +50,11 @@ anschließend fliehen.
    gefundene Zugriffsmodul sofort für den Systemkern.
 10. **Systemkern:** Erst das ausgeführte Zugriffsskript öffnet den Kern und aktiviert den Alarm.
     ECHO warnt nun vor AXIOMs tatsächlichem Ziel. Drei Prüfbereiche liefern Ergebnisse, die in der
-    Abschlussmaske kombiniert werden. Für die dritte Prüfung steuert ein eigener Suchroboter die
-    3x5-Matrix ab; erst nach seinem vollständigen Lauf wird die Abschlussmaske freigegeben.
+    Abschlussmaske kombiniert werden. In der ersten Prüfung stehen die beiden Bubble-Sort-Schleifen
+    schon im Terminal; der Spieler ergänzt nur Vergleich und Tausch über eine Hilfsvariable.
+    Nach „Löschen“ ist das Feld leer, beim nächsten Öffnen des Terminals steht die Vorlage wieder
+    da. Für die dritte Prüfung steuert ein eigener Suchroboter die 3x5-Matrix ab; erst nach
+    seinem vollständigen Lauf wird die Abschlussmaske freigegeben.
     Nach der bestätigten Eingabemaske beschwert sich AXIOM über die blockierte Freigabe und
     der Alarm endet. Danach klingelt ECHO ein letztes Mal. Erst das beantwortete Gespräch
     öffnet den Aufzug.

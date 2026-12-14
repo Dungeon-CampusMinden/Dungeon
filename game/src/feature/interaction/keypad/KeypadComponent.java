@@ -2,6 +2,7 @@ package feature.interaction.keypad;
 
 import engine.Component;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.IntSupplier;
 
 /**
@@ -20,6 +21,7 @@ public class KeypadComponent implements Component {
   private boolean unlocked = false;
   private boolean clearOnWrong = true;
   private boolean submitWhenFull = false;
+  private String hint;
 
   /**
    * Creates a keypad component.
@@ -154,5 +156,25 @@ public class KeypadComponent implements Component {
    */
   public void submitWhenFull(boolean submitWhenFull) {
     this.submitWhenFull = submitWhenFull;
+  }
+
+  /**
+   * Returns the text shown next to the keypad, e.g. the expected format of the code.
+   *
+   * @return the hint, or empty if the keypad shows none
+   */
+  public Optional<String> hint() {
+    return Optional.ofNullable(hint);
+  }
+
+  /**
+   * Sets the text shown next to the keypad, e.g. the expected format of the code. A translation key
+   * is shown in the language of each player. The server passes the hint to the keypad dialog when
+   * it opens; it is not synchronized to the component on clients.
+   *
+   * @param hint the hint or its translation key
+   */
+  public void hint(String hint) {
+    this.hint = Objects.requireNonNull(hint, "hint");
   }
 }

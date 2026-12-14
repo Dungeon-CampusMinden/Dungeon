@@ -34,7 +34,7 @@ two players and has a shared 60-minute limit.
 | 7 Data archive | reconstruct three array declarations |
 | 8 2D storage | work with a 3x4 matrix |
 | 9 Search robot | nested search through a two-dimensional array |
-| 10 System core | three final checks that combine sorting, counting and searching |
+| 10 System core | three final checks: complete the comparison and swap in given bubble sort loops, count, search |
 
 **Help and feedback:** the telephone offers four hints per step, from orientation to the full
 solution. After four minutes without progress, the next hint appears automatically. The shared
@@ -98,6 +98,12 @@ Pflichtpunkte werden beim Levelstart durch `SystemRecoveryPointRegistry` gesamme
 Historische Tippfehler werden dort nur als explizite Aliase unterstützt. Rätsel 8 nutzt die festen
 `storage_cell_*`-Punkte; Rätsel 9 erzeugt seinen Laufweg aus `roboter_start` und `roboter_end`.
 Rätsel 10 setzt einen zweiten, controllerlosen Roboter am `map00`-Eingang ein.
+
+Die Keypads der Scanner- und der Transporttür zeigen neben den Tasten das Codeformat: vier Ziffern
+aus zwei zweistelligen Werten, mit dem Beispiel 0703 (`KeypadComponent#hint`). Im ersten
+Kernschritt füllt `TerminalTab` ein leeres Eingabefeld mit den beiden Bubble-Sort-Schleifen aus
+`computer.core-sort-template`; der Spieler ergänzt Vergleich und Tausch. Der Server prüft weiterhin
+das vollständige Programm.
 
 ### Fortschritt und Hinweise
 

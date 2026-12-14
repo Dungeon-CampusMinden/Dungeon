@@ -47,6 +47,7 @@ public class TerminalTab extends SystemRecoveryComputerTab {
   private TextButton nextStepButton;
   private int displayedFirstLine = -1;
   private int displayedLineCount = -1;
+  private boolean coreSortTemplateChecked;
 
   /** Creates the terminal tab without prior accepted code. */
   public TerminalTab() {
@@ -224,7 +225,22 @@ public class TerminalTab extends SystemRecoveryComputerTab {
   @Override
   public void act(float delta) {
     super.act(delta);
+    showCoreSortTemplate();
     updateLineNumbers();
+  }
+
+  /**
+   * Gives the core sort its Bubble Sort loops, so the player only adds comparison and swap. The
+   * state can arrive after the tab was built; an existing draft is kept.
+   */
+  private void showCoreSortTemplate() {
+    if (coreSortTemplateChecked
+        || TerminalInterpreter.instance().currentState()
+            != TerminalInterpreterSetup.CENTRAL_SORT_STATE) return;
+    coreSortTemplateChecked = true;
+    if (!codeEditor.getText().isBlank()) return;
+    codeEditor.setText(SystemRecoveryText.text("computer.core-sort-template"));
+    codeEditor.setCursorPosition(0);
   }
 
   private void clearCodeLines() {

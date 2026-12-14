@@ -205,12 +205,12 @@ public class KeypadFactory {
         new InteractionComponent(
             new Interaction(
                 (e, who) -> {
-                  DialogContext context =
-                      DialogContext.builder()
-                          .type(type)
-                          .put(DialogContextKeys.ENTITY, e.id())
-                          .build();
-                  UIComponent ui = DialogFactory.show(context, who.id());
+                  DialogContext.Builder context =
+                      DialogContext.builder().type(type).put(DialogContextKeys.ENTITY, e.id());
+                  e.fetch(KeypadComponent.class)
+                      .flatMap(KeypadComponent::hint)
+                      .ifPresent(hint -> context.put(DialogContextKeys.MESSAGE, hint));
+                  UIComponent ui = DialogFactory.show(context.build(), who.id());
                   ui.registerCallback(
                       DialogContextKeys.ON_CONFIRM,
                       payload -> {

@@ -72,8 +72,8 @@ public final class TerminalInterpreterSetup {
       createSearchRobotProgramRequirement();
 
   /**
-   * Riddle 10, step 1: implement the Bubble Sort loop and swap adjacent values when the left value
-   * is greater.
+   * Riddle 10, step 1: complete the Bubble Sort loops, which the terminal shows prefilled, with the
+   * swap of adjacent values when the left value is greater. The complete program is checked.
    */
   public static final int CENTRAL_SORT_STATE = TerminalStep.CENTRAL_SORT.stateId();
 

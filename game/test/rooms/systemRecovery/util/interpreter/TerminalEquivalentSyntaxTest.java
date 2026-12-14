@@ -4,12 +4,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import engine.Game;
+import engine.language.Language;
+import engine.language.Localization;
+import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import rooms.systemRecovery.modules.interpreter.TerminalInterpreter;
+import rooms.systemRecovery.util.SystemRecoveryText;
 
 /** Covers equivalent Java forms the System Recovery terminal accepts, and wrong code it rejects. */
 class TerminalEquivalentSyntaxTest {
@@ -122,5 +127,43 @@ class TerminalEquivalentSyntaxTest {
   @MethodSource("rejectedForms")
   void wrongCodeStaysRejected(TerminalStep step, String source) {
     assertFalse(interpreter.analyzeState(step.stateId(), source));
+  }
+
+  private static Stream<Arguments> coreSortFillings() {
+    return Stream.of(
+        Arguments.of(
+            "if (array[j] > array[j + 1]) { int temp = array[j]; array[j] = array[j + 1];"
+                + " array[j + 1] = temp; }",
+            true),
+        Arguments.of(
+            "if (array[j] > array[j + 1]) { int temp; temp = array[j]; array[j] = array[j + 1];"
+                + " array[j + 1] = temp; }",
+            true),
+        Arguments.of(
+            "if (array[j] < array[j + 1]) { int temp = array[j]; array[j] = array[j + 1];"
+                + " array[j + 1] = temp; }",
+            false),
+        Arguments.of("if (array[j] > array[j + 1]) { }", false),
+        Arguments.of(
+            "if (array[j] > array[j + 1]) { array[j] = array[j + 1]; array[j + 1] = array[j]; }",
+            false));
+  }
+
+  @ParameterizedTest
+  @MethodSource("coreSortFillings")
+  void coreSortTemplateNeedsAscendingComparisonAndTempSwap(String filling, boolean accepted) {
+    Localization localization = Game.localization();
+    localization.registerTranslationFile(Language.DE, "language/systemRecovery/de.json");
+    localization.registerTranslationFile(Language.EN, "language/systemRecovery/en.json");
+    for (Language language : List.of(Language.DE, Language.EN)) {
+      localization.currentLanguage(language);
+      String source =
+          SystemRecoveryText.text("computer.core-sort-template").replaceFirst("//.*", filling);
+
+      assertEquals(
+          accepted,
+          interpreter.analyzeState(TerminalInterpreterSetup.CENTRAL_SORT_STATE, source),
+          language + ": " + filling);
+    }
   }
 }

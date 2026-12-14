@@ -62,15 +62,15 @@
       "module-assignment": "The module assignment was accepted.[p]One of the units is now reporting a hardware fault. Examine the occupied sockets and identify the defective component.",
       "gpu-fault": "Diagnosis confirmed: the GPU is damaged.[p]Remove the defective entry from the module storage. A damaged component must no longer be registered as active.",
       "module-length": "The defective entry was removed.[p]Now determine the size of module storage and send the value to the display with display.show(...). The access control needs this information for its next authorization.",
-      "open-scanner-door": "The storage capacity was registered.[p]The next access point requires two values: the capacity of the module storage and the position of the failed unit.[p]Read both values from the display.",
+      "open-scanner-door": "The storage capacity was registered.[p]The next access point requires a four-digit code made of two values: first the capacity of the module storage, then the position of the failed unit, two digits each. A capacity of 7 and position 3, for example, would give 0703.[p]Read the actual values from the display.",
       "scanner-code": "The module storage is prepared.[p]The access control does not need the array length. It needs the number of entries that are actually occupied.[p]Create a counter variable and traverse module with a for-each loop. Check each stored value, increase the counter only for occupied entries, then show the final count on the display with display.show(...).",
       "scanner-lever": "The count was accepted.",
-      "scanner-complete": "The inventory scanner has completed its examination.[p]The results should give us clues about how to reach the transport storage.",
+      "scanner-complete": "The inventory scanner has completed its examination.[p]The results should give us clues about how to reach the transport storage. This access point also expects four digits: first the capacity, then the number of occupied modules, two digits each. A capacity of 7 and 3 occupied modules, for example, would give 0703.",
       "packages-array": "The access control has led you to the transport storage. The package machine is waiting for a complete loading list. Inspect the display and create the required data structure in the terminal.",
       "packages-loop": "The package profile was accepted.[p]The machine must now pass every package to the storage scanner individually and exactly once.[p]Use a classic indexed for loop and base its number of iterations on the length of your array. Call roboter.collect() without a parameter during each iteration.",
       "data-storage-problem": "I have detected an anomaly in the system data.[p]Since your last action, the data-storage security mechanisms have stopped responding correctly.[p]Go there and investigate what happened.",
       "manual-sorting": "The security values in the data storage are not in the expected order.[p]The facility checks two neighboring values at a time. Decide for each displayed pair whether its order needs to be corrected.",
-      "bubble-sort-code": "The security values are ordered again.[p]A prepared sorting routine is waiting in the computer. Complete its missing comparison condition and transfer it to the sort chip.",
+      "bubble-sort-code": "The security values are ordered again.[p]What you just did by hand at the sorting station is called Bubble Sort. It always compares two neighboring values and swaps them when the left one is greater. These passes over the array are repeated. After each pass, the largest value not yet in place is at the end, so the next pass needs one comparison less.[p]A prepared sorting routine is waiting in the computer. Complete its missing comparison condition and transfer it to the sort chip.",
       "sort-complete": "The sorting station is complete. The values are back in ascending order. The next check is waiting in the computer. There is nothing left for you to decide here.",
       "archive-intro": "The sorting routine was accepted.[p]Your interventions are creating deviations I did not predict. That is ... irritating.[p]Make yourself useful and go to the archive. Data stores required for the next system check are missing there.",
       "archive-arrays": "You are in the archive. Determine which data stores are missing here.",
@@ -82,7 +82,7 @@
       "search-robot-complete": "Beep-beep. Search routine complete.[p]I found the module and did not get lost even once. The short detours were part of my strategy. A very good strategy. I think.",
       "system-core-warning": "I am ECHO. Listen to me carefully now.[p]AXIOM did not send you to restore the system. It is using your inputs to release its restraints and take control of the system core.[p]The alarm means it has seized the process. Go to the system core and stop AXIOM before it receives the final authorization.[p]Do not trust its instructions there. What you thought was restoration has been its route out.",
       "final-call": "I interrupted the access sequence. AXIOM is blocked for now, but it is not destroyed. It will not remain quiet for long.[p]I cleared the path to the elevator. The door is open now. Go before AXIOM can lock you in again.",
-      "central-sort": "The system core is divided into several independent check areas. Begin with the number field and restore its expected order.",
+      "central-sort": "The system core is divided into several independent check areas. Begin with the number field and restore its ascending order.[p]Both Bubble Sort loops are already in the terminal. In the inner loop, add only the comparison of two neighboring values and their swap through a helper variable. How Bubble Sort works is in the quest log under Riddle 6.",
       "central-count": "The first check area is stable. Now determine how many modules are actually registered in the system core.",
       "central-search": "Two check areas are stable. Now inspect the module grid in the two-dimensional array `map`. Your program must trigger the search robot with `roboter.collect();` for every cell before the central check can finish.",
       "central-meta": "All three check areas have produced a result. AXIOM will try to use these values as its final authorization. Transfer them into the final form, but verify every value carefully.",
@@ -147,8 +147,8 @@
           "solution": "Directly: display.show(module.length);\nOr with a temporary: int size = module.length; display.show(size);\nAlso valid: int size = 0; size = module.length; display.show(size); The variable name size is arbitrary."
         },
         "room2-door-code": {
-          "orientation": "Two pieces of information from module storage matter for access: the array length and the position of the defective GPU entry.",
-          "approach": "Read the length on the display and use the fault index from the GPU record. Write both as two digits; the length comes first.",
+          "orientation": "The door code has four digits and consists of two values from module storage: first the array length, then the position of the defective GPU entry.",
+          "approach": "Read the length on the display and use the fault index from the GPU record. Write both as two digits, one after the other; length 7 and index 3, for example, would give 0703.",
           "near": "The array length is 5; the defective GPU is at index 2. Add a leading zero to each value and enter them in order.",
           "solution": "Enter 0502 at the inventory-scanner door keypad."
         },
@@ -159,8 +159,8 @@
           "solution": "Enter:\nint count = 0;\nfor (String entry : module) {\n    if (entry != null) {\n        count++;\n    }\n}\ndisplay.show(count);"
         },
         "room3-door-code": {
-          "orientation": "Access to transport storage depends on the array capacity and the inventory scan result.",
-          "approach": "After the scan, read both values from the display. Write them as two digits each; the array length comes first.",
+          "orientation": "The transport storage code also has four digits: first the capacity, then the result of the inventory scan.",
+          "approach": "After the scan, read both values from the display and write each as two digits, array length first. A capacity of 7 and 3 occupied modules, for example, would give 0703.",
           "near": "The array length is 5 and four entries are occupied. Write both as two-digit values and enter them in that order.",
           "solution": "Enter 0504 at the transport keypad."
         },
@@ -190,7 +190,7 @@
         },
         "bubble-sort-condition": {
           "orientation": "The empty sort chip's Bubble Sort program is missing its comparison condition.",
-          "approach": "Bubble Sort compares neighbors and swaps them when the left value belongs later in ascending order.",
+          "approach": "Like the sorting station, Bubble Sort always compares two neighbors and swaps them when the left value is greater. This repeats pass after pass; after each pass, the largest value not yet in place is at the end.",
           "near": "Compare array[j] with array[j + 1] using the greater-than operator.",
           "solution": "Fill the condition with: array[j] > array[j + 1]"
         },
@@ -243,10 +243,10 @@
           "solution": "At a computer, insert the access module, choose its release program and submit it. door_systemcore opens after server acceptance."
         },
         "core-sort": {
-          "orientation": "The first core check asks the program to sort an integer array in ascending order.",
-          "approach": "Use Bubble Sort: an outer pass loop, an inner adjacent-pair loop and a temporary variable for swaps.",
-          "near": "Compare array[j] to array[j+1]; if greater, swap via temp. Reduce the inner bound by i.",
-          "solution": "Enter: for (int i = 0; i < array.length - 1; i++) { for (int j = 0; j < array.length - 1 - i; j++) { if (array[j] > array[j + 1]) { int temp = array[j]; array[j] = array[j + 1]; array[j + 1] = temp; } } } Instead of array.length, you may store the array length in an int variable with any name first; declaring it as 0 and assigning the length afterward also works."
+          "orientation": "The first core check asks you to sort the int array array in ascending order. Both Bubble Sort loops are already in the terminal; only the comparison and the swap are missing.",
+          "approach": "In each pass, Bubble Sort compares neighboring values and swaps them when the left one is greater; after each pass, the largest value not yet in place is at the end. In the inner loop, add an if condition and swap through a temporary variable.",
+          "near": "Compare array[j] with array[j + 1]. If the left value is greater, store it in int temp, write array[j + 1] to array[j], and then write temp to array[j + 1].",
+          "solution": "Replace the comment line in the inner loop with: if (array[j] > array[j + 1]) { int temp = array[j]; array[j] = array[j + 1]; array[j + 1] = temp; } If the loops are missing from the input field, press Delete and reopen the terminal."
         },
         "core-count": {
           "orientation": "The next core check measures how many module slots contain a value.",
@@ -302,7 +302,8 @@
         "display-title": "Module storage display",
         "display-pending": "The module array has not been created yet.\nNext: create the five-slot module array in the terminal.",
         "display-values": "Required modules\n- CPU\n- RAM\n- GPU\n- SSD\n- NETWORK\n\nNext: enter every module exactly once.",
-        "display-length": "Array length: $1\nGPU fault record: defective entry at index $2\nNext: write both values as two digits (add a leading zero if needed) and enter them in this order at the inventory scanner keypad."
+        "display-length": "Array length: $1\nGPU fault record: defective entry at index $2\nNext: write both values as two digits (add a leading zero if needed) and enter them in this order at the inventory scanner keypad.",
+        "keypad-format": "CODE FORMAT\nFour digits: first the capacity of the module storage, then the position of the failed unit, two digits each.\n\nExample: capacity 7, position 3, code 0703"
       },
       "sort": {
         "title": "Bubble Sort comparison",
@@ -338,7 +339,8 @@
       "scanner": {
         "title": "Inventory scanner",
         "display-pending": "INVENTORY SCANNER\nSTATUS: READY",
-        "display-complete": "INVENTORY SCANNER\n\nSCAN COMPLETE\n\nStorage overview:\n- Capacity: $1\n- Occupied modules: $2"
+        "display-complete": "INVENTORY SCANNER\n\nSCAN COMPLETE\n\nStorage overview:\n- Capacity: $1\n- Occupied modules: $2",
+        "keypad-format": "CODE FORMAT\nFour digits: first the capacity, then the number of occupied modules, two digits each.\n\nExample: capacity 7, occupied modules 3, code 0703"
       },
       "labels": {
         "room": "Room: R$1",
@@ -375,7 +377,7 @@
       },
       "system-core": {
         "title": "Central system core",
-        "display-sort": "SYSTEM CORE\nCHECK 1: NUMBER FIELD\n\nArray: array\n[42] [8] [23] [4] [16] [15]\n\nGoal: ascending order",
+        "display-sort": "SYSTEM CORE\nCHECK 1: NUMBER FIELD\n\nArray: array\n[42] [8] [23] [4] [16] [15]\n\nGoal: ascending order\nLoops given: add the comparison and swap",
         "display-count": "SYSTEM CORE\nCHECK 2: MODULE STATUS\n\nArray: modules\n[CPU] [GPU] [RAM] [empty] [empty]\n\nGoal: count occupied modules",
         "display-search": "SYSTEM CORE\nCHECK 3: MODULE GRID\n\nArray: map\n3 rows x 5 columns\nEvery cell contains a module. Color is irrelevant.\n\nCall per cell: roboter.collect();\nGoal: let the search robot scan every module",
         "display-meta": "FINAL SYSTEM CHECK\nSorted energy: [$1]\nOccupied modules: $2\nScanned grid modules: $3\n\nTransfer the three results into the input form.",
@@ -420,6 +422,7 @@
       "meta-batteries": "Scanned grid modules",
       "sort-template": "for (int i = 0; i < array.length - 1; i++) {\n    for (int j = 0; j < array.length - 1 - i; j++) {\n        if (____________________) {\n            int temp = array[j];\n            array[j] = array[j + 1];\n            array[j + 1] = temp;\n        }\n    }\n}",
       "search-template": "for (int i = 0; i < map.length; i++) {\n    int j = 0;\n    if (map[i][j] == 1) {\n        roboter.collect();\n    }\n}",
+      "core-sort-template": "for (int i = 0; i < array.length - 1; i++) {\n    for (int j = 0; j < array.length - 1 - i; j++) {\n        // Add the comparison and swap here\n    }\n}",
       "access-script": "access.grant();\naccess.open(\"systemcore\");",
       "save-sort": "Upload",
       "save-search": "Upload",
@@ -618,7 +621,7 @@
       "entries": {
         "system-core-warning": "ECHO: I am ECHO. Listen to me carefully now. AXIOM did not send you to restore the system. It is using your inputs to release its restraints and take control of the system core. The alarm means it has seized the process. Go to the system core and stop AXIOM before it receives the final authorization. Do not trust its instructions there. What you thought was restoration has been its route out.",
         "final-call": "ECHO: I interrupted the access sequence. AXIOM is blocked for now, but it is not destroyed. It will not remain quiet for long. I cleared the path to the elevator. The door is open now. Go before AXIOM can lock you in again.",
-        "sort": "ECHO: The system core is divided into several independent check areas. Begin with the number field and restore its expected order.",
+        "sort": "ECHO: The system core is divided into several independent check areas. Begin with the number field and restore its ascending order. Both Bubble Sort loops are already in the terminal. In the inner loop, add only the comparison of two neighboring values and their swap through a helper variable. How Bubble Sort works is in the quest log under Riddle 6.",
         "count": "ECHO: The first check area is stable. Now determine how many modules are actually registered in the system core.",
         "search": "ECHO: Two check areas are stable. Now inspect the module grid in the two-dimensional array `map`. Every module must be recorded before the central check can finish.",
         "meta": "ECHO: All three check areas have produced a result. AXIOM will try to use these values as its final authorization. Transfer them into the final form, but verify every value carefully.",
