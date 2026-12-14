@@ -21,6 +21,9 @@ public final class SystemRecoveryTimeLimit implements Component {
 
   private static final long TOTAL_MS = TOTAL_SECONDS * 1000L;
 
+  /** Remaining minutes at which the players are warned. */
+  private static final int[] WARNING_MINUTES = {30, 15, 5, 1};
+
   private final Supplier<PlayClock> clock;
   private final long hintDelayMillis;
   private long nextHintAt;
@@ -45,6 +48,20 @@ public final class SystemRecoveryTimeLimit implements Component {
   public int remainingSeconds() {
     long usedMs = Math.min(clock.get().activeMs(), finishedAt.orElse(Long.MAX_VALUE));
     return (int) ((Math.max(0L, TOTAL_MS - usedMs) + 999L) / 1000L);
+  }
+
+  /**
+   * Returns the last warning threshold the remaining budget has reached.
+   *
+   * @return its minutes (30, 15, 5 or 1), or 0 while more than 30 minutes remain
+   */
+  public int warningMinutes() {
+    int seconds = remainingSeconds();
+    int reached = 0;
+    for (int minutes : WARNING_MINUTES) {
+      if (seconds <= minutes * 60) reached = minutes;
+    }
+    return reached;
   }
 
   /**

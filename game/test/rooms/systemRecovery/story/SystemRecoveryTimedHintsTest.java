@@ -79,7 +79,7 @@ class SystemRecoveryTimedHintsTest {
     assertEquals(
         Game.localization()
             .getCurrentTranslator()
-            .translate(SystemRecoveryText.echoCall("hint-delivery", first.text())),
+            .translate(SystemRecoveryText.echoCall("hint-delivery", 1, 4, first.text())),
         dialog.dialogContext().require(DialogContextKeys.DIALOG, String.class));
     var log = QuestLogUtil.getQuestLogComponent().orElseThrow().getEntries();
     assertEquals(

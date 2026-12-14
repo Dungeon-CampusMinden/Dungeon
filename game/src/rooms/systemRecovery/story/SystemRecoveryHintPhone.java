@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.stream.Collectors;
+import rooms.systemRecovery.SystemRecovery;
 import rooms.systemRecovery.modules.computer.SystemRecoveryDialogTypes;
 import rooms.systemRecovery.petrinet.SystemRecoveryHintCatalog;
 import rooms.systemRecovery.petrinet.SystemRecoveryLearningStep;
@@ -59,10 +60,12 @@ public final class SystemRecoveryHintPhone {
             return;
           }
           HintOffer offer = new HintOffer(step, placeEntityId.orElseThrow(), hint);
+          List<Hint> stepHints = List.of(SystemRecoveryHintCatalog.hints(step));
           String conversation =
               hint.solution()
                   ? SystemRecoveryText.echoCall("hint-solution-warning")
-                  : SystemRecoveryText.echoCall("hint-offer");
+                  : SystemRecoveryText.echoCall(
+                      "hint-offer", stepHints.indexOf(hint) + 1, stepHints.size());
           DialogFactory.showDialogDialog(
               conversation, () -> showConfirmation(hintSystem, player, offer), player.id());
         });
@@ -161,10 +164,21 @@ public final class SystemRecoveryHintPhone {
           }
         });
     SystemRecoveryQuestLogUtil.addHintEntry(step.riddleKey(), accepted);
-    String key = accepted.solution() ? "hint-solution-delivery" : "hint-delivery";
-    recipients.forEach(player ->
-        DialogFactory.showDialogDialog(
-            SystemRecoveryText.echoCall(key, accepted.text()), () -> {}, player.id()));
+    List<Hint> stepHints = List.of(SystemRecoveryHintCatalog.hints(step));
+    int stage = stepHints.indexOf(accepted) + 1;
+    String key;
+    if (accepted.solution()) {
+      key = "hint-solution-delivery";
+    } else if (SystemRecovery.FORCE_HINTS && stage == stepHints.size() - 1) {
+      // The solution follows automatically after the next idle interval.
+      key = "hint-solution-announcement";
+    } else {
+      key = "hint-delivery";
+    }
+    String script =
+        SystemRecoveryText.echoCall(
+            key, stage, stepHints.size(), accepted.text(), SystemRecovery.HINT_DELAY_MINUTES);
+    recipients.forEach(player -> DialogFactory.showDialogDialog(script, () -> {}, player.id()));
   }
 
   /**

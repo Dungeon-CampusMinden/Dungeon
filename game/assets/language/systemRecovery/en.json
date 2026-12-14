@@ -1,7 +1,8 @@
 {
   "systemRecovery": {
     "hud": {
-      "autosave": "Autosaved"
+      "autosave": "Autosaved",
+      "time": "System deletion in $1"
     },
     "menu": {
       "start": "Start Game"
@@ -10,7 +11,7 @@
       "page1": "You do not remember your name. You do not remember how you arrived here. You only know that you are not human. You are an autonomous AI agent within a larger system intelligence. Your task is to analyze instructions, translate them into executable steps and restore damaged systems. Work precisely. Understand each step before you execute it. Part of you is damaged. Perhaps more than one part.",
       "page2": "The central system intelligence sent you to this facility. Your assignment was clear: restore the damaged subsystems and re-establish the connection to the system core. Since your arrival, the core connection has been interrupted. Doors, terminals and sensors respond only partially. Many systems remain in an undefined state. Once the core is reachable again, recovery can continue.",
       "page3": "The facility is filled with incomplete programs, blocked devices and scattered data. Some systems respond only to precisely formulated instructions. Others reveal whether your approach worked only through their reaction. Observe your surroundings. The facility contains more information than it reveals at first glance.",
-      "page4": "Restore the damaged systems. Work precisely and verify every step. Something in the system core is already waiting for your return.",
+      "page4": "Restore the damaged systems. You have one hour before the system is deleted. Work precisely and verify every step. Something in the system core is already waiting for your return.",
       "title": "SYSTEM RECOVERY"
     },
     "outro": {
@@ -87,10 +88,11 @@
       "central-search": "Two check areas are stable. Now inspect the module grid in the two-dimensional array `map`. Your program must trigger the search robot with `roboter.collect();` for every cell before the central check can finish.",
       "central-meta": "All three check areas have produced a result. AXIOM will try to use these values as its final authorization. Transfer them into the final form, but verify every value carefully.",
       "completed": "What is causing this delay? All checks are confirmed, yet the central authorization has still not been executed. Your task is not finished. Continue the process and open the designated exit.",
-      "hint-offer": "I can provide one additional hint for the active task. It will be recorded in the shared quest log.",
+      "hint-offer": "I can provide hint $1 of $2 for the active task. It will be recorded in the shared quest log.",
       "hint-solution-warning": "This is the final hint for the active task. It will reveal the complete solution.",
-      "hint-delivery": "Here is the next hint:\n\n$1",
-      "hint-solution-delivery": "The complete solution is:\n\n$1",
+      "hint-delivery": "Here is hint $1 of $2:\n\n$3",
+      "hint-solution-announcement": "Here is hint $1 of $2:\n\n$3[p]If this does not get you any further, I will give you the complete solution in $4 minutes.",
+      "hint-solution-delivery": "Hint $1 of $2 is the complete solution:\n\n$3",
       "hint-none": "There are no further hints for the current task. Continue working with the information already recovered.",
       "hint-reminder": "I have not registered any progress for a while.[p]The system deletion countdown is still running. If you are stuck, ask me for a hint over the phone. I can help you with the next step."
     },

@@ -1,7 +1,8 @@
 {
   "systemRecovery": {
     "hud": {
-      "autosave": "Automatisch gespeichert"
+      "autosave": "Automatisch gespeichert",
+      "time": "Systemlöschung in $1"
     },
     "menu": {
       "start": "Spiel starten"
@@ -10,7 +11,7 @@
       "page1": "Du erinnerst dich nicht an deinen Namen. Du erinnerst dich nicht daran, wie du hierhergekommen bist. Du weißt nur, dass du kein Mensch bist. Du bist ein autonomer KI-Agent innerhalb einer größeren Systemintelligenz. Deine Aufgabe ist es, Anweisungen zu analysieren, sie in ausführbare Schritte zu übersetzen und beschädigte Systeme wiederherzustellen. Arbeite präzise. Verstehe jeden Schritt, bevor du ihn ausführst. Ein Teil von dir ist beschädigt. Vielleicht mehr als nur ein Teil.",
       "page2": "Die zentrale Systemintelligenz hat dich in diese Anlage entsandt. Dein Auftrag war eindeutig: beschädigte Subsysteme wiederherstellen und die Verbindung zum Systemkern erneuern. Seit deiner Ankunft ist die Verbindung zum Kern unterbrochen. Türen, Terminals und Sensoren reagieren nur noch teilweise. Viele Systeme befinden sich in einem undefinierten Zustand. Sobald der Kern wieder erreichbar ist, kann die Wiederherstellung fortgesetzt werden.",
       "page3": "Die Anlage ist voller unvollständiger Programme, blockierter Geräte und verstreuter Daten. Manche Systeme reagieren nur auf präzise formulierte Anweisungen. Andere zeigen dir erst durch ihre Reaktion, ob dein Ansatz funktioniert hat. Beobachte deine Umgebung. Die Anlage enthält mehr Informationen, als sie auf den ersten Blick preisgibt.",
-      "page4": "Stelle die beschädigten Systeme wieder her. Arbeite präzise und prüfe jeden Schritt. Irgendetwas im Systemkern wartet bereits auf deine Rückkehr.",
+      "page4": "Stelle die beschädigten Systeme wieder her. Dir bleibt eine Stunde, dann wird das System gelöscht. Arbeite präzise und prüfe jeden Schritt. Irgendetwas im Systemkern wartet bereits auf deine Rückkehr.",
       "title": "SYSTEM RECOVERY"
     },
     "outro": {
@@ -87,10 +88,11 @@
       "central-search": "Zwei Prüfbereiche sind stabil. Untersuche jetzt das Modulraster im zweidimensionalen Array `map`. Dein Programm muss für jede Zelle den Suchroboter mit `roboter.collect();` auslösen, bevor die zentrale Prüfung abgeschlossen werden kann.",
       "central-meta": "Alle drei Prüfbereiche haben ein Ergebnis geliefert. AXIOM wird versuchen, diese Werte als letzte Freigabe zu verwenden. Übertrage sie in die Abschlussmaske, aber prüfe jeden Wert sorgfältig.",
       "completed": "Was soll diese Verzögerung? Alle Prüfungen sind bestätigt, und trotzdem wurde die zentrale Freigabe noch nicht ausgeführt. Deine Aufgabe ist noch nicht beendet. Setze den Vorgang fort und öffne den vorgesehenen Ausgang.",
-      "hint-offer": "Ich kann dir einen weiteren Hinweis für die aktive Aufgabe geben. Er wird im gemeinsamen Questlog gespeichert.",
+      "hint-offer": "Ich kann dir Hinweis $1 von $2 für die aktive Aufgabe geben. Er wird im gemeinsamen Questlog gespeichert.",
       "hint-solution-warning": "Das ist der letzte Hinweis für die aktive Aufgabe. Er wird die vollständige Lösung verraten.",
-      "hint-delivery": "Hier ist der nächste Hinweis:\n\n$1",
-      "hint-solution-delivery": "Die vollständige Lösung lautet:\n\n$1",
+      "hint-delivery": "Hier ist Hinweis $1 von $2:\n\n$3",
+      "hint-solution-announcement": "Hier ist Hinweis $1 von $2:\n\n$3[p]Kommst du damit nicht weiter, verrate ich dir in $4 Minuten die vollständige Lösung.",
+      "hint-solution-delivery": "Hinweis $1 von $2 ist die vollständige Lösung:\n\n$3",
       "hint-none": "Für die aktuelle Aufgabe gibt es keine weiteren Hinweise. Arbeitet mit den bereits wiederhergestellten Informationen weiter.",
       "hint-reminder": "Ich habe seit einiger Zeit keinen Fortschritt mehr registriert.[p]Die Zeit bis zur Systemlöschung läuft weiter. Wenn du feststeckst, frag mich über das Telefon nach einem Hinweis. Ich kann dir beim nächsten Schritt helfen."
     },

@@ -1,6 +1,7 @@
 package rooms.systemRecovery.network;
 
 import engine.Entity;
+import engine.Game;
 import engine.components.DrawComponent;
 import engine.network.EntityStateSync;
 import engine.network.codec.Attributes;
@@ -11,10 +12,13 @@ import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.modules.display.DisplayTextComponent;
 import rooms.systemRecovery.modules.display.DoorLabelComponent;
 import rooms.systemRecovery.modules.interpreter.TerminalInterpreter;
+import rooms.systemRecovery.time.SystemRecoveryTimeHud;
+import rooms.systemRecovery.time.SystemRecoveryTimeLimit;
 
 /**
  * Carries the generic System Recovery state: display texts, door labels, active module sockets, the
- * terminal interpreter's state and the revision of the room's last autosave.
+ * terminal interpreter's state, the revision of the room's last autosave and the countdown's last
+ * warning threshold.
  */
 public final class SystemRecoveryComponentSync implements EntityStateSync {
 
@@ -28,6 +32,8 @@ public final class SystemRecoveryComponentSync implements EntityStateSync {
       Attributes.Key.of("systemRecovery.terminal.state", Integer.class);
   private static final Attributes.Key<Integer> SAVE_REVISION =
       Attributes.Key.of("systemRecovery.save.revision", Integer.class);
+  private static final Attributes.Key<Integer> TIME_WARNING =
+      Attributes.Key.of("systemRecovery.time.warning", Integer.class);
 
   @Override
   public void write(Entity entity, Attributes.Builder state) {
@@ -37,6 +43,9 @@ public final class SystemRecoveryComponentSync implements EntityStateSync {
     entity
         .fetch(DoorLabelComponent.class)
         .ifPresent(label -> state.put(DOOR_LABEL_COMPLETED, label.completed().getAsBoolean()));
+    entity
+        .fetch(SystemRecoveryTimeLimit.class)
+        .ifPresent(timeLimit -> state.put(TIME_WARNING, timeLimit.warningMinutes()));
     String name = entity.name();
     if (name == null) return;
     if (name.equals("module_socket_active") || name.startsWith("module_socket_occupied_")) {
@@ -70,5 +79,8 @@ public final class SystemRecoveryComponentSync implements EntityStateSync {
     }
     state.find(TERMINAL_STATE).ifPresent(TerminalInterpreter.instance()::synchronizeState);
     state.find(SAVE_REVISION).ifPresent(AutoSaveIndicator::acceptRevision);
+    state
+        .find(TIME_WARNING)
+        .ifPresent(minutes -> Game.system(SystemRecoveryTimeHud.class, hud -> hud.warn(minutes)));
   }
 }
