@@ -80,6 +80,7 @@ public final class InputMessageConverter
         InputMessage.InventoryUse use = message.payloadAs(InputMessage.InventoryUse.class);
         builder.setInvUse(
             engine.network.proto.c2s.InventoryUseAction.newBuilder()
+                .setEntityId(use.entityId())
                 .setSlotIndex(use.slotIndex())
                 .build());
       }
@@ -186,14 +187,14 @@ public final class InputMessageConverter
                 move.getToSlot()));
       }
       case INV_USE -> {
-        int slotIndex = proto.getInvUse().getSlotIndex();
+        engine.network.proto.c2s.InventoryUseAction use = proto.getInvUse();
         yield new InputMessage(
             sessionId,
             clientTick,
             sequence,
             lastSnapshotTick,
             InputMessage.Action.INV_USE,
-            new InputMessage.InventoryUse(slotIndex));
+            new InputMessage.InventoryUse(use.getEntityId(), use.getSlotIndex()));
       }
       case CUSTOM -> {
         engine.network.proto.c2s.CustomAction custom = proto.getCustom();

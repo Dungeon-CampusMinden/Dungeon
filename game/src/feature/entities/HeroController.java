@@ -629,7 +629,7 @@ public class HeroController {
 
   private static void handleInventoryUse(InputCommandRouter.InputCommandContext context) {
     InputMessage.InventoryUse use = context.payloadAs(InputMessage.InventoryUse.class);
-    HeroController.useItem(context.playerEntity(), use.slotIndex());
+    HeroController.useItem(context.playerEntity(), use.entityId(), use.slotIndex());
   }
 
   private static void handleShowQuestLog(InputCommandRouter.InputCommandContext context) {
@@ -832,26 +832,51 @@ public class HeroController {
   }
 
   /**
-   * Uses the item at the specified inventory slot for the given entity.
+   * Uses the item at a slot of the player's own inventory or of a container, e.g. a chest. The
+   * player takes an item of a container into a free slot of their own inventory first and uses it
+   * from there, so an item that removes itself from its user's inventory when used does not stay in
+   * the container.
    *
-   * @param entity the entity using the item
-   * @param itemSlot the inventory slot index of the item to use
-   * @return true if the item was used successfully, false if no item was found in the slot
+   * <p>An item of a container is taken only if it has a use ({@link Item#useHint()}), the own
+   * inventory has a free slot and {@link #moveItem} allows the move; otherwise nothing changes.
+   *
+   * @param player the player using the item
+   * @param entityId the id of the entity that owns the inventory of the item
+   * @param itemSlot the slot index of the item in that inventory
+   * @return true if the item was used, false if nothing changed
    */
-  public static boolean useItem(Entity entity, int itemSlot) {
-    LOGGER.debug("Entity {} using item from slot {}", entity.id(), itemSlot);
+  public static boolean useItem(Entity player, int entityId, int itemSlot) {
+    LOGGER.debug("Entity {} using item from slot {} of entity {}", player.id(), itemSlot, entityId);
 
     InventoryComponent inventory =
-        entity
+        player
             .fetch(InventoryComponent.class)
-            .orElseThrow(() -> MissingComponentException.build(entity, InventoryComponent.class));
-    Item item = inventory.get(itemSlot).orElse(null);
+            .orElseThrow(() -> MissingComponentException.build(player, InventoryComponent.class));
+    int ownSlot = itemSlot;
+    if (entityId != player.id()) {
+      ownSlot = inventory.findNextAvailableSlot();
+      boolean hasUse =
+          Game.findEntityById(entityId)
+              .flatMap(owner -> owner.fetch(InventoryComponent.class))
+              .flatMap(container -> container.get(itemSlot))
+              .flatMap(Item::useHint)
+              .isPresent();
+      if (!hasUse || ownSlot < 0 || !moveItem(player, entityId, itemSlot, player.id(), ownSlot)) {
+        LOGGER.debug(
+            "Entity {} cannot take the item in slot {} of entity {} to use it",
+            player.id(),
+            itemSlot,
+            entityId);
+        return false;
+      }
+    }
+    Item item = inventory.get(ownSlot).orElse(null);
     if (item == null) {
-      LOGGER.debug("No item in slot {} for entity {}", itemSlot, entity.id());
+      LOGGER.debug("No item in slot {} for entity {}", ownSlot, player.id());
       return false;
     }
 
-    item.use(entity);
+    item.use(player);
     return true;
   }
 

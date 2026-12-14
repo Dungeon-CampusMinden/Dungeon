@@ -514,7 +514,11 @@ public class InventoryGUI extends CombinableGUI
     } else if (selected != null) {
       Item item = selected.selectedItem().orElseThrow();
       hint(hints, click, trans.text("hint_move"));
-      if (selected.own) {
+      // An item of a container is taken into a free slot of the own inventory to be used.
+      boolean ownHasRoom =
+          inventories().stream()
+              .anyMatch(gui -> gui.own && gui.inventoryComponent.findNextAvailableSlot() != -1);
+      if (selected.own || ownHasRoom) {
         item.useHint()
             .ifPresent(use -> hint(hints, "[action id=ui:use_item]", trans.text("use_" + use)));
       }
@@ -653,19 +657,22 @@ public class InventoryGUI extends CombinableGUI
   }
 
   /**
-   * Uses the item under pointer 0, if it lies in the local player's own inventory.
+   * Uses the item under pointer 0. An item of another inventory, e.g. a chest, the player takes
+   * into their own inventory to use it, see {@link HeroController#useItem}.
    *
    * @return true if a use was sent
    */
   public boolean useItemAtPointer() {
     // A dragged item is in the player's hand; its slot takes no other action until it is released.
     if (dragging()) return false;
-    Entity player = Game.player().orElseThrow();
-    if (!isPlayersInventory(player, inventoryComponent)) return false;
     int slot = getSlotByMousePosition();
-    if (slot < 0) return false;
-    if (Game.network().isServer()) return HeroController.useItem(player, slot);
-    Game.network().send((short) 0, InputMessage.invUse(slot), true);
+    Optional<Entity> owner = Game.findInAll(inventoryComponent);
+    if (slot < 0 || owner.isEmpty()) return false;
+    int ownerId = owner.get().id();
+    if (Game.network().isServer()) {
+      return HeroController.useItem(Game.player().orElseThrow(), ownerId, slot);
+    }
+    Game.network().send((short) 0, InputMessage.invUse(ownerId, slot), true);
     return true;
   }
 
