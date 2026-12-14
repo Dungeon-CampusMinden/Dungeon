@@ -197,9 +197,10 @@ public final class GameStarter {
   }
 
   /**
-   * Resolves the optional consent prompt that should be shown before the main menu can be used.
+   * Resolves the optional consent prompt shown each time the player starts, continues or joins a
+   * run from the main menu.
    *
-   * @return a consent prompt, or empty when consent has already been decided
+   * @return a consent prompt, or empty for games without a consent flow
    */
   public Optional<StartupConsent> startupConsent() {
     return Optional.ofNullable(startupConsent.get());
@@ -534,7 +535,7 @@ public final class GameStarter {
 
     /**
      * Adds a startup consent prompt. The supplier is evaluated after localization has been
-     * initialized and may return {@code null} once the decision is already known.
+     * initialized, before every run the player starts, continues or joins from the main menu.
      *
      * @param startupConsent supplier for the optional consent prompt
      * @return this builder

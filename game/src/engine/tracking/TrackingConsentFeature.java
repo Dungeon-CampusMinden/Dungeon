@@ -61,12 +61,14 @@ public final class TrackingConsentFeature {
   }
 
   /**
-   * Builds the mandatory main-menu prompt when no decision is known.
+   * Builds the mandatory main-menu prompt for the next run.
    *
-   * @return startup prompt, or {@code null} when the decision is already known
+   * <p>The prompt is offered again after every decision, so the answer given for the next run
+   * replaces an earlier one, including a saved one.
+   *
+   * @return startup prompt
    */
   public GameStarter.StartupConsent startupPrompt() {
-    if (decision != null) return null;
     Translation translation = new Translation(TRANSLATION_KEY);
     String variant = storageVariant();
     return new GameStarter.StartupConsent(

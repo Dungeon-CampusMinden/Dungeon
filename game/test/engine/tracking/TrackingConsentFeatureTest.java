@@ -3,6 +3,7 @@ package engine.tracking;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mockStatic;
@@ -86,6 +87,27 @@ class TrackingConsentFeatureTest {
       assertEquals("false", System.getProperty(ServerProcess.TRACKING_CONSENT_PROPERTY));
       tracking.verify(
           () -> Tracking.configureRoom(ROOM_ID, OPERATOR_EMAIL, Optional.of(RUN_ID), false));
+    }
+  }
+
+  @Test
+  void startupPromptIsOfferedAgainAfterADeclineAndTheNewAnswerApplies() {
+    TrackingConsentFeature feature = newFeature();
+
+    try (MockedStatic<Tracking> tracking = mockStatic(Tracking.class)) {
+      feature.initialize(new String[0], () -> null);
+      feature.startupPrompt().decision().accept(false);
+
+      GameStarter.StartupConsent prompt = feature.startupPrompt();
+      assertNotNull(prompt, "An earlier decision must not suppress the prompt for the next run.");
+      prompt.decision().accept(true);
+
+      assertEquals(Boolean.TRUE, feature.decision());
+      assertEquals(Optional.of(true), TrackingRuntime.localTrackingConsent());
+      assertEquals("true", System.getProperty(ServerProcess.TRACKING_CONSENT_PROPERTY));
+      assertEquals(List.of(false, true), persistedDecisions);
+      tracking.verify(
+          () -> Tracking.configureRoom(ROOM_ID, OPERATOR_EMAIL, Optional.of(RUN_ID), true));
     }
   }
 
