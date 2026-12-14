@@ -81,8 +81,7 @@ public final class SystemRecoveryTimeLimit implements Component {
    * @return whether the run outside the level editor used up its hour before it was completed
    */
   public boolean expiredAt(long activeMs) {
-    return !SystemRecovery.levelEditorMode()
-        && Math.min(activeMs, finishedAt.orElse(Long.MAX_VALUE)) >= TOTAL_MS;
+    return !SystemRecovery.levelEditorMode() && finishedAt.orElse(activeMs) >= TOTAL_MS;
   }
 
   /**

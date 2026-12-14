@@ -137,12 +137,19 @@ Die ausführliche, aktuelle Beschreibung steht in:
 rechnet `SystemRecoveryTimeLimit` aus der gemeinsamen Spieluhr; `SystemRecoveryTimerSystem`
 friert sie bei `COMPLETE` ein und erkennt den Ablauf. `WorldTimerSync` überträgt Start,
 Dauer und Einfrierzeitpunkt, und `WorldTimerSystem` zeichnet die Restzeit mit der synchronisierten
-Spieluhr auf den Clients. Läuft die Zeit vor `COMPLETE` ab, geht das Spiel weiter: AXIOM meldet
-jedem Spieler einmal den Beginn der Löschung (`SystemRecoveryStoryDialogs.TIME_EXPIRED`), das HUD
-zeigt die abgelaufene Frist, und am Ausgang startet das späte Ende
-(`SystemRecoveryText.timeoutEndingPages()`) statt des regulären Outros. Unabhängig davon löst
-`SystemRecoveryTimedHintSystem` die zeitgesteuerte Hilfe aus (`SystemRecovery.FORCE_HINTS`,
-`SystemRecovery.HINT_DELAY_MINUTES`), auch nach Ablauf der Frist.
+Spieluhr auf den Clients. `SystemRecoveryTimeHud` zeigt die Restzeit zusätzlich oben im Bild, bei
+offenem PC links neben dessen Schließen-Knopf. Bei 30, 15, 5 und 1 Minute Restzeit blendet es kurz
+eine Warnung ein; die erreichte Schwelle meldet der Server über `SystemRecoveryComponentSync`.
+Schwellen, die beim Laden eines Spielstands schon erreicht waren, holt das HUD nicht nach.
+
+Läuft die Zeit vor `COMPLETE` ab, geht das Spiel weiter: AXIOM meldet jedem Spieler einmal den
+Beginn der Löschung (`SystemRecoveryStoryDialogs.TIME_EXPIRED`), das HUD zeigt die abgelaufene
+Frist, und am Ausgang startet das späte Ende (`SystemRecoveryText.timeoutEndingPages()`) statt des
+regulären Outros. Unabhängig davon löst `SystemRecoveryTimedHintSystem` die zeitgesteuerte Hilfe
+aus (`SystemRecovery.FORCE_HINTS`, `SystemRecovery.HINT_DELAY_MINUTES`), auch nach Ablauf der
+Frist. ECHO nennt jeden Hinweis als „Hinweis n von 4“. Mit `FORCE_HINTS` kündigt ECHO bei
+Hinweis 3 die vollständige Lösung nach der nächsten Wartezeit an, sofern die automatische Hilfe
+schon läuft, also nicht vor der ersten Terminaleingabe.
 
 Das Verhalten beschreibt der
 [Storyablauf](../../../../doc/escape_room/room_concepts/prog1_arrays/system_recovery_story_flow.md#zeitlimit-und-hilfe).

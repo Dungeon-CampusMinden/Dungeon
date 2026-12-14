@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 
 import engine.Entity;
@@ -19,6 +20,7 @@ import engine.level.utils.DesignLabel;
 import engine.level.utils.LevelElement;
 import engine.systems.LevelSystem;
 import engine.time.PlayClock;
+import engine.tracking.TrackingRuntime;
 import engine.utils.IVoidFunction;
 import engine.utils.Point;
 import engine.utils.Tuple;
@@ -38,17 +40,21 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import rooms.systemRecovery.SystemRecovery;
 import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.petrinet.SystemRecoveryLearningStep;
 import rooms.systemRecovery.petrinet.SystemRecoveryProgressNet;
+import rooms.systemRecovery.save.SystemRecoveryLoad;
 import rooms.systemRecovery.save.SystemRecoverySave;
 import rooms.systemRecovery.story.SystemRecoveryDialogTriggers;
 import rooms.systemRecovery.story.SystemRecoveryStoryDialogs;
@@ -218,7 +224,7 @@ class SystemRecoveryTimerLifecycleTest {
   }
 
   @Test
-  void autosaveContinuesAfterTheDeadline() throws Exception {
+  void autosaveContinuesAfterTheDeadlineAndLoadsWithoutANewNotice() throws Exception {
     saves
         .when(() -> SystemRecoverySave.capture(any(), any(), any(), any(), any()))
         .thenCallRealMethod();
@@ -228,10 +234,37 @@ class SystemRecoveryTimerLifecycleTest {
 
     playWithRemaining(1);
     clock.addAndGet(1000);
+    // The save reads the game's clock.
+    Game.playClock().restore(playClock.activeMs());
     invoke("onTick");
 
     assertTrue(timer.expired());
-    saves.verify(() -> SystemRecoverySave.write(any(SystemRecoverySave.SaveData.class)), times(1));
+    ArgumentCaptor<SystemRecoverySave.SaveData> written =
+        ArgumentCaptor.forClass(SystemRecoverySave.SaveData.class);
+    saves.verify(() -> SystemRecoverySave.write(written.capture()), times(1));
+
+    try (MockedStatic<SystemRecoveryLoad> load =
+        mockStatic(SystemRecoveryLoad.class, Mockito.CALLS_REAL_METHODS)) {
+      // The first checkpoint restores no room entity, which this level does not have.
+      load.when(() -> SystemRecoveryLoad.restoreRuntime(written.getValue()))
+          .thenReturn(Optional.of(SystemRecoveryLearningStep.ENERGY_ARRAY));
+      Method restore =
+          SystemRecoveryLevel.class.getDeclaredMethod("restoreSaveIfRequested", Optional.class);
+      restore.setAccessible(true);
+      assertTrue((boolean) restore.invoke(level, Optional.of(written.getValue())));
+    }
+    for (int tick = 0; tick < 3; tick++) {
+      countdown.execute();
+      Game.playClock().restore(Game.playClock().activeMs() + 1000);
+      invoke("onTick");
+    }
+    dialogs.verify(
+        () ->
+            DialogFactory.showDialogDialog(
+                eq(SystemRecoveryStoryDialogs.TIME_EXPIRED.script()),
+                any(IVoidFunction.class),
+                any(int[].class)),
+        never());
   }
 
   @Test
@@ -265,6 +298,7 @@ class SystemRecoveryTimerLifecycleTest {
     AtomicReference<Runnable> finishSurvey = new AtomicReference<>();
     try (MockedStatic<SystemRecoveryPuzzleEvents> events =
             mockStatic(SystemRecoveryPuzzleEvents.class);
+        MockedStatic<TrackingRuntime> tracking = mockStatic(TrackingRuntime.class);
         MockedStatic<CreditsFeature> credits = mockStatic(CreditsFeature.class);
         MockedStatic<SurveyFeature> surveys = mockStatic(SurveyFeature.class)) {
       credits
@@ -290,6 +324,13 @@ class SystemRecoveryTimerLifecycleTest {
               TrackingInteractionStatus.COMPLETED,
               "after-deadline",
               player));
+      // A late finish still solves the room.
+      tracking.verify(() ->
+          TrackingRuntime.playClockChanged(
+              new PlayClock.Transition(
+                  PlayClock.Event.ENDED,
+                  Optional.empty(),
+                  Optional.of(PlayClock.Outcome.SUCCESS))));
       assertEquals(SystemRecoveryText.timeoutEndingPages(), cutscenePages.get());
       finishCutscene.get().run();
       finishCredits.get().run();

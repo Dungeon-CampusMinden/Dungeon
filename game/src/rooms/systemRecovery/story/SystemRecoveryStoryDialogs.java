@@ -176,11 +176,11 @@ public final class SystemRecoveryStoryDialogs {
 
   /** Creates the story controller for one authoritative level instance. */
   public SystemRecoveryStoryDialogs() {
-    this(() -> Game.playClock().activeMs(), SystemRecoveryStoryDialogs::matchesActiveStep);
+    this(() -> Game.playClock().activeMs(), StoryStep::matchesActiveStep);
   }
 
   SystemRecoveryStoryDialogs(LongSupplier clock) {
-    this(clock, SystemRecoveryStoryDialogs::matchesActiveStep);
+    this(clock, StoryStep::matchesActiveStep);
   }
 
   /**
@@ -344,11 +344,6 @@ public final class SystemRecoveryStoryDialogs {
     return targets.length == 0 || Arrays.stream(targets).anyMatch(target -> target == playerId);
   }
 
-  private static boolean matchesActiveStep(StoryStep step) {
-    return step.validAt() == null
-        || SystemRecoveryProgressNet.activeStep().orElse(null) == step.validAt();
-  }
-
   private static StoryStep axiomStep(
       String id, String riddleKey, String entryKey, SystemRecoveryLearningStep validAt) {
     return new StoryStep(id, riddleKey, entryKey, id, Speaker.AXIOM, validAt);
@@ -382,6 +377,15 @@ public final class SystemRecoveryStoryDialogs {
       String messageKey,
       Speaker speaker,
       SystemRecoveryLearningStep validAt) {
+    /**
+     * Returns whether the active learning step still allows this instruction.
+     *
+     * @return whether the step has no {@code validAt} or it is the active learning step
+     */
+    public boolean matchesActiveStep() {
+      return validAt == null || SystemRecoveryProgressNet.activeStep().orElse(null) == validAt;
+    }
+
     /**
      * Creates the keyed dialog script; the target client localizes it when displayed.
      *

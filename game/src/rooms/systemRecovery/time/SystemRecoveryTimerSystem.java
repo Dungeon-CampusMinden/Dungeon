@@ -35,7 +35,7 @@ public final class SystemRecoveryTimerSystem extends System {
       WorldTimerComponent display = entity.fetch(WorldTimerComponent.class).orElseThrow();
       if (display.stoppedAtActiveMs() != finishedAt) entity.add(display.stoppedAt(finishedAt));
     }
-    if (timeLimit.expired()) level.expireTimeLimit();
+    if (timeLimit.expired()) level.announceTimeExpired();
   }
 
   @Override

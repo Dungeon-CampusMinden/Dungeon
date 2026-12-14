@@ -13,6 +13,7 @@ import java.util.OptionalInt;
 import java.util.Set;
 import java.util.stream.Collectors;
 import rooms.systemRecovery.SystemRecovery;
+import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.petrinet.SystemRecoveryHintCatalog;
 import rooms.systemRecovery.petrinet.SystemRecoveryLearningStep;
 import rooms.systemRecovery.petrinet.SystemRecoveryProgressNet;
@@ -167,7 +168,11 @@ public final class SystemRecoveryHintPhone {
     String key;
     if (accepted.solution()) {
       key = "hint-solution-delivery";
-    } else if (SystemRecovery.FORCE_HINTS && stage == stages - 1) {
+    } else if (SystemRecovery.FORCE_HINTS
+        && stage == stages - 1
+        && SystemRecoveryLevel.currentLevel()
+            .filter(level -> level.timedHintsActive(step))
+            .isPresent()) {
       // The solution follows automatically after the next idle interval.
       key = "hint-solution-announcement";
     } else {

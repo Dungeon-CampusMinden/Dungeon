@@ -763,11 +763,8 @@ public class SystemRecoveryLevel extends DungeonLevel {
     return currentLevel().map(level -> level.timeLimit.finishedAt()).orElse(OptionalLong.empty());
   }
 
-  /**
-   * Tells every player once that the deletion deadline has passed, players joining later included,
-   * while the timer system reports an exhausted budget. Play goes on towards the late ending.
-   */
-  public void expireTimeLimit() {
+  /** Tells every player once that the deadline has passed, unless a loaded save already did. */
+  public void announceTimeExpired() {
     if (expiredBeforeLoad || endingTriggered) return;
     storyDialogs.announceToAllPlayers(SystemRecoveryStoryDialogs.TIME_EXPIRED);
   }
@@ -795,6 +792,17 @@ public class SystemRecoveryLevel extends DungeonLevel {
    */
   public boolean initialTerminalAttemptRecorded() {
     return initialTerminalAttemptRecorded;
+  }
+
+  /**
+   * Tells whether the phone gives timed hints for a learning step. Before the first energy-terminal
+   * input it only places ECHO's opening call.
+   *
+   * @param step active learning step
+   * @return whether a timed hint can follow for the step
+   */
+  public boolean timedHintsActive(SystemRecoveryLearningStep step) {
+    return step != SystemRecoveryLearningStep.ENERGY_ARRAY || initialTerminalAttemptRecorded();
   }
 
   /**
@@ -932,10 +940,7 @@ public class SystemRecoveryLevel extends DungeonLevel {
   }
 
   private boolean isStoryDialogRelevant(SystemRecoveryStoryDialogs.StoryStep step) {
-    if (step.validAt() != null
-        && SystemRecoveryProgressNet.activeStep().orElse(null) != step.validAt()) {
-      return false;
-    }
+    if (!step.matchesActiveStep()) return false;
     if (step == SystemRecoveryStoryDialogs.SCANNER_LEVER) return !inventoryScanner.completed();
     if (step == SystemRecoveryStoryDialogs.SCANNER_COMPLETE) return inventoryScanner.completed();
     if (step == SystemRecoveryStoryDialogs.COMPLETED) return !systemCoreExitOpen;

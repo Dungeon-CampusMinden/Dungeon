@@ -70,7 +70,11 @@ Am Custom Point `timer` steht ein interaktiver Countdown wie in The Last Hour. B
 nennt er die verbleibenden Minuten bis zur Systemlöschung. Alle Spieler sehen dieselbe
 serverseitig bestimmte Zeit; spätere Multiplayer-Beitritte starten keine neue Stunde. Der
 Countdown ist die gemeinsame Spieluhr: Lese- und Rätseldialoge halten ihn nicht an, das
-Pausenmenü aller Spieler oder fehlende Spieler schon.
+Pausenmenü aller Spieler oder fehlende Spieler schon. Zusätzlich zeigt ein HUD am oberen
+Bildschirmrand jedem Spieler die Restzeit; bei offenem PC steht es links neben dessen
+Schließen-Knopf, damit es weder Tabs noch Inhalte verdeckt. Bei 30, 15, 5 und 1 Minute Restzeit
+blendet das HUD kurz eine Warnung ein. Schwellen, die beim Laden mit „Fortsetzen“ schon erreicht
+waren, holt es nicht nach.
 
 Nach **vier Minuten ohne akzeptierten Fortschritt** greift die automatische Hilfe. Dieser Wert
 ist ein Ausgangspunkt für Playtests, keine Garantie für einen Abschluss in 60 Minuten.
@@ -91,9 +95,13 @@ Erstanruf bereits verfügbar. Ein schon durch eine Eingabe ausgelöster Erstanru
 Die beiden Optionen sind im Code konfigurierbar:
 
 - `SystemRecovery.FORCE_HINTS = true` (Standard): Der nächste Hinweis wird ohne Rückfrage
-  als ECHO-Dialog angezeigt und ins passende Questlog geschrieben. Er verbraucht genau eine
-  Stufe derselben Hinweisfolge, die das Telefon verwendet. Offene Story- und Auswahldialoge
-  verzögern die Anzeige; ein offener PC und sein Codeentwurf bleiben erhalten.
+  als ECHO-Dialog „Hinweis n von 4“ angezeigt und ins passende Questlog geschrieben. Er
+  verbraucht genau eine Stufe derselben Hinweisfolge, die das Telefon verwendet. Mit Hinweis 3,
+  automatisch oder am Telefon abgerufen, kündigt ECHO an, dass nach der nächsten Wartezeit die
+  vollständige Lösung folgt. Vor der ersten Terminaleingabe entfällt diese Ankündigung, weil dann
+  noch keine automatischen Hinweise laufen. Offene Story-, Auswahl- und PC-Dialoge verzögern die
+  Anzeige, auch wenn nur ein Spieler sie geöffnet hat; der Hinweis folgt, sobald sie geschlossen
+  sind. So bleibt auch ein Codeentwurf im PC unberührt.
 - `SystemRecovery.FORCE_HINTS = false`: Das Telefon klingelt. ECHO erinnert daran, dass Hilfe
   verfügbar ist; erst eine weitere Telefoninteraktion fordert den nächsten Hinweis an.
   Ein unbeantworteter Storyanruf wird niemals durch den optionalen Hilfsanruf ersetzt.

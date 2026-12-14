@@ -46,7 +46,7 @@ public final class SystemRecoveryTimerFactory {
    *     the passed deadline
    */
   static String remainingTimeText(int remainingSeconds) {
-    if (remainingSeconds == 0) return SystemRecoveryText.key("timer.expired");
+    if (remainingSeconds <= 0) return SystemRecoveryText.key("timer.expired");
     int minutes = (remainingSeconds + 59) / 60;
     if (minutes == 1) return SystemRecoveryText.key("timer.remaining-one");
     return SystemRecoveryText.key("timer.remaining", minutes);
