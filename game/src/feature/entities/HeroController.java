@@ -197,8 +197,9 @@ public class HeroController {
   /**
    * Handles interaction between the hero and an interactable entity using a cursor-first model. The
    * entity under the cursor (determined via {@link EntityUtils#isPointOverEntity}) is selected
-   * first, then checked against the hero's interaction range. If the entity under the cursor is out
-   * of range, no interaction occurs — even if other interactable entities are nearby.
+   * first, then checked against the hero's reach ({@link Interaction#inReach}). If the entity under
+   * the cursor is not in reach, no interaction occurs — even if other interactable entities are
+   * nearby.
    *
    * @param hero the hero entity attempting the interaction
    * @param point the target point where the interaction is attempted (e.g., cursor position)

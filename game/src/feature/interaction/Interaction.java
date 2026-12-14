@@ -72,7 +72,7 @@ public class Interaction {
    * @param range the maximum distance (in game units) at which the interaction can occur
    * @param repeatable whether this interaction can be triggered more than once
    * @param direction the direction the object faces, or {@link Direction#NONE} to reach all around
-   * @param angle the opening angle in degrees, centred on the direction; 360 reaches all around
+   * @param angle the opening angle in degrees, centered on the direction; 360 reaches all around
    * @throws IllegalArgumentException if the angle is not greater than 0 and at most 360
    */
   public Interaction(
@@ -156,7 +156,7 @@ public class Interaction {
    * and, if the interaction faces a direction, in front of the entity being interacted with.
    *
    * <p>In front means strictly within the opening angle around the direction, as seen from the
-   * entity being interacted with; an entity exactly on the edge of the angle or on the centre is
+   * entity being interacted with; an entity exactly on the edge of the angle or on the center is
    * not in front. Both entities count with their position from {@link EntityUtils#getPosition}.
    *
    * @param entity the entity being interacted with
