@@ -61,9 +61,9 @@
       "module-values": "The storage structure was recognized.[p]Assign the available components to their designated positions.[p]Each module belongs in the storage exactly once. A correct assignment activates the sockets.",
       "module-assignment": "The module assignment was accepted.[p]One of the units is now reporting a hardware fault. Examine the occupied sockets and identify the defective component.",
       "gpu-fault": "Diagnosis confirmed: the GPU is damaged.[p]Remove the defective entry from the module storage. A damaged component must no longer be registered as active.",
-      "module-length": "The defective entry was removed.[p]Now determine the size of module storage and send the value to the display. The access control needs this information for its next authorization.",
+      "module-length": "The defective entry was removed.[p]Now determine the size of module storage and send the value to the display with display.show(...). The access control needs this information for its next authorization.",
       "open-scanner-door": "The storage capacity was registered.[p]The next access point requires two values: the capacity of the module storage and the position of the failed unit.[p]Read both values from the display.",
-      "scanner-code": "The module storage is prepared.[p]The access control does not need the array length. It needs the number of entries that are actually occupied.[p]Create a counter variable and traverse module with a for-each loop. Check each stored value, increase the counter only for occupied entries, then display the final count.",
+      "scanner-code": "The module storage is prepared.[p]The access control does not need the array length. It needs the number of entries that are actually occupied.[p]Create a counter variable and traverse module with a for-each loop. Check each stored value, increase the counter only for occupied entries, then show the final count on the display with display.show(...).",
       "scanner-lever": "The count was accepted.",
       "scanner-complete": "The inventory scanner has completed its examination.[p]The results should give us clues about how to reach the transport storage.",
       "packages-array": "The access control has led you to the transport storage. The package machine is waiting for a complete loading list. Inspect the display and create the required data structure in the terminal.",
@@ -142,7 +142,7 @@
         },
         "module-length": {
           "orientation": "The scanner needs the module array's capacity, not its number of occupied entries.",
-          "approach": "Java arrays expose capacity through length. Send the resulting value to the display; clearing an entry does not change capacity.",
+          "approach": "Java arrays expose capacity through length. Send the resulting value to the display with display.show(...); clearing an entry does not change capacity.",
           "near": "Read the length of module and output it with display.show(...). You may also store the length in an int variable of your choice first.",
           "solution": "Directly: display.show(module.length);\nOr with a temporary: int size = module.length; display.show(size);\nAlso valid: int size = 0; size = module.length; display.show(size); The variable name size is arbitrary."
         },
@@ -154,7 +154,7 @@
         },
         "inventory-count": {
           "orientation": "The scanner needs the number of modules still installed, not array capacity.",
-          "approach": "Start a counter at zero, visit each String in module, and increment only for non-null entries. Display the final count after the loop.",
+          "approach": "Start a counter at zero, visit each String in module, and increment only for non-null entries. After the loop, show the final count on the display with display.show(...).",
           "near": "Use an enhanced for loop over module, test each entry for null, increment your counter for occupied entries, then call display.show(...) with that counter.",
           "solution": "Enter:\nint count = 0;\nfor (String entry : module) {\n    if (entry != null) {\n        count++;\n    }\n}\ndisplay.show(count);"
         },
@@ -557,13 +557,13 @@
         "array": "Create a string array named module with five slots.",
         "values": "Assign CPU, RAM, GPU, SSD and NETWORK to the five slots.",
         "remove_gpu": "Remove the defective GPU entry from the array.",
-        "length": "Determine the length of module and output it to the display."
+        "length": "Determine the length of module and output it to the display with display.show(...)."
       }
     },
     "riddle3": {
       "tab": "Riddle 3: Inventory Scanner",
       "entries": {
-        "loop": "Use an enhanced for loop to count occupied entries in module, then output the count to the display.",
+        "loop": "Use an enhanced for loop to count occupied entries in module, then output the count to the display with display.show(...).",
         "scan": "After the code is accepted, pull the scanner lever.",
         "door": "The scan is complete. Use the array capacity and the number of occupied modules as two-digit values, in that order, to access transport storage."
       }
