@@ -12,6 +12,7 @@ import engine.utils.Cursors;
 import engine.utils.Point;
 import engine.utils.components.draw.shader.OutlineShader;
 import feature.entities.HeroController;
+import feature.systems.LevelEditorSystem;
 import feature.utils.EntityUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,6 +51,11 @@ public final class InteractionFeedback {
    * {@link #showAlways(Supplier, Predicate)}, only the entities the filter accepts show outlines.
    */
   public static void update() {
+    // The level editor owns the world cursor while it is open.
+    if (LevelEditorSystem.active()) {
+      clearHighlights();
+      return;
+    }
     Optional<Entity> hero = Game.player();
 
     if (hero.isEmpty()

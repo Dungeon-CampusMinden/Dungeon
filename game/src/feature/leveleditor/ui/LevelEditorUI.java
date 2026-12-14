@@ -20,6 +20,7 @@ import engine.input.InputContext;
 import engine.input.UiActions;
 import feature.leveleditor.EditorActions;
 import feature.leveleditor.LevelEditorMode;
+import feature.leveleditor.standalone.StandaloneEditor;
 import feature.systems.LevelEditorSystem;
 import java.util.ArrayList;
 import java.util.List;
@@ -73,6 +74,8 @@ public class LevelEditorUI extends Group {
           return false;
         }
       };
+  // Only the standalone level editor has projects.
+  private final ProjectBar projectBar = StandaloneEditor.active() ? new ProjectBar() : null;
   private final Table prompt = new Table();
   private final Label promptLabel = EditorTheme.boldLabel("", 15, EditorTheme.ON_SELECTION);
   private Table toolbar;
@@ -98,6 +101,7 @@ public class LevelEditorUI extends Group {
     addActor(detailsPanel);
     addActor(secondaryDetailsPanel);
     addActor(statusBar);
+    if (projectBar != null) addActor(projectBar);
     prompt.setBackground(
         EditorTheme.padded(EditorTheme.rounded(EditorTheme.SELECTION, null, 6), 14f, 6f));
     prompt.setTouchable(Touchable.disabled);
@@ -361,6 +365,20 @@ public class LevelEditorUI extends Group {
           Math.round((stageWidth - toolbar.getWidth()) / 2f),
           stageHeight - toolbar.getHeight() - SCREEN_PADDING);
       topRow.add(toolbar);
+    }
+
+    if (projectBar != null) {
+      projectBar.pack();
+      float x = stageWidth - SCREEN_PADDING - projectBar.getWidth();
+      // Right of the top row, or below it where the window is too narrow.
+      float top = stageHeight - SCREEN_PADDING;
+      for (Actor actor : topRow) {
+        if (actor.getX() + actor.getWidth() + PANEL_GAP > x) {
+          top = Math.min(top, actor.getY() - PANEL_GAP);
+        }
+      }
+      projectBar.setPosition(x, top - projectBar.getHeight());
+      topRow.add(projectBar);
     }
 
     float topRowBottom = stageHeight;

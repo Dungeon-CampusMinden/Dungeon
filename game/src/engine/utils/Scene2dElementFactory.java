@@ -295,6 +295,17 @@ public class Scene2dElementFactory {
     scrollPane.setFadeScrollBars(true);
     scrollPane.setScrollbarsVisible(true);
     scrollPane.setScrollbarsOnTop(true);
+    scrollWhileHovered(scrollPane);
+    return scrollPane;
+  }
+
+  /**
+   * Gives a scroll pane the scroll focus while the cursor is above it, so the mouse wheel scrolls
+   * it without a click first.
+   *
+   * @param scrollPane the scroll pane
+   */
+  public static void scrollWhileHovered(ScrollPane scrollPane) {
     scrollPane.addListener(
         new InputListener() {
           @Override
@@ -317,7 +328,6 @@ public class Scene2dElementFactory {
             event.getStage().setScrollFocus(scrollPane);
           }
         });
-    return scrollPane;
   }
 
   /**

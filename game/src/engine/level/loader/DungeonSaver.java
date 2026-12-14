@@ -1,11 +1,16 @@
 package engine.level.loader;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import engine.Game;
 import engine.level.DungeonLevel;
 import engine.level.elements.ILevel;
 import engine.utils.ClipboardUtil;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 /**
  * This class is responsible for saving the current state of the dungeon in the game.
@@ -42,14 +47,40 @@ public class DungeonSaver {
     String output = LevelParser.serializeLevel(dunLevel);
     if (copyToClipboard) ClipboardUtil.copyToClipboard(output);
     if (filePath != null && !filePath.isEmpty()) {
-      FileHandle file = Gdx.files.local(normalizeLevelFilePath(filePath));
-
+      Path file = levelFile(filePath);
       try {
-        file.writeString(output, false); // false = überschreibt die Datei
-        System.out.println("Level successfully saved: " + file.path());
+        write(file, output);
+        System.out.println("Level successfully saved: " + file);
       } catch (Exception e) {
         e.printStackTrace();
       }
+    }
+  }
+
+  /**
+   * Resolves the file a level is saved to: an absolute path as it is, a relative one in the local
+   * storage of the game.
+   *
+   * @param filePath the user-provided file path, see {@link #normalizeLevelFilePath(String)}
+   * @return the level file
+   */
+  public static Path levelFile(String filePath) {
+    String normalized = normalizeLevelFilePath(filePath);
+    Path path = Path.of(normalized);
+    return path.isAbsolute() ? path : Gdx.files.local(normalized).file().toPath();
+  }
+
+  // Writes a temporary file first, so a crash while saving can not leave a broken level behind.
+  private static void write(Path file, String content) throws IOException {
+    Path directory = file.toAbsolutePath().getParent();
+    if (directory != null) Files.createDirectories(directory);
+    Path temporary = file.resolveSibling(file.getFileName() + ".tmp");
+    Files.writeString(temporary, content, StandardCharsets.UTF_8);
+    try {
+      Files.move(
+          temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+    } catch (AtomicMoveNotSupportedException e) {
+      Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
     }
   }
 

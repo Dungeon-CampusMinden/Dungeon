@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.Align;
 import engine.Entity;
 import engine.Game;
 import engine.game.HostSession;
+import engine.game.MainMenu;
 import engine.game.PreRunConfiguration;
 import engine.language.Translation;
 import engine.sound.CoreSounds;
@@ -54,6 +55,7 @@ public class PauseDialog extends Table {
   private static final String T_CLIENT_INFOS = "client_infos";
   private static final String T_BUG_REPORT = "bug_report";
   private static final String T_QUIT_TO_DESKTOP = "quit_to_desktop";
+  private static final String T_MAIN_MENU = "main_menu";
   private static final String T_BACK = "back";
   private static final String T_YOU = "you";
   private static final String T_SERVER_STATUS = "server_status";
@@ -168,8 +170,10 @@ public class PauseDialog extends Table {
         Scene2dElementFactory.createButton(trans.text(T_CLIENT_INFOS), "blue-outline", 32);
     TextButton bugReportBtn =
         Scene2dElementFactory.createButton(trans.text(T_BUG_REPORT), "blue-outline", 20);
+    // Games started behind the main menu return to it; the others can only quit.
     TextButton quitBtn =
-        Scene2dElementFactory.createButton(trans.text(T_QUIT_TO_DESKTOP), "red-outline", 32);
+        Scene2dElementFactory.createButton(
+            trans.text(MainMenu.canReopen() ? T_MAIN_MENU : T_QUIT_TO_DESKTOP), "red-outline", 32);
 
     resumeBtn.addListener(
         new ChangeListener() {
@@ -235,7 +239,8 @@ public class PauseDialog extends Table {
         new ChangeListener() {
           @Override
           public void changed(ChangeEvent event, Actor actor) {
-            Game.exit("Quit from pause menu");
+            if (MainMenu.canReopen()) MainMenu.reopen();
+            else Game.exit("Quit from pause menu");
           }
         });
 

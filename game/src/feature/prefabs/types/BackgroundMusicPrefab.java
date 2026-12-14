@@ -41,7 +41,7 @@ public final class BackgroundMusicPrefab extends Prefab {
 
   /** Played track, a sound file name. */
   public static final PrefabProperty<String> TRACK =
-      PrefabProperty.openSelection("track", "Track", "background", SoundEffectPrefab::soundNames);
+      PrefabProperty.sound("track", "Track", "background", SoundEffectPrefab::soundNames);
 
   /** Volume relative to the music volume of the player's settings. */
   public static final PrefabProperty<Float> VOLUME =

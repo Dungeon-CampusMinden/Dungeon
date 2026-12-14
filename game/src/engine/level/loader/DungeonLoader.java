@@ -138,6 +138,21 @@ public class DungeonLoader {
   }
 
   /**
+   * Sets the only level file of a level, instead of the files found below {@code levels/}.
+   *
+   * <p>The file is either a path in the file system or, prefixed with {@code jar:}, an absolute
+   * classpath resource (e.g. {@code jar:/custom-game/level_1.level}).
+   *
+   * @param levelName The name of the level (in lowercase).
+   * @param levelFilePath The level file to load for the level.
+   */
+  public static void levelFile(String levelName, String levelFilePath) {
+    LEVELS.put(
+        levelName.toLowerCase(),
+        new ArrayList<>(List.of(Objects.requireNonNull(levelFilePath, "levelFilePath"))));
+  }
+
+  /**
    * Returns the current level order.
    *
    * @return The current level order.
@@ -406,7 +421,10 @@ public class DungeonLoader {
         reader = new BufferedReader(new FileReader(file));
       }
 
-      return LevelParser.parseLevel(reader, currentLevel());
+      // Closed right away, an open file can not be replaced or moved on Windows.
+      try (reader) {
+        return LevelParser.parseLevel(reader, currentLevel());
+      }
     } catch (IOException e) {
       throw new RuntimeException("Error reading level file", e);
     }
