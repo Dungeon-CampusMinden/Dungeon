@@ -21,6 +21,7 @@ import rooms.systemRecovery.util.SystemRecoveryText;
 /**
  * Client HUD at the top edge with the time left until system deletion, read from the synchronized
  * world timer, and a short notice whenever the server reports a newly reached warning threshold.
+ * Once the countdown has run out, it shows the passed deadline instead of a time.
  *
  * <p>It stays in front of the computer and story dialogs, so the countdown remains visible while
  * typing, and hides while a cutscene or survey covers the screen.
@@ -57,8 +58,11 @@ public final class SystemRecoveryTimeHud extends System {
           hud.setVisible(timer.isPresent() && Game.player().isPresent() && !fullScreenDialogOpen());
           if (!hud.isVisible()) return;
 
+          WorldTimerComponent countdown = timer.orElseThrow();
           time.setText(
-              SystemRecoveryText.text("hud.time", WorldTimerSystem.text(timer.orElseThrow())));
+              countdown.remainingMs() > 0
+                  ? SystemRecoveryText.text("hud.time", WorldTimerSystem.text(countdown))
+                  : SystemRecoveryText.text("hud.expired"));
           hud.pack();
           hud.setPosition(stage.getWidth() / 2f, stage.getHeight() - SCREEN_MARGIN, Align.top);
           hud.toFront();

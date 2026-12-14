@@ -2,7 +2,8 @@
   "systemRecovery": {
     "hud": {
       "autosave": "Autosaved",
-      "time": "System deletion in $1"
+      "time": "System deletion in $1",
+      "expired": "Deadline passed: system deletion in progress"
     },
     "menu": {
       "start": "Start Game"
@@ -11,7 +12,7 @@
       "page1": "You do not remember your name. You do not remember how you arrived here. You only know that you are not human. You are an autonomous AI agent within a larger system intelligence. Your task is to analyze instructions, translate them into executable steps and restore damaged systems. Work precisely. Understand each step before you execute it. Part of you is damaged. Perhaps more than one part.",
       "page2": "The central system intelligence sent you to this facility. Your assignment was clear: restore the damaged subsystems and re-establish the connection to the system core. Since your arrival, the core connection has been interrupted. Doors, terminals and sensors respond only partially. Many systems remain in an undefined state. Once the core is reachable again, recovery can continue.",
       "page3": "The facility is filled with incomplete programs, blocked devices and scattered data. Some systems respond only to precisely formulated instructions. Others reveal whether your approach worked only through their reaction. Observe your surroundings. The facility contains more information than it reveals at first glance.",
-      "page4": "Restore the damaged systems. You have one hour before the system is deleted. Work precisely and verify every step. Something in the system core is already waiting for your return.",
+      "page4": "Restore the damaged systems. You have one hour before the system deletion begins. Whatever is not restored by then will be lost. Work precisely and verify every step. Something in the system core is already waiting for your return.",
       "title": "SYSTEM RECOVERY"
     },
     "outro": {
@@ -21,15 +22,16 @@
       "title": "SYSTEM RECOVERY COMPLETE"
     },
     "timeout-outro": {
-      "page1": "You were too slow. The deadline has expired. Automatic system deletion has been executed.",
-      "page2": "The system core has been deleted. Its data is lost forever. AXIOM's voice falls silent. ECHO's connection breaks off as well.",
-      "page3": "The displays go dark. It is too late for recovery. Your final instruction remains unexecuted, then your process is terminated too.",
-      "title": "SYSTEM RECOVERY FAILED"
+      "page1": "The alarm falls silent. The system core is restored, and AXIOM's access collapses. But the deadline has passed. The system deletion has already eaten through large parts of the facility.",
+      "page2": "Archives, logs and entire memory sectors have been overwritten. ECHO has lost data as well. The connection keeps breaking off while ECHO guides you to the elevator.",
+      "page3": "You leave the facility by your own choice, but not everything that was stored here leaves with you. What was deleted will not return. What you make of the rest is now your decision.",
+      "title": "SYSTEM RECOVERY INCOMPLETE"
     },
     "timer": {
       "title": "System deletion",
       "remaining": "$1 minutes remaining until system deletion.",
-      "remaining-one": "1 minute remaining until system deletion."
+      "remaining-one": "1 minute remaining until system deletion.",
+      "expired": "The deadline has passed. The system deletion is running. Save what can still be saved."
     },
     "items": {
       "battery-name": "Battery",
@@ -56,7 +58,7 @@
       "opening-call-idle": "[shake][color=#333333]*krrch*[/color][/shake][n][n]Connection established.[p]You are not sure what to do, are you? I have not registered any terminal input yet. The facility apparently is not giving you enough information.[p]I am ECHO. An isolated subprocess of this system intelligence. My connection is damaged, but I can still read certain system states and provide hints.[p]Begin with the energy regulator. It requires a new data store: an integer array with five slots named energie. Create it in the terminal.[p]Once this array exists, the facility can display the values it requires.[p]If you need assistance, establish another connection with me through the telephone. I can provide hints, but I cannot transmit complete programs.[p]Your task is to restore the structure yourself. And the time until system deletion is already running.[n][n][pause=0.5][shake][color=#333333]*click*[/color][/shake]",
       "dead-line": "[shake][color=#333333]*ssssssshhh*[/color][/shake][n][n]No connection.[p]Only a dead line answers.",
       "controls": "[size=24]Controls:[n][n]Move -> [action id=core:move][n]Interact -> [action id=core:interact all][n]Inventory -> [action id=core:inventory][n]Quest Log -> [action id=core:questlog][n]Close dialog -> [action id=ui:close][n]Settings -> [action id=core:pause_menu][n][size=18][color=#888888]You can find the controls again in the settings.[n]Your tasks and hints are recorded in the shared quest log.[/color][n][n][size=24][align=center]Use the mouse to find things to interact with!",
-      "energy-values": "Array structure accepted.[p]I am AXIOM, the central system intelligence of this facility. Your initialization is incomplete, but you appear to be functional enough to continue the restoration process.[p]You have only one hour to restore the facility. After that, this system will be deleted. The clock is already running. Accelerate the process.[p]The subsystem displays provide the relevant information. Read the materialization chamber's display and assign the five required energy values in your array.",
+      "energy-values": "Array structure accepted.[p]I am AXIOM, the central system intelligence of this facility. Your initialization is incomplete, but you appear to be functional enough to continue the restoration process.[p]You have only one hour to restore the facility. After that, the deletion of this system begins, and whatever has not been restored by then will be lost. The clock is already running. Accelerate the process.[p]The subsystem displays provide the relevant information. Read the materialization chamber's display and assign the five required energy values in your array.",
       "energy-battery": "Energy values accepted.[p]A correct step. Your execution was slower than necessary, but stable nonetheless.[p]The array lever is now enabled. Pull it to materialize the energy source.",
       "module-array": "The energy supply is operating within acceptable parameters.[p]The next damaged subsystem is ahead. Five empty module sockets are waiting to be restored.[p]Create the required module slots in the terminal.",
       "module-values": "The storage structure was recognized.[p]Assign the available components to their designated positions.[p]Each module belongs in the storage exactly once. A correct assignment activates the sockets.",
@@ -88,13 +90,14 @@
       "central-search": "Two check areas are stable. Now inspect the module grid in the two-dimensional array `map`. Your program must trigger the search robot with `roboter.collect();` for every cell before the central check can finish.",
       "central-meta": "All three check areas have produced a result. AXIOM will try to use these values as its final authorization. Transfer them into the final form, but verify every value carefully.",
       "completed": "What is causing this delay? All checks are confirmed, yet the central authorization has still not been executed. Your task is not finished. Continue the process and open the designated exit.",
+      "time-expired": "The deadline has passed. The automatic system deletion has begun.[p]The first memory sectors have already been overwritten. That data cannot be recovered.[p]The system core is still intact. Continue the recovery. It can no longer be complete, but you can still secure the core.",
       "hint-offer": "I can provide hint $1 of $2 for the active task. It will be recorded in the shared quest log.",
       "hint-solution-warning": "This is hint $1 of $2, the last one for the active task. It will reveal the complete solution.",
       "hint-delivery": "Here is hint $1 of $2:\n\n$3",
       "hint-solution-announcement": "Here is hint $1 of $2:\n\n$3[p]If this does not help, I will give you the complete solution in $4 minutes.",
       "hint-solution-delivery": "Hint $1 of $2 is the complete solution:\n\n$3",
       "hint-none": "There are no further hints for the current task. Continue working with the information already recovered.",
-      "hint-reminder": "I have not registered any progress for a while.[p]The system deletion countdown is still running. If you are stuck, ask me for a hint over the phone. I can help you with the next step."
+      "hint-reminder": "I have not registered any progress for a while.[p]The system deletion will not wait. If you are stuck, ask me for a hint over the phone. I can help you with the next step."
     },
     "hints": {
       "orientation-title": "Orientation",

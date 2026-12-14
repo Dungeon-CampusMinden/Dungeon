@@ -15,13 +15,15 @@ changes the world around you: arrays turn into energy fields and storage modules
 packages and search robots, and sorted data opens new paths through the facility. But a second
 process called ECHO keeps calling on an old telephone, asking questions AXIOM would rather leave
 unanswered. You have one hour before the system wipe begins, and the clock is already running.
+Whatever is not restored by then is lost, but the recovery goes on and still reaches an ending.
 
 ## For educators
 
 **Subject:** Programming 1, arrays in Java. Players write real Java code into in-game
 terminals, and accepted inputs change the facility. Knowing the Java basics helps; the
 actual challenge is to work out which step is needed right now. The room is meant for one or
-two players and has a shared 60-minute limit.
+two players and has a shared 60-minute limit. Groups that need longer keep playing and see a
+different, darker ending.
 
 | Puzzle | Concept |
 | --- | --- |
@@ -135,9 +137,12 @@ Die ausführliche, aktuelle Beschreibung steht in:
 rechnet `SystemRecoveryTimeLimit` aus der gemeinsamen Spieluhr; `SystemRecoveryTimerSystem`
 friert sie bei `COMPLETE` ein und erkennt den Ablauf. `WorldTimerSync` überträgt Start,
 Dauer und Einfrierzeitpunkt, und `WorldTimerSystem` zeichnet die Restzeit mit der synchronisierten
-Spieluhr auf den Clients. Läuft die Zeit vor `COMPLETE` ab, zeigt `SystemRecoveryTimeoutEnding`
-das Fehler-Outro. Unabhängig davon löst `SystemRecoveryTimedHintSystem` die zeitgesteuerte Hilfe
-aus (`SystemRecovery.FORCE_HINTS`, `SystemRecovery.HINT_DELAY_MINUTES`).
+Spieluhr auf den Clients. Läuft die Zeit vor `COMPLETE` ab, geht das Spiel weiter: AXIOM meldet
+jedem Spieler einmal den Beginn der Löschung (`SystemRecoveryStoryDialogs.TIME_EXPIRED`), das HUD
+zeigt die abgelaufene Frist, und am Ausgang startet das späte Ende
+(`SystemRecoveryText.timeoutEndingPages()`) statt des regulären Outros. Unabhängig davon löst
+`SystemRecoveryTimedHintSystem` die zeitgesteuerte Hilfe aus (`SystemRecovery.FORCE_HINTS`,
+`SystemRecovery.HINT_DELAY_MINUTES`), auch nach Ablauf der Frist.
 
 Das Verhalten beschreibt der
 [Storyablauf](../../../../doc/escape_room/room_concepts/prog1_arrays/system_recovery_story_flow.md#zeitlimit-und-hilfe).
@@ -157,8 +162,8 @@ Der Server speichert automatisch am Anfang jedes Haupträtsels. Beim Laden werde
 Petri-Place, abgeschlossene Räume, akzeptierte Terminaleingaben, Questlog und
 Achievement-Fortschritt sowie die Tracking-Einwilligung wiederhergestellt; Dialoge werden nicht
 erneut abgespielt. Erfolgreiche USB-Uploads und die Teilschritte im Systemkern besitzen ebenfalls
-Checkpoints. Die verbleibende Zeit ergibt sich aus der mitgespeicherten Spielzeit; vor dem
-Einsetzen der Batterie entsteht weiterhin kein Savegame. Offline-Zeit wird nicht
+Checkpoints. Die verbleibende Zeit ergibt sich aus der mitgespeicherten Spielzeit, auch nach Ablauf
+der Frist; vor dem Einsetzen der Batterie entsteht weiterhin kein Savegame. Offline-Zeit wird nicht
 abgezogen. Details und Grenzen stehen in der
 [Save/Load-Dokumentation](../../../../doc/escape_room/room_concepts/prog1_arrays/system_recovery_save_load.md).
 

@@ -121,9 +121,6 @@ public final class SystemRecoveryProgressNet {
    */
   public static synchronized boolean complete(SystemRecoveryLearningStep expectedCurrentStep) {
     if (instance == null) return false;
-    if (SystemRecoveryLevel.timeLimitExpired()) {
-      return instance.reject(expectedCurrentStep, "time-limit-expired");
-    }
     if (expectedCurrentStep == null || !expectedCurrentStep.isLearningStep()) {
       return instance.reject(expectedCurrentStep, "invalid-request");
     }

@@ -17,7 +17,7 @@ public final class SystemRecoveryTimerFactory {
   private SystemRecoveryTimerFactory() {}
 
   /**
-   * Creates the countdown entity; clicking it names the remaining minutes.
+   * Creates the countdown entity; clicking it names the remaining minutes or the passed deadline.
    *
    * @param position world position of the display
    * @param timeLimit authoritative countdown carried by the entity
@@ -42,9 +42,11 @@ public final class SystemRecoveryTimerFactory {
 
   /**
    * @param remainingSeconds current countdown
-   * @return transport-safe text naming the started minutes, with a singular for the last one
+   * @return transport-safe text naming the started minutes, with a singular for the last one, or
+   *     the passed deadline
    */
   static String remainingTimeText(int remainingSeconds) {
+    if (remainingSeconds == 0) return SystemRecoveryText.key("timer.expired");
     int minutes = (remainingSeconds + 59) / 60;
     if (minutes == 1) return SystemRecoveryText.key("timer.remaining-one");
     return SystemRecoveryText.key("timer.remaining", minutes);

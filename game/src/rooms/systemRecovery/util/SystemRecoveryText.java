@@ -211,7 +211,8 @@ public final class SystemRecoveryText {
   }
 
   /**
-   * Returns the failure outro after system deletion, distinct from the successful ending.
+   * Returns the late ending shown at the final exit when the deletion deadline passed before the
+   * recovery was completed.
    *
    * @return localized page keys and font sizes
    */

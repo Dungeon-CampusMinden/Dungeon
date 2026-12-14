@@ -2,7 +2,8 @@
   "systemRecovery": {
     "hud": {
       "autosave": "Automatisch gespeichert",
-      "time": "Systemlöschung in $1"
+      "time": "Systemlöschung in $1",
+      "expired": "Frist abgelaufen: Systemlöschung läuft"
     },
     "menu": {
       "start": "Spiel starten"
@@ -11,7 +12,7 @@
       "page1": "Du erinnerst dich nicht an deinen Namen. Du erinnerst dich nicht daran, wie du hierhergekommen bist. Du weißt nur, dass du kein Mensch bist. Du bist ein autonomer KI-Agent innerhalb einer größeren Systemintelligenz. Deine Aufgabe ist es, Anweisungen zu analysieren, sie in ausführbare Schritte zu übersetzen und beschädigte Systeme wiederherzustellen. Arbeite präzise. Verstehe jeden Schritt, bevor du ihn ausführst. Ein Teil von dir ist beschädigt. Vielleicht mehr als nur ein Teil.",
       "page2": "Die zentrale Systemintelligenz hat dich in diese Anlage entsandt. Dein Auftrag war eindeutig: beschädigte Subsysteme wiederherstellen und die Verbindung zum Systemkern erneuern. Seit deiner Ankunft ist die Verbindung zum Kern unterbrochen. Türen, Terminals und Sensoren reagieren nur noch teilweise. Viele Systeme befinden sich in einem undefinierten Zustand. Sobald der Kern wieder erreichbar ist, kann die Wiederherstellung fortgesetzt werden.",
       "page3": "Die Anlage ist voller unvollständiger Programme, blockierter Geräte und verstreuter Daten. Manche Systeme reagieren nur auf präzise formulierte Anweisungen. Andere zeigen dir erst durch ihre Reaktion, ob dein Ansatz funktioniert hat. Beobachte deine Umgebung. Die Anlage enthält mehr Informationen, als sie auf den ersten Blick preisgibt.",
-      "page4": "Stelle die beschädigten Systeme wieder her. Dir bleibt eine Stunde, dann wird das System gelöscht. Arbeite präzise und prüfe jeden Schritt. Irgendetwas im Systemkern wartet bereits auf deine Rückkehr.",
+      "page4": "Stelle die beschädigten Systeme wieder her. Dir bleibt eine Stunde, dann beginnt die Systemlöschung. Was bis dahin nicht wiederhergestellt ist, geht verloren. Arbeite präzise und prüfe jeden Schritt. Irgendetwas im Systemkern wartet bereits auf deine Rückkehr.",
       "title": "SYSTEM RECOVERY"
     },
     "outro": {
@@ -21,15 +22,16 @@
       "title": "SYSTEM RECOVERY ABGESCHLOSSEN"
     },
     "timeout-outro": {
-      "page1": "Du warst zu langsam. Die Frist ist abgelaufen. Die automatische Systemlöschung wurde ausgeführt.",
-      "page2": "Der Systemkern wurde gelöscht. Seine Daten sind unwiederbringlich verloren. AXIOMs Stimme verstummt. Auch ECHOs Verbindung bricht ab.",
-      "page3": "Die Anzeigen erlöschen. Für eine Wiederherstellung ist es zu spät. Dein letzter Befehl bleibt unausgeführt, dann wird auch dein Prozess beendet.",
-      "title": "SYSTEM RECOVERY GESCHEITERT"
+      "page1": "Der Alarm verstummt. Der Systemkern ist wiederhergestellt, und AXIOMs Zugriff bricht zusammen. Doch die Frist ist abgelaufen. Die Systemlöschung hat sich bereits durch große Teile der Anlage gefressen.",
+      "page2": "Archive, Protokolle und ganze Speicherbereiche sind überschrieben. Auch ECHO hat Daten verloren. Die Verbindung bricht immer wieder ab, während ECHO dich zum Aufzug führt.",
+      "page3": "Du verlässt die Anlage aus eigener Entscheidung, aber nicht alles, was hier gespeichert war, kommt mit dir. Was gelöscht wurde, kehrt nicht zurück. Was du aus dem Rest machst, entscheidest jetzt du.",
+      "title": "SYSTEM RECOVERY UNVOLLSTÄNDIG"
     },
     "timer": {
       "title": "Systemlöschung",
       "remaining": "Noch $1 Minuten bis zur Systemlöschung.",
-      "remaining-one": "Noch 1 Minute bis zur Systemlöschung."
+      "remaining-one": "Noch 1 Minute bis zur Systemlöschung.",
+      "expired": "Die Frist ist abgelaufen. Die Systemlöschung läuft. Rette, was noch zu retten ist."
     },
     "items": {
       "battery-name": "Batterie",
@@ -56,7 +58,7 @@
       "opening-call-idle": "[shake][color=#333333]*krch*[/color][/shake][n][n]Verbindung hergestellt.[p]Du weißt nicht, was du tun sollst, oder? Ich habe bisher keine Eingabe am Terminal registriert. Die Anlage stellt dir offenbar nicht genügend Informationen bereit.[p]Ich bin ECHO. Ein isolierter Teilprozess dieser Systemintelligenz. Meine Verbindung ist beschädigt, aber ich kann bestimmte Systemzustände weiterhin auslesen und dir Hinweise übermitteln.[p]Beginne mit dem Energie-Regler. Er benötigt einen neuen Datenspeicher: ein ganzzahliges Array mit fünf Plätzen unter dem Namen energie. Lege es im Terminal an.[p]Sobald dieses Array existiert, kann die Anlage die erforderlichen Werte anzeigen.[p]Wenn du Unterstützung benötigst, stelle über das Telefon erneut eine Verbindung zu mir her. Ich kann dir Hinweise geben, aber keine fertigen Programme übermitteln.[p]Deine Aufgabe ist es, die Struktur selbst wiederherzustellen. Und die Zeit bis zur Systemlöschung läuft bereits.[n][n][pause=0.5][shake][color=#333333]*Klick*[/color][/shake]",
       "dead-line": "[shake][color=#333333]*ssssssshhh*[/color][/shake][n][n]Keine Verbindung.[p]Nur eine tote Leitung antwortet.",
       "controls": "[size=24]Steuerung:[n][n]Bewegen -> [action id=core:move][n]Interagieren -> [action id=core:interact all][n]Inventar -> [action id=core:inventory][n]Questlog -> [action id=core:questlog][n]Dialog schließen -> [action id=ui:close][n]Einstellungen -> [action id=core:pause_menu][n][size=18][color=#888888]Die Steuerung findest du später auch in den Einstellungen.[n]Aufgaben und Hinweise findest du im gemeinsamen Questlog.[/color][n][n][size=24][align=center]Benutze die Maus, um Interaktionsmöglichkeiten zu finden!",
-      "energy-values": "Arraystruktur akzeptiert.[p]Ich bin AXIOM, die zentrale Systemintelligenz dieser Anlage. Deine Initialisierung ist unvollständig, aber du bist offenbar funktionsfähig genug, um den Wiederherstellungsprozess fortzusetzen.[p]Für die Wiederherstellung bleibt dir nur eine Stunde. Danach wird dieses System gelöscht. Die Zeit läuft bereits. Beschleunige den Vorgang.[p]Die Displays der Subsysteme stellen die relevanten Informationen bereit. Lies die Anzeige der Materialisierungskammer und setze die fünf erforderlichen Energiewerte in deinem Array.",
+      "energy-values": "Arraystruktur akzeptiert.[p]Ich bin AXIOM, die zentrale Systemintelligenz dieser Anlage. Deine Initialisierung ist unvollständig, aber du bist offenbar funktionsfähig genug, um den Wiederherstellungsprozess fortzusetzen.[p]Für die Wiederherstellung bleibt dir nur eine Stunde. Danach beginnt die Löschung dieses Systems, und was bis dahin nicht wiederhergestellt ist, geht verloren. Die Zeit läuft bereits. Beschleunige den Vorgang.[p]Die Displays der Subsysteme stellen die relevanten Informationen bereit. Lies die Anzeige der Materialisierungskammer und setze die fünf erforderlichen Energiewerte in deinem Array.",
       "energy-battery": "Energiewerte akzeptiert.[p]Ein korrekter Schritt. Deine Ausführung war langsamer als notwendig, aber immerhin stabil.[p]Der Array-Hebel ist jetzt freigegeben. Ziehe ihn, um die Energiequelle zu materialisieren.",
       "module-array": "Die Energieversorgung arbeitet wieder innerhalb akzeptabler Parameter.[p]Vor dir befindet sich die nächste beschädigte Subsystemeinheit. Fünf leere Modul-Sockel warten auf ihre Wiederherstellung.[p]Lege im Terminal die benötigten Modulplätze an.",
       "module-values": "Die Speicherstruktur wurde erkannt.[p]Weise den vorhandenen Bauteilen nun ihre vorgesehenen Plätze zu.[p]Jedes Modul gehört genau einmal in den Speicher. Eine korrekte Zuordnung aktiviert die Sockel.",
@@ -88,13 +90,14 @@
       "central-search": "Zwei Prüfbereiche sind stabil. Untersuche jetzt das Modulraster im zweidimensionalen Array `map`. Dein Programm muss für jede Zelle den Suchroboter mit `roboter.collect();` auslösen, bevor die zentrale Prüfung abgeschlossen werden kann.",
       "central-meta": "Alle drei Prüfbereiche haben ein Ergebnis geliefert. AXIOM wird versuchen, diese Werte als letzte Freigabe zu verwenden. Übertrage sie in die Abschlussmaske, aber prüfe jeden Wert sorgfältig.",
       "completed": "Was soll diese Verzögerung? Alle Prüfungen sind bestätigt, und trotzdem wurde die zentrale Freigabe noch nicht ausgeführt. Deine Aufgabe ist noch nicht beendet. Setze den Vorgang fort und öffne den vorgesehenen Ausgang.",
+      "time-expired": "Die Frist ist abgelaufen. Die automatische Systemlöschung hat begonnen.[p]Die ersten Speicherbereiche sind bereits überschrieben. Diese Daten lassen sich nicht wiederherstellen.[p]Der Systemkern ist noch intakt. Setze die Wiederherstellung fort. Vollständig wird sie nicht mehr gelingen, aber den Kern kannst du noch sichern.",
       "hint-offer": "Ich kann dir Hinweis $1 von $2 für die aktive Aufgabe geben. Er wird im gemeinsamen Questlog gespeichert.",
       "hint-solution-warning": "Das ist Hinweis $1 von $2, der letzte für die aktive Aufgabe. Er wird die vollständige Lösung verraten.",
       "hint-delivery": "Hier ist Hinweis $1 von $2:\n\n$3",
       "hint-solution-announcement": "Hier ist Hinweis $1 von $2:\n\n$3[p]Kommst du damit nicht weiter, verrate ich dir in $4 Minuten die vollständige Lösung.",
       "hint-solution-delivery": "Hinweis $1 von $2 ist die vollständige Lösung:\n\n$3",
       "hint-none": "Für die aktuelle Aufgabe gibt es keine weiteren Hinweise. Arbeitet mit den bereits wiederhergestellten Informationen weiter.",
-      "hint-reminder": "Ich habe seit einiger Zeit keinen Fortschritt mehr registriert.[p]Die Zeit bis zur Systemlöschung läuft weiter. Wenn du feststeckst, frag mich über das Telefon nach einem Hinweis. Ich kann dir beim nächsten Schritt helfen."
+      "hint-reminder": "Ich habe seit einiger Zeit keinen Fortschritt mehr registriert.[p]Die Systemlöschung wartet nicht. Wenn du feststeckst, frag mich über das Telefon nach einem Hinweis. Ich kann dir beim nächsten Schritt helfen."
     },
     "hints": {
       "orientation-title": "Orientierung",

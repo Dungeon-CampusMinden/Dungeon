@@ -67,7 +67,6 @@ import rooms.systemRecovery.story.SystemRecoveryDialogTriggers;
 import rooms.systemRecovery.story.SystemRecoveryPhoneController;
 import rooms.systemRecovery.story.SystemRecoveryStoryDialogs;
 import rooms.systemRecovery.time.SystemRecoveryTimeLimit;
-import rooms.systemRecovery.time.SystemRecoveryTimeoutEnding;
 import rooms.systemRecovery.time.SystemRecoveryTimerFactory;
 import rooms.systemRecovery.util.SystemRecoveryAchievementTracker;
 import rooms.systemRecovery.util.SystemRecoveryAchievements;
@@ -174,6 +173,8 @@ public class SystemRecoveryLevel extends DungeonLevel {
   private boolean systemCoreRiddleCompleted;
   private boolean systemCoreExitOpen;
   private boolean endingTriggered;
+  // A run continued from a save made after the deadline has already told its players.
+  private boolean expiredBeforeLoad;
   private boolean introSuppressed;
   private final Set<Integer> playingPlayers = new HashSet<>();
   private SystemRecoveryLearningStep savedCheckpoint;
@@ -281,13 +282,6 @@ public class SystemRecoveryLevel extends DungeonLevel {
 
   @Override
   protected void onTick() {
-    // Stop autosave, intros and story dialogs once time is up, even before the failure outro
-    // starts; players joining afterwards only get the failure outro. The successful ending keeps
-    // ticking so the last state is still saved.
-    if (timeLimit.expired()) {
-      if (endingTriggered) SystemRecoveryTimeoutEnding.showToNewPlayers();
-      return;
-    }
     if (!SystemRecovery.levelEditorMode()) {
       enforcePlayerInventorySize();
       applyPendingPuzzleInventory();
@@ -342,6 +336,7 @@ public class SystemRecoveryLevel extends DungeonLevel {
       savedSystemCoreWarningCallAnswered = restoredSave.systemCoreWarningCallAnswered();
       systemCoreExitOpen = restoredSave.systemCoreExitOpen();
       timeLimit.restoreFinish(restoredSave.timeLimitFinishedAtMs());
+      expiredBeforeLoad = timeLimit.expiredAt(restoredSave.activeMs());
     });
     if (checkpoint.isPresent()) {
       SystemRecoverySave.SaveData restoredSave = save.orElseThrow();
@@ -386,9 +381,6 @@ public class SystemRecoveryLevel extends DungeonLevel {
             SystemRecovery.trackingConsent(),
             pendingInventoryItems,
             pendingPlayerPositions);
-    // An expired run keeps its last usable checkpoint, also against forced saves; the snapshot's
-    // own play time decides, because it is read after any earlier check.
-    if (timeLimit.expiredAt(save.activeMs())) return false;
     if (save.playerName() == null || save.playerName().isBlank()) return false;
     boolean checkpointChanged = checkpoint != savedCheckpoint;
     boolean changed =
@@ -771,19 +763,13 @@ public class SystemRecoveryLevel extends DungeonLevel {
     return currentLevel().map(level -> level.timeLimit.finishedAt()).orElse(OptionalLong.empty());
   }
 
-  /** Starts the failure ending once the timer system reports an exhausted budget. */
-  public void expireTimeLimit() {
-    if (endingTriggered || !timeLimit.expired()) return;
-    endingTriggered = true;
-    phoneController.cancelHintReminder();
-    SystemRecoveryTimeoutEnding.show();
-  }
-
   /**
-   * @return whether the active run has reached its authoritative deletion deadline
+   * Tells every player once that the deletion deadline has passed, players joining later included,
+   * while the timer system reports an exhausted budget. Play goes on towards the late ending.
    */
-  public static boolean timeLimitExpired() {
-    return currentLevel().map(level -> level.timeLimit.expired()).orElse(false);
+  public void expireTimeLimit() {
+    if (expiredBeforeLoad || endingTriggered) return;
+    storyDialogs.announceToAllPlayers(SystemRecoveryStoryDialogs.TIME_EXPIRED);
   }
 
   /**
@@ -946,7 +932,10 @@ public class SystemRecoveryLevel extends DungeonLevel {
   }
 
   private boolean isStoryDialogRelevant(SystemRecoveryStoryDialogs.StoryStep step) {
-    if (SystemRecoveryProgressNet.activeStep().orElse(null) != step.validAt()) return false;
+    if (step.validAt() != null
+        && SystemRecoveryProgressNet.activeStep().orElse(null) != step.validAt()) {
+      return false;
+    }
     if (step == SystemRecoveryStoryDialogs.SCANNER_LEVER) return !inventoryScanner.completed();
     if (step == SystemRecoveryStoryDialogs.SCANNER_COMPLETE) return inventoryScanner.completed();
     if (step == SystemRecoveryStoryDialogs.COMPLETED) return !systemCoreExitOpen;
@@ -963,9 +952,7 @@ public class SystemRecoveryLevel extends DungeonLevel {
    * @return whether terminals are available
    */
   public static boolean terminalsUnlocked() {
-    return currentLevel()
-        .map(level -> level.terminalsUnlocked && !level.timeLimit.expired())
-        .orElse(false);
+    return currentLevel().map(level -> level.terminalsUnlocked).orElse(false);
   }
 
   /** Materializes the energy array for riddle 1, terminal step 1. */
@@ -1240,7 +1227,10 @@ public class SystemRecoveryLevel extends DungeonLevel {
     Game.add(archiveDoorBlocker);
   }
 
-  /** Starts the shared ending cutscene when a player reaches the final point after all riddles. */
+  /**
+   * Starts the ending cutscene when a player reaches the final point after all riddles; a run that
+   * missed the deadline gets the late ending.
+   */
   private void setupEndTrigger() {
     Entity trigger = new Entity("system-recovery-end-trigger");
     trigger.add(new PositionComponent(point("end")));
@@ -1252,9 +1242,20 @@ public class SystemRecoveryLevel extends DungeonLevel {
                   if (!systemCoreRiddleCompleted || endingTriggered) return;
                   if (other.fetch(PlayerComponent.class).isEmpty()) return;
                   endingTriggered = true;
+                  boolean late = timeLimit.expired();
+                  // Both endings solve the room; the reason tells a late finish apart.
+                  SystemRecoveryPuzzleEvents.interaction(
+                      SystemRecoveryPuzzle.SYSTEM_CORE,
+                      "exit",
+                      "leave",
+                      TrackingInteractionStatus.COMPLETED,
+                      late ? "after-deadline" : "in-time",
+                      other);
                   Game.playClock().end(PlayClock.Outcome.SUCCESS);
                   BlackFadeCutscene.show(
-                      SystemRecoveryText.endingPages(),
+                      late
+                          ? SystemRecoveryText.timeoutEndingPages()
+                          : SystemRecoveryText.endingPages(),
                       true,
                       false,
                       true,

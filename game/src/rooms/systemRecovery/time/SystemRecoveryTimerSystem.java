@@ -9,8 +9,9 @@ import rooms.systemRecovery.petrinet.SystemRecoveryLearningStep;
 import rooms.systemRecovery.petrinet.SystemRecoveryProgressNet;
 
 /**
- * Freezes the countdown at the final puzzle and starts the failure ending when the budget expires.
- * Runs while dialogs pause the simulation, because the play clock keeps running during them.
+ * Freezes the countdown at the final puzzle and reports an expired budget to the level, which tells
+ * the players. Runs while dialogs pause the simulation, because the play clock keeps running during
+ * them.
  */
 public final class SystemRecoveryTimerSystem extends System {
 

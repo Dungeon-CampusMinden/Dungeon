@@ -65,8 +65,8 @@ public final class SystemRecoveryTimeLimit implements Component {
   }
 
   /**
-   * Returns whether the budget ran out before the final puzzle was completed. The level editor has
-   * no time limit.
+   * Returns whether the budget ran out before the final puzzle was completed. Play goes on after
+   * that, towards the late ending. The level editor has no time limit.
    *
    * @return whether the deletion deadline has passed
    */
@@ -78,22 +78,20 @@ public final class SystemRecoveryTimeLimit implements Component {
    * Returns whether the budget is exhausted at the given play time, for example a save's.
    *
    * @param activeMs play time to check
-   * @return whether an unfinished run outside the level editor has used up its hour
+   * @return whether the run outside the level editor used up its hour before it was completed
    */
   public boolean expiredAt(long activeMs) {
-    return finishedAt.isEmpty() && !SystemRecovery.levelEditorMode() && activeMs >= TOTAL_MS;
+    return !SystemRecovery.levelEditorMode()
+        && Math.min(activeMs, finishedAt.orElse(Long.MAX_VALUE)) >= TOTAL_MS;
   }
 
   /**
-   * Returns whether a hint may be delivered after inactivity.
+   * Returns whether a hint may be delivered after inactivity, also after the deadline.
    *
    * @return whether play runs and the inactivity interval has passed
    */
   public boolean hintDue() {
-    return clock.get().running()
-        && finishedAt.isEmpty()
-        && !expired()
-        && clock.get().activeMs() >= nextHintAt;
+    return clock.get().running() && finishedAt.isEmpty() && clock.get().activeMs() >= nextHintAt;
   }
 
   /** Restarts the inactivity interval after play starts, progress or a delivered/offered hint. */
@@ -120,8 +118,8 @@ public final class SystemRecoveryTimeLimit implements Component {
   }
 
   /**
-   * Freezes the remaining budget once the final puzzle has been completed; a completed run never
-   * expires, even when a later save restores a play time beyond the hour.
+   * Freezes the remaining budget once the final puzzle has been completed; a run completed in time
+   * never expires, even when a later save restores a play time beyond the hour.
    *
    * @return active play time at which the budget froze
    */

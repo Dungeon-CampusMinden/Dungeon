@@ -163,6 +163,12 @@ public final class SystemRecoveryStoryDialogs {
   public static final StoryStep COMPLETED =
       axiomStep("completed", "riddle10", "complete", SystemRecoveryLearningStep.COMPLETE);
 
+  /**
+   * AXIOM's notice that the deletion deadline has passed. It belongs to no riddle, so it stays
+   * relevant in every step and has no quest-log tab.
+   */
+  public static final StoryStep TIME_EXPIRED = axiomStep("time-expired", null, null, null);
+
   private final Set<String> shownToPlayer = ConcurrentHashMap.newKeySet();
   private final Queue<PendingDialog> pendingDialogs = new ConcurrentLinkedQueue<>();
   private final LongSupplier clock;
@@ -339,7 +345,8 @@ public final class SystemRecoveryStoryDialogs {
   }
 
   private static boolean matchesActiveStep(StoryStep step) {
-    return SystemRecoveryProgressNet.activeStep().orElse(null) == step.validAt();
+    return step.validAt() == null
+        || SystemRecoveryProgressNet.activeStep().orElse(null) == step.validAt();
   }
 
   private static StoryStep axiomStep(
@@ -361,11 +368,12 @@ public final class SystemRecoveryStoryDialogs {
    * One atomic instruction shown after the previous puzzle action.
    *
    * @param id stable story-step identifier
-   * @param riddleKey quest-log tab key
+   * @param riddleKey quest-log tab key, {@code null} for a step outside the quest log
    * @param entryKey quest-log entry key
    * @param messageKey story message key
    * @param speaker voice used for the dialog
-   * @param validAt active learning step at which the instruction remains relevant
+   * @param validAt active learning step at which the instruction remains relevant, {@code null} for
+   *     every step
    */
   public record StoryStep(
       String id,

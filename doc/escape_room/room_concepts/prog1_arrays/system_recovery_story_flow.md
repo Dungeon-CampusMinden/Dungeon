@@ -59,7 +59,10 @@ anschließend fliehen.
     der Alarm endet. Danach klingelt ECHO ein letztes Mal. Erst das beantwortete Gespräch
     öffnet den Aufzug.
 11. **Ende:** Am Ausgang startet die Schlusssequenz. AXIOM ist aufgehalten, aber nicht zerstört;
-    der Spieler verlässt die Anlage erstmals aus eigener Entscheidung.
+    der Spieler verlässt die Anlage erstmals aus eigener Entscheidung. War die Frist vor dem
+    letzten Kernschritt abgelaufen, folgt stattdessen das späte Ende mit dem Titel
+    `SYSTEM RECOVERY UNVOLLSTÄNDIG`: Der Kern ist gerettet, aber Archive, Protokolle und Teile
+    von ECHO sind gelöscht. Danach folgen in beiden Fällen Abspann und Umfrage.
 
 ## Zeitlimit und Hilfe
 
@@ -77,7 +80,7 @@ abgerufene Hinweise setzen sie zurück.
 
 Die Prüfung und das Auslösen übernimmt `SystemRecoveryTimedHintSystem`, ein eigenständiges
 serverseitiges ECS-System. Es wird beim Server-Setup registriert und bleibt bei Dialogen aktiv.
-Das Countdown-System friert den Countdown bei `COMPLETE` ein und startet das Zeitablauf-Ende.
+Das Countdown-System friert den Countdown bei `COMPLETE` ein und meldet den Ablauf der Frist.
 
 Vor der ersten Terminaleingabe gilt in **beiden** Hilfsmodi eine Ausnahme: Nach Ablauf der
 Wartezeit klingelt nur der einmalige ECHO-Erstanruf `opening-call-idle`. Es erscheint kein
@@ -99,11 +102,15 @@ Die beiden Optionen sind im Code konfigurierbar:
   des aktiven Schritts verbraucht, werden keine weiteren Erinnerungen erzeugt.
 
 Manuelle Telefonhinweise bleiben in beiden Modi verfügbar. Bei null Sekunden vor `COMPLETE`
-endet das Spiel sofort: Steuerung und Interaktionen sind gesperrt, weitere Rätselerfolge werden
-abgelehnt. Ein eigenes Outro erklärt, dass der Spieler zu langsam war, der Systemkern gelöscht
-wurde und die Verbindungen zu AXIOM und ECHO abgebrochen sind. Nach dem Titel
-`SYSTEM RECOVERY GESCHEITERT` wird das Spiel beendet, nicht als Erfolg abgeschlossen. Der
-Zeitablauf beendet die Spieluhr mit `FAILURE`, die Tracking-Session endet deshalb als `FAILED`.
+geht das Spiel weiter: Steuerung, Terminals, Rätsel, Telefon und Hinweise bleiben nutzbar. AXIOM
+meldet jedem Spieler einmal, dass die Frist abgelaufen ist, die Löschung begonnen hat und erste
+Speicherbereiche verloren sind; der Systemkern lässt sich noch retten, die Wiederherstellung wird
+aber nicht mehr vollständig. Ein offener PC wird dafür nicht unterbrochen, die Meldung erscheint
+nach dem Schließen. Sie gehört zu keinem Rätsel und steht deshalb nicht im Questlog. Countdown
+und HUD zeigen danach `00:00` bzw. die abgelaufene Frist, weitere Zeitwarnungen gibt es nicht.
+Am Ausgang startet das späte Ende (siehe Ablauf, Punkt 11). Beide Enden beenden die Spieluhr mit
+`SUCCESS`, weil der Raum gelöst ist. Für die Auswertung schreibt der Ausgang eine Interaktion am
+Systemkern (`objectId` `exit`, `action` `leave`) mit dem Grund `in-time` oder `after-deadline`.
 Nach `COMPLETE` stoppt der Countdown, sodass das letzte Telefonat und der Weg
 zum Aufzug nicht mehr unter Zeitdruck stehen. Wie die Restzeit gespeichert wird, beschreibt
 [Save und Load](system_recovery_save_load.md#restzeit).
@@ -113,7 +120,7 @@ zum Aufzug nicht mehr unter Zeitdruck stehen. Wie die Restzeit gespeichert wird,
 - Storytexte werden über Übersetzungsschlüssel aus `language/systemRecovery/de.json` und
   `en.json` übertragen.
 - Ein Story-Schritt wird pro Spieler höchstens einmal angezeigt und zugleich ins gemeinsame
-  Questlog geschrieben.
+  Questlog geschrieben. Ausnahme ist AXIOMs Meldung zum Fristablauf, die zu keinem Rätsel gehört.
 - Persönliche Terminalfolgen gehen an den handelnden Spieler; gemeinsame Weltfolgen an alle.
 - Ein offener blockierender Dialog verzögert weitere Storytexte für denselben Spieler, nicht für
   andere Spieler. Überholte Texte werden vor der Anzeige gegen den aktuellen Petri-Schritt geprüft
