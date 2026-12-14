@@ -31,9 +31,12 @@ import rooms.systemRecovery.modules.scanner.ModuleScannerVisualState;
 public class SystemRecoveryClientLevel extends DungeonLevel {
 
   private static final String LEVEL_NAME = "system-recovery-1";
-  private static final Atmosphere DARK_COLD = Atmosphere.COLD.withBrightness(0.6f);
+  private static final Atmosphere BRIGHT_COLD = Atmosphere.COLD.withBrightness(1.3f);
   private static final Color CEILING_LIGHT = new Color(0.8f, 0.92f, 1f, 1f);
-  private static final float CEILING_LIGHT_INTENSITY = 0.7f;
+  private static final float CEILING_LIGHT_INTENSITY = 0.8f;
+  // Small enough that the light stays on its cell and does not tint the neighbouring cells.
+  private static final float STORAGE_CELL_GLOW_RADIUS = 1.5f;
+  private static final float STORAGE_CELL_GLOW_INTENSITY = 1.5f;
   private static final String MODULE_SCAN_SHADER_ID = "moduleScannerLocal";
   private static final String[] MODULE_NAMES = {"cpu", "ram", "gpu", "ssd", "network"};
 
@@ -151,7 +154,7 @@ public class SystemRecoveryClientLevel extends DungeonLevel {
   }
 
   /**
-   * AXIOM's facility: dim and cool, lit by cool ceiling lamps and its machines; screens, server
+   * AXIOM's facility: bright and cool, lit by cool ceiling lamps and its machines; screens, server
    * shelves, terminals, scanners and status lamps glow in their colours. In the last minute of the
    * countdown the light pulses red. Shared by the client and the server level, which renders in
    * single player.
@@ -159,12 +162,13 @@ public class SystemRecoveryClientLevel extends DungeonLevel {
    * @return the current atmosphere of the room
    */
   static Atmosphere lighting() {
-    return WorldTimerAlarm.apply(DARK_COLD);
+    return WorldTimerAlarm.apply(BRIGHT_COLD);
   }
 
   /**
-   * Adds the ceiling lamps and the lights of the important interactive objects in the room. Shared
-   * by the client and the server level, which renders in single player.
+   * Adds the ceiling lamps and the lights of the important interactive objects in the room; marked
+   * cells of the two-dimensional storage glow in their value colour. Shared by the client and the
+   * server level, which renders in single player.
    *
    * @param layout the level layout, indexed [y][x]
    * @param lighting receives the lights
@@ -173,26 +177,38 @@ public class SystemRecoveryClientLevel extends DungeonLevel {
     CeilingLights.add(layout, CEILING_LIGHT, CEILING_LIGHT_INTENSITY, (x, y) -> true, lighting);
     Game.levelEntities()
         .filter(SystemRecoveryClientLevel::isTerminal)
-        .forEach(entity -> addLight(lighting, entity, 0.45f, Color.CYAN));
+        .forEach(entity -> addLight(lighting, entity, 0.6f, Color.CYAN));
 
     Game.levelEntities()
         .filter(SystemRecoveryClientLevel::isScanner)
-        .forEach(entity -> addLight(lighting, entity, 0.55f, Color.CYAN));
+        .forEach(entity -> addLight(lighting, entity, 0.75f, Color.CYAN));
 
     Game.levelEntities()
         .filter(entity -> entity.isPresent(KeypadComponent.class))
         .forEach(entity -> {
           KeypadComponent keypad = entity.fetch(KeypadComponent.class).orElseThrow();
           Color color = keypad.unlocked() ? Color.GREEN : Color.RED;
-          addLight(lighting, entity, 0.3f, color);
+          addLight(lighting, entity, 0.4f, color);
         });
 
     Game.levelEntities()
         .filter(SystemRecoveryClientLevel::isDoorLabel)
         .forEach(entity -> {
           DisplayTextStatusShader labelShader = doorLabelShader(entity);
-          addLight(lighting, entity, 0.5f, doorLabelLightColor(labelShader.completed()));
+          addLight(lighting, entity, 0.7f, doorLabelLightColor(labelShader.completed()));
         });
+
+    Game.levelEntities()
+        .filter(SystemRecoveryClientLevel::isMarkedStorageCell)
+        .flatMap(entity -> Game.tileAtEntity(entity).stream())
+        .forEach(tile ->
+            lighting.add(
+                new Light(
+                    tile.position().toCenteredPoint(),
+                    new Color(tile.tintColor()),
+                    STORAGE_CELL_GLOW_RADIUS,
+                    STORAGE_CELL_GLOW_INTENSITY,
+                    0f)));
   }
 
   private static boolean isTerminal(Entity entity) {
@@ -203,6 +219,13 @@ public class SystemRecoveryClientLevel extends DungeonLevel {
   static boolean isScanner(Entity entity) {
     String name = entity.name();
     return name != null && name.endsWith("_scanner");
+  }
+
+  private static boolean isMarkedStorageCell(Entity entity) {
+    String name = entity.name();
+    return name != null
+        && name.startsWith("storage_matrix_cell_")
+        && (name.endsWith("_target") || name.endsWith("_filled"));
   }
 
   private static boolean isDoorLabel(Entity entity) {
