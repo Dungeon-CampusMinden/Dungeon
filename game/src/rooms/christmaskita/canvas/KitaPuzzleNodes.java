@@ -905,7 +905,8 @@ public final class KitaPuzzleNodes {
 
     @Override
     public void onDrop(float worldX, float worldY) {
-      if (canvas() == null) return;
+      // A line on a page is fixed, but a drag on it still ends in a drop: it must not count twice.
+      if (canvas() == null || !movable()) return;
       float cx = x() + getWidth() / 2f;
       float cy = y() + getHeight() / 2f;
       PageNode page =
