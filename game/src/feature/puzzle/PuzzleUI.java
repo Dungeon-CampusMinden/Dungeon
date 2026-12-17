@@ -19,6 +19,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import engine.Game;
 import engine.input.GameInput;
+import engine.language.Translation;
 import engine.sound.CoreSounds;
 import engine.sound.Sounds;
 import engine.utils.CursorUtil;
@@ -36,6 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import java.util.stream.IntStream;
 
 /**
  * Scene2D UI for a {@link Puzzle}.
@@ -77,6 +79,8 @@ public class PuzzleUI extends Group {
 
   private static final float MIN_SNAP_DISTANCE = 8f;
   private static final float CONNECTION_EPSILON = 0.01f;
+
+  private static final Translation TRANS = new Translation("dialog.puzzle_dialog");
 
   private final Puzzle puzzle;
   private final int heroId;
@@ -132,7 +136,7 @@ public class PuzzleUI extends Group {
     completionNotified = puzzle.isFullySolved();
 
     Skin skin = UIUtils.defaultSkin();
-    window = new Window("Puzzle", skin, "no-title");
+    window = new Window(TRANS.text("title"), skin, "no-title");
     window.setMovable(false);
 
     Texture full;
@@ -140,7 +144,7 @@ public class PuzzleUI extends Group {
       full = TextureMap.instance().textureAt(puzzle.imagePath());
     } catch (RuntimeException ex) {
       LOGGER.warn("PuzzleUI: failed to load image '{}': {}", puzzle.imagePath(), ex.getMessage());
-      window.add("Failed to load puzzle image.").pad(20);
+      window.add(TRANS.text("load_failed")).pad(20);
       root.add(window).center();
       return;
     }
@@ -257,7 +261,7 @@ public class PuzzleUI extends Group {
     restoreConnections();
     updatePlacedState();
 
-    TextButton close = new TextButton("Close", skin, "green");
+    TextButton close = new TextButton(TRANS.text("close"), skin, "green");
     close.addListener(
         new ClickListener() {
           @Override
@@ -269,14 +273,13 @@ public class PuzzleUI extends Group {
 
     Table content = new Table(skin);
     content.add(playfield).size(pfW + 2f * sideTrayW, pfH).row();
-    content.add(new RichLabel("Snap matching pieces together in the image area.")).padTop(8).row();
+    content.add(new RichLabel(TRANS.text("help"))).padTop(8).row();
     if (totalPresent == 0) {
-      statusLabel = new RichLabel("You don't own any pieces of this puzzle yet.");
+      statusLabel = new RichLabel(TRANS.text("no_pieces"));
+    } else if (puzzle.isFullySolved()) {
+      statusLabel = new RichLabel("[color=green]" + TRANS.text("solved"));
     } else {
-      statusLabel = new RichLabel("[size=28]" + totalPresent + " / " + puzzle.pieceCount());
-      if (puzzle.isFullySolved()) {
-        statusLabel.setText("[color=green]SOLVED");
-      }
+      statusLabel = new RichLabel(progressText());
     }
     content.add(statusLabel).padTop(8).row();
 
@@ -327,11 +330,17 @@ public class PuzzleUI extends Group {
     }
   }
 
+  // Counts the joined pieces, not the owned ones: four owned pieces with a gap are not 4 / 4.
+  private String progressText() {
+    long placed = IntStream.range(0, puzzle.pieceCount()).filter(puzzle::isPlaced).count();
+    return "[size=28]" + TRANS.text("progress", placed, puzzle.pieceCount());
+  }
+
   private void notifyCompletion() {
     if (completionNotified || !puzzle.isFullySolved()) return;
     completionNotified = true;
     if (statusLabel != null) {
-      statusLabel.setText("[size=28][color=green]SOLVED");
+      statusLabel.setText("[size=28][color=green]" + TRANS.text("solved"));
       Sounds.playUi(CoreSounds.INTERFACE_BUTTON_FORWARD);
     }
     DialogCallbackResolver.createButtonCallback(dialogId, DialogContextKeys.ON_COMPLETE)
@@ -534,6 +543,7 @@ public class PuzzleUI extends Group {
 
               snapToNeighbors();
               updatePlacedState();
+              if (!puzzle.isFullySolved()) statusLabel.setText(progressText());
               notifyCompletion();
             }
           });

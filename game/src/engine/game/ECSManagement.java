@@ -156,7 +156,8 @@ public final class ECSManagement {
    *
    * <p>If necessary, the {@link System}s will trigger {@link System#triggerOnAdd(Entity)} .
    *
-   * <p>On a multiplayer server, the entity's looping sounds stop on the clients that play them.
+   * <p>On a multiplayer server, the entity's looping sounds stop on the clients that play them, and
+   * clients remove the entity if it {@link EntityStateSyncs#replicates replicates}.
    *
    * @param entity the entity to remove
    * @return removed entity for chaining
@@ -170,7 +171,9 @@ public final class ECSManagement {
     }
 
     try {
-      if (Game.network().isServer() && !entity.isLocal()) {
+      // Entities that do not replicate never reached the clients, e.g. a dialog's owner entity,
+      // or snapshots already removed them there after they stopped replicating.
+      if (Game.network().isServer() && EntityStateSyncs.replicates(entity)) {
         Game.network()
             .broadcast(new EntityDespawnEvent(entity.id(), "Entity removed from game"), true);
       }

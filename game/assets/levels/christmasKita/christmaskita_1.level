@@ -1,0 +1,6974 @@
+{
+  "version": 5,
+  "design": "KITA",
+  "layout": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWDWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFDFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWWWWWWWWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFDFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWWWDWWWWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFDFFFFFFDFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFWFFFFFFWFFFFFFFFFFFFFFW",
+    "WWWWWWDWWWWWWWWWDWWWWWDWWWWWWWWWWWWWWDWWWWWWWWWWDWWWWWWWWW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFDFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WFFFFFFFFFFFFWFFFFFFWFFFWFFFFFFWFFFFFFWFFFFFFFFFFFFFFFFFFW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ],
+  "startTiles": [
+    {
+      "x": 22.0,
+      "y": 2.0
+    }
+  ],
+  "namedPoints": {},
+  "decorations": [
+    {
+      "type": "KitaChristmasTree",
+      "position": {
+        "x": 24.5,
+        "y": 16.5
+      }
+    },
+    {
+      "type": "KitaTable",
+      "position": {
+        "x": 26.45,
+        "y": 13.25
+      }
+    },
+    {
+      "type": "KitaChairRed",
+      "position": {
+        "x": 25.85,
+        "y": 13.25
+      }
+    },
+    {
+      "type": "KitaChairBlueFacingLeft",
+      "position": {
+        "x": 30.8,
+        "y": 13.25
+      }
+    },
+    {
+      "type": "KitaTable",
+      "position": {
+        "x": 28.75,
+        "y": 13.25
+      }
+    },
+    {
+      "type": "KitaOfficePlant",
+      "position": {
+        "x": 14.5,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaMorningCircle",
+      "position": {
+        "x": 16.0,
+        "y": 16.1
+      }
+    },
+    {
+      "type": "KitaBookshelf",
+      "position": {
+        "x": 54.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaTable",
+      "position": {
+        "x": 46.0,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaChairYellow",
+      "position": {
+        "x": 45.4,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaChairGreenFacingLeft",
+      "position": {
+        "x": 48.05,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "Plant",
+      "position": {
+        "x": 56.0,
+        "y": 12.0
+      }
+    },
+    {
+      "type": "Desk",
+      "position": {
+        "x": 27.0,
+        "y": 1.0
+      }
+    },
+    {
+      "type": "Chair",
+      "position": {
+        "x": 28.2,
+        "y": 2.3
+      }
+    },
+    {
+      "type": "Chair",
+      "position": {
+        "x": 27.3,
+        "y": 6.25
+      }
+    },
+    {
+      "type": "KitaFilingCabinet",
+      "position": {
+        "x": 32.0,
+        "y": 2.0
+      }
+    },
+    {
+      "type": "KitaTable",
+      "position": {
+        "x": 4.0,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaChairRed",
+      "position": {
+        "x": 3.4,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaChairBlueFacingLeft",
+      "position": {
+        "x": 6.05,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaSnowyTreeBig",
+      "position": {
+        "x": 3.0,
+        "y": 26.0
+      }
+    },
+    {
+      "type": "KitaSnowyTreeBig",
+      "position": {
+        "x": 50.0,
+        "y": 26.0
+      }
+    },
+    {
+      "type": "KitaSnowyTreeMedium",
+      "position": {
+        "x": 8.0,
+        "y": 28.0
+      }
+    },
+    {
+      "type": "KitaSnowyBush",
+      "position": {
+        "x": 42.0,
+        "y": 28.0
+      }
+    },
+    {
+      "type": "KitaSnowman",
+      "position": {
+        "x": 15.0,
+        "y": 24.0
+      }
+    },
+    {
+      "type": "KitaSled",
+      "position": {
+        "x": 38.0,
+        "y": 25.0
+      }
+    },
+    {
+      "type": "StumpSmall",
+      "position": {
+        "x": 22.3,
+        "y": 28.0
+      }
+    },
+    {
+      "type": "Painting3",
+      "position": {
+        "x": 9.0,
+        "y": 22.3
+      }
+    },
+    {
+      "type": "KitaChairWhite",
+      "position": {
+        "x": 45.4,
+        "y": 3.0
+      }
+    },
+    {
+      "type": "KitaChairWhiteFacingLeft",
+      "position": {
+        "x": 47.45,
+        "y": 3.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 5.875,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 15.875,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 21.875,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 36.875,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 47.875,
+        "y": 10.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 37.875,
+        "y": 14.0
+      }
+    },
+    {
+      "type": "KitaDoorFrame",
+      "position": {
+        "x": 23.875,
+        "y": 22.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 13.0,
+        "y": 14.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 35.0,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 42.0,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 35.0,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaDoorFrameSide",
+      "position": {
+        "x": 24.0,
+        "y": 3.0
+      }
+    },
+    {
+      "type": "KitaDoormat",
+      "position": {
+        "x": 21.65,
+        "y": 8.95
+      }
+    },
+    {
+      "type": "KitaDoormat",
+      "position": {
+        "x": 24.125,
+        "y": 23.05
+      }
+    },
+    {
+      "type": "KitaShoeBenchSide",
+      "position": {
+        "x": 21.0,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaCoatRackSide",
+      "position": {
+        "x": 21.0,
+        "y": 4.15
+      }
+    },
+    {
+      "type": "KitaBootsRed",
+      "position": {
+        "x": 21.1,
+        "y": 3.3
+      }
+    },
+    {
+      "type": "KitaBootsYellow",
+      "position": {
+        "x": 21.6,
+        "y": 3.3
+      }
+    },
+    {
+      "type": "KitaNoticeBoard",
+      "position": {
+        "x": 21.0,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaPrinter",
+      "position": {
+        "x": 25.05,
+        "y": 1.0
+      }
+    },
+    {
+      "type": "KitaOfficePlant",
+      "position": {
+        "x": 30.0,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaBinderShelf",
+      "position": {
+        "x": 25.1,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaCoffeeMachine",
+      "position": {
+        "x": 26.9,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaSheetOnTable",
+      "position": {
+        "x": 26.35,
+        "y": 5.6
+      }
+    },
+    {
+      "type": "KitaCertificate",
+      "position": {
+        "x": 25.1,
+        "y": 10.08
+      }
+    },
+    {
+      "type": "KitaWallCalendar",
+      "position": {
+        "x": 26.2,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaWallClock",
+      "position": {
+        "x": 27.4,
+        "y": 10.15
+      }
+    },
+    {
+      "type": "KitaArchiveShelf",
+      "position": {
+        "x": 34.2,
+        "y": 8.6
+      }
+    },
+    {
+      "type": "KitaArchiveBoxes",
+      "position": {
+        "x": 33.55,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaFilingCabinet",
+      "position": {
+        "x": 35.2,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaOfficeWallShelf",
+      "position": {
+        "x": 36.0,
+        "y": 10.05
+      }
+    },
+    {
+      "type": "KitaBathMat",
+      "position": {
+        "x": 14.03,
+        "y": 1.0
+      }
+    },
+    {
+      "type": "KitaBathMat",
+      "position": {
+        "x": 15.33,
+        "y": 1.0
+      }
+    },
+    {
+      "type": "KitaBathMat",
+      "position": {
+        "x": 16.63,
+        "y": 1.0
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 14.25,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaToiletPartition",
+      "position": {
+        "x": 15.11,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 15.55,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaToiletPartition",
+      "position": {
+        "x": 16.41,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 16.85,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaToiletPartition",
+      "position": {
+        "x": 17.71,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaChangingTable",
+      "position": {
+        "x": 18.45,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaTowelHooks",
+      "position": {
+        "x": 14.15,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaPaperTowelDispenser",
+      "position": {
+        "x": 17.25,
+        "y": 10.1
+      }
+    },
+    {
+      "type": "KitaToothbrushShelf",
+      "position": {
+        "x": 18.4,
+        "y": 10.08
+      }
+    },
+    {
+      "type": "KitaTrashBin",
+      "position": {
+        "x": 19.3,
+        "y": 6.6
+      }
+    },
+    {
+      "type": "KitaStepStool",
+      "position": {
+        "x": 18.4,
+        "y": 7.45
+      }
+    },
+    {
+      "type": "KitaKidsSink",
+      "position": {
+        "x": 36.05,
+        "y": 16.35
+      }
+    },
+    {
+      "type": "KitaMirrorSquare",
+      "position": {
+        "x": 36.65,
+        "y": 18.1
+      }
+    },
+    {
+      "type": "KitaPaperTowelDispenser",
+      "position": {
+        "x": 38.0,
+        "y": 18.1
+      }
+    },
+    {
+      "type": "KitaTowelHooks",
+      "position": {
+        "x": 38.8,
+        "y": 18.03
+      }
+    },
+    {
+      "type": "KitaBathMat",
+      "position": {
+        "x": 39.93,
+        "y": 15.0
+      }
+    },
+    {
+      "type": "KitaToilet",
+      "position": {
+        "x": 40.15,
+        "y": 15.15
+      }
+    },
+    {
+      "type": "KitaToiletPartition",
+      "position": {
+        "x": 41.0,
+        "y": 15.1
+      }
+    },
+    {
+      "type": "KitaTrashBin",
+      "position": {
+        "x": 41.35,
+        "y": 16.9
+      }
+    },
+    {
+      "type": "KitaShoeBench",
+      "position": {
+        "x": 39.1,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaBootsYellow",
+      "position": {
+        "x": 41.2,
+        "y": 11.05
+      }
+    },
+    {
+      "type": "KitaMemoryBox",
+      "position": {
+        "x": 34.75,
+        "y": 6.4
+      }
+    },
+    {
+      "type": "KitaStorageShelf",
+      "position": {
+        "x": 36.0,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaArchiveBoxes",
+      "position": {
+        "x": 37.6,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaBoxStack",
+      "position": {
+        "x": 39.25,
+        "y": 19.0
+      }
+    },
+    {
+      "type": "KitaPuppetTheater",
+      "position": {
+        "x": 11.42,
+        "y": 7.5
+      }
+    },
+    {
+      "type": "KitaStandingMirror",
+      "position": {
+        "x": 1.05,
+        "y": 7.9
+      }
+    },
+    {
+      "type": "KitaHatCrate",
+      "position": {
+        "x": 10.3,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaChairStack",
+      "position": {
+        "x": 1.05,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaChairBackRed",
+      "position": {
+        "x": 10.2,
+        "y": 4.2
+      }
+    },
+    {
+      "type": "KitaChairBackYellow",
+      "position": {
+        "x": 10.9,
+        "y": 4.2
+      }
+    },
+    {
+      "type": "KitaChairBackGreen",
+      "position": {
+        "x": 11.6,
+        "y": 4.2
+      }
+    },
+    {
+      "type": "KitaChairBackBlue",
+      "position": {
+        "x": 12.3,
+        "y": 4.2
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 3.2,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaGroupPhoto",
+      "position": {
+        "x": 8.1,
+        "y": 10.05
+      }
+    },
+    {
+      "type": "KitaPlayRug",
+      "position": {
+        "x": 1.2,
+        "y": 11.1
+      }
+    },
+    {
+      "type": "KitaCraftCart",
+      "position": {
+        "x": 11.2,
+        "y": 11.05
+      }
+    },
+    {
+      "type": "KitaToyShelf",
+      "position": {
+        "x": 4.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaDollHouse",
+      "position": {
+        "x": 5.9,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaCubbies",
+      "position": {
+        "x": 11.0,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaRockingHorse",
+      "position": {
+        "x": 9.8,
+        "y": 16.8
+      }
+    },
+    {
+      "type": "KitaBeanbag",
+      "position": {
+        "x": 11.4,
+        "y": 17.6
+      }
+    },
+    {
+      "type": "KitaStuffedAnimals",
+      "position": {
+        "x": 1.1,
+        "y": 13.9
+      }
+    },
+    {
+      "type": "KitaDrawingsGarland",
+      "position": {
+        "x": 1.3,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaAlphabetPoster",
+      "position": {
+        "x": 4.4,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaHandprintsPoster",
+      "position": {
+        "x": 6.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaDrawingsPinned",
+      "position": {
+        "x": 10.6,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaDishShelf",
+      "position": {
+        "x": 46.6,
+        "y": 20.0
+      }
+    },
+    {
+      "type": "KitaTipi",
+      "position": {
+        "x": 55.1,
+        "y": 16.8
+      }
+    },
+    {
+      "type": "KitaPlayMat",
+      "position": {
+        "x": 52.9,
+        "y": 17.4
+      }
+    },
+    {
+      "type": "KitaFoamBlocks",
+      "position": {
+        "x": 53.3,
+        "y": 17.6
+      }
+    },
+    {
+      "type": "KitaEasel",
+      "position": {
+        "x": 43.05,
+        "y": 15.6
+      }
+    },
+    {
+      "type": "KitaBallBasket",
+      "position": {
+        "x": 54.95,
+        "y": 11.05
+      }
+    },
+    {
+      "type": "KitaWallClock",
+      "position": {
+        "x": 46.4,
+        "y": 22.15
+      }
+    },
+    {
+      "type": "KitaBirthdayTrainPoster",
+      "position": {
+        "x": 48.6,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaWeatherPoster",
+      "position": {
+        "x": 50.0,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaPaintingSnowman",
+      "position": {
+        "x": 51.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaPaintingHouse",
+      "position": {
+        "x": 52.4,
+        "y": 22.1
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 54.4,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaWorkbench",
+      "position": {
+        "x": 39.1,
+        "y": 4.5
+      }
+    },
+    {
+      "type": "KitaWoodPile",
+      "position": {
+        "x": 39.1,
+        "y": 1.1
+      }
+    },
+    {
+      "type": "KitaBlockShelf",
+      "position": {
+        "x": 39.1,
+        "y": 3.0
+      }
+    },
+    {
+      "type": "KitaCraftBoxes",
+      "position": {
+        "x": 41.1,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaBrickBin",
+      "position": {
+        "x": 50.1,
+        "y": 1.05
+      }
+    },
+    {
+      "type": "KitaPlayMat",
+      "position": {
+        "x": 51.3,
+        "y": 3.3
+      }
+    },
+    {
+      "type": "KitaPlayMat",
+      "position": {
+        "x": 52.74,
+        "y": 3.3
+      }
+    },
+    {
+      "type": "KitaCraftCart",
+      "position": {
+        "x": 55.9,
+        "y": 5.0
+      }
+    },
+    {
+      "type": "KitaBlockShelf",
+      "position": {
+        "x": 55.88,
+        "y": 6.9
+      }
+    },
+    {
+      "type": "KitaBlockRug",
+      "position": {
+        "x": 43.0,
+        "y": 6.0
+      }
+    },
+    {
+      "type": "KitaBlockCastle",
+      "position": {
+        "x": 43.3,
+        "y": 6.95
+      }
+    },
+    {
+      "type": "KitaFoamBlocks",
+      "position": {
+        "x": 41.6,
+        "y": 3.2
+      }
+    },
+    {
+      "type": "KitaToolRack",
+      "position": {
+        "x": 40.0,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaDrawingsPinned",
+      "position": {
+        "x": 44.5,
+        "y": 10.03
+      }
+    },
+    {
+      "type": "KitaWhiteboard",
+      "position": {
+        "x": 50.0,
+        "y": 10.05
+      }
+    },
+    {
+      "type": "KitaCubbies",
+      "position": {
+        "x": 18.0,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaShoeBench",
+      "position": {
+        "x": 19.7,
+        "y": 11.0
+      }
+    },
+    {
+      "type": "KitaStarGarland",
+      "position": {
+        "x": 27.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaHandprintsPoster",
+      "position": {
+        "x": 29.0,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaDrawingsPinned",
+      "position": {
+        "x": 30.2,
+        "y": 22.03
+      }
+    },
+    {
+      "type": "KitaGroupPhoto",
+      "position": {
+        "x": 31.5,
+        "y": 22.05
+      }
+    },
+    {
+      "type": "KitaPlayhouse",
+      "position": {
+        "x": 1.2,
+        "y": 23.4
+      }
+    },
+    {
+      "type": "KitaBirdhouse",
+      "position": {
+        "x": 7.2,
+        "y": 25.0
+      }
+    },
+    {
+      "type": "KitaSlide",
+      "position": {
+        "x": 9.5,
+        "y": 23.6
+      }
+    },
+    {
+      "type": "KitaSwingSet",
+      "position": {
+        "x": 11.35,
+        "y": 26.3
+      }
+    },
+    {
+      "type": "KitaSpringRider",
+      "position": {
+        "x": 12.3,
+        "y": 23.6
+      }
+    },
+    {
+      "type": "KitaTricycle",
+      "position": {
+        "x": 40.5,
+        "y": 25.3
+      }
+    },
+    {
+      "type": "KitaBobbyCar",
+      "position": {
+        "x": 41.8,
+        "y": 25.4
+      }
+    },
+    {
+      "type": "KitaSeesaw",
+      "position": {
+        "x": 44.06,
+        "y": 26.0
+      }
+    },
+    {
+      "type": "KitaClimbingFrame",
+      "position": {
+        "x": 46.7,
+        "y": 27.5
+      }
+    },
+    {
+      "type": "KitaWheelbarrow",
+      "position": {
+        "x": 54.5,
+        "y": 25.5
+      }
+    },
+    {
+      "type": "KitaGardenBench",
+      "position": {
+        "x": 38.0,
+        "y": 29.0
+      }
+    },
+    {
+      "type": "KitaWrappingPaper",
+      "position": {
+        "x": 29.3,
+        "y": 18.0
+      }
+    },
+    {
+      "type": "KitaWordHook",
+      "position": {
+        "x": 39.72,
+        "y": 14.55
+      }
+    },
+    {
+      "type": "KitaWordHook",
+      "position": {
+        "x": 40.32,
+        "y": 14.55
+      }
+    },
+    {
+      "type": "KitaWordHook",
+      "position": {
+        "x": 40.92,
+        "y": 14.55
+      }
+    }
+  ],
+  "prefabGroups": [
+    "spiel",
+    "eingang",
+    "piazza",
+    "gruppenraum1",
+    "theater",
+    "gruppenraum2",
+    "bauraum",
+    "stauraum",
+    "archiv",
+    "service",
+    "garten",
+    "logik",
+    "finale",
+    "aufgaben"
+  ],
+  "prefabs": [
+    {
+      "name": "intro",
+      "type": "intro-text",
+      "group": "spiel",
+      "properties": {
+        "page-count": 5,
+        "page-1": "christmasKita.level.intro.page-1",
+        "page-2": "christmasKita.level.intro.page-2",
+        "page-3": "christmasKita.level.intro.page-3",
+        "page-4": "christmasKita.level.intro.page-4",
+        "page-5": "christmasKita.level.intro.page-5",
+        "font-size": 32,
+        "pre-survey": true
+      }
+    },
+    {
+      "name": "design-garten",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 0.0,
+            "y": 23.0
+          },
+          "topRight": {
+            "x": 58.0,
+            "y": 32.0
+          }
+        },
+        "designLabel": "SNOW"
+      }
+    },
+    {
+      "name": "design-gartenweg-stiel",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 23.0,
+            "y": 23.0
+          },
+          "topRight": {
+            "x": 26.0,
+            "y": 24.0
+          }
+        },
+        "designLabel": "SNOW_PATH"
+      }
+    },
+    {
+      "name": "design-gartenweg",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 17.0,
+            "y": 24.0
+          },
+          "topRight": {
+            "x": 37.0,
+            "y": 26.0
+          }
+        },
+        "designLabel": "SNOW_PATH"
+      }
+    },
+    {
+      "name": "design-gartentuer",
+      "type": "design-label-region",
+      "group": "garten",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 24.0,
+            "y": 22.0
+          },
+          "topRight": {
+            "x": 25.0,
+            "y": 23.0
+          }
+        },
+        "designLabel": "KITA_GARDEN_DOOR"
+      }
+    },
+    {
+      "name": "design-gruppenraum1",
+      "type": "design-label-region",
+      "group": "gruppenraum1",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 1.0,
+            "y": 11.0
+          },
+          "topRight": {
+            "x": 13.0,
+            "y": 22.0
+          }
+        },
+        "designLabel": "KITA_CARPET"
+      }
+    },
+    {
+      "name": "design-gruppenraum2",
+      "type": "design-label-region",
+      "group": "gruppenraum2",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 43.0,
+            "y": 11.0
+          },
+          "topRight": {
+            "x": 57.0,
+            "y": 22.0
+          }
+        },
+        "designLabel": "KITA_CARPET"
+      }
+    },
+    {
+      "name": "design-kueche",
+      "type": "design-label-region",
+      "group": "gruppenraum2",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 43.0,
+            "y": 19.0
+          },
+          "topRight": {
+            "x": 49.0,
+            "y": 22.0
+          }
+        },
+        "designLabel": "KITA_TILES"
+      }
+    },
+    {
+      "name": "design-wc1",
+      "type": "design-label-region",
+      "group": "service",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 14.0,
+            "y": 1.0
+          },
+          "topRight": {
+            "x": 20.0,
+            "y": 10.0
+          }
+        },
+        "designLabel": "KITA_TILES"
+      }
+    },
+    {
+      "name": "design-wc2",
+      "type": "design-label-region",
+      "group": "service",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 36.0,
+            "y": 15.0
+          },
+          "topRight": {
+            "x": 42.0,
+            "y": 18.0
+          }
+        },
+        "designLabel": "KITA_TILES"
+      }
+    },
+    {
+      "name": "design-buero",
+      "type": "design-label-region",
+      "group": "buero",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 25.0,
+            "y": 1.0
+          },
+          "topRight": {
+            "x": 31.0,
+            "y": 10.0
+          }
+        },
+        "designLabel": "KITA_LINOLEUM"
+      }
+    },
+    {
+      "name": "design-archiv",
+      "type": "design-label-region",
+      "group": "archiv",
+      "properties": {
+        "region": {
+          "bottomLeft": {
+            "x": 32.0,
+            "y": 1.0
+          },
+          "topRight": {
+            "x": 38.0,
+            "y": 10.0
+          }
+        },
+        "designLabel": "KITA_LINOLEUM"
+      }
+    },
+    {
+      "name": "char-wizard",
+      "type": "available-character",
+      "group": "spiel",
+      "properties": {
+        "characterClass": "KITA_TRAINEE_WOMAN",
+        "maxCount": 1
+      }
+    },
+    {
+      "name": "char-hunter",
+      "type": "available-character",
+      "group": "spiel",
+      "properties": {
+        "characterClass": "KITA_TRAINEE_MAN",
+        "maxCount": 1
+      }
+    },
+    {
+      "name": "fridolin-intro",
+      "type": "leaving-npc",
+      "group": "eingang",
+      "properties": {
+        "position": {
+          "x": 22.6,
+          "y": 1.9
+        },
+        "character": "Fridolin",
+        "speed": 4,
+        "dialog-count": 3,
+        "dialog-1": "christmasKita.level.fridolin-intro.dialog-1",
+        "dialog-2": "christmasKita.level.fridolin-intro.dialog-2",
+        "dialog-3": "christmasKita.level.fridolin-intro.dialog-3",
+        "waypoint-count": 4,
+        "waypoint-1": {
+          "x": 23.4,
+          "y": 8.5
+        },
+        "waypoint-2": {
+          "x": 22.5,
+          "y": 9.5
+        },
+        "waypoint-3": {
+          "x": 22.5,
+          "y": 20.0
+        },
+        "waypoint-4": {
+          "x": 21.8,
+          "y": 21.0
+        }
+      },
+      "inputs": {
+        "speak": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tannberg",
+      "type": "leaving-npc",
+      "group": "eingang",
+      "properties": {
+        "position": {
+          "x": 21.0,
+          "y": 6.0
+        },
+        "character": "Kita-Leiterin",
+        "speed": 4,
+        "dialog-count": 4,
+        "dialog-1": "christmasKita.level.tannberg.dialog-1",
+        "dialog-2": "christmasKita.level.tannberg.dialog-2",
+        "dialog-3": "christmasKita.level.tannberg.dialog-3",
+        "dialog-4": "christmasKita.level.tannberg.dialog-4",
+        "waypoint-count": 7,
+        "waypoint-1": {
+          "x": 22.5,
+          "y": 6.5
+        },
+        "waypoint-2": {
+          "x": 22.5,
+          "y": 20.0
+        },
+        "waypoint-3": {
+          "x": 24.5,
+          "y": 20.0
+        },
+        "waypoint-4": {
+          "x": 24.5,
+          "y": 22.4
+        },
+        "waypoint-5": {
+          "x": 24.0,
+          "y": 23.5
+        },
+        "waypoint-6": {
+          "x": 49.5,
+          "y": 23.5
+        },
+        "waypoint-7": {
+          "x": 50.65,
+          "y": 27.3
+        }
+      },
+      "inputs": {
+        "speak": [
+          {
+            "source": "fridolin-intro",
+            "port": "spoken"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bueroschluessel",
+      "type": "kita-item",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 3.6,
+          "y": 11.3
+        },
+        "name": "christmasKita.level.bueroschluessel.name",
+        "description": "christmasKita.level.bueroschluessel.description",
+        "icon": "rooms/christmasKita/items/office_key_world.png",
+        "image": "rooms/christmasKita/items/office_key.png"
+      }
+    },
+    {
+      "name": "buero-schloss",
+      "type": "door-lock",
+      "group": "buero",
+      "properties": {
+        "doorPosition": {
+          "x": 24.0,
+          "y": 4.0
+        },
+        "locked-dialog": "christmasKita.level.buero-schloss.locked-dialog",
+        "key-title": "christmasKita.level.buero-schloss.key-title",
+        "key-question": "christmasKita.level.buero-schloss.key-question",
+        "consume-key": true
+      },
+      "inputs": {
+        "key": [
+          {
+            "source": "bueroschluessel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buero-flag",
+      "type": "flag-set",
+      "group": "buero",
+      "properties": {
+        "flag": "buero-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "buero-schloss",
+            "port": "unlocked"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wichteltuer",
+      "type": "kita-elf-door",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 21.8,
+          "y": 22.0
+        },
+        "deco": "KitaElfDoor",
+        "open-deco": "KitaElfDoorOpen",
+        "title": "christmasKita.level.wichteltuer.title",
+        "text": "christmasKita.level.wichteltuer.text",
+        "done-text": "christmasKita.level.wichteltuer.done-text",
+        "condition-count": 3,
+        "flag-1": "garten-offen",
+        "missing-1": "christmasKita.level.wichteltuer.missing-1",
+        "flag-2": "lichterkette",
+        "missing-2": "christmasKita.level.wichteltuer.missing-2",
+        "flag-3": "reime-komplett",
+        "missing-3": "christmasKita.level.wichteltuer.missing-3"
+      },
+      "inputs": {
+        "key": [
+          {
+            "source": "goldschluessel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wichteltuer-flag",
+      "type": "flag-set",
+      "group": "piazza",
+      "properties": {
+        "flag": "wichteltuer-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "wichteltuer",
+            "port": "opened"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wichteltuer-glocke",
+      "type": "sound-effect",
+      "group": "piazza",
+      "properties": {
+        "sound": "kenney_ui_glass_005",
+        "volume": 0.8,
+        "pitch": 1.0,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "play": [
+          {
+            "source": "wichteltuer",
+            "port": "opened"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fotowand",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 14.25,
+          "y": 22.03
+        },
+        "deco": "KitaPhotoWall",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "fotowand-text",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.fotowand-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "fotowand",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschbaum",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 25.0,
+          "y": 18.0
+        },
+        "deco": "Stickies",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschbaum-text",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.wunschbaum-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschbaum",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "foto-natur",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.foto-natur.name",
+        "description": "christmasKita.level.foto-natur.description",
+        "icon": "rooms/christmasKita/items/photo_nature.png",
+        "image": "rooms/christmasKita/images/photo_nature.png"
+      }
+    },
+    {
+      "name": "foto-origami",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.foto-origami.name",
+        "description": "christmasKita.level.foto-origami.description",
+        "icon": "rooms/christmasKita/items/photo_origami.png",
+        "image": "rooms/christmasKita/images/photo_origami.png"
+      }
+    },
+    {
+      "name": "foto-brettspiel",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.foto-brettspiel.name",
+        "description": "christmasKita.level.foto-brettspiel.description",
+        "icon": "rooms/christmasKita/items/photo_board_game.png",
+        "image": "rooms/christmasKita/images/photo_board_game.png"
+      }
+    },
+    {
+      "name": "murmeln",
+      "type": "kita-item",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 39.0,
+          "y": 20.6
+        },
+        "name": "christmasKita.level.murmeln.name",
+        "description": "christmasKita.level.murmeln.description",
+        "icon": "rooms/christmasKita/items/marbles.png",
+        "image": "rooms/christmasKita/items/marbles.png"
+      }
+    },
+    {
+      "name": "huete",
+      "type": "kita-item",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 37.25,
+          "y": 19.0
+        },
+        "name": "christmasKita.level.huete.name",
+        "description": "christmasKita.level.huete.description",
+        "icon": "rooms/christmasKita/items/hats.png",
+        "image": "rooms/christmasKita/items/hats.png"
+      }
+    },
+    {
+      "name": "wuerfel",
+      "type": "kita-item",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 36.15,
+          "y": 19.0
+        },
+        "name": "christmasKita.level.wuerfel.name",
+        "description": "christmasKita.level.wuerfel.description",
+        "icon": "rooms/christmasKita/items/dice.png",
+        "image": "rooms/christmasKita/items/dice.png"
+      }
+    },
+    {
+      "name": "kartons",
+      "type": "kita-item",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 39.5,
+          "y": 19.0
+        },
+        "name": "christmasKita.level.kartons.name",
+        "description": "christmasKita.level.kartons.description",
+        "icon": "rooms/christmasKita/items/boxes.png",
+        "image": "rooms/christmasKita/items/boxes.png"
+      }
+    },
+    {
+      "name": "paket-wuerfel",
+      "type": "gift",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 36.15,
+          "y": 19.0
+        },
+        "deco": "KitaGiftRed",
+        "tag": "christmasKita.level.paket-wuerfel.tag",
+        "found-text": "christmasKita.level.paket-wuerfel.found-text",
+        "papers": 12,
+        "empty-text": "christmasKita.level.paket-leer.text"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "wuerfel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "paket-huete",
+      "type": "gift",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 37.25,
+          "y": 19.0
+        },
+        "deco": "KitaGiftGreen",
+        "tag": "christmasKita.level.paket-huete.tag",
+        "found-text": "christmasKita.level.paket-huete.found-text",
+        "papers": 12,
+        "empty-text": "christmasKita.level.paket-leer.text"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "huete",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "paket-kartons",
+      "type": "gift",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 39.5,
+          "y": 19.0
+        },
+        "deco": "KitaGiftBlue",
+        "tag": "christmasKita.level.paket-kartons.tag",
+        "found-text": "christmasKita.level.paket-kartons.found-text",
+        "papers": 12,
+        "empty-text": "christmasKita.level.paket-leer.text"
+      },
+      "inputs": {
+        "content": [
+          {
+            "source": "kartons",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "adventskalender",
+      "type": "advent-calendar",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 17.0,
+          "y": 22.03
+        },
+        "deco": "KitaAdventCalendar",
+        "reward-count": 4,
+        "reward-1-door": 5,
+        "reward-text-1": "christmasKita.level.adventskalender.reward-text-1",
+        "reward-2-door": 9,
+        "reward-text-2": "christmasKita.level.adventskalender.reward-text-2",
+        "reward-3-door": 14,
+        "reward-text-3": "christmasKita.level.adventskalender.reward-text-3",
+        "reward-4-door": 17,
+        "reward-text-4": "christmasKita.level.adventskalender.reward-text-4",
+        "last-locked": true,
+        "last-locked-text": "christmasKita.level.adventskalender.last-locked-text",
+        "last-text": "christmasKita.level.adventskalender.last-text"
+      },
+      "inputs": {
+        "reward-1": [
+          {
+            "source": "foto-origami",
+            "port": "item"
+          }
+        ],
+        "reward-2": [
+          {
+            "source": "foto-natur",
+            "port": "item"
+          }
+        ],
+        "reward-3": [
+          {
+            "source": "foto-brettspiel",
+            "port": "item"
+          }
+        ],
+        "unlock-last": [
+          {
+            "source": "finale-tuerchen",
+            "port": "triggered"
+          }
+        ],
+        "reward-4": [
+          {
+            "source": "bildpuzzle",
+            "port": "piece-3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-zahlenschloss",
+      "type": "kita-wall-keypad",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 34.625,
+          "y": 21.15
+        },
+        "code": "591417",
+        "showDigitCount": true,
+        "clearOnWrong": true
+      }
+    },
+    {
+      "name": "tuer-stauraum",
+      "type": "door-control",
+      "group": "stauraum",
+      "properties": {
+        "doorPosition": {
+          "x": 35.0,
+          "y": 20.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "stauraum-zahlenschloss",
+            "port": "correct-code"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-flag",
+      "type": "flag-set",
+      "group": "stauraum",
+      "properties": {
+        "flag": "stauraum-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "stauraum-zahlenschloss",
+            "port": "correct-code"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-zettel",
+      "type": "deco-interaction",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 33.55,
+          "y": 22.2
+        },
+        "deco": "KitaStickyNote",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "stauraum-zettel-text",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "christmasKita.level.stauraum-zettel-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "stauraum-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-falsch",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "christmasKita.level.stauraum-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "stauraum-zahlenschloss",
+            "port": "wrong-code"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stauraum-schild",
+      "type": "deco-interaction",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 37.2,
+          "y": 22.25
+        },
+        "deco": "KitaStickyNote",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "stauraum-schild-text",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "christmasKita.level.stauraum-schild-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "stauraum-schild",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baumlicht-1",
+      "type": "torch",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 23.3,
+          "y": 16.45
+        },
+        "on": false,
+        "toggleable": "Not toggleable",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        },
+        "texture": "rooms/christmasKita/deco/star_lamp.png"
+      },
+      "inputs": {
+        "light": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baumlicht-2",
+      "type": "torch",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 26.55,
+          "y": 16.45
+        },
+        "on": false,
+        "toggleable": "Not toggleable",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        },
+        "texture": "rooms/christmasKita/deco/star_lamp.png"
+      },
+      "inputs": {
+        "light": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-remmidemmi-1",
+      "type": "kita-child",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 28.0,
+          "y": 14.4
+        },
+        "character": "Ben",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-remmidemmi-2",
+      "type": "kita-child",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 30.0,
+          "y": 14.4
+        },
+        "character": "Lotta",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-remmidemmi-3",
+      "type": "kita-child",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 32.0,
+          "y": 12.0
+        },
+        "character": "Theo",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "sofa",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 30.0,
+          "y": 19.0
+        },
+        "deco": "KitaSofa",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "sofa-check",
+      "type": "flag-switch",
+      "group": "piazza",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "fertig",
+        "flag-2": "sofa-bereit"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "sofa",
+            "port": "interacted"
+          },
+          {
+            "source": "fridolin",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sofa-noch-nicht",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.sofa-noch-nicht.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "sofa-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sofa-fertig",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.sofa-fertig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "sofa-check",
+            "port": "flag-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen",
+      "type": "item-receptacle",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 14.0,
+          "y": 16.0
+        },
+        "deco": "KitaPictureFrame",
+        "title": "christmasKita.level.bilderrahmen.title",
+        "consume": true,
+        "done-text": "christmasKita.level.bilderrahmen.done-text"
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "foto-natur",
+            "port": "item"
+          }
+        ],
+        "deactivate": [
+          {
+            "source": "bilderrahmen-tausch",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-richtig",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.bilderrahmen-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "bilderrahmen-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-falsch",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.bilderrahmen-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "bilderrahmen",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-flag",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "gr1-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "bilderrahmen-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "messingschild",
+      "type": "deco-interaction",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 14.0,
+          "y": 16.86
+        },
+        "deco": "KitaBrassSign",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "messingschild-text",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.messingschild-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "messingschild",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuer-gr1",
+      "type": "door-control",
+      "group": "gruppenraum1",
+      "properties": {
+        "doorPosition": {
+          "x": 13.0,
+          "y": 15.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "bilderrahmen-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hoehle",
+      "type": "repair",
+      "group": "gruppenraum1",
+      "properties": {
+        "stages": 1,
+        "mode-1": "Höhle",
+        "intro-1": "christmasKita.level.hoehle.intro-1",
+        "done-text-1": "christmasKita.level.hoehle.done-text-1"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "bilderrahmen-falsch",
+            "port": "dialog-finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buecherregal",
+      "type": "bookshelf",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 2.0,
+          "y": 20.0
+        },
+        "deco": "KitaBookshelf",
+        "books": 6,
+        "title-1": "christmasKita.level.buecherregal.title-1",
+        "text-1": "christmasKita.level.buecherregal.text-1",
+        "title-2": "christmasKita.level.buecherregal.title-2",
+        "text-2": "christmasKita.level.buecherregal.text-2",
+        "title-3": "christmasKita.level.buecherregal.title-3",
+        "text-3": "christmasKita.level.buecherregal.text-3",
+        "title-4": "christmasKita.level.buecherregal.title-4",
+        "text-4": "christmasKita.level.buecherregal.text-4",
+        "title-5": "christmasKita.level.buecherregal.title-5",
+        "text-5": "christmasKita.level.buecherregal.text-5",
+        "title-6": "christmasKita.level.buecherregal.title-6",
+        "text-6": "christmasKita.level.buecherregal.text-6"
+      }
+    },
+    {
+      "name": "tagebuch-1",
+      "type": "deco-interaction",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 11.51,
+          "y": 11.88
+        },
+        "deco": "KitaSheetOnTable",
+        "scale": {
+          "x": 0.6,
+          "y": 0.6
+        }
+      }
+    },
+    {
+      "name": "tagebuch-1-text",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.tagebuch-1-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tagebuch-1",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kuschelecke",
+      "type": "deco-interaction",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 2.0,
+          "y": 12.0
+        },
+        "deco": "CouchBlue",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "kuschelecke-text",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.kuschelecke-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kuschelecke",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-gr1",
+      "type": "deco-interaction",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 7.9,
+          "y": 22.25
+        },
+        "deco": "SheetWritten1",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-gr1-text",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.wunschzettel-gr1-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-gr1",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch",
+      "type": "item-receptacle",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 7.0,
+          "y": 15.0
+        },
+        "deco": "KitaBoardGameTable",
+        "title": "christmasKita.level.brettspieltisch.title",
+        "consume": true,
+        "done-text": "christmasKita.level.brettspieltisch.done-text"
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "wuerfel",
+            "port": "item"
+          }
+        ],
+        "deactivate": [
+          {
+            "source": "brettspieltisch-tausch",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-richtig",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.brettspieltisch-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "brettspieltisch-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-falsch",
+      "type": "dialog",
+      "group": "gruppenraum1",
+      "properties": {
+        "text": "christmasKita.level.brettspieltisch-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "brettspieltisch",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-flag",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "wuerfel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "brettspieltisch",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buehne",
+      "type": "deco-interaction",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 2.0,
+          "y": 7.0
+        },
+        "deco": "KitaStage",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "buehne-text",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "christmasKita.level.buehne-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "buehne",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange",
+      "type": "item-receptacle",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 9.0,
+          "y": 7.0
+        },
+        "deco": "KitaClothesRack",
+        "title": "christmasKita.level.kleiderstange.title",
+        "consume": true,
+        "done-text": "christmasKita.level.kleiderstange.done-text"
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "huete",
+            "port": "item"
+          }
+        ],
+        "deactivate": [
+          {
+            "source": "kleiderstange-tausch",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-richtig",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "christmasKita.level.kleiderstange-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kleiderstange-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-falsch",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "christmasKita.level.kleiderstange-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kleiderstange",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-flag",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "huete",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "kleiderstange",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-theater",
+      "type": "deco-interaction",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 10.7,
+          "y": 1.49
+        },
+        "deco": "KitaNoteOnTable",
+        "scale": {
+          "x": 0.8,
+          "y": 0.8
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-theater-text",
+      "type": "dialog",
+      "group": "theater",
+      "properties": {
+        "text": "christmasKita.level.wunschzettel-theater-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-theater",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-zauberschule-1",
+      "type": "kita-child",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 1.0,
+          "y": 5.0
+        },
+        "character": "Elin",
+        "view-direction": "Right",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-zauberschule-2",
+      "type": "kita-child",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 4.3,
+          "y": 4.0
+        },
+        "character": "Noah",
+        "view-direction": "Up",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-zauberschule-3",
+      "type": "kita-child",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 8.0,
+          "y": 3.0
+        },
+        "character": "Pia",
+        "view-direction": "Left",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-zauberschule-4",
+      "type": "kita-child",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 8.0,
+          "y": 5.0
+        },
+        "character": "Mira",
+        "view-direction": "Up",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "zeugnis-tafel",
+      "type": "deco-interaction",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 33.0,
+          "y": 17.0
+        },
+        "deco": "KitaDrawingBoard",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "zeugnis-tafel-check",
+      "type": "flag-switch",
+      "group": "piazza",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "zeugnis-tafel-erledigt"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "zeugnis-tafel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-tafel-frage",
+      "type": "choice-dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-tafel-frage.text",
+        "translate": true,
+        "audience": "Triggering Player",
+        "can-cancel": true,
+        "option-count": 2,
+        "option-1": "christmasKita.level.zeugnis-tafel-frage.option-1",
+        "option-2": "christmasKita.level.zeugnis-tafel-frage.option-2"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-tafel-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-tafel-flag",
+      "type": "flag-set",
+      "group": "piazza",
+      "properties": {
+        "flag": "zeugnis-tafel-erledigt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "zeugnis-tafel-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-tafel-leer",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-tafel-leer.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-tafel-check",
+            "port": "flag-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-tafel-richtig",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-tafel-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-tafel-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-tafel-falsch",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-tafel-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-tafel-frage",
+            "port": "option-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 29.0,
+          "y": 10.25
+        },
+        "deco": "KitaHutLetter",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "zeugnis-brief-check",
+      "type": "flag-switch",
+      "group": "service",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "zeugnis-brief-erledigt"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "zeugnis-brief",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief-frage",
+      "type": "choice-dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-brief-frage.text",
+        "translate": true,
+        "audience": "Triggering Player",
+        "can-cancel": true,
+        "option-count": 2,
+        "option-1": "christmasKita.level.zeugnis-brief-frage.option-1",
+        "option-2": "christmasKita.level.zeugnis-brief-frage.option-2"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-brief-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief-flag",
+      "type": "flag-set",
+      "group": "service",
+      "properties": {
+        "flag": "zeugnis-brief-erledigt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "zeugnis-brief-frage",
+            "port": "option-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief-leer",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-brief-leer.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-brief-check",
+            "port": "flag-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief-richtig",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-brief-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-brief-frage",
+            "port": "option-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-brief-falsch",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-brief-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-brief-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 36.0,
+          "y": 14.1
+        },
+        "deco": "KitaDanceScribble",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-check",
+      "type": "flag-switch",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "zeugnis-kritzelei-erledigt"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "zeugnis-kritzelei",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-frage",
+      "type": "choice-dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-kritzelei-frage.text",
+        "translate": true,
+        "audience": "Triggering Player",
+        "can-cancel": true,
+        "option-count": 2,
+        "option-1": "christmasKita.level.zeugnis-kritzelei-frage.option-1",
+        "option-2": "christmasKita.level.zeugnis-kritzelei-frage.option-2"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-kritzelei-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "zeugnis-kritzelei-erledigt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "zeugnis-kritzelei-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-leer",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-kritzelei-leer.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-kritzelei-check",
+            "port": "flag-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-richtig",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-kritzelei-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-kritzelei-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zeugnis-kritzelei-falsch",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.zeugnis-kritzelei-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "zeugnis-kritzelei-frage",
+            "port": "option-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuer-gr2",
+      "type": "door-control",
+      "group": "gruppenraum2",
+      "properties": {
+        "doorPosition": {
+          "x": 42.0,
+          "y": 12.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "leitsatz-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste",
+      "type": "item-receptacle",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 52.0,
+          "y": 15.0
+        },
+        "deco": "KitaPodiums",
+        "title": "christmasKita.level.podeste.title",
+        "consume": true,
+        "done-text": "christmasKita.level.podeste.done-text"
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "murmeln",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste-richtig",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.podeste-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "podeste",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste-falsch",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.podeste-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "podeste",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "podeste-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "murmeln",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "podeste",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "murmelbahn",
+      "type": "workshop",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 52.0,
+          "y": 12.0
+        },
+        "deco": "KitaTable",
+        "mode": "Murmelbahn",
+        "required-flag": "murmeln",
+        "locked-text": "christmasKita.level.murmelbahn.locked-text",
+        "done-text": "christmasKita.level.murmelbahn.done-text",
+        "rounds": 2
+      }
+    },
+    {
+      "name": "murmelbahn-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "murmelbahn",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "murmelbahn",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-gr2",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 46.95,
+          "y": 15.68
+        },
+        "deco": "KitaNoteOnTable",
+        "scale": {
+          "x": 0.8,
+          "y": 0.8
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-gr2-text",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.wunschzettel-gr2-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-gr2",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kueche",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 44.0,
+          "y": 20.0
+        },
+        "deco": "KitaKitchenette",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "kueche-text",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.kueche-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "kueche",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen",
+      "type": "item-receptacle",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 54.0,
+          "y": 8.6
+        },
+        "deco": "KitaNatureBoxes",
+        "title": "christmasKita.level.boxen.title",
+        "consume": true,
+        "done-text": "christmasKita.level.boxen.done-text"
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "kartons",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen-richtig",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "christmasKita.level.boxen-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "boxen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen-falsch",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "christmasKita.level.boxen-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "boxen",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boxen-flag",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "kartons",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "boxen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wunschzettel-bauraum",
+      "type": "deco-interaction",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 51.6,
+          "y": 10.25
+        },
+        "deco": "SheetWritten1",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wunschzettel-bauraum-text",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "christmasKita.level.wunschzettel-bauraum-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wunschzettel-bauraum",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lego-tisch",
+      "type": "deco-interaction",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 46.0,
+          "y": 3.0
+        },
+        "deco": "KitaLegoTable",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "lego-tisch-text",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "christmasKita.level.lego-tisch-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "lego-tisch",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tagebuch-3",
+      "type": "deco-interaction",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 56.21,
+          "y": 5.83
+        },
+        "deco": "KitaSheetOnTable",
+        "scale": {
+          "x": 0.6,
+          "y": 0.6
+        }
+      }
+    },
+    {
+      "name": "tagebuch-3-text",
+      "type": "dialog",
+      "group": "bauraum",
+      "properties": {
+        "text": "christmasKita.level.tagebuch-3-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tagebuch-3",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-lego-1",
+      "type": "kita-child",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 45.0,
+          "y": 5.0
+        },
+        "character": "Ole",
+        "view-direction": "Right",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-lego-2",
+      "type": "kita-child",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 49.0,
+          "y": 5.0
+        },
+        "character": "Finn",
+        "view-direction": "Left",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "lichterschrank",
+      "type": "item-receptacle",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 40.33,
+          "y": 20.33
+        },
+        "deco": "KitaLightsCupboard",
+        "title": "christmasKita.level.lichterschrank.title",
+        "consume": true,
+        "done-text": "christmasKita.level.lichterschrank.done-text"
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "lichterschrankschluessel",
+            "port": "item"
+          }
+        ],
+        "deactivate": [
+          {
+            "source": "lichterschrank-tausch",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterschrank-flag",
+      "type": "flag-set",
+      "group": "stauraum",
+      "properties": {
+        "flag": "lichterschrank-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "lichterschrank",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterschrank-auf",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "christmasKita.level.lichterschrank-auf.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "lichterschrank",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterschrank-falsch",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "christmasKita.level.lichterschrank-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "lichterschrank",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterschrank-tausch",
+      "type": "flag-and-trigger",
+      "group": "stauraum",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "lichterschrank-offen",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "lichterkette",
+      "type": "cables",
+      "group": "stauraum",
+      "properties": {
+        "position": {
+          "x": 40.33,
+          "y": 20.33
+        },
+        "deco": "KitaLightsCupboard",
+        "title": "christmasKita.level.lichterkette.title",
+        "help": "christmasKita.level.lichterkette.help",
+        "shuffle": true,
+        "stays-solved": true,
+        "cable-count": 3,
+        "cable-1": "christmasKita.level.lichterkette.cable-1",
+        "cable-2": "christmasKita.level.lichterkette.cable-2",
+        "cable-3": "christmasKita.level.lichterkette.cable-3"
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "lichterschrank-tausch",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterkette-fertig",
+      "type": "dialog",
+      "group": "stauraum",
+      "properties": {
+        "text": "christmasKita.level.lichterkette-fertig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterkette-flag",
+      "type": "flag-set",
+      "group": "stauraum",
+      "properties": {
+        "flag": "lichterkette",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "lichterkette",
+            "port": "all-connected"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wc2-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 39.85,
+          "y": 18.25
+        },
+        "deco": "KitaStickyNote",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wc2-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.wc2-zettel-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wc2-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wc1-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 17.95,
+          "y": 8.45
+        },
+        "deco": "KitaWashbasins",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "wc1-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.wc1-zettel-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "wc1-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buero-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 26.0,
+          "y": 5.0
+        },
+        "deco": "Desk",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "buero-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.buero-zettel-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "buero-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "papierkorb",
+      "type": "trash-minigame",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 32.3,
+          "y": 6.1
+        },
+        "deco": "KitaTrashBin",
+        "paper-count": 15,
+        "reward": "Linked Item"
+      },
+      "inputs": {
+        "reward-item": [
+          {
+            "source": "bildpuzzle",
+            "port": "piece-4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "archiv-regal",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 32.0,
+          "y": 8.6
+        },
+        "deco": "KitaArchiveShelf",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "archiv-regal-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.archiv-regal-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "archiv-regal",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tagebuch-2",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 33.7,
+          "y": 6.75
+        },
+        "deco": "KitaSheetOnTable",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "tagebuch-2-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.level.tagebuch-2-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tagebuch-2",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bildpuzzle",
+      "type": "image-puzzle",
+      "group": "garten",
+      "properties": {
+        "image": "rooms/christmasKita/images/picture_hut.png",
+        "pieceItemName": "christmasKita.level.bildpuzzle.pieceItemName",
+        "pieceItemDescription": "christmasKita.level.bildpuzzle.pieceItemDescription",
+        "hintItemName": "christmasKita.level.bildpuzzle.hintItemName",
+        "hintItemDescription": "christmasKita.level.bildpuzzle.hintItemDescription",
+        "containerTitle": "christmasKita.level.bildpuzzle.containerTitle",
+        "settings": {
+          "pieceCount": 4,
+          "seed": 2312,
+          "pieces": [
+            {
+              "position": {
+                "x": 29.0,
+                "y": 7.0
+              },
+              "destination": "deco-inventory",
+              "deco": "KitaFilingCabinet"
+            },
+            {
+              "position": {
+                "x": 2.0,
+                "y": 2.0
+              },
+              "destination": "deco-inventory",
+              "deco": "KitaCostumeTrunk"
+            },
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "destination": "world-item",
+              "deco": "BookshelfLarge"
+            },
+            {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "destination": "world-item",
+              "deco": "BookshelfLarge"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pinnwand",
+      "type": "item-receptacle",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 25.15,
+          "y": 22.03
+        },
+        "deco": "KitaPinboard",
+        "title": "christmasKita.level.pinnwand.title",
+        "consume": true,
+        "done-text": "christmasKita.level.pinnwand.done-text"
+      },
+      "inputs": {
+        "required-item": [
+          {
+            "source": "bildpuzzle",
+            "port": "completion-item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pinnwand-richtig",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "christmasKita.level.pinnwand-richtig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "pinnwand",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pinnwand-falsch",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "christmasKita.level.pinnwand-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "pinnwand",
+            "port": "other-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pinnwand-flag",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "garten-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "pinnwand",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pinnwand-gelesen-flag",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "pinnwand-gelesen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "pinnwand-richtig",
+            "port": "dialog-finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuer-garten",
+      "type": "door-control",
+      "group": "garten",
+      "properties": {
+        "doorPosition": {
+          "x": 24.0,
+          "y": 22.0
+        },
+        "closedAtStart": true
+      },
+      "inputs": {
+        "open": [
+          {
+            "source": "pinnwand",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sandkasten",
+      "type": "deco-interaction",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 20.0,
+          "y": 26.0
+        },
+        "deco": "KitaSandbox",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "sandkasten-text",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "christmasKita.level.sandkasten-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "sandkasten",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tagebuch-4",
+      "type": "deco-interaction",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 52.0,
+          "y": 24.0
+        },
+        "deco": "KitaSheetInSnow",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      }
+    },
+    {
+      "name": "tagebuch-4-text",
+      "type": "dialog",
+      "group": "garten",
+      "properties": {
+        "text": "christmasKita.level.tagebuch-4-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tagebuch-4",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kind-fangen-1",
+      "type": "kita-child",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 28.0,
+          "y": 27.0
+        },
+        "character": "Jonas",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-fangen-2",
+      "type": "kita-child",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 31.0,
+          "y": 25.0
+        },
+        "character": "Ida",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-fangen-3",
+      "type": "kita-child",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 33.0,
+          "y": 27.0
+        },
+        "character": "Femi",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "kind-fangen-4",
+      "type": "kita-child",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 25.0,
+          "y": 24.4
+        },
+        "character": "Karla",
+        "view-direction": "Down",
+        "face-interactor": true
+      }
+    },
+    {
+      "name": "szene-lego",
+      "type": "play-scene",
+      "group": "bauraum",
+      "properties": {
+        "scene": "christmasKita.level.szene-lego.scene",
+        "question": "christmasKita.level.szene-lego.question",
+        "option-count": 4,
+        "correct": 1,
+        "solved-text": "christmasKita.level.szene-lego.solved-text",
+        "observation-count": 3,
+        "observation-task": "christmasKita.level.szene-lego.observation-task",
+        "repeat-comments": "christmasKita.level.szene-lego.repeat-comments",
+        "option-1": "christmasKita.level.szene-lego.option-1",
+        "feedback-1": "christmasKita.level.szene-lego.feedback-1",
+        "outcome-1": "christmasKita.level.szene-lego.outcome-1",
+        "option-2": "christmasKita.level.szene-lego.option-2",
+        "feedback-2": "christmasKita.level.szene-lego.feedback-2",
+        "outcome-2": "christmasKita.level.szene-lego.outcome-2",
+        "option-3": "christmasKita.level.szene-lego.option-3",
+        "feedback-3": "christmasKita.level.szene-lego.feedback-3",
+        "outcome-3": "christmasKita.level.szene-lego.outcome-3",
+        "option-4": "christmasKita.level.szene-lego.option-4",
+        "feedback-4": "christmasKita.level.szene-lego.feedback-4",
+        "outcome-4": "christmasKita.level.szene-lego.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-lego.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-lego.observation-text-1",
+        "observation-icon-1": "emotes/emote_faceSad.png",
+        "observation-title-2": "christmasKita.level.szene-lego.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-lego.observation-text-2",
+        "observation-icon-2": "items/rpg/item_gem_sapphire.png",
+        "observation-title-3": "christmasKita.level.szene-lego.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-lego.observation-text-3",
+        "observation-icon-3": "emotes/emote_faceAngry.png"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-lego-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-lego-2",
+            "port": "interacted"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-lego-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-lego",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-lego-flag",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "szene-lego",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-lego",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "streich-lego",
+      "type": "whack-fridolin",
+      "group": "bauraum",
+      "properties": {
+        "intro": "christmasKita.level.streich-lego.intro",
+        "done-text": "christmasKita.level.streich-lego.done-text"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-lego-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-lego-streich-pruefen",
+      "type": "flag-switch",
+      "group": "bauraum",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-lego-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-lego",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-lego-streich",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "szene-lego-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-lego",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule",
+      "type": "play-scene",
+      "group": "theater",
+      "properties": {
+        "scene": "christmasKita.level.szene-zauberschule.scene",
+        "question": "christmasKita.level.szene-zauberschule.question",
+        "option-count": 4,
+        "correct": 3,
+        "solved-text": "christmasKita.level.szene-zauberschule.solved-text",
+        "observation-count": 3,
+        "observation-task": "christmasKita.level.szene-zauberschule.observation-task",
+        "repeat-comments": "christmasKita.level.szene-zauberschule.repeat-comments",
+        "option-1": "christmasKita.level.szene-zauberschule.option-1",
+        "feedback-1": "christmasKita.level.szene-zauberschule.feedback-1",
+        "outcome-1": "christmasKita.level.szene-zauberschule.outcome-1",
+        "option-2": "christmasKita.level.szene-zauberschule.option-2",
+        "feedback-2": "christmasKita.level.szene-zauberschule.feedback-2",
+        "outcome-2": "christmasKita.level.szene-zauberschule.outcome-2",
+        "option-3": "christmasKita.level.szene-zauberschule.option-3",
+        "feedback-3": "christmasKita.level.szene-zauberschule.feedback-3",
+        "outcome-3": "christmasKita.level.szene-zauberschule.outcome-3",
+        "option-4": "christmasKita.level.szene-zauberschule.option-4",
+        "feedback-4": "christmasKita.level.szene-zauberschule.feedback-4",
+        "outcome-4": "christmasKita.level.szene-zauberschule.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-zauberschule.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-zauberschule.observation-text-1",
+        "observation-icon-1": "emotes/emote_laugh.png",
+        "observation-title-2": "christmasKita.level.szene-zauberschule.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-zauberschule.observation-text-2",
+        "observation-icon-2": "items/rpg/armor_chest_gold.png",
+        "observation-title-3": "christmasKita.level.szene-zauberschule.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-zauberschule.observation-text-3",
+        "observation-icon-3": "emotes/emote_question.png"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-zauberschule-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-zauberschule-2",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-zauberschule-3",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-zauberschule-4",
+            "port": "interacted"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-zauberschule-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-zauberschule",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule-flag",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "szene-zauberschule",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-zauberschule",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "streich-zauberschule",
+      "type": "whack-fridolin",
+      "group": "theater",
+      "properties": {
+        "intro": "christmasKita.level.streich-zauberschule.intro",
+        "done-text": "christmasKita.level.streich-zauberschule.done-text"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-zauberschule-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule-streich-pruefen",
+      "type": "flag-switch",
+      "group": "theater",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-zauberschule-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-zauberschule",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-zauberschule-streich",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "szene-zauberschule-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-zauberschule",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi",
+      "type": "play-scene",
+      "group": "piazza",
+      "properties": {
+        "scene": "christmasKita.level.szene-remmidemmi.scene",
+        "question": "christmasKita.level.szene-remmidemmi.question",
+        "option-count": 4,
+        "correct": 2,
+        "solved-text": "christmasKita.level.szene-remmidemmi.solved-text",
+        "observation-count": 3,
+        "observation-task": "christmasKita.level.szene-remmidemmi.observation-task",
+        "repeat-comments": "christmasKita.level.szene-remmidemmi.repeat-comments",
+        "option-1": "christmasKita.level.szene-remmidemmi.option-1",
+        "feedback-1": "christmasKita.level.szene-remmidemmi.feedback-1",
+        "outcome-1": "christmasKita.level.szene-remmidemmi.outcome-1",
+        "option-2": "christmasKita.level.szene-remmidemmi.option-2",
+        "feedback-2": "christmasKita.level.szene-remmidemmi.feedback-2",
+        "outcome-2": "christmasKita.level.szene-remmidemmi.outcome-2",
+        "option-3": "christmasKita.level.szene-remmidemmi.option-3",
+        "feedback-3": "christmasKita.level.szene-remmidemmi.feedback-3",
+        "outcome-3": "christmasKita.level.szene-remmidemmi.outcome-3",
+        "option-4": "christmasKita.level.szene-remmidemmi.option-4",
+        "feedback-4": "christmasKita.level.szene-remmidemmi.feedback-4",
+        "outcome-4": "christmasKita.level.szene-remmidemmi.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-remmidemmi.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-remmidemmi.observation-text-1",
+        "observation-icon-1": "emotes/emote_exclamations.png",
+        "observation-title-2": "christmasKita.level.szene-remmidemmi.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-remmidemmi.observation-text-2",
+        "observation-icon-2": "items/rpg/item_gem_quartz.png",
+        "observation-title-3": "christmasKita.level.szene-remmidemmi.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-remmidemmi.observation-text-3",
+        "observation-icon-3": "emotes/emote_faceSad.png"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-remmidemmi-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-remmidemmi-2",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-remmidemmi-3",
+            "port": "interacted"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-remmidemmi-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-remmidemmi",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi-flag",
+      "type": "flag-set",
+      "group": "piazza",
+      "properties": {
+        "flag": "szene-remmidemmi",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-remmidemmi",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "streich-remmidemmi",
+      "type": "whack-fridolin",
+      "group": "piazza",
+      "properties": {
+        "intro": "christmasKita.level.streich-remmidemmi.intro",
+        "done-text": "christmasKita.level.streich-remmidemmi.done-text"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-remmidemmi-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi-streich-pruefen",
+      "type": "flag-switch",
+      "group": "piazza",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-remmidemmi-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-remmidemmi",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-remmidemmi-streich",
+      "type": "flag-set",
+      "group": "piazza",
+      "properties": {
+        "flag": "szene-remmidemmi-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-remmidemmi",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen",
+      "type": "play-scene",
+      "group": "garten",
+      "properties": {
+        "scene": "christmasKita.level.szene-fangen.scene",
+        "question": "christmasKita.level.szene-fangen.question",
+        "option-count": 4,
+        "correct": 4,
+        "solved-text": "christmasKita.level.szene-fangen.solved-text",
+        "observation-count": 3,
+        "observation-task": "christmasKita.level.szene-fangen.observation-task",
+        "repeat-comments": "christmasKita.level.szene-fangen.repeat-comments",
+        "option-1": "christmasKita.level.szene-fangen.option-1",
+        "feedback-1": "christmasKita.level.szene-fangen.feedback-1",
+        "outcome-1": "christmasKita.level.szene-fangen.outcome-1",
+        "option-2": "christmasKita.level.szene-fangen.option-2",
+        "feedback-2": "christmasKita.level.szene-fangen.feedback-2",
+        "outcome-2": "christmasKita.level.szene-fangen.outcome-2",
+        "option-3": "christmasKita.level.szene-fangen.option-3",
+        "feedback-3": "christmasKita.level.szene-fangen.feedback-3",
+        "outcome-3": "christmasKita.level.szene-fangen.outcome-3",
+        "option-4": "christmasKita.level.szene-fangen.option-4",
+        "feedback-4": "christmasKita.level.szene-fangen.feedback-4",
+        "outcome-4": "christmasKita.level.szene-fangen.outcome-4",
+        "observation-title-1": "christmasKita.level.szene-fangen.observation-title-1",
+        "observation-text-1": "christmasKita.level.szene-fangen.observation-text-1",
+        "observation-icon-1": "emotes/emote_laugh.png",
+        "observation-title-2": "christmasKita.level.szene-fangen.observation-title-2",
+        "observation-text-2": "christmasKita.level.szene-fangen.observation-text-2",
+        "observation-icon-2": "items/rpg/item_flower_daisy.png",
+        "observation-title-3": "christmasKita.level.szene-fangen.observation-title-3",
+        "observation-text-3": "christmasKita.level.szene-fangen.observation-text-3",
+        "observation-icon-3": "emotes/emote_faceSad.png"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "kind-fangen-1",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-fangen-2",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-fangen-3",
+            "port": "interacted"
+          },
+          {
+            "source": "kind-fangen-4",
+            "port": "interacted"
+          }
+        ],
+        "ask-again": [
+          {
+            "source": "szene-fangen-streich-pruefen",
+            "port": "flag-1"
+          },
+          {
+            "source": "streich-fangen",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen-flag",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "szene-fangen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "szene-fangen",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "streich-fangen",
+      "type": "whack-fridolin",
+      "group": "garten",
+      "properties": {
+        "intro": "christmasKita.level.streich-fangen.intro",
+        "done-text": "christmasKita.level.streich-fangen.done-text"
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "szene-fangen-streich-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen-streich-pruefen",
+      "type": "flag-switch",
+      "group": "garten",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "szene-fangen-streich"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "szene-fangen",
+            "port": "wrong-answer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "szene-fangen-streich",
+      "type": "flag-set",
+      "group": "garten",
+      "properties": {
+        "flag": "szene-fangen-streich",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "streich-fangen",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "raeume-offen-check",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 8,
+        "flag-1": "gr1-offen",
+        "flag-2": "buero-offen",
+        "flag-3": "stauraum-offen",
+        "flag-4": "theater-offen",
+        "flag-5": "archiv-offen",
+        "flag-6": "garten-offen",
+        "flag-7": "gr2-offen",
+        "flag-8": "bauecke-offen"
+      }
+    },
+    {
+      "name": "raeume-offen-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "raeume-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "raeume-offen-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "finale-check",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 4,
+        "flag-1": "raeume-offen",
+        "flag-2": "lichterkette",
+        "flag-3": "reime-komplett",
+        "flag-4": "wichteltuer-offen"
+      }
+    },
+    {
+      "name": "finale-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "sofa-bereit",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "finale-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "finale-tuerchen",
+      "type": "once",
+      "group": "logik",
+      "properties": {},
+      "inputs": {
+        "trigger": [
+          {
+            "source": "finale-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "finale-ansage",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "christmasKita.level.finale-ansage.text",
+        "translate": true,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "finale-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-1",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "christmasKita.level.reim-1.title",
+        "rhyme": "christmasKita.level.reim-1.rhyme",
+        "answers": "christmasKita.level.reim-1.answers",
+        "hint": "christmasKita.level.reim-1.hint",
+        "choice-right": "christmasKita.level.reim-1.choice-right",
+        "choice-wrong": "christmasKita.level.reim-1.choice-wrong",
+        "solved-text": "christmasKita.level.reim-1.solved-text"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "begegnung",
+            "port": "dialog-finished"
+          },
+          {
+            "source": "reim-fortschritt",
+            "port": "flag-4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-1-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "reim-1-geloest",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-1",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-2",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "christmasKita.level.reim-2.title",
+        "rhyme": "christmasKita.level.reim-2.rhyme",
+        "answers": "christmasKita.level.reim-2.answers",
+        "hint": "christmasKita.level.reim-2.hint",
+        "choice-right": "christmasKita.level.reim-2.choice-right",
+        "choice-wrong": "christmasKita.level.reim-2.choice-wrong",
+        "solved-text": "christmasKita.level.reim-2.solved-text"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "reim-1",
+            "port": "solved"
+          },
+          {
+            "source": "reim-fortschritt",
+            "port": "flag-3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-2-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "reim-2-geloest",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-2",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-3",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "christmasKita.level.reim-3.title",
+        "rhyme": "christmasKita.level.reim-3.rhyme",
+        "answers": "christmasKita.level.reim-3.answers",
+        "hint": "christmasKita.level.reim-3.hint",
+        "choice-right": "christmasKita.level.reim-3.choice-right",
+        "choice-wrong": "christmasKita.level.reim-3.choice-wrong",
+        "solved-text": "christmasKita.level.reim-3.solved-text"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "reim-2",
+            "port": "solved"
+          },
+          {
+            "source": "reim-fortschritt",
+            "port": "flag-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-3-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "reim-3-geloest",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-3",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-4",
+      "type": "rhyme-riddle",
+      "group": "finale",
+      "properties": {
+        "title": "christmasKita.level.reim-4.title",
+        "rhyme": "christmasKita.level.reim-4.rhyme",
+        "answers": "christmasKita.level.reim-4.answers",
+        "hint": "christmasKita.level.reim-4.hint",
+        "choice-right": "christmasKita.level.reim-4.choice-right",
+        "choice-wrong": "christmasKita.level.reim-4.choice-wrong",
+        "solved-text": "christmasKita.level.reim-4.solved-text"
+      },
+      "inputs": {
+        "show": [
+          {
+            "source": "reim-3",
+            "port": "solved"
+          },
+          {
+            "source": "reim-fortschritt",
+            "port": "flag-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fridolins-reimbuch",
+      "type": "rhyme-book",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 26.8,
+          "y": 20.5
+        },
+        "deco": "KitaWritingTable",
+        "flag": "reime-komplett",
+        "empty-text": "christmasKita.level.fridolins-reimbuch.empty-text"
+      }
+    },
+    {
+      "name": "reimbuch-fertig",
+      "type": "dialog",
+      "group": "piazza",
+      "properties": {
+        "text": "christmasKita.level.reimbuch-fertig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "fridolins-reimbuch",
+            "port": "completed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-1-1",
+      "type": "rhyme-line",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 3.3,
+          "y": 13.4
+        },
+        "rhyme": 1,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-1-1.text",
+        "find-text": "christmasKita.level.reimzeile-1-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-2-1",
+      "type": "rhyme-line",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 24.0,
+          "y": 18.4
+        },
+        "rhyme": 2,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-2-1.text",
+        "find-text": "christmasKita.level.reimzeile-2-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-3-1",
+      "type": "rhyme-line",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 8.3,
+          "y": 8.4
+        },
+        "rhyme": 3,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-3-1.text",
+        "find-text": "christmasKita.level.reimzeile-3-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-4-1",
+      "type": "rhyme-line",
+      "group": "garten",
+      "properties": {
+        "position": {
+          "x": 17.3,
+          "y": 27.4
+        },
+        "rhyme": 4,
+        "line": 1,
+        "text": "christmasKita.level.reimzeile-4-1.text",
+        "find-text": "christmasKita.level.reimzeile-4-1.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-2-2",
+      "type": "rhyme-line",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 55.3,
+          "y": 3.4
+        },
+        "rhyme": 2,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-2-2.text",
+        "find-text": "christmasKita.level.reimzeile-2-2.find-text"
+      }
+    },
+    {
+      "name": "reimzeile-1-2",
+      "type": "rhyme-line",
+      "group": "archiv",
+      "properties": {
+        "visible": false,
+        "rhyme": 1,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-1-2.text",
+        "find-text": "christmasKita.level.reimzeile-1-2.find-text"
+      },
+      "inputs": {
+        "find": [
+          {
+            "source": "archiv-memory",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-3-2",
+      "type": "rhyme-line",
+      "group": "bauraum",
+      "properties": {
+        "visible": false,
+        "rhyme": 3,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-3-2.text",
+        "find-text": "christmasKita.level.reimzeile-3-2.find-text"
+      },
+      "inputs": {
+        "find": [
+          {
+            "source": "kartonbruecke",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-4-2",
+      "type": "rhyme-line",
+      "group": "gruppenraum2",
+      "properties": {
+        "visible": false,
+        "rhyme": 4,
+        "line": 2,
+        "text": "christmasKita.level.reimzeile-4-2.text",
+        "find-text": "christmasKita.level.reimzeile-4-2.find-text"
+      },
+      "inputs": {
+        "find": [
+          {
+            "source": "reimzeile-4-2-pruefen",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reimzeile-4-2-murmelbahn",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "murmelbahn",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "reimzeile-4-2-pruefen",
+      "type": "flag-switch",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "reimzeile-4-2"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "reimzeile-4-2-murmelbahn",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reim-fortschritt",
+      "type": "flag-switch",
+      "group": "finale",
+      "properties": {
+        "flag-count": 4,
+        "flag-1": "reim-3-geloest",
+        "flag-2": "reim-2-geloest",
+        "flag-3": "reim-1-geloest",
+        "flag-4": "fridolin-getroffen"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "sofa-check",
+            "port": "flag-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "begegnung",
+      "type": "dialog",
+      "group": "finale",
+      "properties": {
+        "text": "christmasKita.level.begegnung.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "reim-fortschritt",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "begegnung-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "fridolin-getroffen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "begegnung",
+            "port": "dialog-finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fertig-flag",
+      "type": "flag-set",
+      "group": "finale",
+      "properties": {
+        "flag": "fertig",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ende-check",
+      "type": "flag-switch",
+      "group": "finale",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "zu-spaet"
+      },
+      "inputs": {
+        "check": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "abschluss",
+      "type": "outro-text",
+      "group": "finale",
+      "properties": {
+        "page-count": 5,
+        "page-1": "christmasKita.level.abschluss.page-1",
+        "page-2": "christmasKita.level.abschluss.page-2",
+        "page-3": "christmasKita.level.abschluss.page-3",
+        "page-4": "christmasKita.level.abschluss.page-4",
+        "page-5": "christmasKita.level.abschluss.page-5",
+        "font-size": 28,
+        "end-on-black": true
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "ende-check",
+            "port": "no-flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "abschluss-spaet",
+      "type": "outro-text",
+      "group": "finale",
+      "properties": {
+        "page-count": 5,
+        "page-1": "christmasKita.level.abschluss-spaet.page-1",
+        "page-2": "christmasKita.level.abschluss-spaet.page-2",
+        "page-3": "christmasKita.level.abschluss-spaet.page-3",
+        "page-4": "christmasKita.level.abschluss-spaet.page-4",
+        "page-5": "christmasKita.level.abschluss-spaet.page-5",
+        "font-size": 28,
+        "end-on-black": true
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "ende-check",
+            "port": "flag-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ende",
+      "type": "quit-game",
+      "group": "finale",
+      "properties": {
+        "result": "Solved",
+        "credits": "christmas-kita",
+        "post-survey": true
+      },
+      "inputs": {
+        "quit": [
+          {
+            "source": "abschluss",
+            "port": "finished"
+          },
+          {
+            "source": "abschluss-spaet",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "countdown",
+      "type": "timer",
+      "group": "spiel",
+      "properties": {
+        "position": {
+          "x": 20.0,
+          "y": 22.25
+        },
+        "count-up": false,
+        "duration": 3600,
+        "start-counting": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "stop": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-15",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 900000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-15",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "christmasKita.level.nachricht-15.text",
+        "translate": true,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-15",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-30",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 1800000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-30",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "christmasKita.level.nachricht-30.text",
+        "translate": true,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-30",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-45",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 2700000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-45",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "christmasKita.level.nachricht-45.text",
+        "translate": true,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-45",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "erinnerung-55",
+      "type": "delay",
+      "group": "spiel",
+      "properties": {
+        "delay": 3300000,
+        "restart": false
+      },
+      "inputs": {
+        "start": [
+          {
+            "source": "intro",
+            "port": "finished"
+          }
+        ],
+        "cancel": [
+          {
+            "source": "reim-4",
+            "port": "solved"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachricht-55",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "christmasKita.level.nachricht-55.text",
+        "translate": true,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "erinnerung-55",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zu-spaet",
+      "type": "dialog",
+      "group": "spiel",
+      "properties": {
+        "text": "christmasKita.level.zu-spaet.text",
+        "translate": true,
+        "audience": "Everyone"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "countdown",
+            "port": "expired"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zu-spaet-flag",
+      "type": "flag-set",
+      "group": "spiel",
+      "properties": {
+        "flag": "zu-spaet",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "countdown",
+            "port": "expired"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hinweis-telefon",
+      "type": "hint-phone",
+      "group": "spiel",
+      "properties": {
+        "position": {
+          "x": 23.25,
+          "y": 10.03
+        },
+        "deco": "KitaWallPhone",
+        "steps": 14,
+        "question": "christmasKita.level.hinweis-telefon.question",
+        "all-done": "christmasKita.level.hinweis-telefon.all-done",
+        "flag-1": "gr1-offen",
+        "hint-1": "christmasKita.level.hinweis-telefon.hint-1",
+        "detail-1": "christmasKita.level.hinweis-telefon.detail-1",
+        "solution-1": "christmasKita.level.hinweis-telefon.solution-1",
+        "flag-2": "buero-offen",
+        "hint-2": "christmasKita.level.hinweis-telefon.hint-2",
+        "detail-2": "christmasKita.level.hinweis-telefon.detail-2",
+        "solution-2": "christmasKita.level.hinweis-telefon.solution-2",
+        "flag-3": "stauraum-offen",
+        "hint-3": "christmasKita.level.hinweis-telefon.hint-3",
+        "detail-3": "christmasKita.level.hinweis-telefon.detail-3",
+        "solution-3": "christmasKita.level.hinweis-telefon.solution-3",
+        "flag-4": "theater-offen",
+        "hint-4": "christmasKita.level.hinweis-telefon.hint-4",
+        "detail-4": "christmasKita.level.hinweis-telefon.detail-4",
+        "solution-4": "christmasKita.level.hinweis-telefon.solution-4",
+        "flag-5": "archiv-offen",
+        "hint-5": "christmasKita.level.hinweis-telefon.hint-5",
+        "detail-5": "christmasKita.level.hinweis-telefon.detail-5",
+        "solution-5": "christmasKita.level.hinweis-telefon.solution-5",
+        "flag-6": "garten-offen",
+        "hint-6": "christmasKita.level.hinweis-telefon.hint-6",
+        "detail-6": "christmasKita.level.hinweis-telefon.detail-6",
+        "solution-6": "christmasKita.level.hinweis-telefon.solution-6",
+        "flag-7": "gr2-offen",
+        "hint-7": "christmasKita.level.hinweis-telefon.hint-7",
+        "detail-7": "christmasKita.level.hinweis-telefon.detail-7",
+        "solution-7": "christmasKita.level.hinweis-telefon.solution-7",
+        "flag-8": "bauecke-offen",
+        "hint-8": "christmasKita.level.hinweis-telefon.hint-8",
+        "detail-8": "christmasKita.level.hinweis-telefon.detail-8",
+        "solution-8": "christmasKita.level.hinweis-telefon.solution-8",
+        "flag-9": "spiel-draussen",
+        "hint-9": "christmasKita.level.hinweis-telefon.hint-9",
+        "detail-9": "christmasKita.level.hinweis-telefon.detail-9",
+        "solution-9": "christmasKita.level.hinweis-telefon.solution-9",
+        "flag-10": "lichterkette",
+        "hint-10": "christmasKita.level.hinweis-telefon.hint-10",
+        "detail-10": "christmasKita.level.hinweis-telefon.detail-10",
+        "solution-10": "christmasKita.level.hinweis-telefon.solution-10",
+        "flag-11": "spiel-konstruktion",
+        "hint-11": "christmasKita.level.hinweis-telefon.hint-11",
+        "detail-11": "christmasKita.level.hinweis-telefon.detail-11",
+        "solution-11": "christmasKita.level.hinweis-telefon.solution-11",
+        "flag-12": "reime-komplett",
+        "hint-12": "christmasKita.level.hinweis-telefon.hint-12",
+        "detail-12": "christmasKita.level.hinweis-telefon.detail-12",
+        "solution-12": "christmasKita.level.hinweis-telefon.solution-12",
+        "flag-13": "wichteltuer-offen",
+        "hint-13": "christmasKita.level.hinweis-telefon.hint-13",
+        "detail-13": "christmasKita.level.hinweis-telefon.detail-13",
+        "solution-13": "christmasKita.level.hinweis-telefon.solution-13",
+        "flag-14": "fertig",
+        "hint-14": "christmasKita.level.hinweis-telefon.hint-14",
+        "detail-14": "christmasKita.level.hinweis-telefon.detail-14",
+        "solution-14": "christmasKita.level.hinweis-telefon.solution-14"
+      }
+    },
+    {
+      "name": "music",
+      "type": "background-music",
+      "group": "spiel",
+      "properties": {
+        "track": "kita_silent_night",
+        "volume": 2.0,
+        "pitch": 1.0,
+        "playing": true
+      }
+    },
+    {
+      "name": "archiv-memory",
+      "type": "memory",
+      "group": "archiv",
+      "properties": {
+        "position": {
+          "x": 33.7,
+          "y": 5.9
+        },
+        "deco": "TableShort",
+        "pairs": 6,
+        "info-1": "christmasKita.level.archiv-memory.info-1",
+        "info-2": "christmasKita.level.archiv-memory.info-2",
+        "info-3": "christmasKita.level.archiv-memory.info-3",
+        "info-4": "christmasKita.level.archiv-memory.info-4",
+        "info-5": "christmasKita.level.archiv-memory.info-5",
+        "info-6": "christmasKita.level.archiv-memory.info-6",
+        "solved-text": "christmasKita.level.archiv-memory.solved-text"
+      },
+      "inputs": {
+        "prize": [
+          {
+            "source": "murmeln",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kartonbruecke",
+      "type": "workshop",
+      "group": "bauraum",
+      "properties": {
+        "position": {
+          "x": 39.2,
+          "y": 7.0
+        },
+        "deco": "KitaCardboardBridge",
+        "mode": "Kartonbrücke",
+        "rounds": 1,
+        "required-flag": "kartons",
+        "locked-text": "christmasKita.level.kartonbruecke.locked-text",
+        "done-text": "christmasKita.level.kartonbruecke.done-text"
+      }
+    },
+    {
+      "name": "kartonbruecke-flag",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "kartonbruecke",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "kartonbruecke",
+            "port": "finished"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-schild",
+      "type": "kita-motto-sign",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 39.2,
+          "y": 14.0
+        },
+        "deco": "KitaMottoSign",
+        "title": "christmasKita.level.leitsatz-schild.title",
+        "intro-text": "christmasKita.level.leitsatz-schild-text.text",
+        "done-text": "christmasKita.level.leitsatz-schild.done-text"
+      },
+      "inputs": {
+        "word-1": [
+          {
+            "source": "holzwort-lernen",
+            "port": "item"
+          }
+        ],
+        "word-2": [
+          {
+            "source": "holzwort-mit",
+            "port": "item"
+          }
+        ],
+        "word-3": [
+          {
+            "source": "holzwort-freude",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-falsch",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.leitsatz-falsch.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "leitsatz-schild",
+            "port": "wrong-item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-lernen",
+      "type": "kita-item",
+      "group": "piazza",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.holzwort-lernen.name",
+        "description": "christmasKita.level.holzwort-lernen.description",
+        "icon": "rooms/christmasKita/items/word_lernen.png",
+        "image": "rooms/christmasKita/items/word_lernen.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "zeugnis-tafel-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-lernen-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "holzwort-lernen-haengt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-schild",
+            "port": "word-1-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-lernen-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 39.645,
+          "y": 14.2
+        },
+        "deco": "KitaWordLernen",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "holzwort-lernen-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-lernen-zeigen",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "holzwort-lernen-haengt",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "holzwort-mit",
+      "type": "kita-item",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.holzwort-mit.name",
+        "description": "christmasKita.level.holzwort-mit.description",
+        "icon": "rooms/christmasKita/items/word_mit.png",
+        "image": "rooms/christmasKita/items/word_mit.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "zeugnis-brief-frage",
+            "port": "option-1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-mit-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "holzwort-mit-haengt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-schild",
+            "port": "word-2-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-mit-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 40.245,
+          "y": 14.2
+        },
+        "deco": "KitaWordMit",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "holzwort-mit-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-mit-zeigen",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "holzwort-mit-haengt",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "holzwort-freude",
+      "type": "kita-item",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.holzwort-freude.name",
+        "description": "christmasKita.level.holzwort-freude.description",
+        "icon": "rooms/christmasKita/items/word_freude.png",
+        "image": "rooms/christmasKita/items/word_freude.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "zeugnis-kritzelei-frage",
+            "port": "option-2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-haken-freude-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "holzwort-freude-haengt",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-schild",
+            "port": "word-3-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-freude-schild",
+      "type": "deco-interaction",
+      "group": "gruppenraum2",
+      "properties": {
+        "position": {
+          "x": 40.845,
+          "y": 14.2
+        },
+        "deco": "KitaWordFreude",
+        "scale": {
+          "x": 1.0,
+          "y": 1.0
+        }
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "holzwort-freude-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "holzwort-freude-zeigen",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "holzwort-freude-haengt",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "leitsatz-check",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag-count": 3,
+        "flag-1": "holzwort-lernen-haengt",
+        "flag-2": "holzwort-mit-haengt",
+        "flag-3": "holzwort-freude-haengt",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "leitsatz-flag",
+      "type": "flag-set",
+      "group": "gruppenraum2",
+      "properties": {
+        "flag": "gr2-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "leitsatz-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leitsatz-fertig",
+      "type": "dialog",
+      "group": "gruppenraum2",
+      "properties": {
+        "text": "christmasKita.level.leitsatz-fertig.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "leitsatz-check",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-regelspiel",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "wuerfelglueck",
+        "flag-2": "szene-remmidemmi",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-regelspiel-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "christmasKita.level.station-regelspiel-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-regelspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-regelspiel-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "spiel-regelspiel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-regelspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "theaterschluessel",
+      "type": "kita-item",
+      "group": "logik",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.theaterschluessel.name",
+        "description": "christmasKita.level.theaterschluessel.description",
+        "icon": "rooms/christmasKita/items/key_theater.png",
+        "image": "rooms/christmasKita/items/key_theater.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "station-regelspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-rollenspiel",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "verkleidet",
+        "flag-2": "szene-zauberschule",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-rollenspiel-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "christmasKita.level.station-rollenspiel-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-rollenspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-rollenspiel-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "spiel-rollenspiel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-rollenspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "archivschluessel",
+      "type": "kita-item",
+      "group": "logik",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.archivschluessel.name",
+        "description": "christmasKita.level.archivschluessel.description",
+        "icon": "rooms/christmasKita/items/key_archive.png",
+        "image": "rooms/christmasKita/items/key_archive.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "station-rollenspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-konstruktion",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "kartonbruecke",
+        "flag-2": "szene-lego",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-konstruktion-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "christmasKita.level.station-konstruktion-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-konstruktion",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-konstruktion-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "spiel-konstruktion",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-konstruktion",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "goldschluessel",
+      "type": "kita-item",
+      "group": "logik",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.goldschluessel.name",
+        "description": "christmasKita.level.goldschluessel.description",
+        "icon": "rooms/christmasKita/items/key_gold.png",
+        "image": "rooms/christmasKita/items/key_gold.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "station-konstruktion",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-funktionsspiel",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "murmelbahn",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-funktionsspiel-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "christmasKita.level.station-funktionsspiel-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-funktionsspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-funktionsspiel-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "spiel-funktionsspiel",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-funktionsspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "baueckeschluessel",
+      "type": "kita-item",
+      "group": "logik",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.baueckeschluessel.name",
+        "description": "christmasKita.level.baueckeschluessel.description",
+        "icon": "rooms/christmasKita/items/key_bauecke.png",
+        "image": "rooms/christmasKita/items/key_bauecke.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "station-funktionsspiel",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-draussen",
+      "type": "flag-and-trigger",
+      "group": "logik",
+      "properties": {
+        "flag-count": 2,
+        "flag-1": "pinnwand-gelesen",
+        "flag-2": "szene-fangen",
+        "when": "Are Active"
+      }
+    },
+    {
+      "name": "station-draussen-text",
+      "type": "dialog",
+      "group": "logik",
+      "properties": {
+        "text": "christmasKita.level.station-draussen-text.text",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "station-draussen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station-draussen-flag",
+      "type": "flag-set",
+      "group": "logik",
+      "properties": {
+        "flag": "spiel-draussen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "station-draussen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lichterschrankschluessel",
+      "type": "kita-item",
+      "group": "logik",
+      "properties": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "name": "christmasKita.level.lichterschrankschluessel.name",
+        "description": "christmasKita.level.lichterschrankschluessel.description",
+        "icon": "rooms/christmasKita/items/key_lights.png",
+        "image": "rooms/christmasKita/items/key_lights.png"
+      },
+      "inputs": {
+        "give": [
+          {
+            "source": "station-draussen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "theater-schloss",
+      "type": "door-lock",
+      "group": "theater",
+      "properties": {
+        "doorPosition": {
+          "x": 6.0,
+          "y": 10.0
+        },
+        "locked-dialog": "christmasKita.level.theater-schloss.locked-dialog",
+        "key-title": "christmasKita.level.theater-schloss.key-title",
+        "key-question": "christmasKita.level.theater-schloss.key-question",
+        "consume-key": true
+      },
+      "inputs": {
+        "key": [
+          {
+            "source": "theaterschluessel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "theater-flag",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "theater-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "theater-schloss",
+            "port": "unlocked"
+          }
+        ]
+      }
+    },
+    {
+      "name": "archiv-schloss",
+      "type": "door-lock",
+      "group": "archiv",
+      "properties": {
+        "doorPosition": {
+          "x": 37.0,
+          "y": 10.0
+        },
+        "locked-dialog": "christmasKita.level.archiv-schloss.locked-dialog",
+        "key-title": "christmasKita.level.archiv-schloss.key-title",
+        "key-question": "christmasKita.level.archiv-schloss.key-question",
+        "consume-key": true
+      },
+      "inputs": {
+        "key": [
+          {
+            "source": "archivschluessel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "archiv-flag",
+      "type": "flag-set",
+      "group": "archiv",
+      "properties": {
+        "flag": "archiv-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "archiv-schloss",
+            "port": "unlocked"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bauecke-schloss",
+      "type": "door-lock",
+      "group": "bauraum",
+      "properties": {
+        "doorPosition": {
+          "x": 48.0,
+          "y": 10.0
+        },
+        "locked-dialog": "christmasKita.level.bauecke-schloss.locked-dialog",
+        "key-title": "christmasKita.level.bauecke-schloss.key-title",
+        "key-question": "christmasKita.level.bauecke-schloss.key-question",
+        "consume-key": true
+      },
+      "inputs": {
+        "key": [
+          {
+            "source": "baueckeschluessel",
+            "port": "item"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bauecke-flag",
+      "type": "flag-set",
+      "group": "bauraum",
+      "properties": {
+        "flag": "bauecke-offen",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "bauecke-schloss",
+            "port": "unlocked"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fridolin",
+      "type": "kita-child",
+      "group": "finale",
+      "properties": {
+        "position": {
+          "x": 30.9,
+          "y": 18.45
+        },
+        "character": "Fridolin",
+        "view-direction": "Down",
+        "face-interactor": false
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "fridolin-zeigen",
+            "port": "triggered"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fridolin-zeigen",
+      "type": "flag-and-trigger",
+      "group": "finale",
+      "properties": {
+        "flag-count": 1,
+        "flag-1": "sofa-bereit",
+        "when": "Are Active",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "auftrag-flag",
+      "type": "flag-set",
+      "group": "eingang",
+      "properties": {
+        "flag": "auftrag",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "tannberg",
+            "port": "spoken"
+          }
+        ]
+      }
+    },
+    {
+      "name": "aufgabe-fridolin",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-fridolin.text",
+        "visible-flag": "sofa-bereit",
+        "done-flag": "fertig"
+      }
+    },
+    {
+      "name": "aufgabe-wichteltuer",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-wichteltuer.text",
+        "visible-flag": "spiel-konstruktion",
+        "done-flag": "wichteltuer-offen"
+      }
+    },
+    {
+      "name": "aufgabe-reimbuch",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-reimbuch.text",
+        "visible-flag": "gr1-offen",
+        "done-flag": "reime-komplett"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-konstruktion",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-konstruktion.text",
+        "visible-flag": "bauecke-offen",
+        "done-flag": "spiel-konstruktion",
+        "done-icon": "rooms/christmasKita/items/stamp_box.png"
+      }
+    },
+    {
+      "name": "aufgabe-baum",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-baum.text",
+        "visible-flag": "spiel-draussen",
+        "done-flag": "lichterkette"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-draussen",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-draussen.text",
+        "visible-flag": "garten-offen",
+        "done-flag": "spiel-draussen",
+        "done-icon": "rooms/christmasKita/items/stamp_snowman.png"
+      }
+    },
+    {
+      "name": "aufgabe-bauecke",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-bauecke.text",
+        "visible-flag": "spiel-funktionsspiel",
+        "done-flag": "bauecke-offen"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-funktionsspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-funktionsspiel.text",
+        "visible-flag": "gr2-offen",
+        "done-flag": "spiel-funktionsspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_marble.png"
+      }
+    },
+    {
+      "name": "aufgabe-gr2",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-gr2.text",
+        "visible-flag": "archiv-offen",
+        "done-flag": "gr2-offen"
+      }
+    },
+    {
+      "name": "aufgabe-garten",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-garten.text",
+        "visible-flag": "buero-offen",
+        "done-flag": "garten-offen"
+      }
+    },
+    {
+      "name": "aufgabe-archiv",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-archiv.text",
+        "visible-flag": "spiel-rollenspiel",
+        "done-flag": "archiv-offen"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-rollenspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-rollenspiel.text",
+        "visible-flag": "theater-offen",
+        "done-flag": "spiel-rollenspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_crown.png"
+      }
+    },
+    {
+      "name": "aufgabe-theater",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-theater.text",
+        "visible-flag": "spiel-regelspiel",
+        "done-flag": "theater-offen"
+      }
+    },
+    {
+      "name": "aufgabe-spiel-regelspiel",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-spiel-regelspiel.text",
+        "visible-flag": "stauraum-offen",
+        "done-flag": "spiel-regelspiel",
+        "done-icon": "rooms/christmasKita/items/stamp_dice.png"
+      }
+    },
+    {
+      "name": "aufgabe-stauraum",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-stauraum.text",
+        "visible-flag": "gr1-offen",
+        "done-flag": "stauraum-offen"
+      }
+    },
+    {
+      "name": "aufgabe-buero",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-buero.text",
+        "visible-flag": "gr1-offen",
+        "done-flag": "buero-offen"
+      }
+    },
+    {
+      "name": "aufgabe-gr1",
+      "type": "kita-task",
+      "group": "aufgaben",
+      "properties": {
+        "tab": "christmasKita.quest-tab.party",
+        "text": "christmasKita.level.aufgabe-gr1.text",
+        "visible-flag": "auftrag",
+        "done-flag": "gr1-offen"
+      }
+    },
+    {
+      "name": "arcade-automat",
+      "type": "kita-arcade",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 30.1,
+          "y": 4.5
+        },
+        "required-flag": "buero-offen",
+        "locked-text": "christmasKita.arcade.locked"
+      }
+    },
+    {
+      "name": "tannberg-zettel",
+      "type": "deco-interaction",
+      "group": "service",
+      "properties": {
+        "position": {
+          "x": 27.35,
+          "y": 1.55
+        },
+        "deco": "KitaNoteOnTable",
+        "scale": {
+          "x": 0.8,
+          "y": 0.8
+        }
+      }
+    },
+    {
+      "name": "tannberg-zettel-text",
+      "type": "dialog",
+      "group": "service",
+      "properties": {
+        "text": "christmasKita.arcade.note",
+        "translate": true,
+        "audience": "Triggering Player"
+      },
+      "inputs": {
+        "show-dialog": [
+          {
+            "source": "tannberg-zettel",
+            "port": "interacted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-foto",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "bilderrahmen-foto",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "bilderrahmen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bilderrahmen-tausch",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum1",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "bilderrahmen-foto",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "bilderrahmen-spiel",
+      "type": "kita-minigame",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 14.0,
+          "y": 16.0
+        },
+        "deco": "KitaPictureFrame",
+        "mode": "Foto zurechtrücken",
+        "done-text": "christmasKita.level.bilderrahmen.done-text"
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "bilderrahmen-tausch",
+            "port": "triggered"
+          }
+        ],
+        "start": [
+          {
+            "source": "bilderrahmen",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-tausch",
+      "type": "flag-and-trigger",
+      "group": "gruppenraum1",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "wuerfel",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "brettspieltisch-spiel",
+      "type": "kita-minigame",
+      "group": "gruppenraum1",
+      "properties": {
+        "position": {
+          "x": 7.0,
+          "y": 15.0
+        },
+        "deco": "KitaBoardGameTable",
+        "mode": "Würfelglück",
+        "done-text": "christmasKita.level.brettspieltisch.done-text"
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "brettspieltisch-tausch",
+            "port": "triggered"
+          }
+        ],
+        "start": [
+          {
+            "source": "brettspieltisch",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "brettspieltisch-gewuerfelt",
+      "type": "flag-set",
+      "group": "gruppenraum1",
+      "properties": {
+        "flag": "wuerfelglueck",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "brettspieltisch-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-tausch",
+      "type": "flag-and-trigger",
+      "group": "theater",
+      "properties": {
+        "when": "Are Active",
+        "flag-count": 1,
+        "flag-1": "huete",
+        "trigger-on-restore": true
+      }
+    },
+    {
+      "name": "kleiderstange-spiel",
+      "type": "kita-minigame",
+      "group": "theater",
+      "properties": {
+        "position": {
+          "x": 9.0,
+          "y": 7.0
+        },
+        "deco": "KitaClothesRack",
+        "mode": "Verkleiden",
+        "done-text": "christmasKita.level.kleiderstange.done-text"
+      },
+      "active": false,
+      "inputs": {
+        "activate": [
+          {
+            "source": "kleiderstange-tausch",
+            "port": "triggered"
+          }
+        ],
+        "start": [
+          {
+            "source": "kleiderstange",
+            "port": "required-item-placed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kleiderstange-verkleidet",
+      "type": "flag-set",
+      "group": "theater",
+      "properties": {
+        "flag": "verkleidet",
+        "operation": "Set"
+      },
+      "inputs": {
+        "apply": [
+          {
+            "source": "kleiderstange-spiel",
+            "port": "done"
+          }
+        ]
+      }
+    }
+  ]
+}

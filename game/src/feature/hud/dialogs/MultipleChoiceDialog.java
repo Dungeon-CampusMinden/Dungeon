@@ -34,7 +34,9 @@ import java.util.function.IntConsumer;
  *
  * <p>Renders a {@link DialogScriptView} (parsed from a single dialog script string via {@link
  * DialogScript}) as the question content, with an optional title above and a vertical list of
- * individually styled selection boxes that appear once the script has finished playing.
+ * individually styled selection boxes that appear once the script has finished playing. A script
+ * with a block image ({@code [img-block ...]}) keeps the boxes inside its window, under the image
+ * and the text.
  *
  * <p>Behaviour:
  *
@@ -51,6 +53,8 @@ import java.util.function.IntConsumer;
  *   <li>{@link engine.input.UiActions#NAV_UP} and {@code NAV_DOWN} move between options; {@code
  *       CONFIRM} activates the highlighted row while choices are active, otherwise it advances the
  *       script.
+ *   <li>Once the choices are active, {@link engine.input.UiActions#CLOSE} picks the cancel option
+ *       of a dialog that has one.
  * </ul>
  */
 final class MultipleChoiceDialog {
@@ -200,9 +204,15 @@ final class MultipleChoiceDialog {
     DialogScriptView scriptView = new DialogScriptView(script);
     // Keep MCD's header content slightly inset when a speaker column is present.
     scriptView.setSpeakerColumnPadLeft(10f);
-    header.add(scriptView).row();
+    // Below a block image the window is tall, so loose rows would hang over the map; the rows
+    // then stay inside the window, under the image and the text. The tag is the one RichLabelParser
+    // turns into a block image; the script view does not expose its parsed parts.
+    boolean rowsInWindow = script.contains("[img-block");
+    Table rowParent = rowsInWindow ? header : root;
+    float rowWidth = rowsInWindow ? DialogScriptView.FULL_TEXT_WIDTH : OPTION_WIDTH;
+    header.add(scriptView).padBottom(rowsInWindow ? OPTION_PAD : 0).row();
 
-    root.add(header).padBottom(GAP).row();
+    root.add(header).padBottom(rowsInWindow ? 0 : GAP).row();
 
     // Option rows
     final int[] selectedIndex = {-1};
@@ -224,7 +234,7 @@ final class MultipleChoiceDialog {
               : entry.label();
       RichLabel label = new RichLabel(text, OPTION_FONT_NORMAL);
 
-      float maxLabelWidth = OPTION_WIDTH - OPTION_PAD * 2;
+      float maxLabelWidth = rowWidth - OPTION_PAD * 2;
       if (multipleSelection && i < options.size()) {
         Image checkbox = new Image(skin.getDrawable(CHECKBOX_OFF));
         checkboxes.add(checkbox);
@@ -269,8 +279,9 @@ final class MultipleChoiceDialog {
             }
           });
 
-      root.add(row)
-          .maxWidth(OPTION_WIDTH)
+      rowParent
+          .add(row)
+          .maxWidth(rowWidth)
           .left()
           .padBottom(i < allEntries.size() - 1 ? GAP : 0)
           .row();
@@ -322,6 +333,7 @@ final class MultipleChoiceDialog {
         container,
         () -> {
           if (!choicesActive[0]) scriptView.advance();
+          else if (canCancel) activate.accept(cancelIndex);
         });
     UIUtils.onUiAction(
         container,

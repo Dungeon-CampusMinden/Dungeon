@@ -1,11 +1,16 @@
 package feature.prefabs.types;
 
+import engine.Component;
 import engine.Entity;
+import engine.components.PositionComponent;
 import engine.level.elements.ILevel;
 import engine.utils.Point;
 import feature.components.InventoryComponent;
 import feature.entities.deco.Deco;
 import feature.entities.deco.DecoFactory;
+import feature.hud.dialogs.DialogFactory;
+import feature.interaction.Interaction;
+import feature.interaction.InteractionComponent;
 import feature.inventory.Item;
 import feature.prefabs.ArtifactInput;
 import feature.prefabs.ArtifactSlot;
@@ -25,6 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
  * Server-side container players can put items into, e.g. a chest that reacts when the picture of a
@@ -32,13 +38,15 @@ import tools.jackson.databind.JsonNode;
  *
  * <p>The item kind it waits for is linked from another prefab, such as {@link
  * ImagePuzzlePrefab#COMPLETION_ITEM}. The container starts empty, it only reacts to the items
- * players put inside.
+ * players put inside. It has a single slot: any other item goes straight back to the inventory of
+ * the player who put it in, or drops at the player's feet when that inventory is full. With a done
+ * text it closes once the required item is inside and only shows that text.
  */
 public final class ItemReceptaclePrefab extends Prefab {
 
   private static final String TYPE = "item-receptacle";
   private static final String DISPLAY_NAME = "Item Receptacle";
-  private static final int CAPACITY = 8;
+  private static final int CAPACITY = 1;
 
   /** Position of the container. */
   public static final PrefabProperty<Point> POSITION =
@@ -68,11 +76,21 @@ public final class ItemReceptaclePrefab extends Prefab {
   public static final PrefabEvent<Void> REQUIRED_ITEM_REMOVED =
       PrefabEvent.signal("required-item-removed", "Required Item Removed");
 
-  /** Raised when a player placed any other item inside, with the player as payload. */
+  /**
+   * Raised when a player placed any other item inside, with the player as payload. The item is back
+   * in the player's inventory, or at the player's feet if that is full, by then.
+   */
   public static final PrefabEvent<Entity> OTHER_ITEM_PLACED =
       PrefabEvent.withPlayer("other-item-placed", "Other Item Placed");
 
-  private static final List<PrefabProperty<?>> PROPERTIES = List.of(POSITION, DECO, TITLE, CONSUME);
+  /** Text shown instead of the inventory once the required item was placed; empty keeps it open. */
+  public static final PrefabProperty<String> DONE_TEXT =
+      PrefabProperty.string("done-text", "Text When Done (empty = stays open)", "", value -> true);
+
+  private static final String STATE_DONE = "done";
+
+  private static final List<PrefabProperty<?>> PROPERTIES =
+      List.of(POSITION, DECO, TITLE, CONSUME, DONE_TEXT);
 
   /** Creates the item-receptacle definition. */
   public ItemReceptaclePrefab() {
@@ -149,6 +167,10 @@ public final class ItemReceptaclePrefab extends Prefab {
     restoredState(context, instance)
         .ifPresent(saved -> PrefabStateJson.restoreInventory(saved, inventory));
     container.add(inventory);
+    DoneState done = new DoneState();
+    done.value =
+        restoredState(context, instance).map(s -> s.path(STATE_DONE).asBoolean()).orElse(false);
+    container.add(done);
 
     ArtifactInput<ItemArtifact> required = input(context, instance, REQUIRED_ITEM);
     boolean consume = value(instance, CONSUME);
@@ -164,25 +186,47 @@ public final class ItemReceptaclePrefab extends Prefab {
             consuming[0] = false;
           }
         }
+        done.value = true;
         fire(context, instance, REQUIRED_ITEM_PLACED, mover(inventory));
       } else {
-        fire(context, instance, OTHER_ITEM_PLACED, mover(inventory));
+        Entity player = mover(inventory);
+        giveBack(inventory, item, player);
+        fire(context, instance, OTHER_ITEM_PLACED, player);
       }
     });
     inventory.onItemRemoved(item -> {
       if (item != null && !consuming[0] && matches(required, item)) {
+        done.value = false;
         fire(context, instance, REQUIRED_ITEM_REMOVED, null);
       }
     });
 
-    PrefabItems.addInventoryInteraction(container, value(instance, TITLE));
+    String doneText = value(instance, DONE_TEXT);
+    container.add(
+        new InteractionComponent(
+            new Interaction((interacted, interactor) -> {
+              if (done.value && !doneText.isBlank()) {
+                DialogFactory.showDialogDialog(doneText, () -> {}, interactor.id());
+              } else {
+                PrefabItems.openInventory(interacted, interactor, value(instance, TITLE));
+              }
+            })));
     return List.of(container);
   }
 
   @Override
   public Optional<JsonNode> captureState(
       PrefabCreationContext context, PrefabInstance instance, List<Entity> entities) {
-    return PrefabStateJson.inventoryState(entities);
+    Optional<JsonNode> state = PrefabStateJson.inventoryState(entities);
+    boolean done =
+        entities.stream().flatMap(e -> e.fetch(DoneState.class).stream()).anyMatch(d -> d.value);
+    if (done && state.orElse(null) instanceof ObjectNode object) object.put(STATE_DONE, true);
+    return state;
+  }
+
+  /** Whether the required item was placed, kept on the container for saving. */
+  private static final class DoneState implements Component {
+    private boolean value;
   }
 
   @Override
@@ -194,6 +238,15 @@ public final class ItemReceptaclePrefab extends Prefab {
   // HeroController records the moving player before it moves an item, so it is known here.
   private static Entity mover(InventoryComponent inventory) {
     return inventory.lastMove().map(InventoryComponent.Move::player).orElse(null);
+  }
+
+  private static void giveBack(InventoryComponent inventory, Item item, Entity player) {
+    if (player == null) return;
+    inventory.remove(item);
+    boolean added = player.fetch(InventoryComponent.class).map(own -> own.add(item)).orElse(false);
+    if (!added) {
+      player.fetch(PositionComponent.class).ifPresent(position -> item.drop(position.position()));
+    }
   }
 
   private static boolean matches(ArtifactInput<ItemArtifact> required, Item item) {

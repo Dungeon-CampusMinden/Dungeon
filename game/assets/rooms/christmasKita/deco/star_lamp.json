@@ -1,0 +1,32 @@
+{
+  "off": {
+    "config": {
+      "spriteWidth": 24,
+      "spriteHeight": 32,
+      "x": 0,
+      "y": 0,
+      "rows": 1,
+      "columns": 1
+    },
+    "framesPerSprite": 10,
+    "scaleX": 1.5,
+    "scaleY": 0,
+    "isLooping": true,
+    "centered": false
+  },
+  "on": {
+    "config": {
+      "spriteWidth": 24,
+      "spriteHeight": 32,
+      "x": 0,
+      "y": 32,
+      "rows": 1,
+      "columns": 2
+    },
+    "framesPerSprite": 30,
+    "scaleX": 1.5,
+    "scaleY": 0,
+    "isLooping": true,
+    "centered": false
+  }
+}

@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": 1,
+  "roomId": "christmas-kita",
+  "questionnaireId": "christmas-kita-evaluation-pre-a-v1",
+  "title": {
+    "de": "Spiel der Spiele - Vorher-Fragebogen",
+    "en": "Game of Games - Pre-game questionnaire"
+  },
+  "skippable": false,
+  "pages": [
+    {
+      "title": {
+        "de": "Vor Spiel der Spiele",
+        "en": "Before Game of Games"
+      },
+      "questions": [
+        {
+          "id": "pre_survey_intro",
+          "type": "info",
+          "text": {
+            "de": "Vor dem Escape Room",
+            "en": "Before the escape room"
+          },
+          "description": {
+            "de": "Dieser Fragebogen enthält Angaben zu deinen bisherigen Erfahrungen, einen Wissenstest und Fragen zum Spiel in der Kita. Bitte beantworte die Wissensfragen selbstständig. Bei Fragen zu deinen persönlichen Erfahrungen gibt es keine richtigen oder falschen Antworten.",
+            "en": "This questionnaire covers your previous experience, a knowledge test and questions about play at the Kita. Please answer the knowledge questions on your own. For questions about your personal experience there are no right or wrong answers."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Datenerfassung",
+        "en": "Data collection"
+      },
+      "questions": [
+        {
+          "id": "q01_dateneinwilligung",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Ich bin damit einverstanden, dass meine Antworten und zugehörigen Spieldaten für die Auswertung des Spiels erfasst und verarbeitet werden. Ich gebe in Freitextfeldern keine Namen oder Kontaktdaten an.",
+            "en": "I agree that my answers and the related game data may be collected and processed to evaluate the game. I will not enter names or contact details in free-text fields."
+          },
+          "options": [
+            {
+              "id": "yes",
+              "text": {
+                "de": "Ja",
+                "en": "Yes"
+              }
+            },
+            {
+              "id": "no",
+              "text": {
+                "de": "Nein",
+                "en": "No"
+              },
+              "declinesConsent": true
+            }
+          ]
+        },
+        {
+          "id": "q02_alter",
+          "type": "number",
+          "required": true,
+          "text": {
+            "de": "Alter",
+            "en": "Age"
+          }
+        },
+        {
+          "id": "q03_geschlecht",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Geschlecht",
+            "en": "Gender"
+          },
+          "options": [
+            {
+              "id": "male",
+              "text": {
+                "de": "Männlich",
+                "en": "Male"
+              }
+            },
+            {
+              "id": "female",
+              "text": {
+                "de": "Weiblich",
+                "en": "Female"
+              }
+            },
+            {
+              "id": "diverse",
+              "text": {
+                "de": "Divers",
+                "en": "Non-binary / diverse"
+              }
+            },
+            {
+              "id": "prefer_not_to_say",
+              "text": {
+                "de": "Keine Angabe",
+                "en": "Prefer not to say"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Erfahrungen und Vorkenntnisse",
+        "en": "Experience and prior knowledge"
+      },
+      "questions": [
+        {
+          "id": "erfahrung_intro",
+          "type": "info",
+          "text": {
+            "de": "Noch ein paar Fragen zu deinen Erfahrungen und Vorkenntnissen",
+            "en": "A few more questions about your experience and prior knowledge"
+          },
+          "description": {
+            "de": "Im nächsten Abschnitt geht es um deine bisherigen Erfahrungen mit Escape Rooms und deine Vorkenntnisse zum Spiel in der Kita. Es gibt keine richtigen oder falschen Antworten. Bewerte bitte deine Erfahrungen möglichst ehrlich. Gib keine Namen oder Kontaktdaten an.",
+            "en": "The next section is about your previous experience with escape rooms and your prior knowledge of play at the Kita. There are no right or wrong answers. Please rate your experience as honestly as possible. Do not enter names or contact details."
+          }
+        },
+        {
+          "id": "q04_physische_escape_rooms",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich habe bereits Erfahrung mit realen (physischen) Escape Rooms.",
+            "en": "I already have experience with real (physical) escape rooms."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu",
+            "en": "Does not apply at all"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu",
+            "en": "Applies completely"
+          }
+        },
+        {
+          "id": "q05_digitale_escape_rooms",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich habe bereits digitale Escape Rooms (im Browser oder als App) gespielt.",
+            "en": "I have already played digital escape rooms (in the browser or as an app)."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu",
+            "en": "Does not apply at all"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu",
+            "en": "Applies completely"
+          }
+        },
+        {
+          "id": "q06_escape_rooms_haeufigkeit",
+          "type": "singleChoice",
+          "text": {
+            "de": "Wie oft hast du vor diesem Spiel bereits einen Escape Room (vor Ort oder digital) gespielt?",
+            "en": "How many times have you played an escape room (on site or digital) before this game?"
+          },
+          "required": true,
+          "options": [
+            {
+              "id": "never",
+              "text": {
+                "de": "Noch nie",
+                "en": "Never"
+              }
+            },
+            {
+              "id": "once_or_twice",
+              "text": {
+                "de": "Ein- oder zweimal",
+                "en": "Once or twice"
+              }
+            },
+            {
+              "id": "several",
+              "text": {
+                "de": "Drei- bis fünfmal",
+                "en": "Three to five times"
+              }
+            },
+            {
+              "id": "many",
+              "text": {
+                "de": "Öfter als fünfmal",
+                "en": "More than five times"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q07_spiel_vorkenntnisse",
+          "type": "singleChoice",
+          "text": {
+            "de": "Wie schätzt du deine bisherigen Vorkenntnisse zu Spielformen und Merkmalen des Spiels ein?",
+            "en": "How do you rate your previous knowledge of the forms and characteristics of play?"
+          },
+          "required": true,
+          "options": [
+            {
+              "id": "none",
+              "text": {
+                "de": "Keine Vorkenntnisse",
+                "en": "No prior knowledge"
+              }
+            },
+            {
+              "id": "basic",
+              "text": {
+                "de": "Geringe Vorkenntnisse",
+                "en": "Little prior knowledge"
+              }
+            },
+            {
+              "id": "intermediate",
+              "text": {
+                "de": "Grundlegende Kenntnisse",
+                "en": "Basic knowledge"
+              }
+            },
+            {
+              "id": "advanced",
+              "text": {
+                "de": "Gute bis sehr gute Kenntnisse",
+                "en": "Good to very good knowledge"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q08_spiel_beschaeftigung",
+          "type": "singleChoice",
+          "text": {
+            "de": "Wie häufig hast du dich bisher bewusst mit Spiel in der Kita beschäftigt (z. B. in Ausbildung, Studium, Praktikum, Beruf oder selbstständigem Lernen)?",
+            "en": "How often have you consciously dealt with play at the Kita so far (e.g. in training, university, an internship, at work or in self-study)?"
+          },
+          "required": true,
+          "options": [
+            {
+              "id": "never",
+              "text": {
+                "de": "Noch nie",
+                "en": "Never"
+              }
+            },
+            {
+              "id": "rarely",
+              "text": {
+                "de": "Ein- oder zweimal",
+                "en": "Once or twice"
+              }
+            },
+            {
+              "id": "sometimes",
+              "text": {
+                "de": "Gelegentlich",
+                "en": "Occasionally"
+              }
+            },
+            {
+              "id": "often",
+              "text": {
+                "de": "Regelmäßig",
+                "en": "Regularly"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q09_raetselmechaniken",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich bin mit den typischen Mechaniken von Rätselspielen (z. B. Codes finden, Kombinieren von Gegenständen) vertraut.",
+            "en": "I am familiar with the typical mechanics of puzzle games (e.g. finding codes, combining items)."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu",
+            "en": "Does not apply at all"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu",
+            "en": "Applies completely"
+          }
+        },
+        {
+          "id": "q10_logische_raetsel",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich löse gerne komplexe logische Probleme und Rätsel.",
+            "en": "I enjoy solving complex logical problems and puzzles."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu",
+            "en": "Does not apply at all"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu",
+            "en": "Applies completely"
+          }
+        },
+        {
+          "id": "q11_spielerisches_lernen",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich lerne lieber spielerisch als durch klassische Texte oder Vorträge.",
+            "en": "I prefer learning through play rather than through classic texts or lectures."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu",
+            "en": "Does not apply at all"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu",
+            "en": "Applies completely"
+          }
+        },
+        {
+          "id": "q12_zeitdruck",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich arbeite gerne unter Zeitdruck.",
+            "en": "I like working under time pressure."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu",
+            "en": "Does not apply at all"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu",
+            "en": "Applies completely"
+          }
+        },
+        {
+          "id": "q13_storytelling",
+          "type": "scale",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "text": {
+            "de": "Ich finde es motivierend, wenn Lerninhalte in eine Geschichte (Storytelling) verpackt sind.",
+            "en": "I find it motivating when learning content is wrapped in a story (storytelling)."
+          },
+          "minLabel": {
+            "de": "Trifft gar nicht zu",
+            "en": "Does not apply at all"
+          },
+          "maxLabel": {
+            "de": "Trifft voll zu",
+            "en": "Applies completely"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Spielformen",
+        "en": "Forms of play"
+      },
+      "questions": [
+        {
+          "id": "a_intro_pre_a",
+          "type": "info",
+          "text": {
+            "de": "Hinweise zum Wissenstest",
+            "en": "Notes on the knowledge test"
+          },
+          "description": {
+            "de": "Bitte beantworte die Fragen selbstständig und wähle jeweils genau eine Antwort. Es gibt während des Tests keine Rückmeldung zu einzelnen Antworten.",
+            "en": "Please answer the questions on your own and choose exactly one answer each. There is no feedback on individual answers during the test."
+          }
+        },
+        {
+          "id": "a01",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Kinder halten sich an gemeinsame Regeln, warten, bis sie dran sind, und gewinnen oder verlieren. Welche Spielform ist das?",
+            "en": "Children stick to shared rules, wait for their turn and win or lose. Which form of play is this?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Konstruktionsspiel",
+                "en": "Construction play"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Rollenspiel",
+                "en": "Role play"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Regelspiel",
+                "en": "Rule-based game"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Funktionsspiel",
+                "en": "Functional play"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a02",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was kennzeichnet das Funktionsspiel?",
+            "en": "What characterises functional play?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Ein Kind wiederholt eine Handlung und probiert aus, was passiert.",
+                "en": "A child repeats an action and tries out what happens."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Kinder übernehmen Rollen und tun so, als wären sie jemand anderes.",
+                "en": "Children take on roles and pretend to be someone else."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Kinder spielen nach gemeinsamen Regeln, und am Ende gewinnt jemand.",
+                "en": "Children play by shared rules, and in the end someone wins."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Kinder bauen etwas und verbessern es, bis es hält oder fertig ist.",
+                "en": "Children build something and improve it until it holds or is done."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a03",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Zwei Kinder bauen aus Kartons eine Brücke, testen sie und verbessern sie, bis sie hält. Welche Spielform ist das?",
+            "en": "Two children build a bridge from cardboard boxes, test it and improve it until it holds. Which form of play is this?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Funktionsspiel",
+                "en": "Functional play"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Konstruktionsspiel",
+                "en": "Construction play"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Regelspiel",
+                "en": "Rule-based game"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Rollenspiel",
+                "en": "Role play"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a04",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "In der Bauecke bauen Kinder aus Klötzen einen Laden und spielen danach darin Kaufladen. Welche Einschätzung trifft zu?",
+            "en": "In the building corner, children build a shop from blocks and then play shopkeeper in it. Which assessment is correct?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Ein Regelspiel, weil beim Einkaufen im Laden feste Abläufe und Regeln gelten.",
+                "en": "A rule-based game, because shopping follows fixed steps and rules."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Ein Funktionsspiel, weil die Kinder beim Verkaufen dieselben Handlungen wiederholen.",
+                "en": "Functional play, because the children repeat the same actions when selling."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Kein Spiel, weil die Kinder dabei kein gemeinsames Ziel verfolgen.",
+                "en": "Not play, because the children are not pursuing a shared goal."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Erst Konstruktionsspiel, dann Rollenspiel: Spielformen gehen ineinander über.",
+                "en": "First construction play, then role play: forms of play merge."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Merkmale des Spiels",
+        "en": "Characteristics of play"
+      },
+      "questions": [
+        {
+          "id": "a05",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welches Merkmal des Spiels meint, dass das Tun zählt und nicht das Ergebnis?",
+            "en": "Which characteristic of play means that the doing counts, not the result?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Freiwilligkeit",
+                "en": "Free choice"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Fantasie",
+                "en": "Imagination"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Prozess",
+                "en": "Process"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Freude",
+                "en": "Joy"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a06",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Warum ist Freiwilligkeit ein Merkmal des Spiels?",
+            "en": "Why is free choice a characteristic of play?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Weil Kinder dann mehr Zeit zum Spielen bekommen und weniger warten müssen.",
+                "en": "Because children then get more time to play and have to wait less."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Weil Kinder im Spiel selbst entscheiden, ob und was sie spielen.",
+                "en": "Because in play children decide for themselves whether and what to play."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Weil ein Spiel, das Kinder selbst wählen, schneller zu einem Ergebnis führt.",
+                "en": "Because a game that children choose themselves leads to a result more quickly."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Weil die Fachkraft dann weniger Angebote planen und vorbereiten muss.",
+                "en": "Because the teacher then has fewer activities to plan and prepare."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a07",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Für ein Kind ist das Schaukelpferd heute ein echtes Pferd. Welches Merkmal des Spiels zeigt sich hier?",
+            "en": "For a child, the rocking horse is a real horse today. Which characteristic of play shows here?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Freude",
+                "en": "Joy"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Freiwilligkeit",
+                "en": "Free choice"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Prozess",
+                "en": "Process"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Fantasie",
+                "en": "Imagination"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a08",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Ein Kind baut einen Turm, reißt ihn lachend ein und baut ihn gleich wieder auf. Eine Kollegin sagt: „Das bringt doch nichts, er wird ja nie fertig.“ Welche Einschätzung trifft zu?",
+            "en": "A child builds a tower, knocks it down laughing and builds it up again straight away. A colleague says: “That's pointless, it never gets finished.” Which assessment is correct?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Das Kind spielt: Das Tun und die Freude zählen, nicht ein fertiger Turm.",
+                "en": "The child is playing: the doing and the joy count, not a finished tower."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Die Kollegin hat recht: Ein Spiel braucht ein Ergebnis, das am Ende bleibt.",
+                "en": "The colleague is right: play needs a result that is still there at the end."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Das Kind braucht ein klares Ziel, damit es beim Bauen etwas dazulernt.",
+                "en": "The child needs a clear goal so that they learn something while building."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Das ist kein Spiel, weil es ohne Regeln und ohne Mitspieler abläuft.",
+                "en": "This is not play, because it happens without rules and without playmates."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Spiel als Lernfeld",
+        "en": "Play as a field of learning"
+      },
+      "questions": [
+        {
+          "id": "a09",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Welche Aussage über Spiel und Lernen in der Kita trifft zu?",
+            "en": "Which statement about play and learning at the Kita is true?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Spiel dient vor allem der Erholung zwischen den Lernphasen.",
+                "en": "Play mainly serves as a rest between learning phases."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Lernen im Spiel gelingt vor allem mit ausgewiesenen Lernspielen.",
+                "en": "Learning in play works best with dedicated educational games."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Kinder lernen vor allem dann, wenn eine Fachkraft ihnen eine Aufgabe stellt.",
+                "en": "Children learn mainly when a teacher sets them a task."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Kinder lernen im Spiel, auch ohne dass jemand eine Aufgabe stellt.",
+                "en": "Children learn in play even when nobody sets them a task."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a10",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Warum lernen Kinder in einem Regelspiel mehr als nur das Spiel selbst?",
+            "en": "Why do children learn more than just the game itself in a rule-based game?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie lernen vor allem, schneller und geschickter zu sein als die anderen.",
+                "en": "Above all, they learn to be faster and more skilful than the others."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Sie üben, sich an Regeln zu halten, zu warten und zu verlieren.",
+                "en": "They practise keeping to rules, waiting and losing."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sie lernen vor allem Zahlen und Mengen, weil sie würfeln und zählen.",
+                "en": "Above all, they learn numbers and amounts, because they roll dice and count."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Sie erholen sich vom Lernen, weil Regelspiele vor allem unterhalten.",
+                "en": "They take a break from learning, because rule-based games mainly entertain."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a11",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Kinder bauen gemeinsam eine Hütte aus Ästen, handeln aus, wer was macht, und jedes Kind hilft mit. Welche Funktion des Spiels zeigt sich hier vor allem?",
+            "en": "Children build a hut from branches together, negotiate who does what, and every child helps. Which function of play shows here above all?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Leistungsvergleich",
+                "en": "Comparing performance"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Beschäftigung, damit die Gruppe ruhig ist",
+                "en": "Keeping the group busy and quiet"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Interaktion und Integration",
+                "en": "Interaction and integration"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Körperliche Ertüchtigung",
+                "en": "Physical training"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a12",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Im Rollenspiel „Arztpraxis“ sprechen Kinder wie Ärztin und Patient und trösten den kranken Teddy. Welche Einschätzung trifft zu?",
+            "en": "In a “doctor's surgery” role play, children talk like a doctor and a patient and comfort the sick teddy. Which assessment is correct?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Sie üben Sprache und Einfühlung, weil sie sich in andere hineinversetzen.",
+                "en": "They practise language and empathy, because they put themselves in others' shoes."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Sie lernen vor allem Fachwissen darüber, wie Ärzte Krankheiten behandeln.",
+                "en": "Above all, they learn facts about how doctors treat illnesses."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sie verarbeiten vor allem ihre Angst vor dem Arzt; gelernt wird dabei wenig.",
+                "en": "Above all, they work through their fear of the doctor; they learn little from it."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Sie üben vor allem Feinmotorik, weil sie mit Spritze und Pflaster hantieren.",
+                "en": "Above all, they practise fine motor skills by handling a syringe and plasters."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Spiel begleiten",
+        "en": "Supporting play"
+      },
+      "questions": [
+        {
+          "id": "a13",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Was gehört zur Rolle der Fachkraft im freien Spiel?",
+            "en": "What is part of the teacher's role in free play?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Das Spiel anleiten, Regeln vorgeben und am Ende das Ergebnis besprechen.",
+                "en": "Directing the game, setting rules and discussing the result at the end."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Zuschauen, Zeit und Material geben und mitspielen, wenn Kinder einladen.",
+                "en": "Watching, giving time and material, and joining in when invited."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Sich heraushalten, solange sich kein Kind dabei verletzt.",
+                "en": "Staying out of it as long as no child gets hurt."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Für jedes Kind ein passendes Spiel aussuchen und die Spielzeit festlegen.",
+                "en": "Choosing a suitable game for each child and setting the playing time."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a14",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Warum brauchen lautes und leises Spiel in der Kita oft getrennte Bereiche?",
+            "en": "Why do loud and quiet play at the Kita often need separate areas?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Weil laute Spiele drinnen nicht vorgesehen sind und nach draußen gehören.",
+                "en": "Because loud games are not meant for indoors and belong outside."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Damit die Kinder lernen, sich für eine einzige Spielform zu entscheiden.",
+                "en": "So that the children learn to decide on a single form of play."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Damit die Fachkraft jeden Bereich mit weniger Aufwand beaufsichtigen kann.",
+                "en": "So that the teacher can supervise each area with less effort."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Damit Bewegungsspiele und ruhiges Spiel sich nicht gegenseitig stören.",
+                "en": "So that active games and quiet play do not disturb each other."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a15",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Zwei Kinder greifen in der Bauecke gleichzeitig nach demselben Baustein und streiten. Was tust du als Fachkraft zuerst?",
+            "en": "Two children in the building corner reach for the same block at the same time and argue. What do you do first as a teacher?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Kurz abwarten, ob die Kinder selbst eine Lösung finden.",
+                "en": "Wait briefly to see whether the children find a solution."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Den Baustein dem Kind geben, das ihn zuerst in der Hand hatte.",
+                "en": "Give the block to the child who had it in their hand first."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Den Baustein wegnehmen, bis sich beide Kinder wieder beruhigt haben.",
+                "en": "Take the block away until both children have calmed down again."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Die Kinder trennen und jedem einen eigenen Platz zum Bauen geben.",
+                "en": "Separate the children and give each of them their own place to build."
+              }
+            }
+          ]
+        },
+        {
+          "id": "a16",
+          "type": "singleChoice",
+          "required": true,
+          "text": {
+            "de": "Beim Fangen im Garten darf Karla nicht mitspielen, weil sie den anderen zu langsam ist. Welche Reaktion passt am besten?",
+            "en": "When the others play tag in the garden, Karla is not allowed to join in because they think she is too slow. Which reaction fits best?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "de": "Mit Karla ein eigenes Spiel abseits der Gruppe anfangen, damit sie nicht allein ist.",
+                "en": "Start a separate game with Karla away from the group so that she is not alone."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "de": "Das Fangenspiel beenden und ein ruhigeres Spiel vorschlagen, bei dem alle mitmachen.",
+                "en": "End the game of tag and suggest a calmer game that everyone can join."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "de": "Eine Sonderregel vorschlagen, etwa drei Leben, damit Karla fair mitspielt.",
+                "en": "Suggest a special rule, such as three lives, so that Karla can play fairly."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "de": "Karla ermutigen, noch einmal selbst zu fragen, und dann abwarten.",
+                "en": "Encourage Karla to ask again herself, and then wait."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

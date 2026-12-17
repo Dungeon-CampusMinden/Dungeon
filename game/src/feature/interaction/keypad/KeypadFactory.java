@@ -155,12 +155,14 @@ public class KeypadFactory {
    * @param layout the buttons of the keypad dialog
    * @param caller the player that pressed the button
    * @param action the action of the pressed button
-   * @return true if the submit button was pressed
+   * @return true if the submit button was pressed, or the last character was entered on a keypad
+   *     that {@link KeypadComponent#submitWhenFull() submits when full}
    */
   public static boolean press(Entity keypad, KeypadUI.Layout layout, Entity caller, String action) {
     if (!layout.hasAction(action)) return false;
     if (action.equals(KeypadUI.ACTION_SUBMIT)) return true;
     KeypadComponent component = keypad.fetch(KeypadComponent.class).orElseThrow();
+    int entered = component.enteredText().length();
     switch (action) {
       case KeypadUI.ACTION_BACK -> component.backspace();
       case KeypadUI.ACTION_SPACE -> component.add(" ");
@@ -173,7 +175,8 @@ public class KeypadFactory {
           default -> action.matches("[0-9]") ? digitPitch(action.charAt(0) - '0') : 1;
         };
     beep(caller, pitch);
-    return false;
+    int now = component.enteredText().length();
+    return component.submitWhenFull() && now > entered && now == component.maxLength();
   }
 
   /**
