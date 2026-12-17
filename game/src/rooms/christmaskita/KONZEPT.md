@@ -146,7 +146,9 @@ Die Kette im Level. Fortschritt läuft über Flags, die beim Speichern erhalten 
     Prefab `rhyme-line`). Fünf liegen offen in Gruppenraum I, auf der Piazza, im Garten, im Theater
     und im Bauraum, drei gibt es nach dem Memory, der Kartonbrücke und der Murmelbahn. Zwei Zeilen,
     die sich reimen, gehören auf eine Seite; vier Reimpaare zur Rolle der Fachkraft (zuschauen,
-    Zeit und Material geben, auf Einladung mitspielen, einbeziehen) → `reime-komplett`.
+    Zeit und Material geben, auf Einladung mitspielen, einbeziehen). Jede Zeile passt auf jede
+    Seite und lässt sich wieder herausnehmen; erst wenn alle Seiten voll sind, sagt das Buch, ob
+    alles stimmt (nicht, welche Seite falsch ist). Der Server prüft die Anordnung → `reime-komplett`.
 11. **Wichteltür.** Der Goldschlüssel aus dem Konstruktionsspiel kommt ins Schlüsselloch
     (`kita-elf-door`, ein Feld). Fehlt noch der Garten, der Baum oder das Reimbuch, gibt Fridolin
     den Schlüssel mit einer Antwort durch die Tür zurück; jeder andere Gegenstand kommt sofort

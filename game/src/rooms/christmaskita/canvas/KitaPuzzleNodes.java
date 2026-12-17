@@ -21,11 +21,11 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
+import engine.network.messages.c2s.DialogResponseMessage;
 import feature.canvas.CanvasArea;
 import feature.canvas.CanvasNode;
 import feature.canvas.CanvasNodeType;
 import feature.canvas.NodeState;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import rooms.christmaskita.KitaText;
@@ -849,10 +849,13 @@ public final class KitaPuzzleNodes {
 
     static final String TYPE = "kita.line";
 
+    private int index;
     private int rhyme;
     private String text = "";
     private float homeX = Float.NaN;
     private float homeY;
+    // Page the line lies on; only the client that lays the lines knows it.
+    private PageNode page;
 
     LineNode(String id) {
       super(id, 360f, 56f);
@@ -868,6 +871,7 @@ public final class KitaPuzzleNodes {
      */
     public static LineNode of(int index, int rhyme, String text) {
       LineNode line = new LineNode("line-" + index);
+      line.index = index;
       line.rhyme = rhyme;
       line.text = text;
       line.selectable(true);
@@ -904,45 +908,65 @@ public final class KitaPuzzleNodes {
     }
 
     @Override
+    public void onMove(float dx, float dy) {
+      super.onMove(dx, dy);
+      // Taking a line off its page frees its place there.
+      if (page != null) {
+        page.remove(this);
+        page = null;
+      }
+    }
+
+    @Override
     public void onDrop(float worldX, float worldY) {
-      // A line on a page is fixed, but a drag on it still ends in a drop: it must not count twice.
-      if (canvas() == null || !movable()) return;
+      if (canvas() == null) return;
       float cx = x() + getWidth() / 2f;
       float cy = y() + getHeight() / 2f;
-      PageNode page =
+      PageNode target =
           KitaCanvasNodes.all(this, PageNode.class).stream()
               .filter(candidate -> candidate.bounds().contains(cx, cy))
               .findFirst()
               .orElse(null);
-      if (page == null) return;
-      if (page.lines.size() >= 2) {
+      if (target == null) return;
+      int place = target.freePlace();
+      if (place < 0) {
         KitaCanvasNodes.say(this, KitaText.text("canvas.page-full"), Mood.BAD);
         position(homeX, homeY);
         return;
       }
-      if (!page.lines.isEmpty() && page.lines.getFirst().rhyme != rhyme) {
-        KitaCanvasNodes.say(this, KitaText.text("canvas.no-rhyme"), Mood.BAD);
-        position(homeX, homeY);
+      target.lines[place] = this;
+      page = target;
+      float top = target.y() + target.getHeight() - getHeight() - 10f;
+      position(
+          target.x() + (target.getWidth() - getWidth()) / 2f, top - place * (getHeight() + 8f));
+      check();
+    }
+
+    // Once every page holds two lines, tells whether they rhyme; the server checks the
+    // arrangement again before it counts the book as done. A wrong book says not which page.
+    private void check() {
+      List<PageNode> pages = KitaCanvasNodes.all(this, PageNode.class);
+      if (!pages.stream().allMatch(PageNode::full)) {
+        if (page.freePlace() >= 0) {
+          KitaCanvasNodes.say(this, KitaText.text("canvas.rhyme-next"), Mood.GOOD);
+        }
         return;
       }
-      page.lines.add(this);
-      movable(false);
-      selectable(false);
-      float top = page.y() + page.getHeight() - getHeight() - 10f;
-      position(
-          page.x() + (page.getWidth() - getWidth()) / 2f,
-          top - (page.lines.size() - 1) * (getHeight() + 8f));
-      boolean complete =
-          KitaCanvasNodes.all(this, PageNode.class).stream().allMatch(p -> p.lines.size() == 2);
-      if (complete) {
-        KitaCanvasNodes.say(this, KitaText.text("canvas.rhymes-done"), Mood.GOOD);
-        done(this);
-      } else {
-        KitaCanvasNodes.say(
-            this,
-            KitaText.text(page.lines.size() == 2 ? "canvas.rhyme-whole" : "canvas.rhyme-next"),
-            Mood.GOOD);
+      if (!pages.stream().allMatch(PageNode::rhymes)) {
+        KitaCanvasNodes.say(this, KitaText.text("canvas.rhymes-wrong"), Mood.BAD);
+        return;
       }
+      List<LineNode> lines = KitaCanvasNodes.all(this, LineNode.class);
+      int[] placed = new int[lines.size()];
+      for (LineNode line : lines) {
+        placed[line.index] = pages.indexOf(line.page);
+        line.movable(false);
+        line.selectable(false);
+      }
+      pages.forEach(p -> p.complete = true);
+      KitaCanvasNodes.say(this, KitaText.text("canvas.rhymes-done"), Mood.GOOD);
+      canvas()
+          .fireServerEvent(KitaCanvasNodes.EVENT_DONE, new DialogResponseMessage.IntList(placed));
     }
 
     @Override
@@ -957,24 +981,29 @@ public final class KitaPuzzleNodes {
 
     @Override
     protected void writeProps(NodeState.Props props) {
+      props.put("index", index);
       props.put("rhyme", rhyme);
       props.put("text", text);
     }
 
     @Override
     protected void readProps(NodeState state) {
+      index = state.intProp("index", 0);
       rhyme = state.intProp("rhyme", 0);
       text = state.prop("text", "");
       rebuildContent();
     }
   }
 
-  /** A page of the rhyme book that takes two lines rhyming with each other. */
+  /**
+   * A page of the rhyme book with two places for lines. Any line fits on any page; the book is done
+   * once every page holds two lines that rhyme with each other.
+   */
   public static final class PageNode extends CanvasNode {
 
     static final String TYPE = "kita.page";
 
-    private final List<LineNode> lines = new ArrayList<>();
+    private final LineNode[] lines = new LineNode[2];
     private boolean complete;
 
     PageNode(String id) {
@@ -1001,6 +1030,28 @@ public final class KitaPuzzleNodes {
       return TYPE;
     }
 
+    // Index of the first free place, or -1 if the page is full.
+    private int freePlace() {
+      for (int place = 0; place < lines.length; place++) {
+        if (lines[place] == null) return place;
+      }
+      return -1;
+    }
+
+    private boolean full() {
+      return freePlace() < 0;
+    }
+
+    private boolean rhymes() {
+      return full() && lines[0].rhyme == lines[1].rhyme;
+    }
+
+    private void remove(LineNode line) {
+      for (int place = 0; place < lines.length; place++) {
+        if (lines[place] == line) lines[place] = null;
+      }
+    }
+
     @Override
     protected void buildContent() {
       // A page shows its lines as nodes.
@@ -1012,14 +1063,14 @@ public final class KitaPuzzleNodes {
       float y = getY();
       float w = getWidth();
       float h = getHeight();
-      boolean full = complete || lines.size() == 2;
+      // Only a solved book marks its pages, so a full page tells nothing about its rhyme.
       KitaArt.panel(batch, PAGE, alpha, x, y, w, h);
       for (float line = y + 30f; line < y + h - 10f; line += 30f) {
         KitaArt.fill(batch, SNOW_SHADE, alpha * 0.6f, x + 14f, line, w - 28f, 1f);
       }
       // Bottom right, where a page high enough leaves room below the second line.
-      if (full) KitaArt.sprite(batch, KitaArt.STAR, alpha, x + w - 34f, y + 6f, 3f);
-      KitaArt.outline(batch, full ? GO : INK, alpha, x, y, w, h, full ? 3f : 2f);
+      if (complete) KitaArt.sprite(batch, KitaArt.STAR, alpha, x + w - 34f, y + 6f, 3f);
+      KitaArt.outline(batch, complete ? GO : INK, alpha, x, y, w, h, complete ? 3f : 2f);
     }
 
     @Override

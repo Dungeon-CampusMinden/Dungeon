@@ -58,9 +58,8 @@
       "bridge-broken": "Crack! A box buckles under the sledge. Try something else.",
       "bridge-holds": "The sledge rolls safely across!",
       "page-full": "This page is already full.",
-      "no-rhyme": "That doesn't rhyme. Try another line.",
+      "rhymes-wrong": "Not every page rhymes yet. Take lines out and swap them.",
       "rhymes-done": "All four rhymes are whole again!",
-      "rhyme-whole": "A rhyme is whole again!",
       "rhyme-next": "Which line rhymes with it?",
       "title-memory": "Toy memory",
       "title-gift": "Elf's parcel",
@@ -931,7 +930,7 @@
       "again": "You already have this note:[p]\"$1\""
     },
     "rhyme-book": {
-      "help": "Put two lines that rhyme on one page. Found: $1 of $2.",
+      "help": "Put two lines that rhyme on each page. You can take lines out again. Found: $1 of $2.",
       "done": "All four rhymes are whole again.",
       "message": "Which lines belong together?"
     },

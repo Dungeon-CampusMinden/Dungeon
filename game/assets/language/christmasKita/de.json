@@ -58,9 +58,8 @@
       "bridge-broken": "Knack! Ein Karton knickt unter dem Schlitten ein. Probier etwas anderes.",
       "bridge-holds": "Der Schlitten rollt sicher hinüber!",
       "page-full": "Diese Seite ist schon voll.",
-      "no-rhyme": "Das reimt sich nicht. Probier eine andere Zeile.",
+      "rhymes-wrong": "Noch reimt sich nicht jede Seite. Nimm Zeilen heraus und tausche sie.",
       "rhymes-done": "Alle vier Reime sind wieder ganz!",
-      "rhyme-whole": "Ein Reim ist wieder ganz!",
       "rhyme-next": "Welche Zeile reimt sich darauf?",
       "title-memory": "Spielzeug-Memory",
       "title-gift": "Wichtelpäckchen",
@@ -931,7 +930,7 @@
       "again": "Diesen Zettel hast du schon eingesteckt:[p]\"$1\""
     },
     "rhyme-book": {
-      "help": "Leg zwei Zeilen, die sich reimen, auf eine Seite. Gefunden: $1 von $2.",
+      "help": "Leg je zwei Zeilen, die sich reimen, auf eine Seite. Zeilen kannst du wieder herausnehmen. Gefunden: $1 von $2.",
       "done": "Alle vier Reime sind wieder ganz.",
       "message": "Welche Zeilen gehören zusammen?"
     },

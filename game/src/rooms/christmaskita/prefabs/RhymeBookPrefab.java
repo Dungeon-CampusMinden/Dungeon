@@ -2,6 +2,7 @@ package rooms.christmaskita.prefabs;
 
 import engine.Entity;
 import engine.level.elements.ILevel;
+import engine.network.messages.c2s.DialogResponseMessage;
 import engine.utils.Point;
 import feature.canvas.CanvasNode;
 import feature.components.UIComponent;
@@ -22,7 +23,9 @@ import feature.prefabs.PrefabProperty;
 import feature.prefabs.PrefabSide;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import rooms.christmaskita.KitaText;
@@ -35,8 +38,9 @@ import rooms.christmaskita.canvas.KitaPuzzleNodes.PageNode;
  * Server-side rhyme book of Fridolin with torn-out pages. Players lay the lines they found, see
  * {@link RhymeLinePrefab}, onto its four pages, two rhyming lines per page.
  *
- * <p>Once all eight lines are on their pages, the book sets a game flag and raises {@link
- * #COMPLETED}, e.g. to let Fridolin ask for the meaning of his rhymes.
+ * <p>Any line fits on any page. Once every page holds two lines that rhyme, the client sends the
+ * arrangement; the book checks it, sets a game flag and raises {@link #COMPLETED}, e.g. to let
+ * Fridolin ask for the meaning of his rhymes.
  */
 public final class RhymeBookPrefab extends Prefab {
 
@@ -179,17 +183,39 @@ public final class RhymeBookPrefab extends Prefab {
       }
     }
     UIComponent ui = KitaCanvases.open(KitaCanvases.RHYME_BOOK, nodes, who);
+    List<Integer> rhymes = found.stream().map(Line::rhyme).toList();
     ui.registerCallback(
         KitaCanvasNodes.EVENT_DONE,
         payload -> {
-          // Only lines that were really found can complete the book.
-          boolean allFound =
-              lines(context).stream()
-                  .allMatch(l -> GameFlags.isSet(RhymeLinePrefab.flag(l.rhyme(), l.line())));
-          if (!allFound || GameFlags.isSet(flag)) return;
+          if (!(payload instanceof DialogResponseMessage.IntList(int[] pages))) return;
+          // Only lines that were really found, each on the right page, complete the book.
+          boolean allFound = rhymes.size() == lines(context).size();
+          if (!allFound || !solved(rhymes, pages) || GameFlags.isSet(flag)) return;
           GameFlags.set(flag, Optional.of(who));
           UIUtils.closeDialog(ui, true);
           fire(context, instance, COMPLETED, who);
         });
+  }
+
+  /**
+   * Checks an arrangement of the book: every page holds exactly two lines of the same rhyme.
+   *
+   * @param rhymes rhyme of every line handed to the book, by line index
+   * @param pages page every line lies on, by line index
+   * @return whether every rhyme is whole
+   */
+  static boolean solved(List<Integer> rhymes, int[] pages) {
+    if (pages.length != rhymes.size() || pages.length != KitaCanvases.LINES) return false;
+    Map<Integer, List<Integer>> byPage = new HashMap<>();
+    for (int line = 0; line < pages.length; line++) {
+      byPage.computeIfAbsent(pages[line], page -> new ArrayList<>()).add(rhymes.get(line));
+    }
+    if (byPage.size() != KitaCanvases.LINES / 2) return false;
+    return byPage.entrySet().stream()
+        .allMatch(page ->
+            page.getKey() >= 0
+                && page.getKey() < KitaCanvases.LINES / 2
+                && page.getValue().size() == 2
+                && page.getValue().get(0).equals(page.getValue().get(1)));
   }
 }
