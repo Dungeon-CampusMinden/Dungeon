@@ -29,9 +29,10 @@ Wizard lets educators build their own rooms without programming.
 ## Quick start
 
 The fastest way in is a ready-made package from the [releases]. For Windows
-(`<Name>-win-x86_64.zip`) and Linux (`<Name>-linux-x86_64.tar.gz`), Java is included: extract
-the archive and start `<Name>/<Name>.exe` on Windows or `<Name>/bin/<Name>` on Linux. The
-platform-independent `<Name>.jar`, for example for macOS, needs the
+(`<Name>-win-x86_64.zip`), Linux (`<Name>-linux-x86_64.tar.gz`) and macOS
+(`<Name>-macos-arm64.zip` for Apple chips, `<Name>-macos-x86_64.zip` for Intel), Java is
+included: extract the archive and start `<Name>/<Name>.exe` on Windows, `<Name>/bin/<Name>` on
+Linux or the app `<Name>` on macOS. The platform-independent `<Name>.jar` needs the
 [Java SE Development Kit 25 LTS] and starts with `java -jar <Name>.jar`.
 
 To play from source, you also need JDK 25. Clone the repository; Gradle comes with it.

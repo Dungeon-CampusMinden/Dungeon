@@ -599,10 +599,9 @@ def configureRoomJpackageImage(
         options += ['--java-options', arg]
     }
     if (os.contains('mac')) {
-        // macOS starts an app in / and may run it from a read-only place, so the game works in the
-        // user's data folder (Game.run creates it). The logs need their own path because
-        // DungeonLoggerConfig opens them with java.io, which ignores user.dir for relative paths.
-        // The launcher expands $HOME; the quotes keep jpackage from splitting at the space.
+        // The app may run from / or a read-only place, so it works in the data folder (Game.run
+        // creates it). BASELOGDIR is needed as java.io ignores user.dir. The launcher expands
+        // $HOME; the quotes keep jpackage from splitting at the space.
         def dataDir = '$HOME/Library/Application Support/' + appName
         options += ['--java-options', "-Duser.dir=\"${dataDir}\""]
         options += ['--java-options', "-DBASELOGDIR=\"${dataDir}/logs/\""]
