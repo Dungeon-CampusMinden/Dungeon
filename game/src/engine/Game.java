@@ -35,6 +35,9 @@ import engine.utils.components.path.IPath;
 import engine.utils.logging.DungeonLogger;
 import engine.utils.logging.DungeonLoggerConfig;
 import feature.systems.HudSystem;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -107,6 +110,7 @@ public final class Game {
    *
    * <ul>
    *   <li>Initializes the default logger configuration if not already initialized.
+   *   <li>Creates the working directory if it does not exist yet.
    *   <li>Sets up the appropriate network handler based on multiplayer settings.
    *   <li>Initializes and starts the network handler.
    *   <li>Registers a listener for window close requests to exit the game gracefully.
@@ -120,6 +124,13 @@ public final class Game {
   public static void run() {
     if (!DungeonLoggerConfig.isInitialized()) {
       DungeonLoggerConfig.initDefault();
+    }
+
+    // The macOS app works in a new folder below Application Support, see game/build.gradle.
+    try {
+      Files.createDirectories(Path.of("").toAbsolutePath());
+    } catch (IOException e) {
+      LOGGER.error("Cannot create the working directory", e);
     }
 
     configureNetworkHandler();
