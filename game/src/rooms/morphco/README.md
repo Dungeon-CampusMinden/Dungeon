@@ -2,8 +2,9 @@
 
 <p align="center"><img src="../../../../doc/img/readme/morph-co.png" alt="Morph &amp; Co. KG: a technician in the word factory in front of crates for the word classes and a conveyor belt"></p>
 
-A morphology escape room for 1 or 2 players. There is no release yet. From the repository:
-`./gradlew :game:runMorphCo`
+<p align="center"><a href="https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Morph"><img src="https://img.shields.io/badge/Download-Morph_%26_Co.-2ea44f?style=for-the-badge&logo=github" alt="Download Morph &amp; Co."></a></p>
+
+A morphology escape room for 1 or 2 players. From the repository: `./gradlew :game:runMorphCo`
 
 ## For players
 
@@ -56,6 +57,11 @@ and the hints used.
 
 ## Technical notes
 
+-   **Play a release:** download a package from the [releases]. On Windows, extract
+    `MorphCo-win-x86_64.zip` and start `MorphCo/MorphCo.exe`; on Linux, extract
+    `MorphCo-linux-x86_64.tar.gz` and start `MorphCo/bin/MorphCo`. Both packages include Java. On
+    other systems such as macOS, use `MorphCo.jar`: it needs the [Java SE Development Kit 25 LTS]
+    and starts with `java -jar MorphCo.jar`.
 -   **Play from source:** `./gradlew :game:runMorphCo`
 -   **Multiplayer:** one player chooses *Schicht beginnen* (start shift), the other
     *Spiel beitreten* (join game). A dedicated server starts with
@@ -70,6 +76,8 @@ and the hints used.
   [Concept]: ../../../../doc/escape_room/room_concepts/morph_co/morph_co_concept.md
   [Handout]: ../../../../doc/escape_room/room_concepts/morph_co/Handout_Morphemtypen.pdf
   [DEER-Editor]: ../../../../game/doc/deer_editor.md
+  [releases]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Morph
+  [Java SE Development Kit 25 LTS]: https://jdk.java.net/25/
 
 ## Developer notes (German)
 
