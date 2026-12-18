@@ -21,7 +21,7 @@ Wizard lets educators build their own rooms without programming.
     <td width="50%"><a href="game/src/rooms/christmaskita/README.md"><img src="doc/img/readme/christmas-kita.png" alt="Spiel der Spiele: Weihnachten in der Kita: the trainee in the daycare's central hall with a Christmas tree, a circle of cushions and children at the craft tables"></a><br><a href="game/src/rooms/christmaskita/README.md"><b>Spiel der Spiele: Weihnachten in der Kita</b></a> (Game of Games: Christmas at the Daycare; play in early childhood education)<br><a href="https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Spiel+der+Spiele"><img src="https://img.shields.io/badge/Download-Spiel_der_Spiele-2ea44f?style=for-the-badge&logo=github" alt="Download Spiel der Spiele"></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="game/src/rooms/morphco/README.md"><img src="doc/img/readme/morph-co.png" alt="Morph &amp; Co. KG: a technician in the word factory in front of crates for the word classes and a conveyor belt"></a><br><a href="game/src/rooms/morphco/README.md"><b>Morph &amp; Co. KG: Die Wörterfabrik</b></a> (German linguistics, morphology; no release yet)</td>
+    <td width="50%"><a href="game/src/rooms/morphco/README.md"><img src="doc/img/readme/morph-co.png" alt="Morph &amp; Co. KG: a technician in the word factory in front of crates for the word classes and a conveyor belt"></a><br><a href="game/src/rooms/morphco/README.md"><b>Morph &amp; Co. KG: Die Wörterfabrik</b></a> (German linguistics, morphology)<br><a href="https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Morph"><img src="https://img.shields.io/badge/Download-Morph_%26_Co.-2ea44f?style=for-the-badge&logo=github" alt="Download Morph &amp; Co."></a></td>
     <td width="50%"></td>
   </tr>
 </table>
@@ -59,7 +59,7 @@ problems or suggestions, please feel free to contact us in English or German.
 | [System Recovery] | Programming 1, arrays in Java: energy fields, modules, sorting and two-dimensional data become puzzles in a damaged facility. | 1–2 | `./gradlew :game:runSystemRecovery` | [Release][System Recovery release] |
 | [Das Erbe der Seelenweber][Soulweaver] (Soulweaver) | Introduction to programming, first semester: variables and data types, loops, methods and nested conditions, which players use to instruct the golem Nox. | 1–2 | `./gradlew :game:runSoulweaver` | [Release][Soulweaver release] |
 | [Spiel der Spiele: Weihnachten in der Kita][Christmas Kita] (Game of Games: Christmas at the Daycare) | Early childhood education, the role of play: an elf has locked the daycare before the Christmas party, and players win the rooms back with the functions, forms and characteristics of play and four play scenes with the children. | 1 or 2 | `./gradlew :game:runChristmasKita` | [Release][Christmas Kita release] |
-| [Morph & Co. KG: Die Wörterfabrik][Morph & Co.] | German linguistics, morphology: the machines of a word factory have stopped, and players sort word classes, cut words into morphemes and tell word formation from inflection. | 1 or 2 | `./gradlew :game:runMorphCo` | none yet |
+| [Morph & Co. KG: Die Wörterfabrik][Morph & Co.] | German linguistics, morphology: the machines of a word factory have stopped, and players sort word classes, cut words into morphemes and tell word formation from inflection. | 1 or 2 | `./gradlew :game:runMorphCo` | [Release][Morph & Co. release] |
 
 Each room has its own README with a story teaser for players and a section for educators. The
 detailed concept documents behind them are in German.
@@ -182,6 +182,7 @@ All files in [`doc/publication/`] are licensed under [CC BY-SA 4.0].
   [The Last Hour release]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=The+Last+Hour
   [System Recovery release]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=System+Recovery
   [Soulweaver release]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Seelenweber
+  [Morph & Co. release]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Morph
   [Christmas Kita release]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Spiel+der+Spiele
   [Framework documentation]: game/doc/readme.md
   [quickstart guide]: game/doc/quickstart.md
