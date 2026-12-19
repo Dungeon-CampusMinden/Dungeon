@@ -304,16 +304,16 @@ public class C2SConverterTest {
   public void testInputMessageInventoryUseRoundTrip() {
     InputMessage message =
         new InputMessage(
-            3, 4, (short) 5, InputMessage.Action.INV_USE, new InputMessage.InventoryUse(7));
+            3, 4, (short) 5, InputMessage.Action.INV_USE, new InputMessage.InventoryUse(12, 7));
 
     engine.network.proto.c2s.InputMessage proto = INPUT_MESSAGE_CONVERTER.toProto(message);
     assertEquals(engine.network.proto.c2s.InputMessage.ActionCase.INV_USE, proto.getActionCase());
+    assertEquals(12, proto.getInvUse().getEntityId());
     assertEquals(7, proto.getInvUse().getSlotIndex());
 
     InputMessage roundTrip = INPUT_MESSAGE_CONVERTER.fromProto(proto);
     assertEquals(InputMessage.Action.INV_USE, roundTrip.action());
-    InputMessage.InventoryUse use = roundTrip.payloadAs(InputMessage.InventoryUse.class);
-    assertEquals(7, use.slotIndex());
+    assertEquals(message.payload(), roundTrip.payload());
   }
 
   /** Verifies toggle inventory action conversion. */

@@ -200,11 +200,12 @@ public record InputMessage(
   /**
    * Creates an inventory use input message.
    *
+   * @param entityId the id of the entity that owns the inventory
    * @param slotIndex the slot index to use
    * @return the created input message
    */
-  public static InputMessage invUse(int slotIndex) {
-    return new InputMessage(Action.INV_USE, new InventoryUse(slotIndex));
+  public static InputMessage invUse(int entityId, int slotIndex) {
+    return new InputMessage(Action.INV_USE, new InventoryUse(entityId, slotIndex));
   }
 
   /**
@@ -427,9 +428,10 @@ public record InputMessage(
   /**
    * Payload for using an inventory item.
    *
+   * @param entityId the id of the entity that owns the inventory
    * @param slotIndex the inventory slot index to use
    */
-  public record InventoryUse(int slotIndex) implements Payload {}
+  public record InventoryUse(int entityId, int slotIndex) implements Payload {}
 
   /** Payload for toggling inventory visibility. */
   public record ToggleInventory() implements Payload {}

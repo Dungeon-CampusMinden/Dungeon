@@ -91,8 +91,11 @@ message InventoryMoveAction {
 
 // Use item from inventory.
 message InventoryUseAction {
+  // ID of the entity that owns the inventory.
+  int32 entity_id = 1;
+
   // Inventory slot index of item to use.
-  int32 slot_index = 1;
+  int32 slot_index = 2;
 }
 
 // Execute a custom, namespaced command.
