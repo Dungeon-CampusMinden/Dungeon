@@ -149,8 +149,10 @@ Aufzug.
 
 Der Server speichert automatisch am Anfang jedes Haupträtsels. Beim Laden werden die aktiven
 Petri-Place, abgeschlossene Räume, akzeptierte Terminaleingaben, Questlog und
-Achievement-Fortschritt sowie die Tracking-Einwilligung wiederhergestellt; Dialoge werden nicht
-erneut abgespielt. Erfolgreiche USB-Uploads und die Teilschritte im Systemkern besitzen ebenfalls
+Achievement-Fortschritt wiederhergestellt; Dialoge werden nicht erneut abgespielt. Die
+gespeicherte Tracking-Einwilligung übernimmt nur ein eigenständig gestarteter Server (`--server`);
+bei „Fortsetzen“ im Hauptmenü gilt die Antwort im Einwilligungsdialog, der vor jedem Lauf
+erscheint. Erfolgreiche USB-Uploads und die Teilschritte im Systemkern besitzen ebenfalls
 Checkpoints. Die verbleibende Zeit ergibt sich aus der mitgespeicherten Spielzeit; vor dem
 Einsetzen der Batterie entsteht weiterhin kein Savegame. Offline-Zeit wird nicht
 abgezogen. Details und Grenzen stehen in der
