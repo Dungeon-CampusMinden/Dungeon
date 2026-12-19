@@ -2,8 +2,8 @@ name: Build and Release Dungeon Level Editor
 
 # Builds the standalone level editor for Windows, Linux and macOS (Apple chip). Every download
 # also carries the launcher and Java runtime of the other systems in export/<system>/ (the app
-# image without its jars, Contents/export/<system>/ in the Mac app), so the editor exports games
-# for all systems from any one, see GameExporter.
+# image without the editor's jars, Contents/export/<system>/ in the Mac app), so the editor
+# exports games for all systems from any one, see GameExporter.
 
 on:
     workflow_dispatch:
@@ -72,7 +72,9 @@ jobs:
                   rm -rf linux/DungeonLevelEditor/export/windows/export
                   cp -a macos/DungeonLevelEditor.app windows/DungeonLevelEditor/export/macos-arm64
                   cp -a macos/DungeonLevelEditor.app linux/DungeonLevelEditor/export/macos-arm64
-                  find windows/DungeonLevelEditor/export linux/DungeonLevelEditor/export -name '*.jar' -delete
+                  # The Mac kit keeps the jars of its runtime, which the runtime's signature seals.
+                  find windows/DungeonLevelEditor/export linux/DungeonLevelEditor/export -name '*.jar' -not -path '*/macos-arm64/*' -delete
+                  rm {windows,linux}/DungeonLevelEditor/export/macos-arm64/Contents/app/*.jar
             - name: Archive bundles
               run: |
                   (cd windows && zip -qr ../DungeonLevelEditor-win-x86_64.zip DungeonLevelEditor)

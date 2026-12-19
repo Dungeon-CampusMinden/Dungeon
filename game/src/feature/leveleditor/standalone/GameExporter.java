@@ -12,10 +12,13 @@ import java.nio.file.StandardCopyOption;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import java.util.zip.Deflater;
 import java.util.zip.GZIPOutputStream;
@@ -33,9 +36,9 @@ import java.util.zip.ZipOutputStream;
  * configuration are renamed after the game.
  *
  * <p>The launcher and runtime of the other systems come from the export kit of the editor, the
- * images of those systems without jars in {@code export/<system>/} of the editor's image ({@code
- * Contents/export/<system>/} in the app on macOS). An exported app for macOS gets the data folder
- * of the game in its configuration and the name and a bundle ID of the game in its {@code
+ * images of those systems without the editor's jars in {@code export/<system>/} of its image
+ * ({@code Contents/export/<system>/} in the app on macOS). An exported app for macOS gets the data
+ * folder of the game in its configuration and the name and a bundle ID of the game in its {@code
  * Info.plist}; {@link MacAppSignature} renews its signature, so it opens after the download like
  * the editor.
  */
@@ -294,17 +297,20 @@ public final class GameExporter {
     String launcher = mac.launcher(kit.name());
     String config = mac.config(kit.name());
     String app = name + ".app/";
-    MacAppSignature signature = new MacAppSignature();
+    String appDirectory = mac.appDirectory + "/";
+    MacAppSignature signature =
+        new MacAppSignature(Files.readString(image.resolve(MacAppSignature.CODE_RESOURCES)));
     try (UnixZip zip = new UnixZip(archive)) {
       for (Path file : files(image)) {
         String path = relative(image, file);
         if (path.startsWith(mac.exportDirectory() + "/")
-            || path.endsWith(".jar")
+            || (path.startsWith(appDirectory) && path.endsWith(".jar"))
             || path.equals(launcher)
             || path.equals(MacAppSignature.INFO_PLIST)
             || path.equals(MacAppSignature.CODE_RESOURCES)) continue;
-        if (Files.isSymbolicLink(file)) {
-          String linkTarget = Files.readSymbolicLink(file).toString();
+        // From the signature, as the download for Windows has files for the links of the kit.
+        String linkTarget = signature.sealedLink(path);
+        if (linkTarget != null) {
           signature.link(path, linkTarget);
           zip.link(app + path, linkTarget);
           continue;
@@ -324,7 +330,6 @@ public final class GameExporter {
         signature.file(path, data);
         zip.file(app + path, data, mac.executable(path));
       }
-      String appDirectory = mac.appDirectory + "/";
       for (Path jar : jars(kit)) {
         byte[] data = Files.readAllBytes(jar);
         signature.file(appDirectory + jar.getFileName(), data);
@@ -339,21 +344,23 @@ public final class GameExporter {
   // The launcher signs the Info.plist and the sealed resources of all other files of the app.
   private static void writeSignedLauncher(
       Kit kit, Path image, String name, MacAppSignature signature, UnixZip zip) throws IOException {
-    // Bundle name and launcher, shown in the Dock and the menu bar, and a bundle ID of the game's
-    // own, so macOS does not take it for the editor or another game.
-    String bundleId =
+    // A bundle ID of the game's own, so macOS does not take it for the editor or another game; the
+    // hash tells apart names that differ only in other characters than Latin letters and digits.
+    String readable =
         name.replaceAll("\\p{M}", "").replaceAll("[^A-Za-z0-9]+", "-").replaceAll("^-|-$", "");
+    String hash = HexFormat.of().toHexDigits(name.hashCode());
+    // The name of the game for every mention of the editor but its icon file: bundle name,
+    // launcher and the request for the microphone, shown in the Dock, menu bar and dialogs.
     byte[] infoPlist =
         Files.readString(image.resolve(MacAppSignature.INFO_PLIST))
-            .replace(
-                "<string>" + kit.name() + "</string>",
-                "<string>" + MacAppSignature.xml(name) + "</string>")
+            .replaceAll(
+                Pattern.quote(kit.name()) + "(?!\\.icns)",
+                Matcher.quoteReplacement(MacAppSignature.xml(name)))
             .replaceFirst(
                 "<key>CFBundleIdentifier</key>\\s*<string>[^<]*",
-                "$0." + (bundleId.isEmpty() ? "game" : bundleId))
+                "$0." + (readable.isEmpty() ? hash : readable + "-" + hash))
             .getBytes(StandardCharsets.UTF_8);
-    byte[] codeResources =
-        signature.codeResources(Files.readString(image.resolve(MacAppSignature.CODE_RESOURCES)));
+    byte[] codeResources = signature.codeResources();
     byte[] launcher = Files.readAllBytes(image.resolve(Target.MACOS.launcher(kit.name())));
     MacAppSignature.sign(launcher, infoPlist, codeResources);
     String app = name + ".app/";

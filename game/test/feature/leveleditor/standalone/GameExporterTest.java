@@ -36,13 +36,18 @@ class GameExporterTest {
     Path app = dir.resolve("Editor.app/Contents");
     write(
         app.resolve("Info.plist"),
-        "<key>CFBundleIdentifier</key>\n<string>id</string><string>Editor</string>");
+        "<key>CFBundleIdentifier</key>\n<string>id</string><string>Editor.icns of Editor</string>");
     write(app.resolve("app/Editor.cfg"), "-Duser.dir=$HOME/Library/Application Support/Editor\n");
     write(app.resolve("app/game.jar"), "game");
     write(app.resolve("app/" + GameExporter.CONTENT_JAR), "");
-    write(app.resolve("runtime/Contents/Home/bin/java"), "java");
+    write(app.resolve("runtime/Contents/Home/lib/jrt-fs.jar"), "jrt");
+    // A link as in the download for Windows: a file, but sealed as a link.
+    write(app.resolve("runtime/LICENSE"), "license");
     write(app.resolve("export/windows/Editor.exe"), "exe");
-    write(app.resolve("_CodeSignature/CodeResources"), "<key>files</key><key>rules</key>x");
+    write(
+        app.resolve("_CodeSignature/CodeResources"),
+        "<key>files</key><key>runtime/LICENSE</key><dict><key>symlink</key><string>legal/LICENSE"
+            + "</string></dict><key>rules</key>x");
     Files.createDirectories(app.resolve("MacOS"));
     Files.write(app.resolve("MacOS/Editor"), launcher());
     EditorProjects projects = new EditorProjects(dir.resolve("data"));
@@ -59,14 +64,16 @@ class GameExporterTest {
       Path game = zip.getPath(decomposed + ".app/Contents");
       byte[] plist = Files.readAllBytes(game.resolve("Info.plist"));
       assertEquals(
-          "<key>CFBundleIdentifier</key>\n<string>id.Ca-h-Roll</string>"
-              + "<string>Ca$h &amp; Ro\u0308ll</string>",
+          "<key>CFBundleIdentifier</key>\n<string>id.Ca-h-Roll-15f5ea33</string>"
+              + "<string>Editor.icns of Ca$h &amp; Ro\u0308ll</string>",
           new String(plist));
       byte[] config = Files.readAllBytes(game.resolve("app/" + decomposed + ".cfg"));
       assertEquals(
           "-Duser.dir=$HOME/Library/Application Support/Ca\\$h & Ro\u0308ll\n", new String(config));
       assertTrue(Files.size(game.resolve("app/" + GameExporter.CONTENT_JAR)) > 0);
       assertFalse(Files.exists(game.resolve("export")));
+      assertTrue(Files.exists(game.resolve("runtime/Contents/Home/lib/jrt-fs.jar")));
+      assertEquals("legal/LICENSE", Files.readString(game.resolve("runtime/LICENSE")));
 
       Path launcher = game.resolve("MacOS/" + decomposed);
       assertTrue(executable(launcher));

@@ -7,8 +7,12 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Renews the ad-hoc signature of a macOS app after its files changed, without the tools of macOS.
@@ -41,10 +45,34 @@ final class MacAppSignature {
   private static final byte SHA_256 = 2;
   private static final int INFO_PLIST_SLOT = 1;
   private static final int CODE_RESOURCES_SLOT = 3;
+  private static final Pattern SEALED_LINK =
+      Pattern.compile(
+          "<key>([^<]*)</key>\\s*<dict>\\s*<key>symlink</key>\\s*<string>([^<]*)</string>");
 
+  private final String signed;
+  // Targets of the links the signed app seals, by their path in the app.
+  private final Map<String, String> sealedLinks = new HashMap<>();
   // Paths below Contents/ with the XML of their entry; files are SHA-1 hashes, files2 dictionaries.
   private final SortedMap<String, String> files = new TreeMap<>();
   private final SortedMap<String, String> files2 = new TreeMap<>();
+
+  /**
+   * Starts a new signature for a signed app.
+   *
+   * @param signed {@link #CODE_RESOURCES} of the signed app
+   */
+  MacAppSignature(String signed) {
+    this.signed = signed;
+    Matcher link = SEALED_LINK.matcher(signed);
+    while (link.find()) {
+      sealedLinks.put(CONTENTS + unxml(link.group(1)), unxml(link.group(2)));
+    }
+  }
+
+  // The target of the link the signed app seals at a path, null if it seals no link there.
+  String sealedLink(String path) {
+    return sealedLinks.get(path);
+  }
 
   // Seals a file of the app, e.g. Contents/app/game.jar, unless the signature leaves it out.
   void file(String path, byte[] data) {
@@ -73,13 +101,12 @@ final class MacAppSignature {
   }
 
   /**
-   * Writes the sealed resources of the files sealed so far.
+   * Writes the sealed resources of the files sealed so far, with the rules of the signed app.
    *
-   * @param signed {@link #CODE_RESOURCES} of the signed app, whose rules are kept
    * @return the new content of {@link #CODE_RESOURCES}
    * @throws IOException if the sealed resources of the signed app are not as codesign writes them
    */
-  byte[] codeResources(String signed) throws IOException {
+  byte[] codeResources() throws IOException {
     int start = signed.indexOf("<key>files</key>");
     int rules = signed.indexOf("<key>rules</key>");
     if (start < 0 || rules < start) throw new IOException("Unexpected sealed resources of the app");
@@ -140,6 +167,10 @@ final class MacAppSignature {
   // Escapes text for an XML property list.
   static String xml(String text) {
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+  }
+
+  private static String unxml(String text) {
+    return text.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&");
   }
 
   private static String key(String path) {
