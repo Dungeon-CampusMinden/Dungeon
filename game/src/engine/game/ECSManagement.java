@@ -59,6 +59,7 @@ public final class ECSManagement {
   private static final DungeonLogger LOGGER = DungeonLogger.getLogger(ECSManagement.class);
   private static final Map<Class<? extends System>, System> SYSTEMS = new LinkedHashMap<>();
   private static final Map<Integer, Entity> allEntities = new LinkedHashMap<>();
+  // System callbacks can add mappers via entities(Set), so the mappers are informed from a copy.
   private static final Set<EntitySystemMapper> entityFilters = new HashSet<>();
 
   private static int currentTick = 0;
@@ -107,7 +108,7 @@ public final class ECSManagement {
    */
   public static void informAboutChanges(Entity entity) {
     if (entities().anyMatch(entity1 -> entity1.equals(entity))) {
-      entityFilters.forEach(f -> f.update(entity));
+      List.copyOf(entityFilters).forEach(f -> f.update(entity));
       LOGGER.info(entity + " informed the Game about component changes.");
     }
   }
@@ -136,7 +137,7 @@ public final class ECSManagement {
     // Ensure the provider knows about this id (idempotent).
     EntityIdProvider.ensureRegistered(entity.id());
     allEntities.put(entity.id(), entity);
-    entityFilters.forEach(f -> f.add(entity));
+    List.copyOf(entityFilters).forEach(f -> f.add(entity));
     LOGGER.info(entity + " will be added to the Game.");
 
     try {
@@ -164,7 +165,7 @@ public final class ECSManagement {
    */
   public static Entity remove(Entity entity) {
     if (allEntities.remove(entity.id(), entity)) {
-      entityFilters.forEach(f -> f.remove(entity));
+      List.copyOf(entityFilters).forEach(f -> f.remove(entity));
       EntityIdProvider.unregister(entity.id());
       SoundTracker.instance().entityRemoved(entity.id());
       LOGGER.info(entity + " will be removed from the Game.");
@@ -190,8 +191,8 @@ public final class ECSManagement {
    *
    * <p>The {@link EntitySystemMapper} will be added to {@link #entityFilters}.
    *
-   * <p>All entities in the empty filter (basically every entity in the game) will be tried to add
-   * with {@link EntitySystemMapper#add(Entity)}.
+   * <p>Every entity in the game will be tried to add with {@link EntitySystemMapper#add(Entity)},
+   * including one that is still being added and not yet known to the other mappers.
    *
    * <p>This function will not check if an {@link EntitySystemMapper} with the same rules already
    * exists. If an {@link EntitySystemMapper} exists, it will not be replaced, and the {@link
@@ -204,7 +205,7 @@ public final class ECSManagement {
       Set<Class<? extends Component>> filter) {
     EntitySystemMapper mapper = new EntitySystemMapper(filter);
     entityFilters.add(mapper);
-    entities().forEach(mapper::add);
+    allEntities.values().forEach(mapper::add);
     return mapper;
   }
 
@@ -230,7 +231,7 @@ public final class ECSManagement {
   public static Optional<System> add(final System system) {
     System currentSystem = SYSTEMS.put(system.getClass(), system);
     if (currentSystem == system) return Optional.of(currentSystem);
-    if (currentSystem != null) entityFilters.forEach(f -> f.remove(currentSystem));
+    if (currentSystem != null) List.copyOf(entityFilters).forEach(f -> f.remove(currentSystem));
     sortSystems();
     // add to existing filter or create new filter if no matching exists
     Optional<EntitySystemMapper> filter =
@@ -363,7 +364,7 @@ public final class ECSManagement {
    */
   public static void remove(final Class<? extends System> system) {
     System systemInstance = SYSTEMS.remove(system);
-    if (systemInstance != null) entityFilters.forEach(f -> f.remove(systemInstance));
+    if (systemInstance != null) List.copyOf(entityFilters).forEach(f -> f.remove(systemInstance));
   }
 
   /**
