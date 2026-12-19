@@ -598,6 +598,14 @@ def configureRoomJpackageImage(
     application.applicationDefaultJvmArgs.each { arg ->
         options += ['--java-options', arg]
     }
+    if (os.contains('mac')) {
+        // The app may run from / or a read-only place, so it works in the data folder (Game.run
+        // creates it). BASELOGDIR is needed as java.io ignores user.dir. The launcher expands
+        // $HOME; the quotes keep jpackage from splitting at the space.
+        def dataDir = '$HOME/Library/Application Support/' + appName
+        options += ['--java-options', "-Duser.dir=\"${dataDir}\""]
+        options += ['--java-options', "-DBASELOGDIR=\"${dataDir}/logs/\""]
+    }
     appArgs.each { arg ->
         options += ['--arguments', arg]
     }

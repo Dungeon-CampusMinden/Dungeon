@@ -57,14 +57,14 @@ Person 2:
 
 ### Weiterspielen
 
-Das Spiel speichert an wichtigen Stellen automatisch. Beim nächsten Start klickt ihr im Hauptmenü auf **Continue** (**Fortsetzen**). Der Spielstand liegt nur auf dem Rechner des Hosts, als Datei `the-last-hour-save.json` im Ordner, aus dem das Spiel gestartet wurde (unter Windows im entpackten Ordner `TheLastHour`). Wer weiterspielen will, hostet also wieder vom selben Rechner. **Host Game** (**Spiel hosten**) startet neu und überschreibt den Spielstand; das Spiel fragt vorher nach.
+Das Spiel speichert an wichtigen Stellen automatisch. Beim nächsten Start klickt ihr im Hauptmenü auf **Continue** (**Fortsetzen**). Der Spielstand liegt nur auf dem Rechner des Hosts, als Datei `the-last-hour-save.json` im Ordner, aus dem das Spiel gestartet wurde (unter Windows im entpackten Ordner `TheLastHour`). Die Mac-App speichert ihn in `~/Library/Application Support/TheLastHour`. Wer weiterspielen will, hostet also wieder vom selben Rechner. **Host Game** (**Spiel hosten**) startet neu und überschreibt den Spielstand; das Spiel fragt vorher nach.
 
 ### Hilfe bei Problemen
 
 - **Ich komme nicht weiter.** Das Questlog (B) zeigt, was als Nächstes zu tun ist.
 - **Windows blockiert das Spiel.** Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.
 - **Das Spiel startet unter Windows nicht oder meldet fehlende Dateien.** Du hast es wahrscheinlich aus der ZIP-Datei heraus gestartet. Entpacke die ZIP-Datei zuerst mit „Alle extrahieren…“.
-- **Unter macOS passiert beim Doppelklick nichts.** Prüfe, ob Temurin 25 installiert ist, und starte das Spiel über das Terminal (siehe macOS).
+- **macOS öffnet das Spiel nicht.** Öffne „Systemeinstellungen“ → „Datenschutz & Sicherheit“ und klicke bei der Meldung zum Spiel auf „Dennoch öffnen“ (siehe macOS).
 - **Person 2 findet den Host nicht („Connection refused“ bzw. „Verbindung abgelehnt“).** Prüft, ob beide im selben WLAN sind und ob die Adresse genau stimmt. Hat die Firewall des Hosts den Zugriff blockiert, erlaubt ihn in den Firewall-Einstellungen. Manche WLANs in Hochschulen oder Hotels verbieten Verbindungen zwischen Geräten; nutzt dann z. B. den Hotspot eines Handys.
 
 Etwas anderes funktioniert nicht? Melde es unter [Issues](https://github.com/Dungeon-CampusMinden/Dungeon/issues).
@@ -126,14 +126,14 @@ Person 2:
 
 ### Continue later
 
-The game saves automatically at important points. Next time, click **Continue** in the main menu. The save is stored only on the host's computer, as the file `the-last-hour-save.json` in the folder the game was started from (on Windows in the extracted folder `TheLastHour`). So to continue, host again from the same computer. **Host Game** starts over and overwrites the save; the game asks first.
+The game saves automatically at important points. Next time, click **Continue** in the main menu. The save is stored only on the host's computer, as the file `the-last-hour-save.json` in the folder the game was started from (on Windows in the extracted folder `TheLastHour`). The Mac app keeps it in `~/Library/Application Support/TheLastHour`. So to continue, host again from the same computer. **Host Game** starts over and overwrites the save; the game asks first.
 
 ### Help with problems
 
 - **I am stuck.** The quest log (B) shows what to do next.
 - **Windows blocks the game.** Click "More info", then "Run anyway".
 - **The game does not start on Windows or reports missing files.** You probably started it from inside the ZIP file. Extract the ZIP file first with "Extract All…".
-- **Nothing happens on macOS when I double-click.** Check that Temurin 25 is installed and start the game from the Terminal (see macOS).
+- **macOS does not open the game.** Open "System Settings" → "Privacy & Security" and click "Open Anyway" next to the message about the game (see macOS).
 - **Person 2 cannot find the host ("Connection refused").** Check that both are on the same Wi-Fi and that the address is exactly right. If the host's firewall blocked the access, allow it in the firewall settings. Some Wi-Fi networks at universities or hotels block connections between devices; then use e.g. a phone's hotspot.
 
 Something else does not work? Report it under [Issues](https://github.com/Dungeon-CampusMinden/Dungeon/issues).

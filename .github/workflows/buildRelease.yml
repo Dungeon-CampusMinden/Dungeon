@@ -1,8 +1,8 @@
 name: Build Release Artifacts
 
 # Builds the release artifacts of one game: the JAR and the jpackage app images for
-# Windows and Linux, uploaded as workflow artifacts. Called by the release workflows,
-# which publish the artifacts, and by the CI, which only builds them.
+# Windows, Linux and macOS (Apple chip), uploaded as workflow artifacts. Called by
+# the release workflows, which publish the artifacts, and by the CI, which only builds them.
 on:
     workflow_call:
         inputs:
@@ -46,6 +46,8 @@ jobs:
                       platform_name: win-x86_64
                     - os: ubuntu-latest
                       platform_name: linux-x86_64
+                    - os: macos-latest
+                      platform_name: macos-arm64
         steps:
             - name: Checkout repository
               uses: actions/checkout@v7
@@ -64,6 +66,9 @@ jobs:
               run: |
                   if [ "${{ runner.os }}" == "Windows" ]; then
                     7z a ${{ inputs.game }}-${{ matrix.platform_name }}.zip ./game/build/jpackage/${{ inputs.game }}
+                  elif [ "${{ runner.os }}" == "macOS" ]; then
+                    # ditto keeps the signature, permissions and symlinks of the app.
+                    ditto -c -k --keepParent game/build/jpackage/${{ inputs.game }}.app ${{ inputs.game }}-${{ matrix.platform_name }}.zip
                   else
                     tar -czf ${{ inputs.game }}-${{ matrix.platform_name }}.tar.gz -C game/build/jpackage ${{ inputs.game }}
                   fi

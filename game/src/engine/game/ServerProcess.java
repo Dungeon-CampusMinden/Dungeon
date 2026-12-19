@@ -92,8 +92,10 @@ public final class ServerProcess {
     statusServer.bind(new InetSocketAddress(LOCALHOST, 0));
     Process process;
     try {
+      // user.dir, not the process directory: only in the macOS app it differs (its data folder).
       ProcessBuilder processBuilder =
           new ProcessBuilder(buildCommand(mainClass, port, statusServer.getLocalPort(), args))
+              .directory(Path.of("").toAbsolutePath().toFile())
               .redirectOutput(ProcessBuilder.Redirect.INHERIT)
               .redirectError(ProcessBuilder.Redirect.INHERIT);
       processBuilder.environment().putAll(childEnvironment);

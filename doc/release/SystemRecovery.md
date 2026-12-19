@@ -35,14 +35,14 @@ In dieser Version spielt eine Person an einem Rechner. Das Beitreten über das N
 
 ### Weiterspielen
 
-Das Spiel speichert an Kontrollpunkten automatisch. Beim nächsten Start klickst du im Hauptmenü auf **Fortsetzen** und spielst mit der Zeit weiter, die noch übrig war. Der Spielstand liegt als Datei `system-recovery-save.json` im Ordner, aus dem das Spiel gestartet wurde (unter Windows im entpackten Ordner `SystemRecovery`). **Spiel starten** beginnt neu und überschreibt den Spielstand; das Spiel fragt vorher nach.
+Das Spiel speichert an Kontrollpunkten automatisch. Beim nächsten Start klickst du im Hauptmenü auf **Fortsetzen** und spielst mit der Zeit weiter, die noch übrig war. Der Spielstand liegt als Datei `system-recovery-save.json` im Ordner, aus dem das Spiel gestartet wurde (unter Windows im entpackten Ordner `SystemRecovery`). Die Mac-App speichert ihn in `~/Library/Application Support/SystemRecovery`. **Spiel starten** beginnt neu und überschreibt den Spielstand; das Spiel fragt vorher nach.
 
 ### Hilfe bei Problemen
 
 - **Ich komme nicht weiter.** Geh zum Telefon. Es gibt dir zu jedem Schritt bis zu vier Hinweise, vom ersten Tipp bis zur Lösung. Das Questlog (B) zeigt die aktuelle Aufgabe.
 - **Windows blockiert das Spiel.** Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.
 - **Das Spiel startet unter Windows nicht oder meldet fehlende Dateien.** Du hast es wahrscheinlich aus der ZIP-Datei heraus gestartet. Entpacke die ZIP-Datei zuerst mit „Alle extrahieren…“.
-- **Unter macOS passiert beim Doppelklick nichts.** Prüfe, ob Temurin 25 installiert ist, und starte das Spiel über das Terminal (siehe macOS).
+- **macOS öffnet das Spiel nicht.** Öffne „Systemeinstellungen“ → „Datenschutz & Sicherheit“ und klicke bei der Meldung zum Spiel auf „Dennoch öffnen“ (siehe macOS).
 
 Etwas anderes funktioniert nicht? Melde es unter [Issues](https://github.com/Dungeon-CampusMinden/Dungeon/issues).
 
@@ -85,13 +85,13 @@ In this version, one person plays on one computer. Joining over the network is s
 
 ### Continue later
 
-The game saves automatically at checkpoints. Next time, click **Fortsetzen** (**Continue**) in the main menu to resume with the time that was left. The save is stored as the file `system-recovery-save.json` in the folder the game was started from (on Windows in the extracted folder `SystemRecovery`). **Spiel starten** (**Start Game**) starts over and overwrites the save; the game asks first.
+The game saves automatically at checkpoints. Next time, click **Fortsetzen** (**Continue**) in the main menu to resume with the time that was left. The save is stored as the file `system-recovery-save.json` in the folder the game was started from (on Windows in the extracted folder `SystemRecovery`). The Mac app keeps it in `~/Library/Application Support/SystemRecovery`. **Spiel starten** (**Start Game**) starts over and overwrites the save; the game asks first.
 
 ### Help with problems
 
 - **I am stuck.** Go to the telephone. It gives you up to four hints for every step, from a first tip to the solution. The quest log (B) shows the current task.
 - **Windows blocks the game.** Click "More info", then "Run anyway".
 - **The game does not start on Windows or reports missing files.** You probably started it from inside the ZIP file. Extract the ZIP file first with "Extract All…".
-- **Nothing happens on macOS when I double-click.** Check that Temurin 25 is installed and start the game from the Terminal (see macOS).
+- **macOS does not open the game.** Open "System Settings" → "Privacy & Security" and click "Open Anyway" next to the message about the game (see macOS).
 
 Something else does not work? Report it under [Issues](https://github.com/Dungeon-CampusMinden/Dungeon/issues).
