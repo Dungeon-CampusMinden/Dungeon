@@ -32,6 +32,7 @@ import engine.network.telemetry.TelemetrySeverity;
 import engine.network.telemetry.TelemetrySpan;
 import engine.systems.CameraSystem;
 import engine.utils.ClipboardUtil;
+import engine.utils.Direction;
 import engine.utils.FontHelper;
 import engine.utils.Point;
 import engine.utils.Vector2;
@@ -45,6 +46,7 @@ import feature.components.DebugActions;
 import feature.components.DecoComponent;
 import feature.components.HealthComponent;
 import feature.components.InventoryComponent;
+import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
 import feature.utils.EntityUtils;
 import java.util.ArrayList;
@@ -421,7 +423,8 @@ public class DebugDrawSystem extends System {
   }
 
   /**
-   * Draw a blue circle around the interaction range of the entity.
+   * Draw a blue circle around the interaction range of the entity, or, for an interaction with a
+   * direction, the sector of the circle its opening angle spans.
    *
    * @param entity Entity to draw the interaction range for.
    * @param pos the position of the entity.
@@ -434,11 +437,17 @@ public class DebugDrawSystem extends System {
             .orElseThrow(() -> MissingComponentException.build(entity, InteractionComponent.class));
 
     // Use the range configured for this entity's interaction.
-    float radius = ic.interaction().range();
+    Interaction interaction = ic.interaction();
+    float radius = interaction.range();
 
     SHAPE_RENDERER.begin(ShapeRenderer.ShapeType.Line);
     SHAPE_RENDERER.setColor(withAlpha(Color.CYAN, alpha));
-    SHAPE_RENDERER.circle(pos.x(), pos.y(), radius, CIRCLE_SEGMENTS);
+    if (interaction.direction() == Direction.NONE) {
+      SHAPE_RENDERER.circle(pos.x(), pos.y(), radius, CIRCLE_SEGMENTS);
+    } else {
+      float start = (float) interaction.direction().angleDeg() - interaction.angle() / 2;
+      SHAPE_RENDERER.arc(pos.x(), pos.y(), radius, start, interaction.angle(), CIRCLE_SEGMENTS);
+    }
     SHAPE_RENDERER.end();
   }
 

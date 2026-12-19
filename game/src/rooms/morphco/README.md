@@ -165,7 +165,9 @@ Schilder (`sign-*`, `cctv`), Wandbilder (`picture-*`), der Spiegel (`mirror`), d
 `MorphCoObjects` ihre Unterkante auf den Warnstreifen der Wandkachel an ihrer Position oder direkt
 darunter. Was dafür zu hoch ist, rutscht so weit nach unten, dass es nicht über die Wandkachel
 hinausragt. Im Editor genügt es deshalb, sie ungefähr auf die Wand zu ziehen; frei ist nur die
-x-Position. Abseits einer Wand bleibt die Position, wie sie ist.
+x-Position. Abseits einer Wand bleibt die Position, wie sie ist. Was an der Wand hängt, zeigt nach
+unten (`MorphCoProps.OnWall`): Benutzen lässt es sich nur aus dem Raum vor der Wand, nicht durch die
+Wand aus dem Raum dahinter.
 
 Die Fehleranzeige von F-04 blinkt, solange die Anlage kaputt ist, die Lampe der Sicherungsbox,
 solange sie ohne Kabel ist (beides `MorphCoProps.buildBlinking`: zwei Bilder nebeneinander).

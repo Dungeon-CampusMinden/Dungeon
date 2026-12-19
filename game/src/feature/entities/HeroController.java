@@ -26,6 +26,7 @@ import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.DialogFactory;
 import feature.hud.dialogs.DialogType;
+import feature.interaction.Interaction;
 import feature.interaction.InteractionComponent;
 import feature.inventory.Item;
 import feature.questlog.QuestLogUI;
@@ -196,8 +197,9 @@ public class HeroController {
   /**
    * Handles interaction between the hero and an interactable entity using a cursor-first model. The
    * entity under the cursor (determined via {@link EntityUtils#isPointOverEntity}) is selected
-   * first, then checked against the hero's interaction range. If the entity under the cursor is out
-   * of range, no interaction occurs — even if other interactable entities are nearby.
+   * first, then checked against the hero's reach ({@link Interaction#inReach}). If the entity under
+   * the cursor is not in reach, no interaction occurs — even if other interactable entities are
+   * nearby.
    *
    * @param hero the hero entity attempting the interaction
    * @param point the target point where the interaction is attempted (e.g., cursor position)
@@ -240,17 +242,17 @@ public class HeroController {
   private static boolean interactWithLocalEntity(Entity hero, Point point) {
     if (hero.isPresent(UIComponent.class)) return true;
 
-    Point heroPos = EntityUtils.getPosition(hero);
     Optional<Entity> target =
         EntityUtils.findEntityAtPoint(
                 point,
                 Game.entities(Set.of(PositionComponent.class, InteractionComponent.class))
                     .filter(Entity::isLocal))
-            .filter(entity -> {
-              float range =
-                  entity.fetch(InteractionComponent.class).orElseThrow().interaction().range();
-              return heroPos.distanceSquared(EntityUtils.getPosition(entity)) <= range * range;
-            });
+            .filter(entity ->
+                entity
+                    .fetch(InteractionComponent.class)
+                    .orElseThrow()
+                    .interaction()
+                    .inReach(entity, hero));
     target.ifPresent(entity ->
         entity.fetch(InteractionComponent.class).orElseThrow().triggerInteraction(entity, hero));
     return target.isPresent();
@@ -259,38 +261,32 @@ public class HeroController {
   /**
    * Finds the interactable entity under the given point using a cursor-first model. Uses {@link
    * EntityUtils#isPointOverEntity} to determine which entity the point is over, then verifies the
-   * entity is within the hero's interaction range. If the entity under the cursor is out of range,
-   * {@link Optional#empty()} is returned even if other entities are in range.
+   * hero is in reach of the entity's interaction ({@link Interaction#inReach}). If the entity under
+   * the cursor is out of reach, {@link Optional#empty()} is returned even if other entities are in
+   * reach.
    *
    * @param hero the hero entity attempting the interaction
    * @param point the target point where the interaction is attempted (e.g., cursor position)
    * @return an Optional containing the found entity, or Optional.empty() if no interactable entity
-   *     was found under the cursor within range
+   *     was found under the cursor within reach
    */
   public static Optional<Entity> findInteractable(Entity hero, Point point) {
-    Point heroPos = EntityUtils.getPosition(hero);
-
     return EntityUtils.findEntityAtPoint(
             point, Game.levelEntities(Set.of(PositionComponent.class, InteractionComponent.class)))
-        .filter(e -> {
-          float range = e.fetch(InteractionComponent.class).orElseThrow().interaction().range();
-          return heroPos.distanceSquared(EntityUtils.getPosition(e)) <= range * range;
-        });
+        .filter(
+            e -> e.fetch(InteractionComponent.class).orElseThrow().interaction().inReach(e, hero));
   }
 
   /**
-   * Finds all interactable entities within the interaction range of the hero.
+   * Finds all interactable entities the hero is in reach of ({@link Interaction#inReach}).
    *
-   * @param hero the entity for which to find interactables in range
-   * @return a list of entities in range
+   * @param hero the entity for which to find interactables in reach
+   * @return a list of entities in reach
    */
   public static List<Entity> findInteractablesInRange(Entity hero) {
-    Point heroPos = EntityUtils.getPosition(hero);
     return Game.levelEntities(Set.of(PositionComponent.class, InteractionComponent.class))
-        .filter(e ->
-            heroPos.distanceSquared(EntityUtils.getPosition(e))
-                <= e.fetch(InteractionComponent.class).orElseThrow().interaction().range()
-                    * e.fetch(InteractionComponent.class).orElseThrow().interaction().range())
+        .filter(
+            e -> e.fetch(InteractionComponent.class).orElseThrow().interaction().inReach(e, hero))
         .toList();
   }
 
@@ -607,13 +603,13 @@ public class HeroController {
   }
 
   // A dialog stays open on the server until the client closes it, so a container counts only
-  // while the player stands within the range from which it can be interacted with, measured as
-  // the interaction measures it. An entity without an interaction, such as the player with their
-  // own inventory, is always in reach.
+  // while the player stands where they could interact with it, measured as the interaction
+  // measures it. An entity without an interaction, such as the player with their own inventory, is
+  // always in reach.
   private static boolean inReach(Entity player, Entity owner) {
     return owner
         .fetch(InteractionComponent.class)
-        .map(component -> EntityUtils.getDistance(owner, player) <= component.interaction().range())
+        .map(component -> component.interaction().inReach(owner, player))
         .orElse(true);
   }
 

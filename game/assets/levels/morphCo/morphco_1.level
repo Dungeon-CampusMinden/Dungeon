@@ -281,8 +281,8 @@
     "type" : "morphco-object",
     "properties" : {
       "position" : {
-        "x" : 29.2,
-        "y" : 13.19
+        "x" : 40.6,
+        "y" : 23.19
       },
       "kind" : "picture-clock",
       "number" : 0
