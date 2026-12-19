@@ -35,8 +35,9 @@ import java.util.zip.ZipOutputStream;
  * <p>The launcher and runtime of the other systems come from the export kit of the editor, the
  * images of those systems without jars in {@code export/<system>/} of the editor's image ({@code
  * Contents/export/<system>/} in the app on macOS). An exported app for macOS gets the data folder
- * of the game in its configuration and the name of the game in its {@code Info.plist}; {@link
- * MacAppSignature} renews its signature, so it opens after the download like the editor.
+ * of the game in its configuration and the name and a bundle ID of the game in its {@code
+ * Info.plist}; {@link MacAppSignature} renews its signature, so it opens after the download like
+ * the editor.
  */
 public final class GameExporter {
 
@@ -46,7 +47,6 @@ public final class GameExporter {
   // Set by jpackage launchers: the path of the launcher.
   private static final String APP_PATH_PROPERTY = "jpackage.app-path";
 
-  private static final String INFO_PLIST = "Contents/Info.plist";
   // Parent of the data folder set in the configuration of a macOS launcher.
   private static final String APPLICATION_SUPPORT = "Library/Application Support/";
 
@@ -80,7 +80,9 @@ public final class GameExporter {
      */
     public static Target current() {
       String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
-      return os.contains("win") ? WINDOWS : os.contains("mac") ? MACOS : LINUX;
+      if (os.contains("win")) return WINDOWS;
+      if (os.contains("mac")) return MACOS;
+      return LINUX;
     }
 
     /**
@@ -96,7 +98,7 @@ public final class GameExporter {
       return switch (this) {
         case WINDOWS -> name + ".exe";
         case LINUX -> "bin/" + name;
-        case MACOS -> "Contents/MacOS/" + name;
+        case MACOS -> MacAppSignature.LAUNCHER_DIRECTORY + name;
       };
     }
 
@@ -114,7 +116,7 @@ public final class GameExporter {
           || path.startsWith("lib/runtime/bin/")
           || path.equals("lib/runtime/lib/jspawnhelper")
           || path.endsWith(".so")
-          || path.startsWith("Contents/MacOS/")
+          || path.startsWith(MacAppSignature.LAUNCHER_DIRECTORY)
           || path.startsWith("Contents/runtime/Contents/Home/bin/")
           || path.equals("Contents/runtime/Contents/Home/lib/jspawnhelper");
     }
@@ -299,21 +301,24 @@ public final class GameExporter {
         if (path.startsWith(mac.exportDirectory() + "/")
             || path.endsWith(".jar")
             || path.equals(launcher)
-            || path.equals(INFO_PLIST)
+            || path.equals(MacAppSignature.INFO_PLIST)
             || path.equals(MacAppSignature.CODE_RESOURCES)) continue;
         if (Files.isSymbolicLink(file)) {
-          String target = Files.readSymbolicLink(file).toString();
-          signature.link(path, target);
-          zip.link(app + path, target);
+          String linkTarget = Files.readSymbolicLink(file).toString();
+          signature.link(path, linkTarget);
+          zip.link(app + path, linkTarget);
           continue;
         }
         byte[] data = Files.readAllBytes(file);
         if (path.equals(config)) {
-          // The launcher sets the data folder of the app, which takes the name of the game.
+          // The launcher sets the data folder of the app, which takes the name of the game; it
+          // reads an unescaped $ as the start of an environment variable.
           path = mac.config(name);
           data =
               new String(data, StandardCharsets.UTF_8)
-                  .replace(APPLICATION_SUPPORT + kit.name(), APPLICATION_SUPPORT + name)
+                  .replace(
+                      APPLICATION_SUPPORT + kit.name(),
+                      APPLICATION_SUPPORT + name.replace("$", "\\$"))
                   .getBytes(StandardCharsets.UTF_8);
         }
         signature.file(path, data);
@@ -327,22 +332,34 @@ public final class GameExporter {
       }
       signature.file(appDirectory + CONTENT_JAR, content);
       zip.file(app + appDirectory + CONTENT_JAR, content, false);
-
-      // Bundle name and launcher, shown in the Dock and the menu bar.
-      byte[] infoPlist =
-          Files.readString(image.resolve(INFO_PLIST))
-              .replace(
-                  "<string>" + kit.name() + "</string>",
-                  "<string>" + MacAppSignature.xml(name) + "</string>")
-              .getBytes(StandardCharsets.UTF_8);
-      byte[] codeResources =
-          signature.codeResources(Files.readString(image.resolve(MacAppSignature.CODE_RESOURCES)));
-      byte[] launcherData = Files.readAllBytes(image.resolve(launcher));
-      MacAppSignature.sign(launcherData, infoPlist, codeResources);
-      zip.file(app + INFO_PLIST, infoPlist, false);
-      zip.file(app + MacAppSignature.CODE_RESOURCES, codeResources, false);
-      zip.file(app + mac.launcher(name), launcherData, true);
+      writeSignedLauncher(kit, image, name, signature, zip);
     }
+  }
+
+  // The launcher signs the Info.plist and the sealed resources of all other files of the app.
+  private static void writeSignedLauncher(
+      Kit kit, Path image, String name, MacAppSignature signature, UnixZip zip) throws IOException {
+    // Bundle name and launcher, shown in the Dock and the menu bar, and a bundle ID of the game's
+    // own, so macOS does not take it for the editor or another game.
+    String bundleId =
+        name.replaceAll("\\p{M}", "").replaceAll("[^A-Za-z0-9]+", "-").replaceAll("^-|-$", "");
+    byte[] infoPlist =
+        Files.readString(image.resolve(MacAppSignature.INFO_PLIST))
+            .replace(
+                "<string>" + kit.name() + "</string>",
+                "<string>" + MacAppSignature.xml(name) + "</string>")
+            .replaceFirst(
+                "<key>CFBundleIdentifier</key>\\s*<string>[^<]*",
+                "$0." + (bundleId.isEmpty() ? "game" : bundleId))
+            .getBytes(StandardCharsets.UTF_8);
+    byte[] codeResources =
+        signature.codeResources(Files.readString(image.resolve(MacAppSignature.CODE_RESOURCES)));
+    byte[] launcher = Files.readAllBytes(image.resolve(Target.MACOS.launcher(kit.name())));
+    MacAppSignature.sign(launcher, infoPlist, codeResources);
+    String app = name + ".app/";
+    zip.file(app + MacAppSignature.INFO_PLIST, infoPlist, false);
+    zip.file(app + MacAppSignature.CODE_RESOURCES, codeResources, false);
+    zip.file(app + Target.MACOS.launcher(name), launcher, true);
   }
 
   private static List<Path> files(Path directory) throws IOException {

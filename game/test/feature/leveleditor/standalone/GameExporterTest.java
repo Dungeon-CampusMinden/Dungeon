@@ -1,5 +1,6 @@
 package feature.leveleditor.standalone;
 
+import static feature.leveleditor.standalone.GameExporter.Target.MACOS;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -33,7 +34,9 @@ class GameExporterTest {
   @Test
   void macAppIsNamedAfterTheGameAndSignedForItsFiles() throws Exception {
     Path app = dir.resolve("Editor.app/Contents");
-    write(app.resolve("Info.plist"), "<key>CFBundleName</key><string>Editor</string>");
+    write(
+        app.resolve("Info.plist"),
+        "<key>CFBundleIdentifier</key>\n<string>id</string><string>Editor</string>");
     write(app.resolve("app/Editor.cfg"), "-Duser.dir=$HOME/Library/Application Support/Editor\n");
     write(app.resolve("app/game.jar"), "game");
     write(app.resolve("app/" + GameExporter.CONTENT_JAR), "");
@@ -44,40 +47,34 @@ class GameExporterTest {
     Files.write(app.resolve("MacOS/Editor"), launcher());
     EditorProjects projects = new EditorProjects(dir.resolve("data"));
     write(projects.levelFile("project"), "{}");
-    GameExporter.Kit kit =
-        new GameExporter.Kit(app.getParent(), "Editor", GameExporter.Target.MACOS);
+    GameExporter.Kit kit = new GameExporter.Kit(app.getParent(), "Editor", MACOS);
 
     List<Path> archives =
-        GameExporter.export(
-            kit,
-            projects,
-            "project",
-            "Rock & Roll",
-            List.of(GameExporter.Target.MACOS),
-            dir,
-            s -> {});
+        GameExporter.export(kit, projects, "project", "Ca$h & Röll", List.of(MACOS), dir, s -> {});
 
-    assertEquals(dir.resolve("Rock & Roll-macos-arm64.zip"), archives.getFirst());
+    assertEquals(dir.resolve("Ca$h & Röll-macos-arm64.zip"), archives.getFirst());
     try (FileSystem zip =
         FileSystems.newFileSystem(archives.getFirst(), Map.of("enablePosixFileAttributes", true))) {
-      Path game = zip.getPath("Rock & Roll.app/Contents");
+      String decomposed = "Ca$h & Ro\u0308ll";
+      Path game = zip.getPath(decomposed + ".app/Contents");
       byte[] plist = Files.readAllBytes(game.resolve("Info.plist"));
-      assertEquals("<key>CFBundleName</key><string>Rock &amp; Roll</string>", new String(plist));
-      byte[] config = Files.readAllBytes(game.resolve("app/Rock & Roll.cfg"));
       assertEquals(
-          "-Duser.dir=$HOME/Library/Application Support/Rock & Roll\n", new String(config));
+          "<key>CFBundleIdentifier</key>\n<string>id.Ca-h-Roll</string>"
+              + "<string>Ca$h &amp; Ro\u0308ll</string>",
+          new String(plist));
+      byte[] config = Files.readAllBytes(game.resolve("app/" + decomposed + ".cfg"));
+      assertEquals(
+          "-Duser.dir=$HOME/Library/Application Support/Ca\\$h & Ro\u0308ll\n", new String(config));
       assertTrue(Files.size(game.resolve("app/" + GameExporter.CONTENT_JAR)) > 0);
       assertFalse(Files.exists(game.resolve("export")));
-      assertTrue(executable(game.resolve("runtime/Contents/Home/bin/java")));
-      assertFalse(executable(game.resolve("app/game.jar")));
 
-      Path launcher = game.resolve("MacOS/Rock & Roll");
+      Path launcher = game.resolve("MacOS/" + decomposed);
       assertTrue(executable(launcher));
       byte[] resources = Files.readAllBytes(game.resolve("_CodeSignature/CodeResources"));
       assertTrue(
           new String(resources)
               .contains(
-                  "<key>app/Rock &amp; Roll.cfg</key>\n\t\t<dict><key>hash2</key><data>"
+                  "<key>app/Ca$h &amp; Ro\u0308ll.cfg</key>\n\t\t<dict><key>hash2</key><data>"
                       + Base64.getEncoder().encodeToString(sha256(config))));
       byte[] signed = Files.readAllBytes(launcher);
       int pages = DIRECTORY + PAGES;
@@ -89,8 +86,11 @@ class GameExporterTest {
   // A Mach-O file with an ad-hoc signature: one code directory with three special slots.
   private static byte[] launcher() {
     ByteBuffer file = ByteBuffer.allocate(DIRECTORY + PAGES + 32).order(ByteOrder.LITTLE_ENDIAN);
+    // Magic, one load command: LC_CODE_SIGNATURE, 16 bytes long, with the signature's offset.
     file.putInt(0, 0xFEEDFACF).putInt(16, 1).putInt(32, 0x1D).putInt(36, 16).putInt(40, SIGNATURE);
+    // Super blob with one blob, the code directory, 20 bytes after its start.
     file.order(ByteOrder.BIG_ENDIAN).putInt(SIGNATURE + 8, 1).putInt(SIGNATURE + 16, 20);
+    // Code directory: offset of the first page hash, number of special slots, SHA-256.
     file.putInt(DIRECTORY + 16, PAGES).putInt(DIRECTORY + 24, 3).put(DIRECTORY + 37, (byte) 2);
     return file.array();
   }

@@ -20,7 +20,6 @@ final class UnixZip implements AutoCloseable {
   private static final int REGULAR_FILE = 0100000;
   private static final int SYMBOLIC_LINK = 0120000;
   private static final int UTF8 = 0x800;
-  private static final int DATA_DESCRIPTOR = 0x8;
   private static final int STORED = 0;
   private static final int DEFLATED = 8;
   // Unix in the upper byte, zip version 2.0 in the lower one.
@@ -34,12 +33,6 @@ final class UnixZip implements AutoCloseable {
   private long offset;
   private int entries;
 
-  /**
-   * Creates an archive.
-   *
-   * @param file file to write the archive to
-   * @throws IOException if the file can not be written
-   */
   UnixZip(Path file) throws IOException {
     out = new BufferedOutputStream(Files.newOutputStream(file), 1 << 16);
     LocalDateTime now = LocalDateTime.now();
@@ -47,65 +40,41 @@ final class UnixZip implements AutoCloseable {
     date = (now.getYear() - 1980) << 9 | now.getMonthValue() << 5 | now.getDayOfMonth();
   }
 
-  /**
-   * Adds a file, compressed.
-   *
-   * @param path path in the archive
-   * @param data content of the file
-   * @param executable whether the file gets the mode 755 instead of 644
-   * @throws IOException if the archive can not be written
-   */
+  // Adds a file with the mode 755 if it is executable, else 644.
   void file(String path, byte[] data, boolean executable) throws IOException {
-    CRC32 crc = new CRC32();
-    crc.update(data);
-    long start = offset;
-    // The checksum and sizes follow the compressed data in a descriptor.
-    write(header(path, UTF8 | DATA_DESCRIPTOR, DEFLATED, 0, 0, 0));
-    Deflater deflater = new Deflater(Deflater.BEST_SPEED, true);
-    deflater.setInput(data);
-    deflater.finish();
-    byte[] buffer = new byte[1 << 16];
-    long compressed = 0;
-    while (!deflater.finished()) {
-      int length = deflater.deflate(buffer);
-      out.write(buffer, 0, length);
-      compressed += length;
-    }
-    deflater.end();
-    offset += compressed;
-    ByteArrayOutputStream descriptor = new ByteArrayOutputStream();
-    int32(descriptor, 0x08074b50);
-    int32(descriptor, crc.getValue());
-    int32(descriptor, compressed);
-    int32(descriptor, data.length);
-    write(descriptor.toByteArray());
-    entry(
-        path,
-        UTF8 | DATA_DESCRIPTOR,
-        DEFLATED,
-        crc.getValue(),
-        compressed,
-        data.length,
-        REGULAR_FILE | (executable ? 0755 : 0644),
-        start);
+    add(path, DEFLATED, data, deflate(data), REGULAR_FILE | (executable ? 0755 : 0644));
   }
 
-  /**
-   * Adds a symbolic link.
-   *
-   * @param path path in the archive
-   * @param target target of the link, stored as the content of the entry
-   * @throws IOException if the archive can not be written
-   */
+  // Adds a symbolic link, whose target is the content of the entry.
   void link(String path, String target) throws IOException {
     byte[] data = target.getBytes(StandardCharsets.UTF_8);
+    add(path, STORED, data, data, SYMBOLIC_LINK | 0755);
+  }
+
+  private static byte[] deflate(byte[] data) {
+    Deflater deflater = new Deflater(Deflater.BEST_SPEED, true);
+    try {
+      deflater.setInput(data);
+      deflater.finish();
+      ByteArrayOutputStream compressed = new ByteArrayOutputStream();
+      byte[] buffer = new byte[1 << 16];
+      while (!deflater.finished()) {
+        compressed.write(buffer, 0, deflater.deflate(buffer));
+      }
+      return compressed.toByteArray();
+    } finally {
+      deflater.end();
+    }
+  }
+
+  private void add(String path, int method, byte[] data, byte[] stored, int mode)
+      throws IOException {
     CRC32 crc = new CRC32();
     crc.update(data);
     long start = offset;
-    write(header(path, UTF8, STORED, crc.getValue(), data.length, data.length));
-    write(data);
-    entry(
-        path, UTF8, STORED, crc.getValue(), data.length, data.length, SYMBOLIC_LINK | 0755, start);
+    write(header(path, method, crc.getValue(), stored.length, data.length));
+    write(stored);
+    entry(path, method, crc.getValue(), stored.length, data.length, mode, start);
   }
 
   @Override
@@ -131,21 +100,14 @@ final class UnixZip implements AutoCloseable {
   }
 
   private void entry(
-      String path,
-      int flags,
-      int method,
-      long crc,
-      long compressed,
-      long size,
-      int mode,
-      long localHeader)
+      String path, int method, long crc, long compressed, long size, int mode, long localHeader)
       throws IOException {
     if (localHeader > 0xFFFFFFFFL) throw new IOException("The game is too large for a zip archive");
     byte[] name = path.getBytes(StandardCharsets.UTF_8);
     int32(central, 0x02014b50);
     int16(central, MADE_BY_UNIX);
     int16(central, VERSION);
-    int16(central, flags);
+    int16(central, UTF8);
     int16(central, method);
     int16(central, time);
     int16(central, date);
@@ -164,12 +126,12 @@ final class UnixZip implements AutoCloseable {
     entries++;
   }
 
-  private byte[] header(String path, int flags, int method, long crc, long compressed, long size) {
+  private byte[] header(String path, int method, long crc, long compressed, long size) {
     byte[] name = path.getBytes(StandardCharsets.UTF_8);
     ByteArrayOutputStream header = new ByteArrayOutputStream();
     int32(header, 0x04034b50);
     int16(header, VERSION);
-    int16(header, flags);
+    int16(header, UTF8);
     int16(header, method);
     int16(header, time);
     int16(header, date);

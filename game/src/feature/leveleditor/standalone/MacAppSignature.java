@@ -14,15 +14,24 @@ import java.util.TreeMap;
  * Renews the ad-hoc signature of a macOS app after its files changed, without the tools of macOS.
  *
  * <p>jpackage signs the app ad hoc. The code directory in the signature of the launcher holds the
- * hashes of its own pages, of {@code Contents/Info.plist} and of {@link #CODE_RESOURCES}, which
- * lists the hashes of every other file of the app. An ad-hoc signature has no certificate, so a new
- * {@link #CODE_RESOURCES} and the two hashes written into the code directory make it valid again;
- * the launcher keeps its size and its pages.
+ * hashes of its own pages, of {@link #INFO_PLIST} and of {@link #CODE_RESOURCES}, which lists the
+ * hashes of every other file of the app. An ad-hoc signature has no certificate, so a new {@link
+ * #CODE_RESOURCES} and the two hashes written into the code directory make it valid again; the
+ * launcher keeps its size and its pages.
  */
 final class MacAppSignature {
 
+  /** Path of the property list of an app. */
+  static final String INFO_PLIST = "Contents/Info.plist";
+
+  /** Directory of the launcher in an app. */
+  static final String LAUNCHER_DIRECTORY = "Contents/MacOS/";
+
+  private static final String CONTENTS = "Contents/";
+  private static final String SIGNATURE_DIRECTORY = "Contents/_CodeSignature/";
+
   /** Path of the sealed resources in an app. */
-  static final String CODE_RESOURCES = "Contents/_CodeSignature/CodeResources";
+  static final String CODE_RESOURCES = SIGNATURE_DIRECTORY + "CodeResources";
 
   private static final int MACH_O_64 = 0xFEEDFACF;
   private static final int MACH_HEADER_SIZE = 32;
@@ -37,41 +46,30 @@ final class MacAppSignature {
   private final SortedMap<String, String> files = new TreeMap<>();
   private final SortedMap<String, String> files2 = new TreeMap<>();
 
-  /**
-   * Seals a file of the app, unless the signature leaves it out.
-   *
-   * @param path path in the app, e.g. {@code Contents/app/game.jar}
-   * @param data content of the file
-   */
+  // Seals a file of the app, e.g. Contents/app/game.jar, unless the signature leaves it out.
   void file(String path, byte[] data) {
     if (!sealed(path)) return;
-    String resource = path.substring("Contents/".length());
+    String resource = path.substring(CONTENTS.length());
     if (resource.startsWith("Resources/")) {
       files.put(resource, data(digest("SHA-1", data)));
     }
     files2.put(resource, "<key>hash2</key>" + data(digest("SHA-256", data)));
   }
 
-  /**
-   * Seals a symbolic link of the app.
-   *
-   * @param path path in the app
-   * @param target target of the link
-   */
   void link(String path, String target) {
     if (!sealed(path)) return;
     files2.put(
-        path.substring("Contents/".length()),
+        path.substring(CONTENTS.length()),
         "<key>symlink</key><string>" + xml(target) + "</string>");
   }
 
   // As the rules of codesign: Info.plist and the launcher are hashed in the code directory.
   private static boolean sealed(String path) {
-    return path.startsWith("Contents/")
-        && !path.equals("Contents/Info.plist")
+    return path.startsWith(CONTENTS)
+        && !path.equals(INFO_PLIST)
         && !path.equals("Contents/PkgInfo")
-        && !path.startsWith("Contents/MacOS/")
-        && !path.startsWith("Contents/_CodeSignature/");
+        && !path.startsWith(LAUNCHER_DIRECTORY)
+        && !path.startsWith(SIGNATURE_DIRECTORY);
   }
 
   /**
@@ -100,7 +98,7 @@ final class MacAppSignature {
    * launcher.
    *
    * @param launcher the launcher of the app, changed in place
-   * @param infoPlist content of {@code Contents/Info.plist}
+   * @param infoPlist content of {@link #INFO_PLIST}
    * @param codeResources content of {@link #CODE_RESOURCES}
    * @throws IOException if the launcher has no ad-hoc signature as jpackage writes it on Apple
    *     chips
@@ -139,12 +137,7 @@ final class MacAppSignature {
     }
   }
 
-  /**
-   * Escapes text for an XML property list.
-   *
-   * @param text any text
-   * @return the text with {@code &}, {@code <} and {@code >} escaped
-   */
+  // Escapes text for an XML property list.
   static String xml(String text) {
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
   }

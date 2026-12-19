@@ -4,7 +4,7 @@ Build your own dungeon game and send it to your players: design the level, add p
 
 ## Requirements
 
-Desktop Windows or Linux (x86_64), or a Mac with an Apple chip (M1, M2, M3, M4 …). Java does not need to be installed.
+Desktop Windows or Linux (x86_64), or a Mac with an Apple chip (M1, M2, M3, M4 …); Macs with an Intel chip are not supported. Java does not need to be installed.
 
 ## Start
 
@@ -12,7 +12,7 @@ Desktop Windows or Linux (x86_64), or a Mac with an Apple chip (M1, M2, M3, M4 �
 - Linux: Extract `DungeonLevelEditor-linux-x86_64.tar.gz` and start `DungeonLevelEditor/bin/DungeonLevelEditor`.
 - macOS: Double-click `DungeonLevelEditor-macos-arm64.zip` in your "Downloads" folder, drag the app `DungeonLevelEditor` into the "Applications" folder and double-click it there.
 
-Keep the extracted folder together: the editor exports games from the files in it.
+Keep the extracted folder (on a Mac: the app) together: the editor exports games from the files in it.
 
 On the first start, macOS says that `DungeonLevelEditor` was not opened because Apple could not check it for malware. This happens because the editor is not notarized by Apple. Click "Done", open "System Settings" → "Privacy & Security", scroll down and click "Open Anyway" next to the message about `DungeonLevelEditor`. Confirm once more with "Open Anyway" and your password. After that, the editor starts with a double-click. Before macOS 15 there is a shortcut: right-click `DungeonLevelEditor`, choose "Open" and confirm with "Open".
 
@@ -36,4 +36,4 @@ Drop `.png`, `.jpg` or `.wav` files onto the window, or add them with **Add File
 
 ## Export
 
-**Export** writes the game for Windows (`.zip`), Linux (`.tar.gz`) and macOS with an Apple chip (`-macos-arm64.zip`) into the chosen folder. Send the archive to your players: they extract it and start the program named after your game. On a Mac, players double-click the archive, drag the app named after your game into the "Applications" folder and open it there; on the first start they click "Open Anyway" in "System Settings" → "Privacy & Security" just like for the editor. One player hosts the game, the others join over the local network.
+**Export** writes the game for Windows (`.zip`), Linux (`.tar.gz`) and macOS with an Apple chip (`-macos-arm64.zip`) into the chosen folder. Send the archive to your players: they extract it and start the program named after your game. On a Mac, players double-click the archive, drag the app named after your game into the "Applications" folder and open it there. On the first start they click "Open Anyway" in "System Settings" → "Privacy & Security" just like for the editor; before macOS 15 they right-click the app, choose "Open" and confirm with "Open". One player hosts the game, the others join over the local network.
