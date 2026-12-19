@@ -1,8 +1,9 @@
 name: Build and Release Dungeon Level Editor
 
-# Builds the standalone level editor for Windows and Linux. Every download also carries the
-# launcher and Java runtime of the other system in export/<system>/ (the app image without its
-# jars), so the editor exports games for both systems from either one, see GameExporter.
+# Builds the standalone level editor for Windows, Linux and macOS (Apple chip). Every download
+# also carries the launcher and Java runtime of the other systems in export/<system>/ (the app
+# image without its jars, Contents/export/<system>/ in the Mac app), so the editor exports games
+# for all systems from any one, see GameExporter.
 
 on:
     workflow_dispatch:
@@ -20,6 +21,8 @@ jobs:
                       system: windows
                     - os: ubuntu-latest
                       system: linux
+                    - os: macos-latest
+                      system: macos
         steps:
             - name: Checkout repository
               uses: actions/checkout@v7
@@ -34,7 +37,13 @@ jobs:
             # Artifacts lose file permissions and symlinks, an archive keeps them.
             - name: Archive app image
               shell: bash
-              run: tar -chzf image-${{ matrix.system }}.tar.gz -C game/build/jpackage DungeonLevelEditor
+              run: |
+                  if [ "${{ runner.os }}" == "macOS" ]; then
+                    # The signature of the app seals its links, so they stay links.
+                    COPYFILE_DISABLE=1 tar -czf image-macos.tar.gz -C game/build/jpackage DungeonLevelEditor.app
+                  else
+                    tar -chzf image-${{ matrix.system }}.tar.gz -C game/build/jpackage DungeonLevelEditor
+                  fi
             - name: Upload app image
               uses: actions/upload-artifact@v7
               with:
@@ -49,16 +58,20 @@ jobs:
             - name: Download app images
               uses: actions/download-artifact@v8
               with:
+                  pattern: image-*
                   merge-multiple: true
-            - name: Add the export kit of the other system
+            - name: Add the export kits of the other systems
               run: |
-                  mkdir windows linux
+                  mkdir windows linux macos
                   tar -xzf image-windows.tar.gz -C windows
                   tar -xzf image-linux.tar.gz -C linux
+                  tar -xzf image-macos.tar.gz -C macos
                   mkdir -p windows/DungeonLevelEditor/export linux/DungeonLevelEditor/export
                   cp -a linux/DungeonLevelEditor windows/DungeonLevelEditor/export/linux
                   cp -a windows/DungeonLevelEditor/. linux/DungeonLevelEditor/export/windows
                   rm -rf linux/DungeonLevelEditor/export/windows/export
+                  cp -a macos/DungeonLevelEditor.app windows/DungeonLevelEditor/export/macos-arm64
+                  cp -a macos/DungeonLevelEditor.app linux/DungeonLevelEditor/export/macos-arm64
                   find windows/DungeonLevelEditor/export linux/DungeonLevelEditor/export -name '*.jar' -delete
             - name: Archive bundles
               run: |
@@ -71,8 +84,42 @@ jobs:
                   path: DungeonLevelEditor-*
                   if-no-files-found: error
 
+    bundleMacos:
+        needs: image
+        runs-on: macos-latest
+        steps:
+            - name: Download app images
+              uses: actions/download-artifact@v8
+              with:
+                  pattern: image-*
+                  merge-multiple: true
+            - name: Add the export kits of the other systems
+              run: |
+                  mkdir windows linux
+                  tar -xzf image-windows.tar.gz -C windows
+                  tar -xzf image-linux.tar.gz -C linux
+                  tar -xzf image-macos.tar.gz
+                  mkdir DungeonLevelEditor.app/Contents/export
+                  cp -a windows/DungeonLevelEditor DungeonLevelEditor.app/Contents/export/windows
+                  cp -a linux/DungeonLevelEditor DungeonLevelEditor.app/Contents/export/linux
+                  find DungeonLevelEditor.app/Contents/export -name '*.jar' -delete
+            # The kits are sealed resources of the app, so it needs a new ad-hoc signature.
+            - name: Sign app
+              run: |
+                  codesign --force --sign - DungeonLevelEditor.app
+                  codesign --verify --deep --strict DungeonLevelEditor.app
+            # ditto keeps the signature, permissions and symlinks of the app.
+            - name: Archive bundle
+              run: ditto -c -k --keepParent DungeonLevelEditor.app DungeonLevelEditor-macos-arm64.zip
+            - name: Upload bundle
+              uses: actions/upload-artifact@v7
+              with:
+                  name: DungeonLevelEditor-macos
+                  path: DungeonLevelEditor-macos-arm64.zip
+                  if-no-files-found: error
+
     deploy:
-        needs: bundle
+        needs: [bundle, bundleMacos]
         runs-on: ubuntu-latest
         permissions:
             actions: read
@@ -85,7 +132,8 @@ jobs:
             - name: Download bundles
               uses: actions/download-artifact@v8
               with:
-                  name: DungeonLevelEditor
+                  pattern: DungeonLevelEditor*
+                  merge-multiple: true
             - name: Create draft GitHub release
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
