@@ -55,10 +55,9 @@ exists.
 -   **Play a release:** download a package from the [releases]. On Windows, extract
     `SystemRecovery-win-x86_64.zip` and start `SystemRecovery/SystemRecovery.exe`; on Linux,
     extract `SystemRecovery-linux-x86_64.tar.gz` and start
-    `SystemRecovery/bin/SystemRecovery`; on macOS, extract
-    `SystemRecovery-macos-arm64.zip` (Apple chip) or `SystemRecovery-macos-x86_64.zip` (Intel)
-    and open the app `SystemRecovery`. All packages include Java. On other systems, use
-    `SystemRecovery.jar`: it needs the [Java SE Development Kit 25 LTS] and starts with
+    `SystemRecovery/bin/SystemRecovery`; on macOS (Apple chip), extract
+    `SystemRecovery-macos-arm64.zip` and open the app `SystemRecovery`. All packages include
+    Java. On other systems such as Intel Macs, use `SystemRecovery.jar`: it needs the [Java SE Development Kit 25 LTS] and starts with
     `java -jar SystemRecovery.jar`.
 -   **Play from source:** `./gradlew :game:runSystemRecovery`
 -   **Multiplayer:** the *Join* button is hidden by default and can be enabled with
