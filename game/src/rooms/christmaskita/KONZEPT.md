@@ -4,6 +4,8 @@ Konzept für den Escape Room `christmaskita`. Es setzt die Vorlage „Spiel der 
 Spielformen, Merkmale des Spiels, vier Spielszenen) in einen Escape Room mit 60 Minuten Zeitlimit
 um.
 
+[Lösungsbuch](../../../../doc/escape_room/solution_books/christmaskita/christmaskita.md) (volle Spoiler, auch als [PDF](../../../../doc/escape_room/solution_books/christmaskita/christmaskita.pdf))
+
 ## Story
 
 **Kita Sternschnuppe, 23. Dezember, 15:00 Uhr. Um vier beginnt die Weihnachtsfeier.**
