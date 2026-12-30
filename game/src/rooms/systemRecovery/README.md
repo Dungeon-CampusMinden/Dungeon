@@ -49,6 +49,7 @@ exists.
 -   [Concept and documentation] (German)
 -   [Story flow] (German, contains spoilers)
 -   [Sample solutions] for supervision (German, full spoilers)
+-   [Solution book] (German, full spoilers, also as [PDF][Solution book PDF])
 
 ## Technical notes
 
@@ -71,6 +72,8 @@ exists.
   [releases]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=System+Recovery
   [Java SE Development Kit 25 LTS]: https://jdk.java.net/25/
   [DEER-Editor]: ../../../../game/doc/deer_editor.md
+  [Solution book]: ../../../../doc/escape_room/solution_books/systemrecovery/systemrecovery.md
+  [Solution book PDF]: ../../../../doc/escape_room/solution_books/systemrecovery/systemrecovery.pdf
 
 ## Developer notes (German)
 
