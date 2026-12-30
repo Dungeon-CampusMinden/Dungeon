@@ -1,0 +1,3 @@
+- Quelle: Screenshot aus dem Spiel „Das Erbe der Seelenweber“, übernommen aus dem früheren Soulweaver-Walkthrough (#3277), Dungeon-Repository
+- Author: Araqs
+- License: MIT (wie das Repository); die abgebildeten Spielgrafiken behalten ihre eigenen Lizenzen, siehe die `*.license.md`-Dateien unter `game/assets/` bzw. `dungeon/assets/`.
