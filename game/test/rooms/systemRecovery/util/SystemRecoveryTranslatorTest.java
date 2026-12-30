@@ -111,7 +111,7 @@ class SystemRecoveryTranslatorTest {
   }
 
   @Test
-  void timeoutOutroDescribesCoreDeletionInsteadOfSuccessfulRecovery() {
+  void lateOutroDescribesWhatWasLostInsteadOfAFullRecovery() {
     var pages = SystemRecoveryText.timeoutEndingPages();
     assertEquals(4, pages.size());
     for (Language language : List.of(Language.DE, Language.EN)) {
@@ -123,12 +123,12 @@ class SystemRecoveryTranslatorTest {
       }
       String title = translator.translate(pages.getLast().a());
       assertEquals(
-          language == Language.DE ? "SYSTEM RECOVERY GESCHEITERT" : "SYSTEM RECOVERY FAILED",
+          language == Language.DE ? "SYSTEM RECOVERY UNVOLLSTÄNDIG" : "SYSTEM RECOVERY INCOMPLETE",
           title);
     }
     localization.currentLanguage(Language.DE);
-    assertTrue(translator.translate(pages.getFirst().a()).contains("Du warst zu langsam"));
-    assertTrue(translator.translate(pages.get(1).a()).contains("Systemkern wurde gelöscht"));
+    assertTrue(translator.translate(pages.getFirst().a()).contains("Frist ist abgelaufen"));
+    assertTrue(translator.translate(pages.get(1).a()).contains("überschrieben"));
     assertNotEquals(pages, SystemRecoveryText.endingPages());
   }
 

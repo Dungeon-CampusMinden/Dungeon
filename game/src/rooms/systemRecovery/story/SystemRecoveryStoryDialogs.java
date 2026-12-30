@@ -163,6 +163,12 @@ public final class SystemRecoveryStoryDialogs {
   public static final StoryStep COMPLETED =
       axiomStep("completed", "riddle10", "complete", SystemRecoveryLearningStep.COMPLETE);
 
+  /**
+   * AXIOM's notice that the deletion deadline has passed. It belongs to no riddle, so it stays
+   * relevant in every step and has no quest-log tab.
+   */
+  public static final StoryStep TIME_EXPIRED = axiomStep("time-expired", null, null, null);
+
   private final Set<String> shownToPlayer = ConcurrentHashMap.newKeySet();
   private final Queue<PendingDialog> pendingDialogs = new ConcurrentLinkedQueue<>();
   private final LongSupplier clock;
@@ -170,11 +176,11 @@ public final class SystemRecoveryStoryDialogs {
 
   /** Creates the story controller for one authoritative level instance. */
   public SystemRecoveryStoryDialogs() {
-    this(() -> Game.playClock().activeMs(), SystemRecoveryStoryDialogs::matchesActiveStep);
+    this(() -> Game.playClock().activeMs(), StoryStep::matchesActiveStep);
   }
 
   SystemRecoveryStoryDialogs(LongSupplier clock) {
-    this(clock, SystemRecoveryStoryDialogs::matchesActiveStep);
+    this(clock, StoryStep::matchesActiveStep);
   }
 
   /**
@@ -338,10 +344,6 @@ public final class SystemRecoveryStoryDialogs {
     return targets.length == 0 || Arrays.stream(targets).anyMatch(target -> target == playerId);
   }
 
-  private static boolean matchesActiveStep(StoryStep step) {
-    return SystemRecoveryProgressNet.activeStep().orElse(null) == step.validAt();
-  }
-
   private static StoryStep axiomStep(
       String id, String riddleKey, String entryKey, SystemRecoveryLearningStep validAt) {
     return new StoryStep(id, riddleKey, entryKey, id, Speaker.AXIOM, validAt);
@@ -361,11 +363,12 @@ public final class SystemRecoveryStoryDialogs {
    * One atomic instruction shown after the previous puzzle action.
    *
    * @param id stable story-step identifier
-   * @param riddleKey quest-log tab key
+   * @param riddleKey quest-log tab key, {@code null} for a step outside the quest log
    * @param entryKey quest-log entry key
    * @param messageKey story message key
    * @param speaker voice used for the dialog
-   * @param validAt active learning step at which the instruction remains relevant
+   * @param validAt active learning step at which the instruction remains relevant, {@code null} for
+   *     every step
    */
   public record StoryStep(
       String id,
@@ -374,6 +377,15 @@ public final class SystemRecoveryStoryDialogs {
       String messageKey,
       Speaker speaker,
       SystemRecoveryLearningStep validAt) {
+    /**
+     * Returns whether the active learning step still allows this instruction.
+     *
+     * @return whether the step has no {@code validAt} or it is the active learning step
+     */
+    public boolean matchesActiveStep() {
+      return validAt == null || SystemRecoveryProgressNet.activeStep().orElse(null) == validAt;
+    }
+
     /**
      * Creates the keyed dialog script; the target client localizes it when displayed.
      *

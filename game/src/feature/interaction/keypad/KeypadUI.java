@@ -17,11 +17,13 @@ import engine.input.UiActions;
 import engine.language.Translation;
 import engine.network.messages.c2s.DialogResponseMessage;
 import engine.sound.Sounds;
+import engine.utils.Scene2dElementFactory;
 import feature.hud.UIUtils;
 import feature.hud.dialogs.DialogCallbackResolver;
 import feature.hud.dialogs.DialogContext;
 import feature.hud.dialogs.DialogContextKeys;
 import feature.hud.dialogs.HeadlessDialogGroup;
+import feature.interaction.InteractionDialogColors;
 import feature.interaction.phone.Dialer;
 import java.util.List;
 import java.util.Optional;
@@ -30,7 +32,7 @@ import java.util.stream.Stream;
 /**
  * The dialog of a numeric or text keypad. Each button sends its action to the server as an {@link
  * DialogContextKeys#ON_CONFIRM} response; the shown state comes from the {@link KeypadComponent} of
- * the keypad entity.
+ * the keypad entity. A {@link DialogContextKeys#MESSAGE} is shown as a hint next to the keypad.
  *
  * <p>Through {@link #INPUT}, the digit keys and backspace press the matching buttons of the layout.
  * On the numeric keypad, {@link UiActions#PRESS} also submits unless a button has the keyboard
@@ -49,6 +51,9 @@ public class KeypadUI extends Group {
   static final String ACTION_SUBMIT = "Submit";
 
   private static final Translation TRANSLATION = new Translation("dialog.keypad_dialog");
+  private static final int HINT_FONT_SIZE = 26;
+  private static final float HINT_WIDTH = 340;
+  private static final float HINT_GAP = 40;
 
   /**
    * Button rows and sizes of one keypad kind.
@@ -114,6 +119,7 @@ public class KeypadUI extends Group {
   private final String dialogId;
   private final Layout layout;
 
+  private final Table hint = new Table();
   private Image background;
   private Label label;
 
@@ -133,8 +139,10 @@ public class KeypadUI extends Group {
    */
   public static Group build(DialogContext context, Layout layout) {
     if (Game.isHeadless()) return new HeadlessDialogGroup();
-    return new KeypadUI(
-        context.requireEntity(DialogContextKeys.ENTITY), context.dialogId(), layout);
+    KeypadUI ui =
+        new KeypadUI(context.requireEntity(DialogContextKeys.ENTITY), context.dialogId(), layout);
+    context.find(DialogContextKeys.MESSAGE, String.class).ifPresent(ui::showHint);
+    return ui;
   }
 
   private void createActors() {
@@ -194,6 +202,16 @@ public class KeypadUI extends Group {
         .accept(new DialogResponseMessage.StringValue(action));
   }
 
+  private void showHint(String text) {
+    Label hintLabel =
+        Scene2dElementFactory.createLabel(text, HINT_FONT_SIZE, InteractionDialogColors.INK);
+    hintLabel.setWrap(true);
+    hint.setBackground(UIUtils.tinted(InteractionDialogColors.PANEL));
+    hint.pad(20).add(hintLabel).width(HINT_WIDTH);
+    hint.pack();
+    this.addActor(hint);
+  }
+
   @Override
   public void draw(Batch batch, float parentAlpha) {
     this.setScale(0.75f);
@@ -206,6 +224,8 @@ public class KeypadUI extends Group {
 
     background.setPosition(getX(Align.center), getY(Align.center), Align.center);
     background.setDrawable(UIUtils.defaultSkin(), unlocked ? "keypad-ui-on" : "keypad-ui-off");
+    float keypadRight = getX(Align.center) + background.getWidth() * background.getScaleX() / 2;
+    hint.setPosition(keypadRight + HINT_GAP, getY(Align.center), Align.left);
     label.setText(component.map(KeypadComponent::display).orElse(""));
 
     super.draw(batch, parentAlpha);

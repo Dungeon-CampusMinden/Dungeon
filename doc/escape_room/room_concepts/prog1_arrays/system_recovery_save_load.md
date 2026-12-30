@@ -85,11 +85,14 @@ Wie der Countdown läuft und was bei seinem Ablauf passiert, beschreibt der
 - Die Restzeit ist die Stunde abzüglich der gespeicherten Spielzeit `activeMs`; ein eigenes Feld
   gibt es nicht. Der Countdown selbst schreibt keine Datei. `Fortsetzen` beginnt daher mit der
   Restzeit des letzten Saves.
-- Nach dem Zeitablauf schreibt das Spiel keinen Checkpoint mehr. `Fortsetzen` startet danach
-  erneut am letzten Checkpoint mit der dort gespeicherten Spielzeit.
+- Nach dem Zeitablauf speichert das Spiel weiter. Ein danach geschriebener Save bleibt
+  abgelaufen: `Fortsetzen` startet ohne neue Zeit, AXIOMs Meldung zum Fristablauf erscheint nicht
+  erneut, und am Ausgang folgt das späte Ende. Ein Save von vor dem Ablauf setzt die Spielzeit
+  zurück; läuft die Frist danach erneut ab, folgt auch die Meldung erneut.
 - Nach `COMPLETE` speichert der Save zusätzlich `timeLimitFinishedAtMs`, die Spielzeit beim
-  Einfrieren des Countdowns. Ein geladener abgeschlossener Lauf zeigt damit dieselbe Restzeit und
-  läuft nicht mehr ab.
+  Einfrieren des Countdowns. Ein geladener abgeschlossener Lauf zeigt damit dieselbe Restzeit.
+  Lag `COMPLETE` vor dem Ablauf der Stunde, läuft er nicht mehr ab; lag es danach, bleibt es beim
+  späten Ende.
 - Die Wartezeit für automatische Hilfen startet beim Laden neu.
 
 ## Grenzen

@@ -12,7 +12,8 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.stream.Collectors;
-import rooms.systemRecovery.modules.computer.SystemRecoveryDialogTypes;
+import rooms.systemRecovery.SystemRecovery;
+import rooms.systemRecovery.level.SystemRecoveryLevel;
 import rooms.systemRecovery.petrinet.SystemRecoveryHintCatalog;
 import rooms.systemRecovery.petrinet.SystemRecoveryLearningStep;
 import rooms.systemRecovery.petrinet.SystemRecoveryProgressNet;
@@ -60,9 +61,10 @@ public final class SystemRecoveryHintPhone {
           }
           HintOffer offer = new HintOffer(step, placeEntityId.orElseThrow(), hint);
           String conversation =
-              hint.solution()
-                  ? SystemRecoveryText.echoCall("hint-solution-warning")
-                  : SystemRecoveryText.echoCall("hint-offer");
+              SystemRecoveryText.echoCall(
+                  hint.solution() ? "hint-solution-warning" : "hint-offer",
+                  SystemRecoveryHintCatalog.stage(step, hint),
+                  SystemRecoveryHintCatalog.hints(step).length);
           DialogFactory.showDialogDialog(
               conversation, () -> showConfirmation(hintSystem, player, offer), player.id());
         });
@@ -71,8 +73,9 @@ public final class SystemRecoveryHintPhone {
   /**
    * Delivers the next shared hint without confirmation after the inactivity deadline.
    *
-   * <p>Story dialogs and choices are not interrupted. An open computer may remain underneath the
-   * hint, so its draft survives and the inactivity assistance also works while typing code.
+   * <p>Open dialogs are not interrupted, the computer included: a click on a hint above the code
+   * editor takes the keyboard focus from it, and the next keys would close the hint instead of
+   * reaching the code. The hint stays due and follows once the dialogs are closed.
    *
    * @return whether a hint was consumed and shown to the connected players
    */
@@ -86,7 +89,6 @@ public final class SystemRecoveryHintPhone {
             .flatMap(entity -> entity.fetch(UIComponent.class).stream())
             .anyMatch(ui ->
                 ui.willPauseGame()
-                    && ui.dialogContext().dialogType() != SystemRecoveryDialogTypes.COMPUTER
                     && (ui.targetEntityIds().length == 0
                         || Arrays.stream(ui.targetEntityIds()).anyMatch(playerIds::contains)));
     if (blockingDialog) return false;
@@ -161,10 +163,25 @@ public final class SystemRecoveryHintPhone {
           }
         });
     SystemRecoveryQuestLogUtil.addHintEntry(step.riddleKey(), accepted);
-    String key = accepted.solution() ? "hint-solution-delivery" : "hint-delivery";
-    recipients.forEach(player ->
-        DialogFactory.showDialogDialog(
-            SystemRecoveryText.echoCall(key, accepted.text()), () -> {}, player.id()));
+    int stage = SystemRecoveryHintCatalog.stage(step, accepted);
+    int stages = SystemRecoveryHintCatalog.hints(step).length;
+    String key;
+    if (accepted.solution()) {
+      key = "hint-solution-delivery";
+    } else if (SystemRecovery.FORCE_HINTS
+        && stage == stages - 1
+        && SystemRecoveryLevel.currentLevel()
+            .filter(level -> level.timedHintsActive(step))
+            .isPresent()) {
+      // The solution follows automatically after the next idle interval.
+      key = "hint-solution-announcement";
+    } else {
+      key = "hint-delivery";
+    }
+    String script =
+        SystemRecoveryText.echoCall(
+            key, stage, stages, accepted.text(), SystemRecovery.HINT_DELAY_MINUTES);
+    recipients.forEach(player -> DialogFactory.showDialogDialog(script, () -> {}, player.id()));
   }
 
   /**

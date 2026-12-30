@@ -51,8 +51,7 @@ public final class SystemRecoveryTimedHintSystem extends System {
     }
     if (step == null || step == SystemRecoveryLearningStep.COMPLETE) return;
 
-    if (step == SystemRecoveryLearningStep.ENERGY_ARRAY
-        && !level.initialTerminalAttemptRecorded()) {
+    if (!level.timedHintsActive(step)) {
       if (clock.hintDue() && level.triggerIdleOpeningCall()) {
         clock.postponeHint();
       }

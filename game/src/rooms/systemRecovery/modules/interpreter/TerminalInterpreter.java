@@ -17,7 +17,24 @@ public final class TerminalInterpreter {
   private static final TerminalInterpreter INSTANCE = new TerminalInterpreter();
   private static final Pattern CONTROL_BLOCK_HEADER =
       Pattern.compile("(for|if)\\s*\\(.*\\{", Pattern.DOTALL);
+  private static final Pattern CONTROL_HEADER =
+      Pattern.compile("(for|if)\\s*\\(.*\\)", Pattern.DOTALL);
+  private static final Pattern PRINT_CALL =
+      Pattern.compile("^System\\s*\\.\\s*out\\s*\\.\\s*print(?:ln)?\\s*\\(");
   private static final String IDENTIFIER_PATTERN = "[a-zA-Z][a-zA-Z0-9]*";
+  private static final Pattern NULL_FIRST_COMPARISON =
+      Pattern.compile(
+          "\\(\\s*null\\s*(?<operator>[!=]=)\\s*(?<operand>" + IDENTIFIER_PATTERN + ")\\s*\\)");
+  private static final Pattern DECLARATION_WITHOUT_VALUE =
+      Pattern.compile(
+          "(?<declaration>"
+              + IDENTIFIER_PATTERN
+              + "(?:\\s*\\[\\s*])*(?:\\s+|(?<=]))(?<name>"
+              + IDENTIFIER_PATTERN
+              + ")(?:\\s*\\[\\s*])*)\\s*;");
+  private static final Pattern VALUE_ASSIGNMENT =
+      Pattern.compile(
+          "(?<name>" + IDENTIFIER_PATTERN + ")\\s*=(?!=)\\s*(?<value>[^{\\s].*;)", Pattern.DOTALL);
   private static final String ARRAY_REFERENCE_PATTERN =
       IDENTIFIER_PATTERN + "(?:\\s*\\[\\s*" + IDENTIFIER_PATTERN + "\\s*])?";
   private static final Pattern LENGTH_INITIALIZER =
@@ -624,14 +641,24 @@ public final class TerminalInterpreter {
   }
 
   /**
-   * Resolves local integer variables that cache an array length. This is only a matching view:
-   * accepted source is retained verbatim for tracking, quest-log history and save restoration.
+   * Rewrites equivalent Java forms into the forms the code lines expect. This is only a matching
+   * view: accepted source is retained verbatim for tracking, quest-log history and save
+   * restoration.
+   *
+   * <p>{@code System.out.println(x);} and {@code System.out.print(x);} count as {@code
+   * display.show(x);}, {@code null != x} counts as {@code x != null}, {@code T x; x = value;}
+   * counts as {@code T x = value;}, and local integer variables that cache an array length are
+   * replaced by that length.
    *
    * @param source source text to parse and resolve
-   * @return statements with recognized length aliases expanded
+   * @return statements in the form expected by the code lines
    */
   private static List<TerminalStatement> matchingStatements(String source) {
-    List<TerminalStatement> statements = parsedStatements(source);
+    List<TerminalStatement> statements =
+        withMergedDeclarations(
+            parsedStatements(source).stream()
+                .map(TerminalInterpreter::canonicalStatement)
+                .toList());
     Map<Integer, String> deferredLengthAliases = new HashMap<>();
     Map<Integer, String> deferredZeroDeclarations = new HashMap<>();
     for (int index = 0; index + 1 < statements.size(); index++) {
@@ -642,7 +669,7 @@ public final class TerminalInterpreter {
       if (next.blockDepth() == statements.get(index).blockDepth()
           && assignment.matches()
           && zero.group("name").equals(assignment.group("name"))
-          && aliasIsUsedAfter(statements, index + 2, zero.group("name"), next.blockDepth())) {
+          && firstUseIndex(statements, index + 2, zero.group("name"), next.blockDepth()) >= 0) {
         deferredZeroDeclarations.put(index, zero.group("name"));
         deferredLengthAliases.put(index + 1, assignment.group("array"));
       }
@@ -660,8 +687,8 @@ public final class TerminalInterpreter {
 
       Matcher initializer = LENGTH_INITIALIZER.matcher(statement.source());
       if (initializer.matches()
-          && aliasIsUsedAfter(
-              statements, index + 1, initializer.group("name"), statement.blockDepth())) {
+          && firstUseIndex(statements, index + 1, initializer.group("name"), statement.blockDepth())
+              >= 0) {
         bindLengthAlias(
             aliases, initializer.group("name"), initializer.group("array"), statement.blockDepth());
         continue;
@@ -701,18 +728,58 @@ public final class TerminalInterpreter {
     return normalized;
   }
 
-  private static boolean aliasIsUsedAfter(
-      List<TerminalStatement> statements, int startIndex, String alias, int scopeDepth) {
-    for (int index = startIndex; index < statements.size(); index++) {
-      TerminalStatement statement = statements.get(index);
-      if (statement.blockDepth() < scopeDepth) return false;
-      String marker = alias + "__length_alias_reference__";
-      if (!replaceIdentifiersOutsideStrings(statement.source(), Map.of(alias, marker))
-          .equals(statement.source())) {
-        return true;
+  private static TerminalStatement canonicalStatement(TerminalStatement statement) {
+    String source = PRINT_CALL.matcher(statement.source()).replaceFirst("display.show(");
+    source = NULL_FIRST_COMPARISON.matcher(source).replaceAll("(${operand} ${operator} null)");
+    return new TerminalStatement(source, statement.blockDepth());
+  }
+
+  /**
+   * Joins {@code T x;} with a later {@code x = value;} into {@code T x = value;} at the position of
+   * the assignment. The assignment must be the first use of {@code x} and lie in the same block, so
+   * the variable is never read before it has a value.
+   *
+   * @param statements parsed statements
+   * @return statements with each joinable declaration moved into its assignment
+   */
+  private static List<TerminalStatement> withMergedDeclarations(
+      List<TerminalStatement> statements) {
+    List<TerminalStatement> merged = new ArrayList<>(statements);
+    for (int index = merged.size() - 1; index >= 0; index--) {
+      TerminalStatement declaration = merged.get(index);
+      Matcher declarationMatcher = DECLARATION_WITHOUT_VALUE.matcher(declaration.source());
+      if (!declarationMatcher.matches()) continue;
+      String name = declarationMatcher.group("name");
+      int useIndex = firstUseIndex(merged, index + 1, name, declaration.blockDepth());
+      if (useIndex < 0 || merged.get(useIndex).blockDepth() != declaration.blockDepth()) continue;
+      Matcher assignment = VALUE_ASSIGNMENT.matcher(merged.get(useIndex).source());
+      if (assignment.matches()
+          && assignment.group("name").equals(name)
+          && !referencesIdentifier(assignment.group("value"), name)) {
+        merged.set(
+            useIndex,
+            new TerminalStatement(
+                declarationMatcher.group("declaration") + " = " + assignment.group("value"),
+                declaration.blockDepth()));
+        merged.remove(index);
       }
     }
-    return false;
+    return merged;
+  }
+
+  private static int firstUseIndex(
+      List<TerminalStatement> statements, int startIndex, String name, int scopeDepth) {
+    for (int index = startIndex; index < statements.size(); index++) {
+      TerminalStatement statement = statements.get(index);
+      if (statement.blockDepth() < scopeDepth) return -1;
+      if (referencesIdentifier(statement.source(), name)) return index;
+    }
+    return -1;
+  }
+
+  private static boolean referencesIdentifier(String source, String name) {
+    return !replaceIdentifiersOutsideStrings(source, Map.of(name, name + "__reference__"))
+        .equals(source);
   }
 
   private static void bindLengthAlias(
@@ -767,33 +834,63 @@ public final class TerminalInterpreter {
     return result.toString();
   }
 
+  /**
+   * Splits source into statements with their block depth. A {@code for} or {@code if} header
+   * without braces gets an opening brace appended, and its block ends after the next statement, as
+   * in Java.
+   *
+   * @param source submitted source text
+   * @return statements without line comments, each with its block depth
+   */
   private static List<TerminalStatement> parsedStatements(String source) {
     List<TerminalStatement> statements = new ArrayList<>();
     StringBuilder currentStatement = new StringBuilder();
     String sourceWithoutComments = removeLineComments(source);
     int parenthesesDepth = 0;
-    int blockDepth = 0;
+    // One entry per open block; true marks the body of a header without braces.
+    List<Boolean> openBlocks = new ArrayList<>();
 
     for (int index = 0; index < sourceWithoutComments.length(); index++) {
       char character = sourceWithoutComments.charAt(index);
       if (character == '}' && currentStatement.toString().trim().isBlank()) {
         currentStatement.setLength(0);
-        blockDepth = Math.max(0, blockDepth - 1);
+        if (!openBlocks.isEmpty()) openBlocks.removeLast();
+        closeBracelessBlocks(openBlocks);
         continue;
       }
       currentStatement.append(character);
       parenthesesDepth = updatedParenthesesDepth(parenthesesDepth, character);
-      if (isStatementEnd(currentStatement, character, parenthesesDepth)) {
-        int previousStatementCount = statements.size();
-        addStatement(statements, currentStatement, blockDepth);
-        if (statements.size() > previousStatementCount
-            && opensControlBlock(statements.get(statements.size() - 1).source())) {
-          blockDepth++;
+      if (endsBracelessControlHeader(
+          currentStatement, parenthesesDepth, sourceWithoutComments, index + 1)) {
+        currentStatement.append(" {");
+        addStatement(statements, currentStatement, openBlocks.size());
+        openBlocks.add(true);
+      } else if (isStatementEnd(currentStatement, character, parenthesesDepth)) {
+        addStatement(statements, currentStatement, openBlocks.size());
+        if (character == '{') {
+          openBlocks.add(false);
+        } else {
+          closeBracelessBlocks(openBlocks);
         }
       }
     }
-    addStatement(statements, currentStatement, blockDepth);
+    addStatement(statements, currentStatement, openBlocks.size());
     return statements;
+  }
+
+  private static boolean endsBracelessControlHeader(
+      StringBuilder currentStatement, int parenthesesDepth, String source, int nextIndex) {
+    if (parenthesesDepth != 0
+        || currentStatement.charAt(currentStatement.length() - 1) != ')'
+        || !CONTROL_HEADER.matcher(currentStatement.toString().trim()).matches()) {
+      return false;
+    }
+    String rest = source.substring(nextIndex).stripLeading();
+    return !rest.isEmpty() && rest.charAt(0) != '{';
+  }
+
+  private static void closeBracelessBlocks(List<Boolean> openBlocks) {
+    while (!openBlocks.isEmpty() && openBlocks.getLast()) openBlocks.removeLast();
   }
 
   /**

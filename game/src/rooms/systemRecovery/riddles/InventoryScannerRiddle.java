@@ -206,6 +206,7 @@ public final class InventoryScannerRiddle {
         KeypadFactory.createKeypad(
             level.getPoint("keypad_transportlager"), TRANSPORT_DOOR_CODE, true);
     KeypadComponent component = keypad.fetch(KeypadComponent.class).orElseThrow();
+    component.hint(SystemRecoveryText.key("world.scanner.keypad-format"));
     TaskComponent<?> task = keypad.fetch(TaskComponent.class).orElseThrow();
     task.onCorrect(player -> {
       if (ModuleStorageRiddle.openDoorForStep(

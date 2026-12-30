@@ -2,6 +2,7 @@ package rooms.systemRecovery.modules.computer;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -53,6 +54,7 @@ public class SystemRecoveryComputerDialog extends Group implements DialogFeedbac
   private Table tabArea;
   private Table contentArea;
   private Table rootContainer;
+  private Button exit;
   private String activeTab;
 
   /**
@@ -163,7 +165,7 @@ public class SystemRecoveryComputerDialog extends Group implements DialogFeedbac
     computerArea.setBackground("generic-area-depth");
     computerArea.pad(5);
 
-    Button exit = Scene2dElementFactory.createExitButton();
+    exit = Scene2dElementFactory.createExitButton();
     boolean usbInserted =
         context
                 .find(SystemRecoveryComputerFactory.SORT_PROGRAM_INSERTED, Boolean.class)
@@ -193,6 +195,17 @@ public class SystemRecoveryComputerDialog extends Group implements DialogFeedbac
 
     rootContainer.add(tabArea).growX().left().row();
     rootContainer.add(computerArea).grow();
+  }
+
+  /**
+   * Returns the free spot left of the exit button, between the tabs and the tab content, where an
+   * overlay covers neither.
+   *
+   * @return stage coordinates of the exit button's left edge, at its vertical centre
+   */
+  public Vector2 besideExitButton() {
+    rootContainer.validate();
+    return exit.localToStageCoordinates(new Vector2(0f, exit.getHeight() / 2f));
   }
 
   @Override

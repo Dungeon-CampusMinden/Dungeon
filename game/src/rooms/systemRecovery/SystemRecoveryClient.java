@@ -10,6 +10,7 @@ import feature.systems.AttributeBarSystem;
 import feature.systems.DebugDrawSystem;
 import feature.systems.LevelEditorSystem;
 import feature.timer.WorldTimerSystem;
+import rooms.systemRecovery.time.SystemRecoveryTimeHud;
 import rooms.systemRecovery.util.SystemRecoveryMusic;
 import rooms.systemRecovery.util.SystemRecoveryText;
 
@@ -22,7 +23,10 @@ public final class SystemRecoveryClient {
   public static void clientSetup() {
     AutoSaveIndicator.reset();
     Game.remove(AttributeBarSystem.class);
-    if (!Game.isHeadless()) Game.add(new WorldTimerSystem());
+    if (!Game.isHeadless()) {
+      Game.add(new WorldTimerSystem());
+      Game.add(new SystemRecoveryTimeHud());
+    }
     Game.add(new ControlsDialogSystem(SystemRecoveryText::controls));
     SystemRecoveryMusic.setup();
 

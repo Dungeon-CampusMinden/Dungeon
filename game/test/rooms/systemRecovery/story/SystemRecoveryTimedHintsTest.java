@@ -27,6 +27,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
+import rooms.systemRecovery.SystemRecovery;
 import rooms.systemRecovery.modules.computer.SystemRecoveryDialogTypes;
 import rooms.systemRecovery.petrinet.SystemRecoveryHintCatalog;
 import rooms.systemRecovery.petrinet.SystemRecoveryLearningStep;
@@ -79,7 +80,9 @@ class SystemRecoveryTimedHintsTest {
     assertEquals(
         Game.localization()
             .getCurrentTranslator()
-            .translate(SystemRecoveryText.echoCall("hint-delivery", first.text())),
+            .translate(
+                SystemRecoveryText.echoCall(
+                    "hint-delivery", 1, 4, first.text(), SystemRecovery.HINT_DELAY_MINUTES)),
         dialog.dialogContext().require(DialogContextKeys.DIALOG, String.class));
     var log = QuestLogUtil.getQuestLogComponent().orElseThrow().getEntries();
     assertEquals(
@@ -119,18 +122,22 @@ class SystemRecoveryTimedHintsTest {
   }
 
   @Test
-  void openComputerDoesNotBlockHelpOrDiscardItsComponent() {
+  void openComputerOfAnyPlayerDelaysTheHintUntilItIsClosed() {
+    Entity grace = addPlayer("Grace");
     Entity computer = new Entity("computer");
-    UIComponent ui =
+    computer.add(
         new UIComponent(
-            DialogContext.builder().type(SystemRecoveryDialogTypes.COMPUTER).build(), true);
-    computer.add(ui);
+            DialogContext.builder().type(SystemRecoveryDialogTypes.COMPUTER).build(),
+            true,
+            grace.id()));
     Game.add(computer);
 
-    assertTrue(SystemRecoveryHintPhone.deliverAutomaticHint());
+    assertFalse(SystemRecoveryHintPhone.deliverAutomaticHint());
+    assertEquals(0, acceptedHintCount());
+    assertTrue(hintDialogs().isEmpty());
+    Game.remove(computer);
 
-    assertTrue(computer.isPresent(UIComponent.class));
-    assertEquals(1, hintDialogs().size());
+    assertTrue(SystemRecoveryHintPhone.deliverAutomaticHint());
     assertEquals(1, acceptedHintCount());
   }
 
@@ -172,10 +179,11 @@ class SystemRecoveryTimedHintsTest {
             .acceptedCount());
   }
 
-  private void addPlayer(String name) {
+  private Entity addPlayer(String name) {
     Entity player = new Entity(name);
     player.add(new PlayerComponent(true, name));
     Game.add(player);
+    return player;
   }
 
   private int acceptedHintCount() {

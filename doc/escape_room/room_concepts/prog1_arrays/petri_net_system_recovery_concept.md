@@ -65,10 +65,10 @@ geschrieben und einmal über `SystemRecoveryPuzzleEvents.automaticHintUsed(...)`
 `"trigger": "automatic"`. Der optionale Telefon-Erinnerungsmodus verbraucht noch keinen
 Hinweis. Einstellungen stehen in [Storyablauf](system_recovery_story_flow.md#zeitlimit-und-hilfe).
 
-Das 60-Minuten-Zeitlimit ist kein zusätzlicher Lern-Place. `complete(expectedStep)` lehnt nach
-seinem Ablauf alle Übergänge ab und lässt die letzte Markierung unverändert. Nur ein rechtzeitig
-erreichter Place `COMPLETE` stoppt den Countdown; eine Niederlage wird nicht als `COMPLETE`
-markiert.
+Das 60-Minuten-Zeitlimit ist kein zusätzlicher Lern-Place und sperrt keine Übergänge: Auch nach
+seinem Ablauf schaltet `complete(expectedStep)` weiter. Wird `COMPLETE` vor dem Ablauf erreicht,
+hält das den Countdown an. Ob die Frist eingehalten wurde, entscheidet nur darüber, welches Ende
+am Ausgang folgt.
 
 `SystemRecoveryPuzzleEvents` ist die gemeinsame Grenze für Tracking und Fortschritt:
 

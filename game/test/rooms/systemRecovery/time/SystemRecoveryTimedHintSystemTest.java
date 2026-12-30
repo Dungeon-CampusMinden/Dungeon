@@ -3,6 +3,7 @@ package rooms.systemRecovery.time;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -63,6 +64,7 @@ class SystemRecoveryTimedHintSystemTest {
     SystemRecoveryProgressNet.initialize();
     SystemRecoveryQuestLogUtil.initializeQuestLog();
     when(level.initialTerminalAttemptRecorded()).thenAnswer(_ -> initialInput.get());
+    when(level.timedHintsActive(any())).thenCallRealMethod();
     doAnswer(
             _ -> {
               timer.postponeHint();
@@ -207,10 +209,8 @@ class SystemRecoveryTimedHintSystemTest {
   }
 
   @Test
-  void introductionExpiryAndCompletionDoNotRingThePhone() {
+  void introductionAndCompletionDoNotRingThePhone() {
     advanceToMinute(4);
-    timedHints.execute();
-    startPlay(Duration.ofHours(1).toMillis());
     timedHints.execute();
     startPlay(0);
     SystemRecoveryProgressNet.restoreActiveStep(SystemRecoveryLearningStep.COMPLETE);
