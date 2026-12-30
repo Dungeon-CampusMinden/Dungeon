@@ -1,0 +1,3 @@
+- Quelle: Screenshot aus dem Spiel „Spiel der Spiele – Weihnachten in der Kita“ (`./gradlew :game:runChristmasKita`), Dungeon-Repository
+- Author: amatutat
+- License: MIT (wie das Repository); die abgebildeten Spielgrafiken behalten ihre eigenen Lizenzen, siehe die `*.license.md`-Dateien unter `game/assets/` bzw. `dungeon/assets/`.
