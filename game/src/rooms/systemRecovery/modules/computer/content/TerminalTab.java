@@ -47,6 +47,7 @@ public class TerminalTab extends SystemRecoveryComputerTab {
   private TextButton nextStepButton;
   private int displayedFirstLine = -1;
   private int displayedLineCount = -1;
+  private int shownState;
 
   /** Creates the terminal tab without prior accepted code. */
   public TerminalTab() {
@@ -97,8 +98,9 @@ public class TerminalTab extends SystemRecoveryComputerTab {
     lineNumbers = createLabel("", FontSpec.of(Scene2dElementFactory.FONT_PATH, 24, LABEL_COLOR));
     lineNumbers.setAlignment(com.badlogic.gdx.utils.Align.topRight);
 
-    String draft =
-        TerminalDraftStore.code().isBlank() ? emptyEditorText() : TerminalDraftStore.code();
+    String storedDraft = TerminalDraftStore.code();
+    String draft = storedDraft.isBlank() ? emptyEditorText() : storedDraft;
+    shownState = TerminalInterpreter.instance().currentState();
     TextField styledField = Scene2dElementFactory.createTextField(draft);
     codeEditor = new TextArea(draft, new TextField.TextFieldStyle(styledField.getStyle()));
     Label.LabelStyle lineNumberStyle = lineNumbers.getStyle();
@@ -225,6 +227,16 @@ public class TerminalTab extends SystemRecoveryComputerTab {
   @Override
   public void act(float delta) {
     super.act(delta);
+    int state = TerminalInterpreter.instance().currentState();
+    if (state != shownState
+        && state == TerminalInterpreterSetup.CENTRAL_SORT_STATE
+        && codeEditor.getText().isBlank()) {
+      String template = emptyEditorText();
+      codeEditor.setText(template);
+      codeEditor.setCursorPosition(0);
+      TerminalDraftStore.code(template);
+    }
+    shownState = state;
     updateLineNumbers();
   }
 

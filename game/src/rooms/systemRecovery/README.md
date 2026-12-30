@@ -104,8 +104,8 @@ Rätsel 10 setzt einen zweiten, controllerlosen Roboter am `map00`-Eingang ein.
 Die Keypads der Scanner- und der Transporttür zeigen neben den Tasten das Codeformat: vier Ziffern
 aus zwei zweistelligen Werten, mit dem Beispiel 0703 (`KeypadComponent#hint`). Im ersten
 Kernschritt füllt `TerminalTab` ein leeres Eingabefeld mit den beiden Bubble-Sort-Schleifen aus
-`computer.core-sort-template`, auch nach „Löschen“; der Spieler ergänzt Vergleich und Tausch. Der Server prüft weiterhin
-das vollständige Programm.
+`computer.core-sort-template`, auch nach „Löschen“ und wenn der Schritt bei offenem Computer beginnt;
+der Spieler ergänzt Vergleich und Tausch. Der Server prüft weiterhin das vollständige Programm.
 
 ### Fortschritt und Hinweise
 
