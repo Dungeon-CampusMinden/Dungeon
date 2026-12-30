@@ -1,0 +1,3 @@
+- Quelle: Screenshot aus dem Spiel „The Last Hour“ (`./gradlew :game:runTheLastHour`), Dungeon-Repository, mit eingeschalteter Debug-Anzeige (`F3`, `DebugDrawSystem`)
+- Author: amatutat
+- License: MIT (wie das Repository); die abgebildeten Spielgrafiken behalten ihre eigenen Lizenzen, siehe die `*.license.md`-Dateien unter `game/assets/` bzw. `dungeon/assets/`.

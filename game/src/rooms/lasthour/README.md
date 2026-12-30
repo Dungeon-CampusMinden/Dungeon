@@ -36,6 +36,8 @@ The room works as a self-contained session in class or as a self-study task. Wit
 consent, the game records attempts and progress in a tracking file on the computer hosting the
 game; without consent, it runs without tracking.
 
+-   [Solution book] (German, full spoilers, also as [PDF][Solution book PDF])
+
 ## Technical notes
 
 -   **Play a release:** download a package from the [releases]. On Windows, extract
@@ -55,3 +57,5 @@ game; without consent, it runs without tracking.
   [releases]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=The+Last+Hour
   [Java SE Development Kit 25 LTS]: https://jdk.java.net/25/
   [DEER-Editor]: ../../../../game/doc/deer_editor.md
+  [Solution book]: ../../../../doc/escape_room/solution_books/lasthour/lasthour.md
+  [Solution book PDF]: ../../../../doc/escape_room/solution_books/lasthour/lasthour.pdf
