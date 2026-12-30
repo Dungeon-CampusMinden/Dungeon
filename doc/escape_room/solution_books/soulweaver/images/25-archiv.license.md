@@ -1,0 +1,3 @@
+- Quelle: Screenshot aus dem Spiel „Das Erbe der Seelenweber“ (`./gradlew :game:runSoulweaver`), Dungeon-Repository
+- Author: amatutat
+- License: MIT (wie das Repository); die abgebildeten Spielgrafiken behalten ihre eigenen Lizenzen, siehe die `*.license.md`-Dateien unter `game/assets/` bzw. `dungeon/assets/`.

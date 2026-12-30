@@ -49,6 +49,7 @@ keeps every attempt per act.
 reasons for failure, and the hints used for each puzzle.
 
 -   [Concept] with acts I to IV (German)
+-   [Solution book] (German, full spoilers, also as [PDF][Solution book PDF])
 
 ## Technical notes
 
@@ -68,3 +69,5 @@ reasons for failure, and the hints used for each puzzle.
   [releases]: https://github.com/Dungeon-CampusMinden/Dungeon/releases?q=Seelenweber
   [Java SE Development Kit 25 LTS]: https://jdk.java.net/25/
   [DEER-Editor]: ../../../../game/doc/deer_editor.md
+  [Solution book]: ../../../../doc/escape_room/solution_books/soulweaver/soulweaver.md
+  [Solution book PDF]: ../../../../doc/escape_room/solution_books/soulweaver/soulweaver.pdf

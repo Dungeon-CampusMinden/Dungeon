@@ -50,7 +50,7 @@ closes it and leaves the close-up open.
 **Evaluation:** with the players' consent, the room records puzzle starts, solutions, attempts
 and the hints used.
 
--   [Walkthrough] with screenshots (German, full spoilers, also as [PDF][Walkthrough PDF])
+-   [Solution book] (German, full spoilers, also as [PDF][Solution book PDF])
 -   [Concept] (German)
 -   [Handout "Morphemtypen und wo sie zu finden sind"][Handout] (German)
 
@@ -65,8 +65,8 @@ and the hints used.
 -   **Tests:** `./gradlew :game:test --tests 'rooms.morphco.*'`
 -   Texts: `game/assets/language/morphCo/` (German and English)
 
-  [Walkthrough]: ../../../../doc/escape_room/room_concepts/morph_co/Morph%20&%20Co%20Walkthrough/MorphCo.md
-  [Walkthrough PDF]: ../../../../doc/escape_room/room_concepts/morph_co/Morph%20&%20Co%20Walkthrough/MorphCo.pdf
+  [Solution book]: ../../../../doc/escape_room/solution_books/morphco/morphco.md
+  [Solution book PDF]: ../../../../doc/escape_room/solution_books/morphco/morphco.pdf
   [Concept]: ../../../../doc/escape_room/room_concepts/morph_co/morph_co_concept.md
   [Handout]: ../../../../doc/escape_room/room_concepts/morph_co/Handout_Morphemtypen.pdf
   [DEER-Editor]: ../../../../game/doc/deer_editor.md
